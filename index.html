@@ -580,6 +580,51 @@ body[data-theme="dark"] .visual-zoom{background:#1c2944;border-color:#3b4b6c;col
 @media(max-width:760px){body{font-size:15px}.qcard{padding:18px 16px}.qtext{font-size:calc(19px*var(--qscale));line-height:1.78}.opttext{font-size:calc(14px*var(--qscale))}.question-visual-scroll{margin:0 -4px;width:calc(100% + 8px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Compact front page and consistent justified text */
+header.top{padding:24px 28px 25px;margin-bottom:18px;border-radius:18px}
+header.top:before,header.top:after{display:none}
+header.top h1{font-size:clamp(29px,4vw,39px);margin:17px 0 7px;letter-spacing:-.035em}
+header.top p{max-width:760px;font-size:14px;line-height:1.65}
+.rules-panel{margin-bottom:18px}
+.rules-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:17px}
+.rules-heading h2{margin:4px 0 0}
+.rules-kicker{font-size:10px;letter-spacing:.15em;font-weight:850;color:var(--muted)}
+.rules-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+.rules-summary>div{display:flex;align-items:baseline;gap:9px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.rules-summary strong{font-size:25px;line-height:1;font-weight:850;color:var(--ink)}
+.rules-summary span{font-size:12px;color:var(--muted)}
+.rules-panel h3{font-size:15px;margin:0 0 10px}
+.threshold-table-wrap{overflow-x:auto}
+.threshold-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.threshold-table th,.threshold-table td{padding:10px 13px;border-bottom:1px solid var(--line)}
+.threshold-table th{background:var(--soft);font-weight:800;color:var(--muted)}
+.threshold-table tbody tr:last-child td{border-bottom:0}
+.threshold-table td:nth-child(n+2),.threshold-table th:nth-child(n+2){text-align:center}
+.threshold-table td:nth-child(3){font-size:15px;color:var(--ink)}
+.rules-note,.rules-scoring{font-size:12px;line-height:1.7;margin:13px 0 0;color:var(--muted);text-align:justify}
+.rules-scoring{padding:11px 13px;background:var(--soft);border-radius:10px}
+.rules-coverage{margin-top:17px}
+.rules-foot{font-size:11px;line-height:1.6;margin:14px 0 0;color:var(--muted)}
+.rules-foot a{font-weight:750}
+.online-feed-status{margin:13px 0 0;line-height:1.6}
+.qtext,.opttext,.source-passage p,.coverage-grid p,.rules-note,.rules-scoring{text-align:justify;text-justify:inter-word}
+.online-source-cite{margin:9px 0 0;padding:8px 11px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;font-size:11px;line-height:1.6;color:var(--muted)}
+.online-source-cite a{font-weight:750}
+body[data-theme="dark"] .rules-summary>div{background:var(--soft)}
+body[data-theme="dark"] .threshold-table th{background:var(--soft)}
+@media(max-width:720px){
+ header.top{padding:18px 17px}
+ .rules-heading{align-items:flex-start;flex-direction:column}
+ .rules-summary{gap:7px}
+ .rules-summary>div{display:block;padding:10px}
+ .rules-summary strong{display:block;margin-bottom:5px;font-size:22px}
+ .rules-summary span{font-size:10px}
+ .threshold-table{font-size:11px;min-width:420px}
+ .threshold-table th,.threshold-table td{padding:9px 8px}
+ .coverage-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -587,7 +632,7 @@ body[data-theme="dark"] .visual-zoom{background:#1c2944;border-color:#3b4b6c;col
 <div class="wrap">
 <header class="top">
   <div class="hero-topline">
-    <div class="eyebrow"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M7 5.5h14.5A2.5 2.5 0 0 1 24 8v17.5H9.5A2.5 2.5 0 0 1 7 23z"/><path d="M11 10h9M11 14h9M11 18h6"/><path d="M5 8v16a3 3 0 0 0 3 3h14"/></svg></span> PLATFORM LATIHAN SKD TERSTRUKTUR <span class="live-dot"></span> AKSES LOKAL</div>
+    <div class="eyebrow"><span class="brand-mark" aria-hidden="true">✓</span> LATIHAN SKD CPNS 2026</div>
     <div class="top-tools" aria-label="Pengaturan tampilan">
       <button class="tool-btn" id="themeToggle" type="button" aria-label="Aktifkan tema gelap" title="Ganti tema"><span id="themeIcon">☾</span><span class="tool-label">Tema</span></button>
       <div class="font-tools" aria-label="Ukuran teks soal"><button class="tool-btn compact" id="fontDown" type="button" aria-label="Perkecil teks soal" title="Perkecil teks">A−</button><button class="tool-btn compact" id="fontUp" type="button" aria-label="Perbesar teks soal" title="Perbesar teks">A+</button></div>
@@ -595,44 +640,48 @@ body[data-theme="dark"] .visual-zoom{background:#1c2944;border-color:#3b4b6c;col
     </div>
   </div>
   <h1>Latihan SKD CPNS</h1>
-  <p>Platform persiapan Seleksi Kompetensi Dasar (SKD) CPNS 2026 dengan 600 soal inti TWK, TIU, dan TKP, 40 soal pengayaan penalaran TWK, serta 24 soal pengayaan TIU. Materi dilengkapi bacaan, tabel, dan diagram figural SVG yang dapat ditinjau secara luring.</p>
-  <div class="hero-visual" aria-hidden="true">
-    <svg viewBox="0 0 420 270" role="presentation" focusable="false">
-      <defs>
-        <linearGradient id="heroPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#e9f5ff" stop-opacity=".94"/></linearGradient>
-        <linearGradient id="heroAccent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7568ff"/><stop offset=".55" stop-color="#448cf3"/><stop offset="1" stop-color="#40d2c2"/></linearGradient>
-        <filter id="heroShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#07143c" flood-opacity=".28"/></filter>
-      </defs>
-      <circle cx="330" cy="65" r="82" fill="#72d9e7" opacity=".12"/>
-      <circle cx="72" cy="215" r="55" fill="#a7b6ff" opacity=".12"/>
-      <g filter="url(#heroShadow)" transform="translate(54 26) rotate(-3 150 100)">
-        <rect x="0" y="0" width="300" height="194" rx="19" fill="url(#heroPanel)"/>
-        <rect x="18" y="18" width="38" height="38" rx="12" fill="url(#heroAccent)"/>
-        <path d="M29 38l7 7 12-15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="69" y="33" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="800" fill="#20315a">RINGKASAN LATIHAN</text>
-        <text x="69" y="48" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#7a89a7">Pantau progres persiapan</text>
-        <rect x="18" y="72" width="264" height="1" fill="#e2e8f3"/>
-        <text x="20" y="99" font-family="Manrope,Arial,sans-serif" font-size="23" font-weight="800" fill="#25365f">600</text>
-        <text x="20" y="113" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#7a89a7">BUTIR SOAL</text>
-        <rect x="135" y="83" width="147" height="39" rx="10" fill="#f0f4ff"/>
-        <text x="148" y="99" font-family="DM Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#6d7ba0">TIGA SUBTES</text>
-        <circle cx="151" cy="110" r="3" fill="#7667f0"/><circle cx="165" cy="110" r="3" fill="#4388ef"/><circle cx="179" cy="110" r="3" fill="#20aaa9"/>
-        <text x="20" y="145" font-family="DM Sans,Arial,sans-serif" font-size="8" font-weight="800" fill="#667596">PROGRES BELAJAR</text>
-        <rect x="20" y="155" width="260" height="8" rx="4" fill="#e9edf6"/>
-        <rect x="20" y="155" width="170" height="8" rx="4" fill="url(#heroAccent)"/>
-        <text x="20" y="180" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#7a89a7">TWK</text><text x="106" y="180" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#7a89a7">TIU</text><text x="191" y="180" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#7a89a7">TKP</text>
-      </g>
-      <g transform="translate(285 167) rotate(7)"><rect width="100" height="66" rx="13" fill="#fff" opacity=".98" filter="url(#heroShadow)"/><circle cx="19" cy="20" r="8" fill="#e8f8f3"/><path d="M15 20l3 3 5-6" fill="none" stroke="#0c9a70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="15" width="49" height="5" rx="2.5" fill="#dfe7f5"/><rect x="34" y="25" width="34" height="4" rx="2" fill="#edf1f8"/><rect x="14" y="42" width="72" height="7" rx="3.5" fill="url(#heroAccent)"/></g>
-    </svg>
-  </div>
-  <div class="chips"><span class="chip">600 soal inti</span><span class="chip">40 pengayaan TWK</span><span class="chip">24 pengayaan TIU</span><span class="chip">33 diagram SVG</span></div>
+  <p>Bank soal TWK, TIU, dan TKP dengan latihan dasar, advance, serta simulasi berbasis ketentuan SKD.</p>
 </header>
 
+
+<section id="rules" class="card rules-panel">
+  <div class="rules-heading">
+    <div><span class="rules-kicker">ACUAN RESMI</span><h2>Ketentuan SKD Tahun Anggaran 2026</h2></div>
+    <span class="tag">KepmenPANRB No. 674/2026</span>
+  </div>
+  <div class="rules-summary">
+    <div><strong>110</strong><span>butir soal</span></div>
+    <div><strong>100</strong><span>menit pengerjaan</span></div>
+    <div><strong>550</strong><span>skor maksimum</span></div>
+  </div>
+  <h3>Nilai ambang batas — formasi umum</h3>
+  <div class="threshold-table-wrap">
+    <table class="threshold-table">
+      <thead><tr><th>Subtes</th><th>Jumlah soal</th><th>Ambang batas</th><th>Skor maksimum</th></tr></thead>
+      <tbody>
+        <tr><td><b>TWK</b></td><td>30</td><td><b>65</b></td><td>150</td></tr>
+        <tr><td><b>TIU</b></td><td>35</td><td><b>80</b></td><td>175</td></tr>
+        <tr><td><b>TKP</b></td><td>45</td><td><b>166</b></td><td>225</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rules-note"><b>Formasi khusus:</b> cum laude dan diaspora mensyaratkan nilai kumulatif minimal 311 serta TIU minimal 85. Penyandang disabilitas dan putra/putri Papua: nilai kumulatif minimal 286 serta TIU minimal 60. Untuk olahragawan berprestasi, ambang batas mengikuti nilai terendah pelamar pada kategori tersebut.</p>
+  <div class="rules-scoring"><b>Pembobotan resmi:</b> jawaban benar TWK dan TIU bernilai 5; salah atau kosong bernilai 0. TKP bernilai 1–5 sesuai kualitas opsi; tidak menjawab bernilai 0. Durasi khusus bagi peserta penyandang disabilitas sensorik netra adalah 130 menit.</div>
+  <div class="coverage-panel rules-coverage">
+    <div class="coverage-heading">KOMPETENSI YANG DIUJI</div>
+    <div class="coverage-grid">
+      <section><b>TWK — Wawasan Kebangsaan</b><p>Nasionalisme, integritas, bela negara, empat konsensus kebangsaan (Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika), serta kemampuan berbahasa Indonesia.</p></section>
+      <section><b>TIU — Intelegensia Umum</b><p>Verbal: silogisme, penalaran induktif, dan analitis. Numerik: berhitung, deret angka, perbandingan kuantitatif, dan soal cerita. Figural: serial, analogi gambar, serta penalaran matriks.</p></section>
+      <section><b>TKP — Karakteristik Pribadi</b><p>Pelayanan publik, jejaring kerja, sosial budaya, adaptasi terhadap teknologi informasi dan komunikasi, profesionalisme, serta anti-radikalisme.</p></section>
+    </div>
+  </div>
+  <p class="rules-foot">Rujukan: <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">dokumen resmi KepmenPANRB No. 674 Tahun 2026</a> · <a href="https://privatalfaiz.id/" target="_blank" rel="noopener">Al Faiz</a> sebagai referensi belajar eksternal. Konten berbayar atau materi personal tidak disalin otomatis.</p>
+</section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Pilih bank inti sebanyak 600 butir, simulasi SKD, pengayaan TWK berbasis penalaran kasus sebanyak 40 butir, atau pengayaan TIU sebanyak 24 butir. Paket pengayaan dipisahkan agar bank soal inti tetap utuh.</p>
+  <p class="muted small">Atur mode latihan, subtes, tingkat kesulitan, dan urutan soal. Bank inti serta paket pengayaan tetap dipisahkan.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option><option value="online" disabled>Pengayaan online — sedang memuat…</option></select></div>
     <div class="field"><label for="durationSelect">Durasi simulasi</label><select id="durationSelect"><option value="100">100 menit — standar SKD 2026</option><option value="130">130 menit — akomodasi disabilitas sensorik netra</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
@@ -644,11 +693,8 @@ body[data-theme="dark"] .visual-zoom{background:#1c2944;border-color:#3b4b6c;col
     <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">600 soal</strong><span id="previewSub" class="preview-sub">Semua bagian • Dasar + Advance</span></div>
     <div class="preview-side"><span class="preview-label">DISTRIBUSI SOAL</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">200</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">200</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">200</strong></span></div></div>
   </div>
-  <div class="note"><b>Ketentuan penilaian:</b> dalam mode latihan, setiap butir memiliki bobot yang sama dan hasil ditampilkan sebagai persentase jawaban benar. Pada subtes TKP, kunci yang tersedia menunjukkan respons paling optimal dalam skenario; kunci tersebut tidak merepresentasikan pembobotan resmi CAT. Nilai yang ditampilkan berfungsi sebagai alat evaluasi pembelajaran, bukan prediksi kelulusan maupun ambang batas resmi.</div>
-  <div class="quality-note"><b>Catatan audit materi dan sumber:</b> 600 butir inti tetap dipertahankan. Untuk memulihkan konteks yang hilang, 17 bacaan TWK dan satu tabel produksi pada TIU-093 dilengkapi berdasarkan petunjuk, opsi, serta pembahasan bank; redaksi bacaan merupakan rekonstruksi, bukan naskah asli. Tujuh matriks TIU (068–072, 074, 076) juga diberi ilustrasi rekonstruksi, bukan gambar asli. Selain itu, tersedia 40 soal pengayaan TWK berbasis kasus dan penalaran lintas-prinsip serta 24 soal pengayaan TIU untuk penalaran induktif dan analogi figural. Kunci dan pembahasan tetap perlu ditelaah secara akademik sebelum dianggap setara dengan naskah CAT resmi.</div>
-  <div id="bankAudit" class="audit-status" role="status" aria-live="polite">Audit struktur bank soal sedang dijalankan…</div>
-  <p class="small muted" style="margin:12px 0 0">Acuan simulasi 2026: KepmenPANRB No. 674 Tahun 2026 — 110 soal (TWK 30, TIU 35, TKP 45), 100 menit; bobot TWK/TIU 5 untuk benar dan TKP 1–5. Aplikasi ini tidak dapat menghitung skor TKP resmi karena bank sumber hanya menyediakan satu kunci terbaik, bukan bobot 1–5 untuk setiap opsi. <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka KepmenPANRB No. 674 Tahun 2026 (dokumen resmi)</a>.</p>
-  <div class="coverage-panel"><div class="coverage-heading">CAKUPAN KOMPETENSI SKD 2026</div><div class="coverage-grid"><section><b>TWK</b><p>Nasionalisme, integritas, bela negara, empat konsensus kebangsaan (Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika), serta Bahasa Indonesia.</p></section><section><b>TIU</b><p>Verbal: silogisme, penalaran induktif, dan analitis. Numerik: berhitung, deret angka, perbandingan kuantitatif, dan soal cerita. Figural: serial, analogi gambar, dan penalaran matriks.</p></section><section><b>TKP</b><p>Pelayanan publik, jejaring kerja, sosial budaya, adaptasi terhadap teknologi informasi dan komunikasi, profesionalisme, serta anti-radikalisme.</p></section></div><p class="coverage-foot">Pengayaan TWK menambah kasus analitis pada lima ranah resmi: nasionalisme, integritas, bela negara, empat konsensus kebangsaan, dan Bahasa Indonesia. Pengayaan TIU menambah latihan penalaran induktif serta analogi figural.</p></div>
+  <div id="onlineFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa penambahan soal online…</div>
+  <div id="bankAudit" class="hidden" aria-hidden="true"></div>
   <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button></div>
   <p class="footnote">Aplikasi berjalan lokal di browser dan tidak mengirim jawaban ke server. Progres sesi disimpan otomatis di browser/perangkat ini; pemulihan tersedia saat halaman dibuka kembali di browser yang sama.</p>
 </section>
@@ -797,6 +843,7 @@ if(spec){
 }
 const noteText=typeof SOURCE_RECONSTRUCTIONS!=='undefined'?SOURCE_RECONSTRUCTIONS[q.id]:null;
 if(noteText&&!passage&&!spec){const note=document.createElement('div');note.className='visual-source-note';note.textContent=noteText;host.appendChild(note);shown=true;}
+if(q.sourceUrl&&q.sourceName){const citation=document.createElement('div');citation.className='online-source-cite';citation.appendChild(document.createTextNode('Dasar materi: '));const link=document.createElement('a');link.href=q.sourceUrl;link.target='_blank';link.rel='noopener';link.textContent=q.sourceName;citation.appendChild(link);if(q.sourceDate)citation.appendChild(document.createTextNode(' · '+q.sourceDate));host.appendChild(citation);shown=true;}
 host.classList.toggle('hidden',!shown);
 host.dataset.renderState=shown?'rendered':'empty';
 }
@@ -811,7 +858,7 @@ function restoreProgress(){
   let saved;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){clearProgress();return;}
   if(!saved||saved.version!==2||!Array.isArray(saved.session)||!saved.session.length)return;
   if(!confirm('Ditemukan progres latihan yang belum dikumpulkan. Pulihkan sesi sebelumnya?')){clearProgress();return;}
-  const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK].map(q=>q.id));
+  const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK].map(q=>q.id));
   const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
   session=saved.session;
@@ -821,18 +868,18 @@ function restoreProgress(){
   current=Math.max(0,Math.min(session.length-1,Number(saved.current)||0));deadline=Number.isFinite(saved.deadline)?saved.deadline:null;
   lastConfig=saved.lastConfig||lastConfig;submitted=false;
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CPNS 2026':lastConfig.mode==='enrichment'?'Paket Pengayaan TIU 2026':lastConfig.mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':'Latihan Bank Soal';
-  $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • CAT 2026':lastConfig.mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:lastConfig.mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:`${session.length} SOAL`;
+  $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CPNS 2026':lastConfig.mode==='enrichment'?'Paket Pengayaan TIU 2026':lastConfig.mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':lastConfig.mode==='online'?'Pengayaan Online':'Latihan Bank Soal';
+  $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • CAT 2026':lastConfig.mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:lastConfig.mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:lastConfig.mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
   if(deadline){$('timerWrap').classList.remove('hidden');startTimer();}
   renderGrid();renderQuestion();updateProgress();toast('Progres sesi berhasil dipulihkan.');
 }
 function start(){
   const mode=$('modeSelect').value,section=$('sectionSelect').value,selectedLevel=$('levelSelect').value;
-  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment')?'ALL':selectedLevel;
+  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online')?'ALL':selectedLevel;
   const duration=Number($('durationSelect').value)||100;
   lastConfig={section,level,shuffleQ:$('shuffleQ').checked,shuffleO:$('shuffleO').checked,mode,duration};
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:BANK;
-  let pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
+  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
+  let pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
   if(!pool.length){toast('Tidak ada soal pada konfigurasi ini. Periksa kembali pilihan sesi.');return;}
   if(mode==='simulation'){
     const counts={TWK:30,TIU:35,TKP:45};
@@ -852,8 +899,8 @@ function start(){
   if(lastConfig.shuffleQ)shuffle(session);
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
-  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:`${session.length} SOAL`;
+  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
+  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
   if(deadline){$('timerWrap').classList.remove('hidden');startTimer();}else{$('timerWrap').classList.add('hidden');}
   renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -955,8 +1002,8 @@ function renderReview(){
 
 function updateSetupPreview(){
   const mode=$('modeSelect').value,section=$('sectionSelect').value,level=$('levelSelect').value;
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:BANK;
-  const pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
+  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
+  const pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
   const counts={TWK:pool.filter(q=>q.section==='TWK').length,TIU:pool.filter(q=>q.section==='TIU').length,TKP:pool.filter(q=>q.section==='TKP').length};
   const display=mode==='simulation'?{TWK:30,TIU:35,TKP:45}:mode==='enrichment'?{TWK:0,TIU:24,TKP:0}:mode==='twk_enrichment'?{TWK:TWK_ENRICHMENT_BANK.length,TIU:0,TKP:0}:counts;
   const total=mode==='simulation'?110:pool.length;
@@ -979,8 +1026,56 @@ function applyQuestionScale(scale){
 }
 
 
+
+let ONLINE_UPDATE_BANK = [];
+
+async function loadOnlineUpdates(){
+  const option=$('modeSelect').querySelector('option[value="online"]');
+  const status=$('onlineFeedStatus');
+  try{
+    const response=await fetch('./updates.json?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const payload=await response.json();
+    const sourceItems=Array.isArray(payload.questions)?payload.questions:[];
+    const known=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK];
+    const ids=new Set(known.map(q=>q.id));
+    const stems=new Set(known.map(q=>String(q.question||'').toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,'')));
+    const accepted=[];
+    for(const item of sourceItems){
+      const reviewed=item&&item.reviewed===true||payload.reviewed===true;
+      const rights=(item&&item.rightsStatus)||payload.rightsStatus;
+      if(!item||!reviewed||!['original','permission','open-license'].includes(rights))continue;
+      if(typeof item.id!=='string'||!/^ONL-[A-Z0-9-]+$/.test(item.id)||ids.has(item.id))continue;
+      if(!['TWK','TIU','TKP'].includes(item.section)||!['Dasar','Advance'].includes(item.level))continue;
+      if(typeof item.question!=='string'||!item.question.trim())continue;
+      if(!Array.isArray(item.options)||item.options.length!==5||item.options.some(v=>typeof v!=='string'||!v.trim()))continue;
+      if(!Number.isInteger(item.correctIndex)||item.correctIndex<0||item.correctIndex>4)continue;
+      if(typeof item.explanation!=='string'||!item.explanation.trim())continue;
+      const sourceName=(item.sourceName||payload.sourceName||'').trim();
+      const sourceUrlRaw=item.sourceUrl||payload.sourceUrl;
+      if(!sourceName||typeof sourceUrlRaw!=='string')continue;
+      let sourceUrl;
+      try{sourceUrl=new URL(sourceUrlRaw);if(sourceUrl.protocol!=='https:')continue;}catch(e){continue;}
+      const stem=item.question.toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,'');
+      if(stems.has(stem))continue;
+      const normalized={...item,sourceName,sourceUrl:sourceUrl.href,sourceDate:item.sourceDate||payload.sourceDate||'',sectionTitle:item.sectionTitle||({TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'}[item.section]),num:accepted.length+1};
+      accepted.push(normalized);ids.add(item.id);stems.add(stem);
+    }
+    ONLINE_UPDATE_BANK.splice(0,ONLINE_UPDATE_BANK.length,...accepted);
+    option.textContent='Pengayaan online — '+ONLINE_UPDATE_BANK.length+' soal tambahan';
+    option.disabled=ONLINE_UPDATE_BANK.length===0;
+    status.textContent=ONLINE_UPDATE_BANK.length
+      ? 'Tersinkron: '+ONLINE_UPDATE_BANK.length+' soal tambahan tersedia. Penambahan dimuat saat halaman dibuka; bank inti tidak diganti.'
+      : 'Belum ada soal tambahan yang lolos pemeriksaan. Bank soal inti tetap tersedia.';
+  }catch(error){
+    option.textContent='Pengayaan online — belum tersambung';
+    option.disabled=true;
+    status.textContent='Feed online tidak dapat dimuat. Bank lokal tetap dapat digunakan; periksa koneksi saat ingin menyinkronkan penambahan.';
+  }
+}
+
 function validateQuestionBank(){
- const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK],errors=[],seen=new Set();
+ const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK],errors=[],seen=new Set();
  if(BANK.length!==600)errors.push('Bank inti bukan 600 butir.');
  if(ENRICHMENT_BANK.length!==24)errors.push('Pengayaan TIU bukan 24 butir.');
  if(TWK_ENRICHMENT_BANK.length!==40)errors.push('Pengayaan TWK bukan 40 butir.');
@@ -1005,7 +1100,7 @@ function validateQuestionBank(){
 }
 
 $('startBtn').addEventListener('click',start);
-$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment';$('sectionSelect').disabled=sim||enrich||twkEnrich;$('levelSelect').disabled=sim||enrich||twkEnrich;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim){$('levelSelect').value='ALL';}updateSetupPreview();});
+$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment',online=mode==='online';$('sectionSelect').disabled=sim||enrich||twkEnrich||online;$('levelSelect').disabled=sim||enrich||twkEnrich||online;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim){$('levelSelect').value='ALL';}updateSetupPreview();});
 ['sectionSelect','levelSelect','durationSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
 $('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('fontDown').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))-.06));
@@ -1020,7 +1115,7 @@ document.addEventListener('keydown',e=>{if($('exam').classList.contains('hidden'
 $('durationSelect').disabled=$('modeSelect').value!=='simulation';
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
-restoreProgress();
+loadOnlineUpdates().finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
 
 </script>
 </body>
