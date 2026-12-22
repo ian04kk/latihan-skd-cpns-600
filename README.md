@@ -24,10 +24,18 @@ Unduh atau clone repository, lalu buka `index.html` dengan browser modern. Font 
 
 Workflow memakai alur resmi GitHub Pages Actions: checkout, konfigurasi Pages, upload artifact, lalu deploy. Dokumentasi: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
-## Catatan integritas soal
+## Cakupan bank soal dan audit materi
 
-Bank soal 600 butir dipertahankan dari file sumber versi Premium UX. Tidak ada perubahan pada teks soal, opsi jawaban, kunci, atau pembahasan. Sejumlah butir yang kehilangan konteks visual/paragraf pada sumber tetap memerlukan verifikasi sumber; jangan menganggap penanda struktur sebagai validasi materi.
+- **Bank inti: 600 butir** — 200 TWK, 200 TIU, dan 200 TKP; terbagi menjadi 300 tingkat Dasar dan 300 tingkat Advance.
+- **Paket pengayaan: 24 butir TIU Advance** — 12 penalaran induktif dan 12 analogi figural. Paket ini terpisah dari bank inti dan tersedia melalui pilihan mode pengerjaan.
+- **Visual figural** — 33 diagram SVG dan ilustrasi opsi tertanam langsung di HTML agar tetap tampil saat offline.
+- **Konteks pendukung** — 17 bacaan TWK dan satu tabel produksi untuk TIU-093 telah dilengkapi. Bacaan TWK dan visual pada TIU-068–072, TIU-074, serta TIU-076 merupakan rekonstruksi berdasarkan petunjuk, opsi, kunci, dan pembahasan yang tersisa pada bank sumber; bukan salinan naskah atau gambar aslinya.
+- **Koreksi terarah** — beberapa redaksi dan konstruksi soal TIU yang kehilangan informasi atau memiliki ketidaksesuaian opsi/kunci telah diperjelas. Identitas dan jumlah 600 soal inti tetap dipertahankan.
 
+Pemeriksaan otomatis mencakup jumlah soal, keunikan ID, lima pilihan per butir, indeks kunci, sintaks JavaScript, pemunculan 600 butir, pengacakan opsi, pemulihan progres, simulasi 110 butir, timer, dan tampilan hasil. Pemeriksaan tersebut **bukan** pengesahan akademik atas seluruh kunci atau pembahasan.
+
+Untuk materi hasil rekonstruksi dan soal yang perlu pembacaan konteks, penelaah tetap disarankan membandingkannya dengan dokumen sumber asli. Aplikasi ini adalah sarana latihan, bukan naskah atau sistem CAT resmi.
+ 
 ## Privasi dan penyimpanan
 
 Aplikasi tidak mengirim jawaban ke server. Progres sesi disimpan di `localStorage` browser. Hasil latihan yang disimpan lokal tidak otomatis tersinkron lintas perangkat.
