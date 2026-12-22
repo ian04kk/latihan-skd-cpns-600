@@ -1,4 +1,4 @@
-name: Validate additive SKD question feed
+name: Validate 2026 SKD syllabus and very-advanced question feed
 
 on:
   push:
