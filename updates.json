@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22T00:00:00+07:00",
+  "sourceName": "Soal orisinal berbasis KepmenPANRB No. 674 Tahun 2026, Lampiran I bagian F",
+  "sourceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+  "sourceDate": "2026-11-20",
+  "rightsStatus": "original",
+  "reviewed": true,
+  "editorialNote": "Seluruh stem, opsi, dan pembahasan dalam feed ini disusun secara orisinal berdasarkan kompetensi SKD yang dipublikasikan dalam keputusan resmi. Tidak menyalin materi atau soal milik penyedia bimbel.",
+  "questions": [
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-001",
+      "section": "TWK",
+      "topic": "Integritas dan benturan kepentingan",
+      "question": "Seorang pegawai menjadi anggota tim evaluasi pengadaan. Ia mengetahui salah satu peserta tender merupakan perusahaan milik kakaknya. Pegawai itu belum pernah membicarakan tender dengan kakaknya dan merasa mampu menilai secara objektif. Tindakan yang paling tepat adalah ...",
+      "options": [
+        "tetap mengevaluasi karena belum pernah membicarakan tender dengan kakaknya",
+        "meminta kakaknya menarik penawaran secara informal tanpa melapor kepada tim",
+        "mengungkap potensi benturan kepentingan, meminta penanganan atau pengunduran diri dari evaluasi sesuai prosedur, dan mendokumentasikannya",
+        "menunggu sampai ditemukan bukti bahwa ia benar-benar memihak",
+        "tetap menilai seluruh peserta, tetapi menyerahkan keputusan akhir kepada ketua tim"
+      ],
+      "correctIndex": 2,
+      "explanation": "Integritas tidak hanya mencegah keberpihakan yang sudah terjadi, tetapi juga mengelola potensi benturan kepentingan secara terbuka. Pengungkapan, penanganan sesuai prosedur, dan dokumentasi menjaga objektivitas proses.",
+      "sectionTitle": "Tes Wawasan Kebangsaan"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-002",
+      "section": "TWK",
+      "topic": "Nasionalisme dan penghargaan terhadap keberagaman",
+      "question": "Sebuah instansi menyusun pameran identitas nasional. Draf awal hanya menampilkan tradisi kelompok mayoritas, sedangkan komunitas daerah lain meminta representasi yang setara. Pendekatan yang paling mencerminkan nasionalisme inklusif adalah ...",
+      "options": [
+        "mempertahankan draf karena simbol mayoritas dianggap paling mudah diterima",
+        "menghapus seluruh unsur budaya daerah agar tidak menimbulkan perbedaan",
+        "memilih satu tradisi daerah secara bergiliran setiap tahun tanpa kriteria",
+        "menyusun kurasi yang mewakili keragaman secara proporsional, menjelaskan kriteria pemilihan, dan menempatkannya dalam narasi kebangsaan bersama",
+        "menyerahkan seluruh isi pameran kepada kelompok dengan jumlah peserta terbanyak"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nasionalisme menjaga identitas dan persatuan nasional tanpa meniadakan keragaman. Representasi yang inklusif, proporsional, dan transparan menghindari dominasi satu kelompok sekaligus menjaga narasi kebangsaan.",
+      "sectionTitle": "Tes Wawasan Kebangsaan"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-003",
+      "section": "TWK",
+      "topic": "Bela negara dan literasi informasi",
+      "question": "Saat terjadi bencana, beredar pesan berantai yang menyebut sebuah jembatan telah aman dilalui, padahal belum ada pengumuman dari otoritas. Sebagai pegawai yang bertugas membantu koordinasi, langkah paling tepat adalah ...",
+      "options": [
+        "meneruskan pesan agar masyarakat dapat menentukan sendiri risikonya",
+        "memeriksa informasi kepada otoritas penanggulangan bencana, menyampaikan klarifikasi melalui kanal resmi, dan melaporkan informasi berbahaya",
+        "menyampaikan bahwa semua pesan di media sosial pasti salah",
+        "menghapus pesan dari grup tanpa mencari informasi pengganti",
+        "membuat pengumuman sendiri berdasarkan perkiraan kondisi lapangan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bela negara dalam konteks ini diwujudkan melalui perlindungan keselamatan publik, kehati-hatian informasi, dan koordinasi dengan otoritas yang berwenang. Klarifikasi harus terverifikasi dan disampaikan melalui kanal resmi.",
+      "sectionTitle": "Tes Wawasan Kebangsaan"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-004",
+      "section": "TWK",
+      "topic": "Empat konsensus kebangsaan dan konstitusi",
+      "question": "Dalam rapat warga, mayoritas peserta mengusulkan agar fasilitas publik hanya boleh digunakan oleh kelompok yang paling banyak menganut keyakinan tertentu. Usulan itu didukung melalui pemungutan suara. Sikap yang paling tepat adalah ...",
+      "options": [
+        "melaksanakan keputusan karena suara terbanyak selalu menjadi dasar tertinggi dalam kehidupan bernegara",
+        "membatalkan seluruh kegiatan kelompok mayoritas agar perlakuan menjadi sama",
+        "mengembalikan keputusan kepada tokoh kelompok terbesar",
+        "menerapkan pembatasan sementara tanpa dasar tertulis agar konflik mereda",
+        "memastikan keputusan tetap tunduk pada konstitusi, menjamin hak warga secara setara, dan menyusun aturan penggunaan fasilitas yang netral serta berlaku bagi semua"
+      ],
+      "correctIndex": 4,
+      "explanation": "Musyawarah dan keputusan mayoritas tidak dapat mengesampingkan hak konstitusional. Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika menjadi landasan untuk menjaga persatuan sekaligus melindungi keberagaman.",
+      "sectionTitle": "Tes Wawasan Kebangsaan"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-005",
+      "section": "TWK",
+      "topic": "Bahasa Indonesia dalam komunikasi pemerintahan",
+      "question": "Sebuah pengumuman layanan memuat instruksi: “Setelah verifikasi jangan mengunggah lagi.” Kalimat itu dapat ditafsirkan bahwa pemohon tidak perlu mengunggah dokumen setelah verifikasi, tetapi maksud penulis sebenarnya adalah dokumen yang sudah diverifikasi tidak perlu diunggah ulang. Perbaikan paling efektif adalah ...",
+      "options": [
+        "Setelah petugas memverifikasi dokumen, pemohon tidak perlu mengunggah dokumen yang sama kembali.",
+        "Dokumen setelah verifikasi jangan mengunggah lagi.",
+        "Jangan mengunggah setelah verifikasi dokumen oleh petugas yang bersangkutan.",
+        "Verifikasi dokumen dilakukan setelah pemohon tidak mengunggah kembali.",
+        "Setelah verifikasi, jangan lagi dokumen diunggah oleh petugas."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kalimat yang efektif harus menampilkan pelaku, tindakan, dan objek secara jelas. Perbaikan tersebut menghilangkan ambiguitas tentang siapa yang mengunggah dan dokumen apa yang tidak perlu diunggah ulang.",
+      "sectionTitle": "Tes Wawasan Kebangsaan"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-006",
+      "section": "TIU",
+      "topic": "Silogisme dan kesimpulan logis",
+      "question": "Semua program yang menggunakan data terverifikasi wajib mencantumkan metode pengumpulan data. Sebagian laporan evaluasi pelayanan merupakan program yang menggunakan data terverifikasi. Kesimpulan yang pasti benar adalah ...",
+      "options": [
+        "semua laporan evaluasi pelayanan wajib mencantumkan metode pengumpulan data",
+        "sebagian laporan evaluasi pelayanan wajib mencantumkan metode pengumpulan data",
+        "tidak ada laporan evaluasi pelayanan yang wajib mencantumkan metode pengumpulan data",
+        "semua program yang mencantumkan metode pengumpulan data merupakan laporan evaluasi pelayanan",
+        "sebagian program yang tidak menggunakan data terverifikasi merupakan laporan evaluasi pelayanan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Premis kedua menyatakan ada sebagian laporan yang termasuk kelompok program dengan data terverifikasi. Karena seluruh program dalam kelompok tersebut wajib mencantumkan metode pengumpulan data, kewajiban itu berlaku bagi sebagian laporan evaluasi pelayanan.",
+      "sectionTitle": "Tes Intelegensia Umum"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-007",
+      "section": "TIU",
+      "topic": "Penalaran analitis dan urutan",
+      "question": "Lima unit A, B, C, D, dan E harus menyampaikan laporan secara berurutan. Ketentuannya: B harus sebelum D; C tepat sebelum A; A harus sebelum E; D harus sebelum E; dan B tidak boleh menjadi penyaji pertama. Unit yang mungkin menjadi penyaji pertama adalah ...",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "correctIndex": 2,
+      "explanation": "C harus tepat sebelum A, sehingga A tidak dapat menjadi yang pertama. B dilarang menjadi yang pertama; D harus didahului B; dan E harus didahului A serta D. Urutan C–A–B–D–E memenuhi seluruh syarat, sehingga C mungkin berada di urutan pertama.",
+      "sectionTitle": "Tes Intelegensia Umum"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-008",
+      "section": "TIU",
+      "topic": "Numerik dan perbandingan produktivitas",
+      "question": "Tiga analis menyelesaikan 420 berkas dalam 7 jam dengan laju kerja yang sama. Untuk menyelesaikan 900 berkas dalam 5 jam, jumlah analis yang diperlukan adalah ...",
+      "options": [
+        "6 orang",
+        "7 orang",
+        "8 orang",
+        "9 orang",
+        "10 orang"
+      ],
+      "correctIndex": 3,
+      "explanation": "Produktivitas per analis per jam = 420 ÷ (3 × 7) = 20 berkas. Kebutuhan analis = 900 ÷ (20 × 5) = 9 orang.",
+      "sectionTitle": "Tes Intelegensia Umum"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-009",
+      "section": "TIU",
+      "topic": "Perbandingan kuantitatif dan interpretasi data",
+      "question": "Tiga unit melaporkan jumlah berkas dan tingkat kesesuaian berikut. Unit A memproses 80 berkas dengan tingkat kesesuaian 87,5%; unit B memproses 72 berkas dengan tingkat kesesuaian 91,67%; unit C memproses 90 berkas dengan tingkat kesesuaian 83,33%. Unit dengan jumlah berkas sesuai terbanyak adalah ...",
+      "options": [
+        "Unit A, sebanyak 68 berkas",
+        "Unit B, sebanyak 66 berkas",
+        "Unit C, sebanyak 75 berkas",
+        "Unit A dan B, masing-masing 70 berkas",
+        "Ketiga unit memiliki jumlah berkas sesuai yang sama"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jumlah berkas sesuai: A = 80 × 87,5% = 70; B ≈ 72 × 91,67% = 66; C ≈ 90 × 83,33% = 75. Unit C memiliki jumlah berkas sesuai terbanyak meskipun persentase kesesuaiannya paling rendah.",
+      "sectionTitle": "Tes Intelegensia Umum"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-010",
+      "section": "TKP",
+      "topic": "Pelayanan publik dan kepatuhan prosedur",
+      "question": "Pemohon layanan datang dengan satu dokumen wajib yang belum lengkap. Ia menjelaskan bahwa tenggat urusannya sangat dekat dan mulai berbicara dengan nada tinggi. Respons paling tepat adalah ...",
+      "options": [
+        "memproses permohonan terlebih dahulu agar pemohon tidak semakin marah",
+        "menolak permohonan tanpa penjelasan karena persyaratan belum lengkap",
+        "meminta pemohon mencari petugas lain yang mungkin bersedia membantu",
+        "menjelaskan kekurangan dokumen dengan tenang, memeriksa alternatif yang sah, dan memberi langkah serta kanal tindak lanjut yang jelas",
+        "meminta pemohon mengirim dokumen melalui akun pesan pribadi petugas"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pelayanan publik yang baik menggabungkan empati, kejelasan informasi, kecepatan respons, dan kepatuhan terhadap ketentuan. Petugas membantu mencari jalur yang sah tanpa mengabaikan persyaratan atau keamanan data.",
+      "sectionTitle": "Tes Karakteristik Pribadi"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-011",
+      "section": "TKP",
+      "topic": "Jejaring kerja dan koordinasi lintas instansi",
+      "question": "Program penanganan banjir melibatkan beberapa instansi. Masing-masing memiliki data dan jadwal kegiatan sendiri sehingga terdapat pekerjaan yang tumpang tindih, sementara beberapa wilayah belum tertangani. Tindakan paling efektif adalah ...",
+      "options": [
+        "meminta seluruh instansi mengikuti jadwal unit Anda tanpa pembahasan",
+        "menyusun forum koordinasi dengan pembagian peran, data terverifikasi, target bersama, jadwal terpadu, dan mekanisme eskalasi",
+        "menyerahkan seluruh pekerjaan kepada instansi yang memiliki anggaran terbesar",
+        "menunggu arahan pimpinan tanpa menyampaikan masalah yang ditemukan",
+        "membuat laporan akhir masing-masing instansi setelah kegiatan selesai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jejaring kerja membutuhkan tujuan bersama, pembagian tanggung jawab yang jelas, pertukaran informasi yang dapat dipercaya, dan mekanisme penyelesaian hambatan. Koordinasi sejak awal mencegah duplikasi sekaligus menutup wilayah yang belum terlayani.",
+      "sectionTitle": "Tes Karakteristik Pribadi"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-012",
+      "section": "TKP",
+      "topic": "Sosial budaya dan aksesibilitas layanan",
+      "question": "Dalam konsultasi publik, sebagian peserta mengalami hambatan memahami istilah teknis dan bahasa yang digunakan fasilitator. Waktu rapat terbatas, sedangkan keputusan harus tetap mencerminkan masukan peserta. Sikap paling tepat adalah ...",
+      "options": [
+        "melanjutkan rapat sesuai jadwal karena seluruh peserta memperoleh undangan yang sama",
+        "meminta peserta yang belum memahami materi membaca dokumen sendiri setelah rapat",
+        "mengganti seluruh istilah teknis dengan istilah tidak resmi tanpa memeriksa ketepatannya",
+        "meminta peserta yang kesulitan menyampaikan pendapat secara tertulis saja",
+        "menggunakan bahasa yang lebih sederhana, menjelaskan istilah penting, menyediakan dukungan akses yang layak, dan memastikan kembali pemahaman peserta"
+      ],
+      "correctIndex": 4,
+      "explanation": "Penghargaan terhadap keberagaman berarti memastikan setiap orang memiliki kesempatan bermakna untuk berpartisipasi. Penyederhanaan bahasa dan dukungan akses meningkatkan pemahaman tanpa mengurangi akurasi materi.",
+      "sectionTitle": "Tes Karakteristik Pribadi"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-013",
+      "section": "TKP",
+      "topic": "Adaptasi teknologi dan keamanan informasi",
+      "question": "Aplikasi layanan resmi mengalami gangguan ketika antrean sedang padat. Beberapa rekan menyarankan agar data pemohon sementara dikumpulkan melalui akun pesan pribadi agar proses tetap berjalan. Tindakan paling tepat adalah ...",
+      "options": [
+        "mengikuti saran tersebut karena kecepatan pelayanan harus selalu diutamakan",
+        "memotret seluruh dokumen dan menyimpannya di perangkat pribadi",
+        "mengaktifkan prosedur kontingensi resmi, mencatat layanan secara aman sesuai ketentuan, melaporkan gangguan, lalu memasukkan data ke sistem resmi setelah pulih",
+        "menghentikan semua pelayanan tanpa memberi informasi kepada pemohon",
+        "meminta pemohon mengirim ulang data ke beberapa petugas agar tidak hilang"
+      ],
+      "correctIndex": 2,
+      "explanation": "Adaptasi teknologi harus tetap memperhatikan etika, keamanan, dan perlindungan data. Prosedur kontingensi resmi menjaga kesinambungan layanan tanpa memindahkan informasi pribadi ke kanal yang tidak berwenang.",
+      "sectionTitle": "Tes Karakteristik Pribadi"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-014",
+      "section": "TKP",
+      "topic": "Profesionalisme dan akuntabilitas",
+      "question": "Menjelang pelaporan kinerja, atasan meminta Anda mengubah sebagian angka agar target unit terlihat tercapai. Data sumber menunjukkan capaian sebenarnya belum memenuhi target. Respons paling tepat adalah ...",
+      "options": [
+        "mengubah angka karena target unit merupakan tanggung jawab bersama",
+        "menolak perubahan tanpa penjelasan dan menghentikan komunikasi dengan atasan",
+        "mengikuti arahan, tetapi menyimpan salinan data asli untuk berjaga-jaga",
+        "menjelaskan ketidaksesuaian dengan data pendukung, mempertahankan angka yang dapat diverifikasi, dan menggunakan mekanisme pelaporan atau eskalasi yang berlaku",
+        "menghapus data sumber dan meminta unit lain membuat angka pengganti"
+      ],
+      "correctIndex": 3,
+      "explanation": "Profesionalisme dan integritas menuntut data yang akurat, dapat ditelusuri, dan dipertanggungjawabkan. Ketidaksesuaian perlu disampaikan secara faktual melalui jalur yang berlaku, bukan disamarkan.",
+      "sectionTitle": "Tes Karakteristik Pribadi"
+    },
+    {
+      "level": "Advance",
+      "reviewed": true,
+      "rightsStatus": "original",
+      "id": "ONL-015",
+      "section": "TKP",
+      "topic": "Anti-radikalisme dan keselamatan lingkungan kerja",
+      "question": "Dalam grup kerja, seorang anggota membagikan ajakan melakukan kekerasan terhadap kelompok masyarakat tertentu. Beberapa rekan mulai meneruskan pesan tersebut. Tindakan paling tepat adalah ...",
+      "options": [
+        "tidak ikut menyebarkan, menjaga bukti seperlunya, melaporkan melalui kanal resmi yang berwenang, dan mengikuti prosedur perlindungan keselamatan",
+        "membalas dengan ancaman agar pengirim merasa jera",
+        "meneruskan pesan ke grup lain untuk meminta penilaian sebanyak mungkin",
+        "mengunggah identitas pengirim ke media sosial agar mendapat tekanan publik",
+        "membiarkannya karena percakapan grup bukan bagian dari pekerjaan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sikap anti-radikalisme menolak kekerasan dan pemaksaan kehendak. Respons yang bijak tidak memperluas penyebaran konten, tetap menjaga bukti yang relevan, dan menggunakan mekanisme pelaporan resmi dengan memperhatikan keselamatan.",
+      "sectionTitle": "Tes Karakteristik Pribadi"
+    }
+  ]
+}
