@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const file = new URL("../updates.json", import.meta.url);
 const feed = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -43,6 +44,25 @@ for (const [index, q] of questions.entries()) {
   if (stem && stems.has(stem)) errors.push(`${label}: duplicate question text.`);
   stems.add(stem);
 }
+
+let previousFeed = null;
+try {
+  const previousText = execFileSync("git", ["show", "HEAD^:updates.json"], { encoding: "utf8" });
+  previousFeed = JSON.parse(previousText);
+} catch {
+  // The first feed commit has no previous updates.json; subsequent runs do.
+}
+if (previousFeed && Array.isArray(previousFeed.questions)) {
+  const currentById = new Map(questions.map(q => [q.id, q]));
+  for (const oldQuestion of previousFeed.questions) {
+    const currentQuestion = currentById.get(oldQuestion.id);
+    if (!currentQuestion) errors.push(`${oldQuestion.id}: previously published item was removed.`);
+    else if (JSON.stringify(currentQuestion) !== JSON.stringify(oldQuestion)) {
+      errors.push(`${oldQuestion.id}: previously published item was modified; append a new version instead.`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
