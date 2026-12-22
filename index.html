@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="Platform latihan SKD CPNS interaktif dengan 600 soal TWK, TIU, dan TKP. Responsif, offline-ready, dan dilengkapi evaluasi belajar.">
+<meta name="description" content="Platform latihan SKD CPNS interaktif dengan 600 soal inti, 24 soal pengayaan TIU, bacaan pendukung, tabel, dan diagram SVG yang dapat digunakan secara offline.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY5NThlZCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMzQ3OGVkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMThhNmI4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTcgMTJoMjVhNSA1IDAgMCAxIDUgNXYzMUgyMmE1IDUgMCAwIDEtNS01eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNSAyNWgxNE0yNSAzM2gxNE0yNSA0MWg4TTEzIDE5djI4YTUgNSAwIDAgMCA1IDVoMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5ZmJmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -562,7 +562,7 @@ body[data-theme="dark"] .opt-visual-holder{background:#1d2a46;border-color:#3b4a
     </div>
   </div>
   <h1>Latihan SKD CPNS</h1>
-  <p>Platform persiapan Seleksi Kompetensi Dasar (SKD) CPNS yang memuat 600 butir latihan untuk Tes Wawasan Kebangsaan (TWK), Tes Intelegensia Umum (TIU), dan Tes Karakteristik Pribadi (TKP). Kerjakan setiap sesi secara terstruktur; nilai dan pembahasan tersedia setelah jawaban dikumpulkan.</p>
+  <p>Platform persiapan Seleksi Kompetensi Dasar (SKD) CPNS yang memuat 600 soal inti untuk TWK, TIU, dan TKP, ditambah 24 soal pengayaan TIU tingkat lanjut. Materi dilengkapi bacaan, tabel, serta diagram figural berbasis SVG yang tetap tampil tanpa koneksi internet.</p>
   <div class="hero-visual" aria-hidden="true">
     <svg viewBox="0 0 420 270" role="presentation" focusable="false">
       <defs>
@@ -592,12 +592,12 @@ body[data-theme="dark"] .opt-visual-holder{background:#1d2a46;border-color:#3b4a
       <g transform="translate(285 167) rotate(7)"><rect width="100" height="66" rx="13" fill="#fff" opacity=".98" filter="url(#heroShadow)"/><circle cx="19" cy="20" r="8" fill="#e8f8f3"/><path d="M15 20l3 3 5-6" fill="none" stroke="#0c9a70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="15" width="49" height="5" rx="2.5" fill="#dfe7f5"/><rect x="34" y="25" width="34" height="4" rx="2" fill="#edf1f8"/><rect x="14" y="42" width="72" height="7" rx="3.5" fill="url(#heroAccent)"/></g>
     </svg>
   </div>
-  <div class="chips"><span class="chip">600 soal</span><span class="chip">3 subtes</span><span class="chip">Dasar + Advance</span><span class="chip">Bisa offline</span></div>
+  <div class="chips"><span class="chip">600 soal inti</span><span class="chip">24 soal pengayaan</span><span class="chip">3 subtes</span><span class="chip">Visual SVG offline</span></div>
 </header>
 
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Tentukan mode pengerjaan, subtes, serta tingkat kesulitan. Seluruh 600 butir dari Bank Soal SKD CPNS Edisi Advance telah terintegrasi dalam aplikasi.</p>
+  <p class="muted small">Pilih latihan bank inti sebanyak 600 butir, simulasi SKD dengan komposisi resmi, atau paket pengayaan TIU sebanyak 24 butir. Materi mencakup tiga subtes dan seluruh kelompok kompetensi yang ditetapkan untuk SKD 2026.</p>
   <div class="grid" style="margin-top:18px">
     <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Paket pengayaan TIU — 24 soal advance</option></select></div>
     <div class="field"><label for="durationSelect">Durasi simulasi</label><select id="durationSelect"><option value="100">100 menit — standar SKD 2026</option><option value="130">130 menit — akomodasi disabilitas sensorik netra</option></select></div>
@@ -612,7 +612,7 @@ body[data-theme="dark"] .opt-visual-holder{background:#1d2a46;border-color:#3b4a
     <div class="preview-side"><span class="preview-label">DISTRIBUSI SOAL</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">200</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">200</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">200</strong></span></div></div>
   </div>
   <div class="note"><b>Ketentuan penilaian:</b> dalam mode latihan, setiap butir memiliki bobot yang sama dan hasil ditampilkan sebagai persentase jawaban benar. Pada subtes TKP, kunci yang tersedia menunjukkan respons paling optimal dalam skenario; kunci tersebut tidak merepresentasikan pembobotan resmi CAT. Nilai yang ditampilkan berfungsi sebagai alat evaluasi pembelajaran, bukan prediksi kelulusan maupun ambang batas resmi.</div>
-  <div class="quality-note"><b>Catatan kelengkapan sumber:</b> 600 butir, seluruh opsi, kunci, dan pembahasan dipertahankan sebagaimana terdapat pada bank soal. Namun, beberapa butir belum memiliki konteks visual atau bacaan yang diperlukan, yaitu TWK-091–095, TWK-177–188, TIU-068–072, TIU-074, dan TIU-076. Butir tersebut diberi penanda verifikasi agar tidak dianggap telah tervalidasi secara substantif. Pengulangan redaksi yang terdapat pada sumber juga tetap dipertahankan.</div>
+  <div class="quality-note"><b>Catatan audit materi dan sumber:</b> 600 butir inti tetap dipertahankan. Untuk memulihkan konteks yang hilang, 17 bacaan TWK dan satu tabel produksi pada TIU-093 dilengkapi berdasarkan petunjuk, opsi, serta pembahasan bank; redaksi bacaan merupakan rekonstruksi, bukan naskah asli. Tujuh matriks TIU (068–072, 074, 076) juga diberi ilustrasi rekonstruksi, bukan gambar asli. Selain itu, tersedia 24 soal pengayaan TIU terpisah untuk penalaran induktif dan analogi figural. Kunci dan pembahasan tetap perlu ditelaah secara akademik sebelum dianggap setara dengan naskah CAT resmi.</div>
   <p class="small muted" style="margin:12px 0 0">Acuan simulasi 2026: KepmenPANRB No. 674 Tahun 2026 — 110 soal (TWK 30, TIU 35, TKP 45), 100 menit; bobot TWK/TIU 5 untuk benar dan TKP 1–5. Aplikasi ini tidak dapat menghitung skor TKP resmi karena bank sumber hanya menyediakan satu kunci terbaik, bukan bobot 1–5 untuk setiap opsi. <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka KepmenPANRB No. 674 Tahun 2026 (dokumen resmi)</a>.</p>
   <div class="coverage-panel"><div class="coverage-heading">CAKUPAN KOMPETENSI SKD 2026</div><div class="coverage-grid"><section><b>TWK</b><p>Nasionalisme, integritas, bela negara, empat konsensus kebangsaan (Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika), serta Bahasa Indonesia.</p></section><section><b>TIU</b><p>Verbal: silogisme, penalaran induktif, dan analitis. Numerik: berhitung, deret angka, perbandingan kuantitatif, dan soal cerita. Figural: serial, analogi gambar, dan penalaran matriks.</p></section><section><b>TKP</b><p>Pelayanan publik, jejaring kerja, sosial budaya, adaptasi terhadap teknologi informasi dan komunikasi, profesionalisme, serta anti-radikalisme.</p></section></div><p class="coverage-foot">Pengayaan TIU menambah latihan pada dua ranah yang belum terwakili secara memadai dalam bank inti: penalaran induktif dan analogi figural.</p></div>
   <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button></div>
