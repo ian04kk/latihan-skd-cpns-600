@@ -26,7 +26,7 @@ const competencies = {
 };
 const rightsStatuses = new Set(["original","permission","open-license"]);
 const cognitiveDemands = new Set([
-  "multi-step-analysis","ethical-decision-analysis","scenario-analysis",
+  "multi-step-analysis","evaluation-multicriteria","ethical-decision-analysis","scenario-analysis",
   "constitutional-application","evidence-evaluation","formal-deduction",
   "trend-inference","constraint-satisfaction","multi-stage-calculation",
   "pattern-abstraction","multi-source-quantitative","multi-stage-word-problem",
