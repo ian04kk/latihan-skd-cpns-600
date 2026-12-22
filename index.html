@@ -642,6 +642,23 @@ body[data-theme="dark"] .threshold-table th{background:var(--blue2)}
 
 #homeExamBtn{position:fixed;right:20px;bottom:20px;z-index:100;box-shadow:0 9px 24px rgba(22,44,95,.22);background:#fff}
 @media(max-width:760px){#homeExamBtn{right:12px;bottom:12px}}
+
+.quality-standards{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--blue2);overflow:hidden}
+.quality-standards summary{cursor:pointer;padding:12px 14px;font-size:12px;font-weight:850;color:var(--navy)}
+.quality-standards-body{padding:0 14px 14px;font-size:12px;line-height:1.7;color:var(--ink)}
+.quality-standards-body>p{margin:7px 0 10px;text-align:justify}
+.quality-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.quality-map section{padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.quality-map b{display:block;margin-bottom:5px}
+.quality-map p,.quality-rules p{margin:0;text-align:justify}
+.quality-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.quality-rules p{padding:10px 11px;border-radius:9px;background:var(--white);border:1px solid var(--line)}
+.quality-standards-body .quality-foot{color:var(--muted);font-size:11px}
+.quality-standards-body a{font-weight:800}
+body[data-theme="dark"] .quality-standards{background:var(--blue2)}
+body[data-theme="dark"] .quality-standards summary{color:var(--ink)}
+@media(max-width:760px){.quality-map,.quality-rules{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -711,6 +728,25 @@ body[data-theme="dark"] .threshold-table th{background:var(--blue2)}
     <div class="preview-side"><span class="preview-label">DISTRIBUSI SOAL</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">200</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">200</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">200</strong></span></div></div>
   </div>
   <div id="onlineFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa penambahan soal online…</div>
+  <details class="quality-standards">
+    <summary>Standar wajib pengayaan online — Kisi-kisi 2026 • Sangat Advance</summary>
+    <div class="quality-standards-body">
+      <p><b>Acuan tunggal:</b> KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F. Soal harus dipetakan ke salah satu subkompetensi resmi berikut; materi di luar daftar ini tidak boleh masuk ke bank pengayaan.</p>
+      <div class="quality-map">
+        <section><b>TWK — 5 kompetensi</b><p>Nasionalisme; Integritas; Bela negara; Empat konsensus kebangsaan; Bahasa Indonesia.</p></section>
+        <section><b>TIU — 10 kemampuan</b><p>Silogisme; Penalaran induktif; Analitis; Berhitung; Deret angka; Perbandingan kuantitatif; Soal cerita; Serial figural; Analogi figural; Penalaran matriks.</p></section>
+        <section><b>TKP — 6 kompetensi</b><p>Pelayanan publik; Jejaring kerja; Sosial budaya; Adaptasi terhadap perkembangan TIK; Profesionalisme; Anti-radikalisme.</p></section>
+      </div>
+      <div class="quality-rules">
+        <p><b>Tingkat kesulitan:</b> Sangat Advance. Utamakan kasus panjang, banyak variabel atau batasan, analisis beberapa langkah, evaluasi bukti, dan keputusan dengan konsekuensi yang perlu ditimbang. Panjang soal bukan tujuan tersendiri; kompleksitas penalaran harus nyata.</p>
+        <p><b>Mutu butir:</b> tepat satu jawaban terbaik yang dapat dipertanggungjawabkan, lima opsi berbeda dan masuk akal, pembahasan minimal 120 karakter, serta analisis untuk empat pengecoh. Soal ambigu, hafalan dangkal, duplikat, atau kunci yang tidak dapat dibuktikan wajib ditolak.</p>
+        <p><b>Kemutakhiran:</b> setiap soal harus memiliki sumber, tanggal sumber, tanggal pemeriksaan, dan batas pemeriksaan ulang. Materi atau aturan lama hanya dapat digunakan apabila masih tepat pada kisi-kisi dan ketentuan TA 2026. Aturan yang sudah berubah, konteks yang kedaluwarsa, dan topik di luar Lampiran I huruf F tidak boleh diimpor.</p>
+        <p><b>Hak penggunaan:</b> soal harus ditulis ulang secara orisinal atau berasal dari sumber berlisensi terbuka/izin tertulis. Bank soal berbayar, rekaman, modul, dan pembahasan pihak lain tidak boleh disalin atau di-scrape tanpa hak yang sah.</p>
+        <p class="quality-foot">Pemeriksaan otomatis memeriksa struktur, pemetaan kisi-kisi, sumber, tanggal, dan kelengkapan. Pemeriksaan tersebut bukan pengesahan atau prediksi soal resmi BKN.</p>
+      </div>
+      <p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka dokumen resmi KepmenPANRB No. 674 Tahun 2026</a></p>
+    </div>
+  </details>
   <div id="bankAudit" class="hidden" aria-hidden="true"></div>
   <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button><button id="resumeBtn" class="btn secondary hidden" type="button">Lanjutkan sesi aktif</button></div>
   <p class="footnote">Aplikasi berjalan lokal di browser dan tidak mengirim jawaban ke server. Progres sesi disimpan otomatis di browser/perangkat ini; pemulihan tersedia saat halaman dibuka kembali di browser yang sama.</p>
@@ -851,7 +887,7 @@ if(tbl){
  tbl.rows.forEach(row=>{const r=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v;r.appendChild(td);});tbody.appendChild(r);});
  table.appendChild(tbody);card.appendChild(table);host.appendChild(card);shown=true;
 }
-const spec=q.figureAnalogy?{type:'analogy',title:'Analogi figural',tokens:q.figureAnalogy}:FIGURE_DATA[q.id];
+const spec=q.figureData||(q.figureAnalogy?{type:'analogy',title:'Analogi figural',tokens:q.figureAnalogy}:FIGURE_DATA[q.id]);
 if(spec){
  const fig=document.createElement('figure');fig.className='question-visual-card';
  const scroll=document.createElement('div');scroll.className='question-visual-scroll';
@@ -872,7 +908,7 @@ if(spec){
 }
 const noteText=typeof SOURCE_RECONSTRUCTIONS!=='undefined'?SOURCE_RECONSTRUCTIONS[q.id]:null;
 if(noteText&&!passage&&!spec){const note=document.createElement('div');note.className='visual-source-note';note.textContent=noteText;host.appendChild(note);shown=true;}
-if(q.sourceUrl&&q.sourceName){const citation=document.createElement('div');citation.className='online-source-cite';citation.appendChild(document.createTextNode('Dasar materi: '));const link=document.createElement('a');link.href=q.sourceUrl;link.target='_blank';link.rel='noopener';link.textContent=q.sourceName;citation.appendChild(link);if(q.sourceDate)citation.appendChild(document.createTextNode(' · '+q.sourceDate));host.appendChild(citation);shown=true;}
+if(q.sourceUrl&&q.sourceName){const citation=document.createElement('div');citation.className='online-source-cite';citation.appendChild(document.createTextNode('Dasar materi: '));const link=document.createElement('a');link.href=q.sourceUrl;link.target='_blank';link.rel='noopener';link.textContent=q.sourceName;citation.appendChild(link);if(q.sourceDate)citation.appendChild(document.createTextNode(' · sumber '+q.sourceDate));if(q.verifiedAt)citation.appendChild(document.createTextNode(' · diverifikasi '+q.verifiedAt));if(q.revalidateBy)citation.appendChild(document.createTextNode(' · cek ulang '+q.revalidateBy));host.appendChild(citation);shown=true;}
 host.classList.toggle('hidden',!shown);
 host.dataset.renderState=shown?'rendered':'empty';
 }
@@ -1031,7 +1067,7 @@ function renderGrid(){
 }
 function renderQuestion(){
   const q=session[current];if(!q)return;
-  $('qSection').textContent=q.section;$('qLevel').textContent=q.level;$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
+  $('qSection').textContent=q.section;$('qLevel').textContent=q.difficultyLabel||q.level;$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
   $('qText').textContent=q.question;$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
   const warning=QUALITY_FLAGS[q.id];
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
@@ -1089,7 +1125,7 @@ function renderReview(){
     const d=document.createElement('details');d.className='reviewitem';
     const s=document.createElement('summary');
     const status=document.createElement('span');status.className='mark '+(q.ok?'good':'bad');status.textContent=q.ok?'TEPAT':(q.selected===undefined?'KOSONG':'CEK LAGI');
-    const label=document.createElement('span');label.textContent=`${q.section} • ${q.level} • No. ${q.num}${QUALITY_FLAGS[q.id]?' • Perlu verifikasi sumber':''}`;
+    const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${QUALITY_FLAGS[q.id]?' • Perlu verifikasi sumber':''}`;
     s.append(status,label);d.appendChild(s);
     const body=document.createElement('div');body.className='reviewbody';renderQuestionExtras(q,body);
     const p=document.createElement('p');p.style.fontWeight='700';p.textContent=q.question;body.appendChild(p);
@@ -1131,6 +1167,24 @@ function applyQuestionScale(scale){
 
 let ONLINE_UPDATE_BANK = [];
 
+function isValidOnlineFigureToken(token){
+  if(typeof token!=='string')return false;
+  if(token==='?')return true;
+  if(['circle-outline','circle-fill','square-outline','square-fill','triangle','triangle-fill','triangle-shade','diamond-outline','diamond-fill','star-fill','star-outline','arrow-up','arrow-down','arrow-left','arrow-right','line-vertical','line-horizontal','line-slash','line-backslash'].includes(token))return true;
+  if(/^(?:dots|circles)-\d+$/.test(token)||/^polygon-\d+$/.test(token))return true;
+  if(token.startsWith('pair|')){const p=token.split('|');return p.length===3&&isValidOnlineFigureToken(p[1])&&isValidOnlineFigureToken(p[2]);}
+  if(token.startsWith('triplet|')){const p=token.split('|');return p.length===4&&p.slice(1).every(isValidOnlineFigureToken);}
+  return false;
+}
+function isValidOnlineFigure(item){
+  if(!item.figureData)return !item.figureChoices;
+  const f=item.figureData;
+  if(f.type==='sequence'&&(!Array.isArray(f.items)||f.items.length<3||!f.items.every(isValidOnlineFigureToken)))return false;
+  else if(f.type==='analogy'&&(!Array.isArray(f.tokens)||f.tokens.length!==4||!f.tokens.every(isValidOnlineFigureToken)))return false;
+  else if(f.type==='matrix'&&(!Array.isArray(f.rows)||f.rows.length!==3||f.rows.some(row=>!Array.isArray(row)||row.length!==3||!row.every(isValidOnlineFigureToken))))return false;
+  else if(!['sequence','analogy','matrix'].includes(f.type))return false;
+  return Array.isArray(item.figureChoices)&&item.figureChoices.length===5&&item.figureChoices.every(isValidOnlineFigureToken);
+}
 async function loadOnlineUpdates(){
   const option=$('modeSelect').querySelector('option[value="online"]');
   const status=$('onlineFeedStatus');
@@ -1139,40 +1193,63 @@ async function loadOnlineUpdates(){
     if(!response.ok)throw new Error('HTTP '+response.status);
     const payload=await response.json();
     const sourceItems=Array.isArray(payload.questions)?payload.questions:[];
+    const retired=new Set(Array.isArray(payload.retiredQuestionIds)?payload.retiredQuestionIds:[]);
     const known=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK];
     const ids=new Set(known.map(q=>q.id));
     const stems=new Set(known.map(q=>String(q.question||'').toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,'')));
+    const allowed={
+      TWK:['TWK.NASIONALISME','TWK.INTEGRITAS','TWK.BELA_NEGARA','TWK.EMPAT_KONSENSUS','TWK.BAHASA_INDONESIA'],
+      TIU:['TIU.VERBAL.SILOGISME','TIU.VERBAL.INDUKTIF','TIU.VERBAL.ANALITIS','TIU.NUMERIK.BERHITUNG','TIU.NUMERIK.DERET_ANGKA','TIU.NUMERIK.PERBANDINGAN_KUANTITATIF','TIU.NUMERIK.SOAL_CERITA','TIU.FIGURAL.SERIAL','TIU.FIGURAL.ANALOGI','TIU.FIGURAL.MATRIKS'],
+      TKP:['TKP.PELAYANAN_PUBLIK','TKP.JEJARING_KERJA','TKP.SOSIAL_BUDAYA','TKP.ADAPTASI_TIK','TKP.PROFESIONALISME','TKP.ANTI_RADIKALISME']
+    };
+    const today=new Date();today.setUTCHours(0,0,0,0);
     const accepted=[];
     for(const item of sourceItems){
-      const reviewed=item&&item.reviewed===true||payload.reviewed===true;
-      const rights=(item&&item.rightsStatus)||payload.rightsStatus;
-      if(!item||!reviewed||!['original','permission','open-license'].includes(rights))continue;
+      if(!item||retired.has(item.id))continue;
       if(typeof item.id!=='string'||!/^ONL-[A-Z0-9-]+$/.test(item.id)||ids.has(item.id))continue;
-      if(!['TWK','TIU','TKP'].includes(item.section)||!['Dasar','Advance'].includes(item.level))continue;
-      if(typeof item.question!=='string'||!item.question.trim())continue;
+      if(!['TWK','TIU','TKP'].includes(item.section)||!allowed[item.section].includes(item.competencyCode))continue;
+      if(item.curriculumVersion!==payload.curriculumVersion||item.difficultyLabel!=='Sangat Advance'||item.level!=='Advance')continue;
+      if(!['multi-step-analysis','ethical-decision-analysis','scenario-analysis','constitutional-application','evidence-evaluation','formal-deduction','trend-inference','constraint-satisfaction','multi-stage-calculation','pattern-abstraction','multi-source-quantitative','multi-stage-word-problem','visual-pattern-synthesis','relational-transfer','matrix-cross-validation','service-triage','cross-agency-governance','inclusive-participation','technology-risk-evaluation','professional-accountability','ethical-safety-response'].includes(item.cognitiveDemand))continue;
+      if(typeof item.difficultyRationale!=='string'||item.difficultyRationale.trim().length<60)continue;
+      if(typeof item.question!=='string'||item.question.trim().length<180)continue;
       if(!Array.isArray(item.options)||item.options.length!==5||item.options.some(v=>typeof v!=='string'||!v.trim()))continue;
+      if(new Set(item.options.map(v=>v.toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,''))).size!==5)continue;
       if(!Number.isInteger(item.correctIndex)||item.correctIndex<0||item.correctIndex>4)continue;
-      if(typeof item.explanation!=='string'||!item.explanation.trim())continue;
-      const sourceName=(item.sourceName||payload.sourceName||'').trim();
-      const sourceUrlRaw=item.sourceUrl||payload.sourceUrl;
-      if(!sourceName||typeof sourceUrlRaw!=='string')continue;
+      if(typeof item.explanation!=='string'||item.explanation.trim().length<120)continue;
+      if(!Array.isArray(item.distractorAnalysis)||item.distractorAnalysis.length!==4||item.distractorAnalysis.some(v=>typeof v!=='string'||v.trim().length<25))continue;
+      if(item.reviewed!==true||item.reviewStatus!=='editorially-reviewed')continue;
+      if(!['original','permission','open-license'].includes(item.rightsStatus))continue;
+      if(item.rightsStatus==='permission'&&!item.rightsEvidence)continue;
+      if(item.rightsStatus==='open-license'&&!item.licenseName)continue;
+      if(item.sourceType!=='official-current')continue;
+      if(typeof item.sourceName!=='string'||!item.sourceName.trim()||typeof item.sourceUrl!=='string')continue;
       let sourceUrl;
-      try{sourceUrl=new URL(sourceUrlRaw);if(sourceUrl.protocol!=='https:')continue;}catch(e){continue;}
+      try{
+        sourceUrl=new URL(item.sourceUrl);
+        if(sourceUrl.protocol!=='https:'||!(sourceUrl.hostname.endsWith('.go.id')||sourceUrl.hostname==='bkn.go.id'))continue;
+      }catch(e){continue;}
+      const verified=Date.parse(item.verifiedAt+'T00:00:00Z');
+      const revalidate=Date.parse(item.revalidateBy+'T23:59:59Z');
+      const sourceDate=Date.parse(item.sourceDate+'T00:00:00Z');
+      if(!Number.isFinite(verified)||!Number.isFinite(revalidate)||!Number.isFinite(sourceDate))continue;
+      if(verified>today.getTime()||today.getTime()-verified>45*86400000||revalidate<today.getTime()||sourceDate>verified)continue;
+      if(item.relevanceBasis!==undefined&&String(item.relevanceBasis).length<50)continue;
+      if(!isValidOnlineFigure(item))continue;
       const stem=item.question.toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,'');
       if(stems.has(stem))continue;
-      const normalized={...item,sourceName,sourceUrl:sourceUrl.href,sourceDate:item.sourceDate||payload.sourceDate||'',sectionTitle:item.sectionTitle||({TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'}[item.section]),num:accepted.length+1};
+      const normalized={...item,sourceUrl:sourceUrl.href,sectionTitle:item.sectionTitle||({TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'}[item.section]),num:accepted.length+1};
       accepted.push(normalized);ids.add(item.id);stems.add(stem);
     }
     ONLINE_UPDATE_BANK.splice(0,ONLINE_UPDATE_BANK.length,...accepted);
-    option.textContent='Pengayaan online — '+ONLINE_UPDATE_BANK.length+' soal tambahan';
+    option.textContent='Pengayaan online — '+ONLINE_UPDATE_BANK.length+' soal sangat advance';
     option.disabled=ONLINE_UPDATE_BANK.length===0;
     status.textContent=ONLINE_UPDATE_BANK.length
-      ? 'Tersinkron: '+ONLINE_UPDATE_BANK.length+' soal tambahan tersedia. Penambahan dimuat saat halaman dibuka; bank inti tidak diganti.'
-      : 'Belum ada soal tambahan yang lolos pemeriksaan. Bank soal inti tetap tersedia.';
+      ? 'Tersinkron: '+ONLINE_UPDATE_BANK.length+' soal sangat advance yang sesuai seluruh subkompetensi SKD 2026. Soal lama yang tidak memenuhi standar baru tetap diarsipkan dan tidak ditayangkan.'
+      : 'Belum ada soal yang lolos seluruh standar kisi-kisi, kesulitan, sumber, dan kemutakhiran. Bank inti tetap tersedia.';
   }catch(error){
     option.textContent='Pengayaan online — belum tersambung';
     option.disabled=true;
-    status.textContent='Feed online tidak dapat dimuat. Bank lokal tetap dapat digunakan; periksa koneksi saat ingin menyinkronkan penambahan.';
+    status.textContent='Feed online tidak dapat dimuat. Bank lokal tetap dapat digunakan; periksa koneksi sebelum menyinkronkan penambahan.';
   }
 }
 
