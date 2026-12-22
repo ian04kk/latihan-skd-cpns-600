@@ -100,14 +100,16 @@ for (const [index,q] of questions.entries()) {
   if (!rightsStatuses.has(q.rightsStatus)) errors.push(`${label}: rights status is invalid.`);
   if (q.rightsStatus==="permission" && (!q.rightsEvidence || typeof q.rightsEvidence!=="string")) errors.push(`${label}: written permission evidence is required.`);
   if (q.rightsStatus==="open-license" && (!q.licenseName || typeof q.licenseName!=="string")) errors.push(`${label}: open-license name is required.`);
-  if (q.sourceType!=="official-current") errors.push(`${label}: unsupported source type for this active pack.`);
+  if (!["official-current","open-license","permissioned-external"].includes(q.sourceType)) errors.push(`${label}: unsupported source type.`);
   if (typeof q.sourceName!=="string" || !q.sourceName.trim()) errors.push(`${label}: source name is required.`);
   let sourceUrl;
   try {
     sourceUrl=new URL(q.sourceUrl);
     if (sourceUrl.protocol!=="https:") errors.push(`${label}: source URL must use HTTPS.`);
-    if (!(sourceUrl.hostname.endsWith(".go.id") || sourceUrl.hostname==="bkn.go.id")) errors.push(`${label}: official-current source must be an official government domain.`);
+    if (q.sourceType==="official-current" && !(sourceUrl.hostname.endsWith(".go.id") || sourceUrl.hostname==="bkn.go.id")) errors.push(`${label}: official-current source must be an official government domain.`);
   } catch { errors.push(`${label}: source URL missing or invalid.`); }
+  if (q.sourceType==="open-license" && (q.rightsStatus!=="open-license" || !q.licenseName)) errors.push(`${label}: open-license source requires an explicit license name.`);
+  if (q.sourceType==="permissioned-external" && (q.rightsStatus!=="permission" || typeof q.rightsEvidence!=="string" || q.rightsEvidence.trim().length<20)) errors.push(`${label}: permissioned external source requires written permission evidence.`);
   if (!validDate(q.sourceDate) || !validDate(q.verifiedAt) || !validDate(q.revalidateBy)) errors.push(`${label}: source, verification, and revalidation dates are mandatory.`);
   else {
     const today=new Date();today.setUTCHours(0,0,0,0);
