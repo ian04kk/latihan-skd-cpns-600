@@ -1242,12 +1242,15 @@ async function loadOnlineUpdates(){
       if(!['original','permission','open-license'].includes(item.rightsStatus))continue;
       if(item.rightsStatus==='permission'&&!item.rightsEvidence)continue;
       if(item.rightsStatus==='open-license'&&!item.licenseName)continue;
-      if(item.sourceType!=='official-current')continue;
+      if(!['official-current','open-license','permissioned-external'].includes(item.sourceType))continue;
+      if(item.sourceType==='open-license'&&(item.rightsStatus!=='open-license'||!item.licenseName))continue;
+      if(item.sourceType==='permissioned-external'&&(item.rightsStatus!=='permission'||typeof item.rightsEvidence!=='string'||item.rightsEvidence.trim().length<20))continue;
       if(typeof item.sourceName!=='string'||!item.sourceName.trim()||typeof item.sourceUrl!=='string')continue;
       let sourceUrl;
       try{
         sourceUrl=new URL(item.sourceUrl);
-        if(sourceUrl.protocol!=='https:'||!(sourceUrl.hostname.endsWith('.go.id')||sourceUrl.hostname==='bkn.go.id'))continue;
+        if(sourceUrl.protocol!=='https:')continue;
+        if(item.sourceType==='official-current'&&!(sourceUrl.hostname.endsWith('.go.id')||sourceUrl.hostname==='bkn.go.id'))continue;
       }catch(e){continue;}
       const verified=Date.parse(item.verifiedAt+'T00:00:00Z');
       const revalidate=Date.parse(item.revalidateBy+'T23:59:59Z');
