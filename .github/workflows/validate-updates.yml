@@ -5,14 +5,17 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "index.html"
       - "updates.json"
       - "scripts/validate-updates.mjs"
+      - "scripts/check-html.mjs"
       - ".github/workflows/validate-updates.yml"
   pull_request:
     paths:
+      - "index.html"
       - "updates.json"
       - "scripts/validate-updates.mjs"
+      - "scripts/check-html.mjs"
+      - ".github/workflows/validate-updates.yml"
   workflow_dispatch:
 
 permissions:
