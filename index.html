@@ -578,7 +578,7 @@ body[data-theme="dark"] .footer-brand small,body[data-theme="dark"] .footer-meta
     <div class="field"><label for="durationSelect">Durasi simulasi</label><select id="durationSelect"><option value="100">100 menit — standar SKD 2026</option><option value="130">130 menit — akomodasi disabilitas sensorik netra</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua bagian — 600 soal</option><option value="TWK">TWK — 200 soal</option><option value="TIU">TIU — 200 soal</option><option value="TKP">TKP — 200 soal</option></select></div>
+    <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Seluruh subtes — 600 soal</option><option value="TWK">TWK — 200 soal</option><option value="TIU">TIU — 200 soal</option><option value="TKP">TKP — 200 soal</option></select></div>
     <div class="field"><label for="levelSelect">Tingkat kesulitan</label><select id="levelSelect"><option value="ALL">Semua — dasar + advance</option><option value="Dasar">Paket dasar — 100 per bagian</option><option value="Advance">Paket advance — 100 per bagian</option></select></div>
   </div>
   <div class="checks"><label><input id="shuffleQ" type="checkbox" checked> Acak urutan soal</label><label><input id="shuffleO" type="checkbox"> Acak urutan pilihan jawaban</label></div>
@@ -595,41 +595,41 @@ body[data-theme="dark"] .footer-brand small,body[data-theme="dark"] .footer-meta
 
 <section id="exam" class="hidden">
   <div class="card">
-    <div class="examhead"><div><span id="examTag" class="tag">SIMULASI</span><h2 id="examTitle" style="margin:9px 0 0">Tes</h2></div><div class="examstats"><span>Terjawab: <b id="answeredStat">0/0</b></span><span>Sisa: <b id="remainingStat">0</b></span><span>Ditandai: <b id="flagStat">0</b></span><span id="timerWrap" class="timer-pill hidden"><span>Waktu</span><b id="timerText">100:00</b></span></div></div>
+    <div class="examhead"><div><span id="examTag" class="tag">SIMULASI</span><h2 id="examTitle" style="margin:9px 0 0">Tes</h2></div><div class="examstats"><span>Dijawab: <b id="answeredStat">0/0</b></span><span>Belum dijawab: <b id="remainingStat">0</b></span><span>Ditandai: <b id="flagStat">0</b></span><span id="timerWrap" class="timer-pill hidden"><span>Waktu</span><b id="timerText">100:00</b></span></div></div>
     <div class="progressline"><div id="progressFill"></div></div>
     <div class="examstats"><span id="progressText">0% selesai</span><span id="topicText"></span></div>
   </div>
   <div class="examgrid">
     <main class="card qcard">
-      <div class="qmeta"><span id="qSection">TWK</span><span>•</span><span id="qLevel">Advance</span><span>•</span><span id="qNumber">Soal 1</span></div>
+      <div class="qmeta"><span id="qSection">TWK</span><span>•</span><span id="qLevel">Advance</span><span>•</span><span id="qNumber">Butir 1</span></div>
       <div id="qQuality" class="qquality hidden"></div>
       <div id="qText" class="qtext"></div>
       <div id="options" class="optlist"></div>
-      <div class="qnav"><button id="prevBtn" class="btn secondary">← Sebelumnya</button><div style="display:flex;gap:8px"><button id="flagBtn" class="btn outline">Tandai ragu</button><button id="nextBtn" class="btn primary">Berikutnya →</button></div></div>
+      <div class="qnav"><button id="prevBtn" class="btn secondary">← Sebelumnya</button><div style="display:flex;gap:8px"><button id="flagBtn" class="btn outline">Tandai untuk ditinjau</button><button id="nextBtn" class="btn primary">Berikutnya →</button></div></div>
       <div class="keyboard-hint"><span><kbd>←</kbd> <kbd>→</kbd> navigasi</span><span><kbd>1</kbd>–<kbd>5</kbd> pilih jawaban</span><span>Progres tersimpan otomatis di perangkat</span></div>
     </main>
     <aside class="card side">
       <b>Daftar nomor soal</b><p class="muted small" style="margin:4px 0 0">Pilih nomor soal untuk berpindah ke butir yang akan dikerjakan.</p>
       <div id="numberGrid" class="navgrid"></div>
       <div class="legend"><span><i class="dot a"></i>Terjawab</span><span><i class="dot f"></i>Ragu-ragu</span><span><i class="dot c"></i>Aktif</span></div>
-      <div class="sidefoot"><div class="small muted">Pastikan seluruh butir telah dijawab sebelum mengumpulkan sesi.</div><button id="submitBtn" class="btn primary" style="width:100%;margin-top:10px" disabled>Kumpulkan tes</button><div id="submitHint" class="footnote">Masih ada soal yang belum dijawab.</div></div>
+      <div class="sidefoot"><div class="small muted">Pastikan seluruh butir telah dijawab sebelum mengumpulkan sesi.</div><button id="submitBtn" class="btn primary" style="width:100%;margin-top:10px" disabled>Kumpulkan jawaban</button><div id="submitHint" class="footnote">Terdapat butir yang belum dijawab.</div></div>
     </aside>
   </div>
 </section>
 
 <section id="results" class="hidden">
   <div class="card">
-    <span class="tag">HASIL LATIHAN</span><h2 style="margin-top:10px">Tes selesai</h2>
-    <p class="muted small">Skor baru ditampilkan setelah jawaban dikumpulkan. Gunakan rincian di bawah untuk mengidentifikasi materi yang perlu diulang.</p>
+    <span class="tag">HASIL LATIHAN</span><h2 style="margin-top:10px">Sesi latihan selesai</h2>
+    <p class="muted small">Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.</p>
     <div id="scoreHero" class="resultscore"></div>
     <div id="metrics" class="metricgrid"></div>
     <h3 style="margin:24px 0 8px">Rekap per bagian</h3><div id="sectionBars" class="sectionbars"></div>
-    <div class="actions"><button id="printBtn" class="btn secondary">Cetak hasil / simpan PDF</button><button id="newBtn" class="btn primary">Buat sesi baru</button></div>
-    <p class="footnote">Nilai merupakan skor latihan internal dengan bobot sama per soal. Khusus TKP, kecocokan dengan kunci tidak mewakili skema pembobotan resmi CAT.</p>
+    <div class="actions"><button id="printBtn" class="btn secondary">Cetak hasil / simpan PDF</button><button id="newBtn" class="btn primary">Mulai sesi baru</button></div>
+    <p class="footnote">Nilai merupakan skor latihan internal dengan bobot sama per soal. Pada subtes TKP, kesesuaian dengan kunci tidak merepresentasikan skema pembobotan resmi CAT.</p>
   </div>
   <div class="card">
     <h2>Evaluasi jawaban</h2><p class="muted small">Pilih setiap butir untuk meninjau jawaban Anda, kunci jawaban, dan pembahasan.</p>
-    <div class="filterbar"><label class="small" for="reviewFilter">Tampilkan:</label><select id="reviewFilter"><option value="wrong">Jawaban belum tepat</option><option value="all">Semua soal</option><option value="correct">Jawaban tepat</option></select><select id="reviewSection"><option value="ALL">Semua bagian</option><option value="TWK">TWK</option><option value="TIU">TIU</option><option value="TKP">TKP</option></select><span id="reviewCount" class="muted small"></span></div>
+    <div class="filterbar"><label class="small" for="reviewFilter">Filter hasil:</label><select id="reviewFilter"><option value="wrong">Jawaban belum sesuai kunci</option><option value="all">Seluruh butir</option><option value="correct">Jawaban sesuai kunci</option></select><select id="reviewSection"><option value="ALL">Semua bagian</option><option value="TWK">TWK</option><option value="TIU">TIU</option><option value="TKP">TKP</option></select><span id="reviewCount" class="muted small"></span></div>
     <div id="reviewList" class="reviewlist"></div>
   </div>
 </section>
