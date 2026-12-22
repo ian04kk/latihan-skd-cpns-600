@@ -1,0 +1,29 @@
+name: Validate additive SKD question feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "updates.json"
+      - "scripts/validate-updates.mjs"
+  pull_request:
+    paths:
+      - "updates.json"
+      - "scripts/validate-updates.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate online question feed
+        run: node scripts/validate-updates.mjs
