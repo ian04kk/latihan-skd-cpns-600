@@ -24,4 +24,20 @@ for (const feature of ["function goHome(", "function resumeSession(", "function 
   if (!html.includes(feature)) throw new Error("Missing timer/navigation function: " + feature);
 }
 
+
+const requiredQualityGates = [
+  "Standar wajib pengayaan online",
+  "Sangat Advance",
+  "competencyCode",
+  "distractorAnalysis",
+  "revalidateBy",
+  "retiredQuestionIds",
+  "figureData",
+  "permissioned-external",
+  "official-current"
+];
+for (const marker of requiredQualityGates) {
+  if (!html.includes(marker)) throw new Error("Missing quality gate in website: " + marker);
+}
+
 console.log("HTML checks passed: " + scriptBlocks.length + " inline script block(s), " + ids.length + " unique IDs, navigation and timer controls present.");
