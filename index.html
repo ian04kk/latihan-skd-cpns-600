@@ -625,6 +625,20 @@ body[data-theme="dark"] .threshold-table th{background:var(--blue2)}
  .coverage-grid{grid-template-columns:1fr}
 }
 
+
+.exam-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.exam-controls .examstats{align-items:center;gap:12px}
+.elapsed-pill{background:#edf3ff;color:#1f4d9a}
+.elapsed-pill b,.timer-pill b{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.home-btn{white-space:nowrap;font-weight:800}
+.result-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#resumeBtn{min-width:220px}
+@media(max-width:760px){
+ .exam-controls{justify-content:flex-start;width:100%}
+ .exam-controls .examstats{gap:9px}
+ .home-btn{min-height:38px}
+}
+
 </style>
 </head>
 <body>
@@ -695,13 +709,23 @@ body[data-theme="dark"] .threshold-table th{background:var(--blue2)}
   </div>
   <div id="onlineFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa penambahan soal online…</div>
   <div id="bankAudit" class="hidden" aria-hidden="true"></div>
-  <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button></div>
+  <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button><button id="resumeBtn" class="btn secondary hidden" type="button">Lanjutkan sesi aktif</button></div>
   <p class="footnote">Aplikasi berjalan lokal di browser dan tidak mengirim jawaban ke server. Progres sesi disimpan otomatis di browser/perangkat ini; pemulihan tersedia saat halaman dibuka kembali di browser yang sama.</p>
 </section>
 
 <section id="exam" class="hidden">
   <div class="card">
-    <div class="examhead"><div><span id="examTag" class="tag">SIMULASI</span><h2 id="examTitle" style="margin:9px 0 0">Tes</h2></div><div class="examstats"><span>Dijawab: <b id="answeredStat">0/0</b></span><span>Belum dijawab: <b id="remainingStat">0</b></span><span>Ditandai: <b id="flagStat">0</b></span><span id="timerWrap" class="timer-pill hidden"><span>Waktu</span><b id="timerText">100:00</b></span></div></div>
+    <div class="examhead">
+      <div><span id="examTag" class="tag">SIMULASI</span><h2 id="examTitle" style="margin:9px 0 0">Tes</h2></div>
+      <div class="exam-controls">
+        <div class="examstats">
+          <span>Dijawab: <b id="answeredStat">0/0</b></span><span>Belum dijawab: <b id="remainingStat">0</b></span><span>Ditandai: <b id="flagStat">0</b></span>
+          <span id="elapsedWrap" class="timer-pill elapsed-pill">Durasi <b id="elapsedText">00:00</b></span>
+          <span id="timerWrap" class="timer-pill hidden"><span>Sisa</span><b id="timerText">100:00</b></span>
+        </div>
+        <button id="homeExamBtn" class="btn outline home-btn" type="button">⌂ Beranda</button>
+      </div>
+    </div>
     <div class="progressline"><div id="progressFill"></div></div>
     <div class="examstats"><span id="progressText">0% selesai</span><span id="topicText"></span></div>
   </div>
@@ -726,7 +750,8 @@ body[data-theme="dark"] .threshold-table th{background:var(--blue2)}
 
 <section id="results" class="hidden">
   <div class="card">
-    <span class="tag">HASIL LATIHAN</span><h2 style="margin-top:10px">Sesi latihan selesai</h2>
+    <div class="result-topbar"><span class="tag">HASIL LATIHAN</span><button id="homeResultsBtn" class="btn outline home-btn" type="button">⌂ Beranda</button></div>
+    <h2 style="margin-top:10px">Sesi latihan selesai</h2>
     <p class="muted small">Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.</p>
     <div id="scoreHero" class="resultscore"></div>
     <div id="metrics" class="metricgrid"></div>
@@ -758,6 +783,7 @@ const $=id=>document.getElementById(id);
 let session=[], answers=new Map(), flagged=new Set(), current=0, submitted=false;
 let lastConfig={section:'ALL',level:'ALL',shuffleQ:true,shuffleO:false,mode:'practice',duration:100};
 let deadline=null, timerHandle=null;
+let elapsedStartedAt=null, elapsedSecondsBase=0, pausedRemainingMs=null;
 const LETTERS=['A','B','C','D','E'];
 const STORAGE_KEY='skd600_progress_v2';
 const QUALITY_FLAGS={"TWK-091":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-092":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-093":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-094":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-095":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-177":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-178":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-179":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-180":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-181":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-182":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-183":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-184":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-185":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-186":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-187":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-188":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TIU-068":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-069":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-070":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-071":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-072":"Matriks arah direkonstruksi berdasarkan pola dan pembahasan bank; bukan gambar asli sumber.","TIU-074":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-076":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber."};
@@ -851,7 +877,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2500);}
 function saveProgress(){
   if(!session.length||submitted)return;
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,session,answers:[...answers],flagged:[...flagged],current,deadline,lastConfig}));}catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,session,answers:[...answers],flagged:[...flagged],current,deadline,lastConfig,elapsedStartedAt,elapsedSecondsBase,pausedRemainingMs}));}catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
 }
 function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
@@ -866,14 +892,50 @@ function restoreProgress(){
   answers=new Map((Array.isArray(saved.answers)?saved.answers:[]).filter(x=>Array.isArray(x)&&x.length===2&&sessionIds.has(x[0])&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<5));
   flagged=new Set((Array.isArray(saved.flagged)?saved.flagged:[]).filter(id=>sessionIds.has(id)));
   current=Math.max(0,Math.min(session.length-1,Number(saved.current)||0));deadline=Number.isFinite(saved.deadline)?saved.deadline:null;
+  elapsedStartedAt=Number.isFinite(saved.elapsedStartedAt)?saved.elapsedStartedAt:null;
+  elapsedSecondsBase=Number.isFinite(saved.elapsedSecondsBase)?Math.max(0,saved.elapsedSecondsBase):0;
+  pausedRemainingMs=Number.isFinite(saved.pausedRemainingMs)?Math.max(0,saved.pausedRemainingMs):null;
   lastConfig=saved.lastConfig||lastConfig;submitted=false;
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
   $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CPNS 2026':lastConfig.mode==='enrichment'?'Paket Pengayaan TIU 2026':lastConfig.mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':lastConfig.mode==='online'?'Pengayaan Online':'Latihan Bank Soal';
   $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • CAT 2026':lastConfig.mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:lastConfig.mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:lastConfig.mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
-  if(deadline){$('timerWrap').classList.remove('hidden');startTimer();}
-  renderGrid();renderQuestion();updateProgress();toast('Progres sesi berhasil dipulihkan.');
+  if(!elapsedStartedAt)elapsedStartedAt=Date.now();
+  startTimer();
+  renderGrid();renderQuestion();updateProgress();updateResumeButton();toast('Progres sesi berhasil dipulihkan.');
+}
+function updateResumeButton(){
+  const btn=$('resumeBtn');
+  const available=session.length>0&&!submitted;
+  btn.classList.toggle('hidden',!available);
+  if(available)btn.textContent=`Lanjutkan sesi aktif • ${answers.size}/${session.length} terjawab`;
+}
+function goHome(fromResults=false){
+  if(fromResults){
+    clearInterval(timerHandle);timerHandle=null;deadline=null;pausedRemainingMs=null;
+    $('results').classList.add('hidden');
+    submitted=true;
+  }else if(session.length&&!submitted){
+    pauseClock();
+  }
+  $('exam').classList.add('hidden');
+  $('results').classList.add('hidden');
+  $('setup').classList.remove('hidden');
+  updateResumeButton();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resumeSession(){
+  if(!session.length||submitted)return;
+  $('setup').classList.add('hidden');
+  $('results').classList.add('hidden');
+  $('exam').classList.remove('hidden');
+  elapsedStartedAt=Date.now();
+  startTimer();
+  updateResumeButton();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 function start(){
+  if(session.length&&!submitted&&!confirm('Sesi sebelumnya belum selesai. Mulai sesi baru akan mengganti progres tersebut. Lanjutkan?'))return;
+  if(session.length&&!submitted){clearInterval(timerHandle);clearProgress();}
   const mode=$('modeSelect').value,section=$('sectionSelect').value,selectedLevel=$('levelSelect').value;
   const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online')?'ALL':selectedLevel;
   const duration=Number($('durationSelect').value)||100;
@@ -897,24 +959,54 @@ function start(){
     return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
   });
   if(lastConfig.shuffleQ)shuffle(session);
-  answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;
+  answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedSecondsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
   $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
   $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
-  if(deadline){$('timerWrap').classList.remove('hidden');startTimer();}else{$('timerWrap').classList.add('hidden');}
+  if(deadline){$('timerWrap').classList.remove('hidden');}else{$('timerWrap').classList.add('hidden');}
+  $('resumeBtn').classList.add('hidden');
+  startTimer();
   renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+function formatDuration(ms){
+  const total=Math.max(0,Math.floor(ms/1000));
+  const hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
+  const mm=String(minutes).padStart(2,'0'),ss=String(seconds).padStart(2,'0');
+  return hours?String(hours).padStart(2,'0')+':'+mm+':'+ss:String(Math.floor(total/60)).padStart(2,'0')+':'+ss;
+}
+function elapsedMilliseconds(){
+  return elapsedSecondsBase+(elapsedStartedAt?Math.max(0,Date.now()-elapsedStartedAt):0);
+}
+function updateClockDisplay(){
+  $('elapsedText').textContent=formatDuration(elapsedMilliseconds());
+}
+function pauseClock(){
+  if(elapsedStartedAt){elapsedSecondsBase+=Math.max(0,Date.now()-elapsedStartedAt);elapsedStartedAt=null;}
+  if(deadline){pausedRemainingMs=Math.max(0,deadline-Date.now());deadline=null;}
+  clearInterval(timerHandle);timerHandle=null;updateClockDisplay();saveProgress();
 }
 function startTimer(){
   clearInterval(timerHandle);
+  if(!elapsedStartedAt)elapsedStartedAt=Date.now();
+  if(lastConfig.mode==='simulation'&&!deadline&&Number.isFinite(pausedRemainingMs)){
+    deadline=Date.now()+pausedRemainingMs;pausedRemainingMs=null;
+  }
   const tick=()=>{
-    const left=Math.max(0,deadline-Date.now()),sec=Math.ceil(left/1000);
-    const mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
-    $('timerText').textContent=`${mm}:${ss}`;
-    $('timerWrap').classList.toggle('urgent',left<=5*60000);
-    if(left<=0){clearInterval(timerHandle);toast('Waktu habis. Jawaban dikumpulkan otomatis.');submit(true);}
+    updateClockDisplay();
+    if(deadline){
+      const left=Math.max(0,deadline-Date.now()),sec=Math.ceil(left/1000);
+      const mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
+      $('timerText').textContent=`${mm}:${ss}`;
+      $('timerWrap').classList.toggle('urgent',left<=5*60000);
+      $('timerWrap').classList.remove('hidden');
+      if(left<=0){clearInterval(timerHandle);timerHandle=null;deadline=null;toast('Waktu habis. Jawaban dikumpulkan otomatis.');submit(true);}
+    }else{
+      $('timerWrap').classList.add('hidden');
+    }
   };
   tick();timerHandle=setInterval(tick,1000);
 }
+
 function answeredCount(){return answers.size;}
 function updateProgress(){
   const n=answeredCount(),total=session.length,pct=total?Math.round(n/total*100):0;
@@ -953,7 +1045,7 @@ function submit(force=false){
   if(submitted)return;
   if(!force&&answers.size!==session.length){toast('Masih ada soal yang belum dijawab.');return;}
   if(!force&&!confirm('Kumpulkan tes sekarang? Setelah dikumpulkan, jawaban tidak dapat diubah dan skor akan ditampilkan.'))return;
-  submitted=true;clearInterval(timerHandle);clearProgress();
+  pauseClock();submitted=true;clearInterval(timerHandle);timerHandle=null;clearProgress();
   $('exam').classList.add('hidden');$('results').classList.remove('hidden');renderResults();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderResults(){
@@ -969,7 +1061,7 @@ function renderResults(){
   const pct=total?correct/total*100:0;
   const isSim=lastConfig.mode==='simulation';
   $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${correct} dari ${total} jawaban tepat</b><div class="muted small">${total-correct-unanswered} jawaban belum tepat • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Persentase ini skor latihan internal, bukan nilai CAT resmi.</div>':''}</div>`;
-  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${total-correct-unanswered}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div>`;
+  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${total-correct-unanswered}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
   const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
   const levels=['Dasar','Advance'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
   $('sectionBars').innerHTML=shown+levels;
@@ -1109,7 +1201,10 @@ $('focusToggle').addEventListener('click',()=>{const active=document.body.classL
 $('prevBtn').addEventListener('click',()=>move(-1));$('nextBtn').addEventListener('click',()=>move(1));
 $('flagBtn').addEventListener('click',toggleFlag);$('submitBtn').addEventListener('click',()=>submit(false));
 $('printBtn').addEventListener('click',()=>window.print());
-$('newBtn').addEventListener('click',()=>{clearProgress();clearInterval(timerHandle);$('results').classList.add('hidden');$('exam').classList.add('hidden');$('setup').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('homeExamBtn').addEventListener('click',()=>goHome(false));
+$('homeResultsBtn').addEventListener('click',()=>goHome(true));
+$('resumeBtn').addEventListener('click',resumeSession);
+$('newBtn').addEventListener('click',()=>{clearProgress();clearInterval(timerHandle);timerHandle=null;deadline=null;pausedRemainingMs=null;elapsedStartedAt=null;elapsedSecondsBase=0;submitted=true;$('resumeBtn').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.add('hidden');$('setup').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 $('reviewFilter').addEventListener('change',renderReview);$('reviewSection').addEventListener('change',renderReview);
 document.addEventListener('keydown',e=>{if($('exam').classList.contains('hidden'))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(['1','2','3','4','5'].includes(e.key)&&!e.ctrlKey&&!e.altKey&&!e.metaKey)choose(Number(e.key)-1);});
 $('durationSelect').disabled=$('modeSelect').value!=='simulation';
