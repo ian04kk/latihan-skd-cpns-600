@@ -659,6 +659,13 @@ body[data-theme="dark"] .quality-standards{background:var(--blue2)}
 body[data-theme="dark"] .quality-standards summary{color:var(--ink)}
 @media(max-width:760px){.quality-map,.quality-rules{grid-template-columns:1fr}}
 
+
+.distractor-review{margin:13px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--blue2)}
+.distractor-review> b{display:block;margin-bottom:8px}
+.distractor-review ol{margin:0;padding-left:22px}
+.distractor-review li{margin:7px 0;text-align:justify;line-height:1.65}
+.distractor-review li b{font-weight:800}
+
 </style>
 </head>
 <body>
@@ -1133,6 +1140,20 @@ function renderReview(){
     const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';you.appendChild(document.createTextNode(q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`));if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
     const right=document.createElement('p');right.innerHTML='<b>Kunci bank:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
     const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan bank:</b> ';exp.appendChild(document.createTextNode(q.explanation));body.appendChild(exp);
+    if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4){
+      const analysis=document.createElement('section');analysis.className='distractor-review';
+      const heading=document.createElement('b');heading.textContent='Analisis empat opsi pengecoh';analysis.appendChild(heading);
+      const list=document.createElement('ol');
+      q.displayOptions.forEach((option,displayIndex)=>{
+        if(option.sourceIndex===q.correctIndex)return;
+        const reasonIndex=option.sourceIndex<q.correctIndex?option.sourceIndex:option.sourceIndex-1;
+        const item=document.createElement('li');
+        const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. '+option.text+' — ';
+        item.append(label,document.createTextNode(q.distractorAnalysis[reasonIndex]||''));
+        list.appendChild(item);
+      });
+      analysis.appendChild(list);body.appendChild(analysis);
+    }
     d.appendChild(body);frag.appendChild(d);
   });
   box.appendChild(frag);
