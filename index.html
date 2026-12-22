@@ -786,7 +786,7 @@ const $=id=>document.getElementById(id);
 let session=[], answers=new Map(), flagged=new Set(), current=0, submitted=false;
 let lastConfig={section:'ALL',level:'ALL',shuffleQ:true,shuffleO:false,mode:'practice',duration:100};
 let deadline=null, timerHandle=null;
-let elapsedStartedAt=null, elapsedSecondsBase=0, pausedRemainingMs=null;
+let elapsedStartedAt=null, elapsedMsBase=0, pausedRemainingMs=null;
 const LETTERS=['A','B','C','D','E'];
 const STORAGE_KEY='skd600_progress_v2';
 const QUALITY_FLAGS={"TWK-091":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-092":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-093":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-094":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-095":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-177":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-178":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-179":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-180":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-181":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-182":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-183":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-184":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-185":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-186":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-187":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-188":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TIU-068":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-069":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-070":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-071":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-072":"Matriks arah direkonstruksi berdasarkan pola dan pembahasan bank; bukan gambar asli sumber.","TIU-074":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-076":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber."};
@@ -880,7 +880,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2500);}
 function saveProgress(){
   if(!session.length||submitted)return;
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,session,answers:[...answers],flagged:[...flagged],current,deadline,lastConfig,elapsedStartedAt,elapsedSecondsBase,pausedRemainingMs}));}catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,session,answers:[...answers],flagged:[...flagged],current,deadline,lastConfig,elapsedStartedAt,elapsedMsBase,pausedRemainingMs}));}catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
 }
 function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
@@ -896,7 +896,7 @@ function restoreProgress(){
   flagged=new Set((Array.isArray(saved.flagged)?saved.flagged:[]).filter(id=>sessionIds.has(id)));
   current=Math.max(0,Math.min(session.length-1,Number(saved.current)||0));deadline=Number.isFinite(saved.deadline)?saved.deadline:null;
   elapsedStartedAt=Number.isFinite(saved.elapsedStartedAt)?saved.elapsedStartedAt:null;
-  elapsedSecondsBase=Number.isFinite(saved.elapsedSecondsBase)?Math.max(0,saved.elapsedSecondsBase):0;
+  elapsedMsBase=Number.isFinite(saved.elapsedMsBase)?Math.max(0,saved.elapsedMsBase):0;
   pausedRemainingMs=Number.isFinite(saved.pausedRemainingMs)?Math.max(0,saved.pausedRemainingMs):null;
   lastConfig=saved.lastConfig||lastConfig;submitted=false;
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
@@ -962,7 +962,7 @@ function start(){
     return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
   });
   if(lastConfig.shuffleQ)shuffle(session);
-  answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedSecondsBase=0;elapsedStartedAt=Date.now();
+  answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
   $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
   $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
@@ -978,13 +978,13 @@ function formatDuration(ms){
   return hours?String(hours).padStart(2,'0')+':'+mm+':'+ss:String(Math.floor(total/60)).padStart(2,'0')+':'+ss;
 }
 function elapsedMilliseconds(){
-  return elapsedSecondsBase+(elapsedStartedAt?Math.max(0,Date.now()-elapsedStartedAt):0);
+  return elapsedMsBase+(elapsedStartedAt?Math.max(0,Date.now()-elapsedStartedAt):0);
 }
 function updateClockDisplay(){
   $('elapsedText').textContent=formatDuration(elapsedMilliseconds());
 }
 function pauseClock(){
-  if(elapsedStartedAt){elapsedSecondsBase+=Math.max(0,Date.now()-elapsedStartedAt);elapsedStartedAt=null;}
+  if(elapsedStartedAt){elapsedMsBase+=Math.max(0,Date.now()-elapsedStartedAt);elapsedStartedAt=null;}
   if(deadline){pausedRemainingMs=Math.max(0,deadline-Date.now());deadline=null;}
   clearInterval(timerHandle);timerHandle=null;updateClockDisplay();saveProgress();
 }
@@ -1207,7 +1207,7 @@ $('printBtn').addEventListener('click',()=>window.print());
 $('homeExamBtn').addEventListener('click',()=>goHome(false));
 $('homeResultsBtn').addEventListener('click',()=>goHome(true));
 $('resumeBtn').addEventListener('click',resumeSession);
-$('newBtn').addEventListener('click',()=>{clearProgress();clearInterval(timerHandle);timerHandle=null;deadline=null;pausedRemainingMs=null;elapsedStartedAt=null;elapsedSecondsBase=0;submitted=true;$('resumeBtn').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.add('hidden');$('setup').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('newBtn').addEventListener('click',()=>{clearProgress();clearInterval(timerHandle);timerHandle=null;deadline=null;pausedRemainingMs=null;elapsedStartedAt=null;elapsedMsBase=0;submitted=true;$('resumeBtn').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.add('hidden');$('setup').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 $('reviewFilter').addEventListener('change',renderReview);$('reviewSection').addEventListener('change',renderReview);
 document.addEventListener('keydown',e=>{if($('exam').classList.contains('hidden'))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(['1','2','3','4','5'].includes(e.key)&&!e.ctrlKey&&!e.altKey&&!e.metaKey)choose(Number(e.key)-1);});
 $('durationSelect').disabled=$('modeSelect').value!=='simulation';
