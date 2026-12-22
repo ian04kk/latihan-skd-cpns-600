@@ -880,13 +880,20 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2500);}
 function saveProgress(){
   if(!session.length||submitted)return;
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,session,answers:[...answers],flagged:[...flagged],current,deadline,lastConfig,elapsedStartedAt,elapsedMsBase,pausedRemainingMs}));}catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
+  // Persist a paused snapshot; wall-clock time while the page is closed is never counted.
+  const elapsedSnapshot=elapsedMilliseconds();
+  const remainingSnapshot=deadline?Math.max(0,deadline-Date.now()):pausedRemainingMs;
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      version:2,session,answers:[...answers],flagged:[...flagged],current,deadline:null,lastConfig,
+      elapsedStartedAt:null,elapsedMsBase:elapsedSnapshot,pausedRemainingMs:remainingSnapshot
+    }));
+  }catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
 }
 function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
   let saved;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){clearProgress();return;}
   if(!saved||saved.version!==2||!Array.isArray(saved.session)||!saved.session.length)return;
-  if(!confirm('Ditemukan progres latihan yang belum dikumpulkan. Pulihkan sesi sebelumnya?')){clearProgress();return;}
   const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK].map(q=>q.id));
   const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
@@ -894,17 +901,17 @@ function restoreProgress(){
   const sessionIds=new Set(session.map(q=>q.id));
   answers=new Map((Array.isArray(saved.answers)?saved.answers:[]).filter(x=>Array.isArray(x)&&x.length===2&&sessionIds.has(x[0])&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<5));
   flagged=new Set((Array.isArray(saved.flagged)?saved.flagged:[]).filter(id=>sessionIds.has(id)));
-  current=Math.max(0,Math.min(session.length-1,Number(saved.current)||0));deadline=Number.isFinite(saved.deadline)?saved.deadline:null;
-  elapsedStartedAt=Number.isFinite(saved.elapsedStartedAt)?saved.elapsedStartedAt:null;
+  current=Math.max(0,Math.min(session.length-1,Number(saved.current)||0));
+  // Restored sessions are deliberately paused until the user presses "Lanjutkan sesi aktif".
+  deadline=null;
+  elapsedStartedAt=null;
   elapsedMsBase=Number.isFinite(saved.elapsedMsBase)?Math.max(0,saved.elapsedMsBase):0;
   pausedRemainingMs=Number.isFinite(saved.pausedRemainingMs)?Math.max(0,saved.pausedRemainingMs):null;
-  lastConfig=saved.lastConfig||lastConfig;submitted=false;
-  $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CPNS 2026':lastConfig.mode==='enrichment'?'Paket Pengayaan TIU 2026':lastConfig.mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':lastConfig.mode==='online'?'Pengayaan Online':'Latihan Bank Soal';
-  $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • CAT 2026':lastConfig.mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:lastConfig.mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:lastConfig.mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
-  if(!elapsedStartedAt)elapsedStartedAt=Date.now();
-  startTimer();
-  renderGrid();renderQuestion();updateProgress();updateResumeButton();toast('Progres sesi berhasil dipulihkan.');
+  lastConfig=saved.lastConfig||lastConfig;
+  submitted=false;
+  $('setup').classList.remove('hidden');$('results').classList.add('hidden');$('exam').classList.add('hidden');
+  updateResumeButton();
+  toast('Progres tersimpan ditemukan. Tekan "Lanjutkan sesi aktif" untuk memulai timer kembali.');
 }
 function updateResumeButton(){
   const btn=$('resumeBtn');
@@ -1210,6 +1217,14 @@ $('resumeBtn').addEventListener('click',resumeSession);
 $('newBtn').addEventListener('click',()=>{clearProgress();clearInterval(timerHandle);timerHandle=null;deadline=null;pausedRemainingMs=null;elapsedStartedAt=null;elapsedMsBase=0;submitted=true;$('resumeBtn').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.add('hidden');$('setup').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 $('reviewFilter').addEventListener('change',renderReview);$('reviewSection').addEventListener('change',renderReview);
 document.addEventListener('keydown',e=>{if($('exam').classList.contains('hidden'))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(['1','2','3','4','5'].includes(e.key)&&!e.ctrlKey&&!e.altKey&&!e.metaKey)choose(Number(e.key)-1);});
+window.addEventListener('pagehide',event=>{
+  if(session.length&&!submitted&&elapsedStartedAt&&!event.persisted)pauseClock();
+});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted&&session.length&&!submitted&&!elapsedStartedAt&&$('exam').classList.contains('hidden')===false){
+    elapsedStartedAt=Date.now();startTimer();
+  }
+});
 $('durationSelect').disabled=$('modeSelect').value!=='simulation';
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
