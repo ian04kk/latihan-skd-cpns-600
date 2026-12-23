@@ -2198,7 +2198,20 @@ function veryHardTiu(q,seed){
       ['proses yang mempunyai variasi di luar batas kendali','proses yang wajib dianalisis penyebabnya','lot produksi','dinyatakan stabil tanpa pemeriksaan'],
       ['aset yang tidak ditemukan pada verifikasi fisik','aset yang harus ditelusuri sebelum penghapusan','daftar aset','dihapus tanpa persetujuan'],
       ['permohonan yang melibatkan anak atau kelompok rentan','permohonan yang perlu asesmen khusus','layanan sosial','ditetapkan tanpa asesmen'],
-      ['keputusan yang mengurangi hak pihak terdampak','keputusan yang membutuhkan dasar hukum dan mekanisme keberatan','surat keputusan','diberlakukan tanpa memberi hak keberatan']
+      ['keputusan yang mengurangi hak pihak terdampak','keputusan yang membutuhkan dasar hukum dan mekanisme keberatan','surat keputusan','diberlakukan tanpa memberi hak keberatan'],
+      ['pengeluaran perjalanan dinas tanpa bukti pendukung','pengeluaran yang tidak boleh dibebankan ke anggaran','klaim perjalanan pegawai','dibayarkan tanpa pemeriksaan bukti'],
+      ['data persediaan yang berbeda dari hasil penghitungan fisik','catatan yang wajib direkonsiliasi','laporan stok gudang','digunakan untuk perencanaan tanpa koreksi'],
+      ['penyedia yang tidak memenuhi persyaratan kualifikasi','penyedia yang tidak boleh ditetapkan sebagai pemenang','dokumen penawaran','ditetapkan sebelum evaluasi selesai'],
+      ['temuan inspeksi yang berulang','temuan yang wajib dianalisis penyebab dasarnya','laporan tindakan korektif','ditutup tanpa verifikasi efektivitas'],
+      ['permintaan akses yang melampaui kewenangan jabatan','permintaan yang harus disetujui pemilik data','akun sistem','diaktifkan tanpa persetujuan'],
+      ['produk yang tidak memenuhi batas spesifikasi','produk yang harus dipisahkan dari produk layak','lot hasil produksi','dikirim sebelum disposisi mutu'],
+      ['program dengan manfaat yang belum terukur','program yang perlu dievaluasi berdasarkan outcome','laporan pelaksanaan','dinyatakan berhasil hanya dari jumlah kegiatan'],
+      ['kegiatan yang menghasilkan limbah berbahaya','kegiatan yang wajib memiliki pengendalian limbah','dokumen operasi','dijalankan tanpa sarana pengelolaan'],
+      ['kontrak yang mengalami perubahan ruang lingkup material','perubahan yang wajib mendapat persetujuan formal','addendum kontrak','dilaksanakan sebelum disetujui'],
+      ['permohonan yang memuat identitas tidak cocok','permohonan yang harus diverifikasi melalui sumber primer','berkas administrasi','disahkan berdasarkan salinan yang belum diuji'],
+      ['pelaporan insiden yang belum lengkap','laporan yang tidak boleh ditutup sebelum bukti pendukung tersedia','rekaman insiden','ditutup tanpa verifikasi'],
+      ['hasil seleksi yang dipengaruhi hubungan pribadi','hasil yang perlu ditinjau untuk mengendalikan konflik','berkas penilaian','disahkan tanpa pengungkapan konflik'],
+      ['data yang tidak memiliki metadata waktu dan sumber','data yang belum layak menjadi dasar keputusan','dataset operasional','digabung tanpa validasi asal-usul']
     ];
     const schemas=[
       {
@@ -2247,7 +2260,15 @@ function veryHardTiu(q,seed){
       'Evaluasilah konsekuensi logis dari premis berikut tanpa membalik implikasi atau memperluas kuantor.',
       'Anggap seluruh premis berikut benar. Pilih konsekuensi yang pasti berlaku, bukan sekadar mungkin terjadi.',
       'Gunakan relasi himpunan dan kuantor pada premis berikut untuk menentukan simpulan yang niscaya.',
-      'Simpulan yang dipilih harus tetap benar pada semua kemungkinan susunan anggota himpunan yang sesuai dengan premis.'
+      'Simpulan yang dipilih harus tetap benar pada semua kemungkinan susunan anggota himpunan yang sesuai dengan premis.',
+      'Setiap kesimpulan harus mengikuti arah inklusi dan batasan negatif yang dinyatakan secara eksplisit.',
+      'Jangan gunakan konversi pernyataan universal kecuali bentuk logisnya memang mengizinkan.',
+      'Tentukan terlebih dahulu apakah premis menyatakan keanggotaan seluruh kelas atau keberadaan sebagian anggota.',
+      'Perhatikan kemungkinan adanya anggota kelas yang tidak tercakup oleh premis eksistensial.',
+      'Kesimpulan tidak boleh lebih kuat daripada kuantor terlemah yang membatasi premis.',
+      'Uji simpulan terhadap model tandingan: jika ada satu susunan yang memenuhi premis tetapi menolak opsi, opsi itu bukan konsekuensi pasti.',
+      'Bedakan pernyataan bahwa suatu kelas tidak beririsan dari pernyataan bahwa kelas lain seluruhnya berada di luar kelas tersebut.',
+      'Gunakan diagram himpunan untuk menelusuri irisan yang dijamin ada dan bagian yang belum diketahui.'
     ];
     const frame=frameOptions[veryHardHash(q.id+'|syllogism-frame')%frameOptions.length];
     const [x,y,w,z]=domain;
