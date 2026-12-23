@@ -8,6 +8,9 @@ on:
       - "updates.json"
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
+      - "scripts/validate-alfaiz-bank.mjs"
+      - "alfaiz_bank.json.gz"
+      - "alfaiz_figural_atlas.webp"
       - "scripts/generate-questions.mjs"
       - ".github/workflows/generate-questions.yml"
       - ".github/workflows/validate-updates.yml"
@@ -17,6 +20,9 @@ on:
       - "updates.json"
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
+      - "scripts/validate-alfaiz-bank.mjs"
+      - "alfaiz_bank.json.gz"
+      - "alfaiz_figural_atlas.webp"
       - "scripts/generate-questions.mjs"
       - ".github/workflows/generate-questions.yml"
       - ".github/workflows/validate-updates.yml"
@@ -39,6 +45,8 @@ jobs:
           node-version: 22
       - name: Validate online question feed
         run: node scripts/validate-updates.mjs
+      - name: Validate Al Faiz question bank and figural atlas
+        run: node scripts/validate-alfaiz-bank.mjs
       - name: Check generator syntax
         run: node --check scripts/generate-questions.mjs
       - name: Check inline JavaScript syntax
