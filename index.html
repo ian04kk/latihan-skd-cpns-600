@@ -1406,19 +1406,18 @@ function scoreLegacyChallengeQuestion(q){
   const stem=String(q.question||''),topic=String(q.topic||'').toLocaleLowerCase('id-ID');
   const options=Array.isArray(q.options)?q.options:[];
   const lengths=options.map(option=>String(option||'').trim().length);
-  const keyLength=lengths[q.correctIndex]||0;
-  const distractors=lengths.filter((_,i)=>i!==q.correctIndex);
-  const distractorMean=distractors.length?distractors.reduce((a,b)=>a+b,0)/distractors.length:0;
+  const meanLength=lengths.length?lengths.reduce((a,b)=>a+b,0)/lengths.length:0;
+  const variance=meanLength?lengths.reduce((sum,value)=>sum+(value-meanLength)**2,0)/lengths.length:0;
+  const coefficientOfVariation=meanLength?Math.sqrt(variance)/meanLength:1;
+  const maxToMean=meanLength?Math.max(...lengths)/meanLength:Infinity;
   let score=35;
   if(stem.length>=320)score+=18;else if(stem.length>=220)score+=13;else if(stem.length>=150)score+=7;
   if(/penalaran analitis|silogisme|hubungan x dan y|pola bilangan|figural|tabel|perbandingan senilai/.test(topic))score+=18;
   if(/jika|apabila|kecuali|paling tepat|tidak dapat|urutan|pernyataan|berdasarkan seluruh|manakah hubungan|minimum|maksimum|setidaknya/i.test(stem))score+=10;
   const numericTokens=(stem.match(/\d+(?:[.,]\d+)?/g)||[]).length;
   if(numericTokens>=4)score+=8;
-  if(distractorMean>0&&keyLength/distractorMean<=1.25)score+=8;
-  else if(distractorMean>0&&keyLength/distractorMean>1.8)score-=12;
-  const lengthsSorted=lengths.slice().sort((a,b)=>a-b);
-  if(lengthsSorted.length===5&&lengthsSorted[4]-lengthsSorted[0]<Math.max(35,lengthsSorted[2]*0.75))score+=5;
+  if(coefficientOfVariation<=0.2)score+=10;else if(coefficientOfVariation>=0.5)score-=10;
+  if(maxToMean<=1.45)score+=5;else if(maxToMean>=2)score-=12;
   if(/perhatikan gambar|pilihan [a-e]/i.test(stem))score-=3;
   return score;
 }
