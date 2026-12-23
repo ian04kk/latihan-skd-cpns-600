@@ -1387,7 +1387,9 @@ function renderReview(){
       const list=document.createElement('ol');
       q.displayOptions.forEach((option,displayIndex)=>{
         if(option.sourceIndex===q.correctIndex)return;
-        const reasonIndex=option.sourceIndex<q.correctIndex?option.sourceIndex:option.sourceIndex-1;
+        const reasonIndex=q.veryHardVersion
+          ? q.displayOptions.slice(0,displayIndex).filter(previous=>previous.sourceIndex!==q.correctIndex).length
+          : (option.sourceIndex<q.correctIndex?option.sourceIndex:option.sourceIndex-1);
         const item=document.createElement('li');
         const tkpScore=Array.isArray(q.optionScores)?' [skor '+q.optionScores[option.sourceIndex]+'/5]':'';const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. '+option.text+tkpScore+' — ';
         item.append(label,document.createTextNode(q.distractorAnalysis[reasonIndex]||''));
