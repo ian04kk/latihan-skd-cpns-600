@@ -724,7 +724,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
 @media(max-width:560px){.database-head{align-items:flex-start}.database-total{min-width:90px;padding:11px 12px}.database-total strong{font-size:29px}.database-subtests{gap:7px}.database-subtest{padding:11px 9px;display:grid;gap:3px}.database-subtest strong{font-size:20px}.database-sources{gap:7px 13px}}
 [data-theme="dark"] .database-card{background:linear-gradient(120deg,#1b2740,#1a2a43 65%,#17353e);border-color:#344361}
 [data-theme="dark"] .database-kicker{color:#aeb9ff}
-[data-theme="dark"] .database-description,.database-sync{color:#a5b1c8}
+[data-theme="dark"] .database-description,[data-theme="dark"] .database-sync{color:#a5b1c8}
 [data-theme="dark"] .database-total{background:linear-gradient(135deg,#2b315d,#1d4055);border-color:#48517c}
 [data-theme="dark"] .database-total strong{color:#b9c4ff}
 [data-theme="dark"] .database-total span{color:#c3cde3}
@@ -1462,9 +1462,11 @@ function updateDatabaseStats(){
     const feedText=$('onlineFeedStatus')?.textContent||'';
     state.textContent=feedText.startsWith('Tersinkron:')
       ? 'Database dihitung ulang; '+totals.online+' soal pembaruan online lolos validasi dan sudah masuk dalam total.'
-      : feedText.startsWith('Feed online tidak dapat dimuat')
-        ? 'Feed online belum berhasil dimuat. Total menampilkan bank lokal yang tersedia dan akan diperbarui setelah sinkronisasi berhasil.'
-        : 'Menghitung bank lokal; sinkronisasi feed online sedang berlangsung.';
+      : feedText.startsWith('Feed online diperiksa:')
+        ? feedText+' Total database hanya menghitung butir yang lolos validasi.'
+        : feedText.startsWith('Feed online tidak dapat dimuat')
+          ? 'Feed online belum berhasil dimuat. Total menampilkan bank lokal yang tersedia dan akan diperbarui setelah sinkronisasi berhasil.'
+          : 'Menghitung bank lokal; sinkronisasi feed online sedang berlangsung.';
   }
 }
 function updateSetupPreview(){
@@ -1579,7 +1581,7 @@ async function loadOnlineUpdates(){
     option.disabled=ONLINE_UPDATE_BANK.length===0;
     status.textContent=ONLINE_UPDATE_BANK.length
       ? 'Tersinkron: '+ONLINE_UPDATE_BANK.length+' soal sangat advance yang sesuai seluruh subkompetensi SKD 2026. Soal lama yang tidak memenuhi standar baru tetap diarsipkan dan tidak ditayangkan.'
-      : 'Belum ada soal yang lolos seluruh standar kisi-kisi, kesulitan, sumber, dan kemutakhiran. Bank inti tetap tersedia.';
+      : 'Feed online diperiksa: '+sourceItems.length+' butir ditemukan, '+ONLINE_UPDATE_BANK.length+' aktif, '+(sourceItems.length-ONLINE_UPDATE_BANK.length)+' ditahan oleh validasi. Bank lokal tetap tersedia.';
   }catch(error){
     option.textContent='Pengayaan online — belum tersambung';
     option.disabled=true;
