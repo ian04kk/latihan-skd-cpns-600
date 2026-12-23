@@ -175,7 +175,17 @@
     "takt",
     "utilisasi",
     "diringkas",
-    "dirangkum"
+    "dirangkum",
+    "rincian",
+    "risikonya",
+    "antarklausanya",
+    "direvisi",
+    "dokumennya",
+    "ketidakjelasan",
+    "terjadinya",
+    "pemeringkatan",
+    "signifikansinya",
+    "verifikator"
   ],
   "ignorePaths": [
     ".git/**",
