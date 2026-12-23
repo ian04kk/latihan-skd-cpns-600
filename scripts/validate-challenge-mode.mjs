@@ -133,10 +133,18 @@ function verifyTiuProof(q){
     else if(d.schema==='D')expected='Sebagian '+z+' bukan '+y+'.';
     else if(d.schema==='E')expected='Sebagian '+x+' bukan '+w+'.';
     else throw new Error(q.id+': skema silogisme tidak dikenal.');
-    if(d.conclusion!==expected||q.options[q.correctIndex]!==expected)throw new Error(q.id+': kesimpulan silogisme tidak cocok dengan pembuktian independen.');
+    const expectedPremises={
+      A:['Semua '+x+' termasuk '+y,'Tidak satu pun '+y+' boleh '+z,'Sebagian '+w+' termasuk '+x],
+      B:['Semua '+x+' termasuk '+y,'Sebagian '+x+' termasuk '+z,'Semua '+z+' termasuk '+w],
+      C:['Semua '+x+' termasuk '+y,'Sebagian '+w+' termasuk '+x,'Semua '+y+' termasuk '+z],
+      D:['Tidak satu pun '+x+' termasuk '+y,'Sebagian '+z+' termasuk '+x],
+      E:['Sebagian '+x+' termasuk '+y,'Semua '+y+' termasuk '+z,'Tidak satu pun '+z+' termasuk '+w]
+    }[d.schema];
+    if(!expectedPremises||d.conclusion!==expected||q.options[q.correctIndex]!==expected)throw new Error(q.id+': kesimpulan silogisme tidak cocok dengan pembuktian independen.');
+    if(!Array.isArray(d.premises)||d.premises.length!==expectedPremises.length||d.premises.some((p,i)=>p!==expectedPremises[i]))throw new Error(q.id+': daftar premis tidak cocok dengan skema logika.');
     const stem=q.question;
     const premiseCount=(stem.match(/Premis \d+:/g)||[]).length;
-    if(premiseCount!==(d.schema==='D'?2:3))throw new Error(q.id+': jumlah premis tidak sesuai dengan skema logika.');
+    if(premiseCount!==expectedPremises.length||expectedPremises.some((p,i)=>!stem.includes('Premis '+(i+1)+': '+p+'.')))throw new Error(q.id+': redaksi premis yang tampil tidak cocok dengan premis pembuktian.');
   }else if(q.veryHardType==='TIU-MATRIX'){
     const count=d.baseCount+2*d.rightIncrement+2*d.downIncrement;
     const direction=(d.baseDirection+2*d.rightRotation+2*d.downRotation)%4;
