@@ -1546,7 +1546,6 @@ async function loadOnlineUpdates(){
 }
 
 async function loadAlfaizBank(){
- const option=$('modeSelect').querySelector('option[value="alfaiz"]');
  const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
@@ -1573,11 +1572,9 @@ async function loadAlfaizBank(){
   }
   if(accepted.length!==440||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah soal/subtes tidak sesuai manifest 440 soal.');
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
-  option.textContent='Bank Al Faiz 2024 — '+ALFAIZ_BANK.length+' soal';option.disabled=false;
   status.textContent='Bank Al Faiz aktif: 440 soal (TWK 147, TIU 237, TKP 56); 38 butir memiliki ilustrasi atlas. Sebanyak 110 butir lain tetap berada dalam antrean pemeriksaan.';
  }catch(error){
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length);
-  option.textContent='Bank Al Faiz 2024 — belum tersedia';option.disabled=true;
   status.textContent='Bank Al Faiz belum dapat diaktifkan: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Bank utama tetap dapat digunakan.';
  }
 }
