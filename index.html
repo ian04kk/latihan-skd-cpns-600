@@ -532,6 +532,7 @@ body[data-theme="dark"] .footer-brand small,body[data-theme="dark"] .footer-meta
 .question-data-table td{padding:9px 13px;border-top:1px solid #e8edf5;color:#41516e}
 .question-data-table tr:nth-child(even) td{background:#f8faff}
 .question-visual-card{display:grid;gap:8px;overflow:hidden}
+.alfaiz-atlas-window{width:min(100%,760px);aspect-ratio:420/243;margin:0 auto;border:1px solid #dce4f1;border-radius:12px;background-color:#fff;background-repeat:no-repeat;}
 .question-figure-svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
 .question-visual-card figcaption{color:#64738d;font-size:12px;line-height:1.65;text-align:center}
 .visual-source-note{padding:9px 11px;border-left:3px solid #d39b42;border-radius:0 8px 8px 0;background:#fff8e9;color:#765722;font-size:11px;line-height:1.6}
@@ -805,6 +806,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
     <span class="database-source">Bank inti <strong id="databaseCoreCount">600</strong></span>
     <span class="database-source">Pengayaan <strong id="databaseEnrichmentCount">64</strong></span>
     <span class="database-source">Pembaruan online <strong id="databaseOnlineCount">0</strong></span>
+    <span class="database-source">Al Faiz 2024 <strong id="databaseAlfaizCount">0</strong></span>
   </div>
   <p id="databaseSyncState" class="database-sync">Menghitung database lokal dan memeriksa feed pembaruan online…</p>
 </section>
@@ -812,7 +814,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
   <h2>Konfigurasi sesi latihan</h2>
   <p class="muted small">Atur mode latihan, subtes, tingkat kesulitan, dan urutan soal. Bank inti serta paket pengayaan tetap dipisahkan.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option><option value="online" disabled>Pengayaan online — sedang memuat…</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option><option value="online" disabled>Pengayaan online — sedang memuat…</option><option value="alfaiz" disabled>Bank Al Faiz 2024 — sedang memuat…</option></select></div>
     <div class="field"><label for="durationSelect">Durasi simulasi</label><select id="durationSelect"><option value="100">100 menit — standar SKD 2026</option><option value="130">130 menit — akomodasi disabilitas sensorik netra</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
@@ -966,6 +968,17 @@ function renderQuestionExtras(q,host){
 if(!host)return;
 host.replaceChildren();
 let shown=false;
+if(Number.isInteger(q.figureImageIndex)&&q.figureImageIndex>=0&&q.figureImageIndex<ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows){
+ const index=q.figureImageIndex,col=index%ALFAIZ_ATLAS_CONFIG.columns,row=Math.floor(index/ALFAIZ_ATLAS_CONFIG.columns);
+ const atlasFigure=document.createElement('figure');atlasFigure.className='question-visual-card';
+ const atlasCell=document.createElement('div');atlasCell.className='alfaiz-atlas-window';atlasCell.setAttribute('role','img');atlasCell.setAttribute('aria-label','Ilustrasi figural Al Faiz 2024, panel '+(index+1));
+ atlasCell.style.backgroundImage='url("./alfaiz_figural_atlas.webp")';
+ atlasCell.style.backgroundSize=(ALFAIZ_ATLAS_CONFIG.columns*100)+'% '+(ALFAIZ_ATLAS_CONFIG.rows*100)+'%';
+ atlasCell.style.backgroundPosition=(ALFAIZ_ATLAS_CONFIG.columns===1?0:col/(ALFAIZ_ATLAS_CONFIG.columns-1)*100)+'% '+(ALFAIZ_ATLAS_CONFIG.rows===1?0:row/(ALFAIZ_ATLAS_CONFIG.rows-1)*100)+'%';
+ atlasFigure.appendChild(atlasCell);
+ const atlasCaption=document.createElement('figcaption');atlasCaption.textContent='Ilustrasi figural dari sumber Al Faiz 2024.';atlasFigure.appendChild(atlasCaption);
+ host.appendChild(atlasFigure);shown=true;
+}
 const passage=typeof QUESTION_PASSAGES!=='undefined'?QUESTION_PASSAGES[q.id]:null;
 if(passage){
  const card=document.createElement('section');card.className='source-passage';
@@ -1028,7 +1041,7 @@ function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
   let saved;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){clearProgress();return;}
   if(!saved||saved.version!==2||!Array.isArray(saved.session)||!saved.session.length)return;
-  const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK].map(q=>q.id));
+  const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK,...ALFAIZ_BANK].map(q=>q.id));
   const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
   session=saved.session;
@@ -1081,10 +1094,10 @@ function start(){
   if(session.length&&!submitted&&!confirm('Sesi sebelumnya belum selesai. Mulai sesi baru akan mengganti progres tersebut. Lanjutkan?'))return;
   if(session.length&&!submitted){clearInterval(timerHandle);clearProgress();}
   const mode=$('modeSelect').value,section=$('sectionSelect').value,selectedLevel=$('levelSelect').value;
-  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online')?'ALL':selectedLevel;
+  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||mode==='alfaiz')?'ALL':selectedLevel;
   const duration=Number($('durationSelect').value)||100;
   lastConfig={section,level,shuffleQ:$('shuffleQ').checked,shuffleO:$('shuffleO').checked,mode,duration};
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
+  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:mode==='alfaiz'?ALFAIZ_BANK:BANK;
   let pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
   if(!pool.length){toast('Tidak ada soal pada konfigurasi ini. Periksa kembali pilihan sesi.');return;}
   if(mode==='simulation'){
@@ -1105,8 +1118,8 @@ function start(){
   if(lastConfig.shuffleQ)shuffle(session);
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
-  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
+  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':mode==='alfaiz'?'Bank Soal Al Faiz 2024':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
+  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:mode==='alfaiz'?`${session.length} SOAL • AL FAIZ 2024`:`${session.length} SOAL`;
   if(deadline){$('timerWrap').classList.remove('hidden');}else{$('timerWrap').classList.add('hidden');}
   $('resumeBtn').classList.add('hidden');
   startTimer();
@@ -1198,6 +1211,7 @@ function renderResults(){
   const reviewed=session.map(q=>{
     const selected=answers.get(q.id),ok=selected!==undefined&&selected===q.correctDisplayIndex;
     if(selected===undefined)unanswered++;if(ok)correct++;
+    if(!stats[q.level])stats[q.level]={total:0,correct:0};
     stats[q.section].total++;stats[q.level].total++;
     if(ok){stats[q.section].correct++;stats[q.level].correct++;}
     return {...q,selected,ok};
@@ -1207,7 +1221,8 @@ function renderResults(){
   $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${correct} dari ${total} jawaban tepat</b><div class="muted small">${total-correct-unanswered} jawaban belum tepat • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Persentase ini skor latihan internal, bukan nilai CAT resmi.</div>':''}</div>`;
   $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${total-correct-unanswered}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
   const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
-  const levels=['Dasar','Advance'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
+  const levelKeys=['Dasar','Advance',...Object.keys(stats).filter(s=>!['TWK','TIU','TKP','Dasar','Advance'].includes(s))];
+  const levels=levelKeys.filter(s=>stats[s]?.total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
   $('sectionBars').innerHTML=shown+levels;
   if(isSim)$('sectionBars').insertAdjacentHTML('beforeend','<p class="footnote">Dalam SKD resmi 2026, TWK dan TIU bernilai 5 untuk jawaban benar; TKP bernilai 1–5 per opsi. Karena bank ini tidak memuat bobot per opsi TKP, aplikasi hanya melaporkan kecocokan dengan kunci terbaik dan tidak mengklaim nilai CAT.</p>');
   window._reviewed=reviewed;renderLearningSummary(reviewed);$('reviewFilter').value='wrong';$('reviewSection').value='ALL';renderReview();
@@ -1436,10 +1451,11 @@ function updateDatabaseStats(){
   const groups=[
     {id:'core',items:BANK},
     {id:'enrichment',items:[...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK]},
-    {id:'online',items:ONLINE_UPDATE_BANK}
+    {id:'online',items:ONLINE_UPDATE_BANK},
+    {id:'alfaiz',items:ALFAIZ_BANK}
   ];
   const seen=new Set();
-  const totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0};
+  const totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0,alfaiz:0};
   for(const group of groups){
     for(const q of group.items){
       if(!q||typeof q.id!=='string'||seen.has(q.id))continue;
@@ -1457,28 +1473,30 @@ function updateDatabaseStats(){
   set('databaseCoreCount',totals.core);
   set('databaseEnrichmentCount',totals.enrichment);
   set('databaseOnlineCount',totals.online);
+  set('databaseAlfaizCount',totals.alfaiz);
   const state=$('databaseSyncState');
   if(state){
     const feedText=$('onlineFeedStatus')?.textContent||'';
-    state.textContent=feedText.startsWith('Tersinkron:')
+    const syncMessage=feedText.startsWith('Tersinkron:')
       ? 'Database dihitung ulang; '+totals.online+' soal pembaruan online lolos validasi dan sudah masuk dalam total.'
       : feedText.startsWith('Feed online diperiksa:')
         ? feedText+' Total database hanya menghitung butir yang lolos validasi.'
         : feedText.startsWith('Feed online tidak dapat dimuat')
-          ? 'Feed online belum berhasil dimuat. Total menampilkan bank lokal yang tersedia dan akan diperbarui setelah sinkronisasi berhasil.'
+          ? 'Feed online belum berhasil dimuat. Bank lokal tetap tersedia.'
           : 'Menghitung bank lokal; sinkronisasi feed online sedang berlangsung.';
+    state.textContent=syncMessage+' Bank Al Faiz aktif: '+totals.alfaiz+' soal.';
   }
 }
 function updateSetupPreview(){
   updateDatabaseStats();
   const mode=$('modeSelect').value,section=$('sectionSelect').value,level=$('levelSelect').value;
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
+  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:mode==='alfaiz'?ALFAIZ_BANK:BANK;
   const pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
   const counts={TWK:pool.filter(q=>q.section==='TWK').length,TIU:pool.filter(q=>q.section==='TIU').length,TKP:pool.filter(q=>q.section==='TKP').length};
   const display=mode==='simulation'?{TWK:30,TIU:35,TKP:45}:mode==='enrichment'?{TWK:0,TIU:24,TKP:0}:mode==='twk_enrichment'?{TWK:TWK_ENRICHMENT_BANK.length,TIU:0,TKP:0}:counts;
   const total=mode==='simulation'?110:pool.length;
   $('previewCount').textContent=`${total} soal`;
-  $('previewSub').textContent=mode==='simulation'?`Simulasi SKD 2026 • ${$('durationSelect').value} menit`:mode==='enrichment'?'Pengayaan TIU • Penalaran induktif dan analogi figural':mode==='twk_enrichment'?'Pengayaan TWK • Lima ranah kompetensi resmi':`${section==='ALL'?'Semua subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
+  $('previewSub').textContent=mode==='simulation'?`Simulasi SKD 2026 • ${$('durationSelect').value} menit`:mode==='enrichment'?'Pengayaan TIU • Penalaran induktif dan analogi figural':mode==='twk_enrichment'?'Pengayaan TWK • Lima ranah kompetensi resmi':mode==='alfaiz'?`Al Faiz 2024 • ${section==='ALL'?'Semua subtes':section}`:`${section==='ALL'?'Semua subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{
     const key=['TWK','TIU','TKP'][i],value=display[key];
     $(`preview${name}Count`).textContent=value;
@@ -1498,6 +1516,8 @@ function applyQuestionScale(scale){
 
 
 let ONLINE_UPDATE_BANK = [];
+let ALFAIZ_BANK = [];
+const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 
 function isValidOnlineFigureToken(token){
   if(typeof token!=='string')return false;
@@ -1589,8 +1609,45 @@ async function loadOnlineUpdates(){
   }
 }
 
+async function loadAlfaizBank(){
+ const option=$('modeSelect').querySelector('option[value="alfaiz"]');
+ const status=$('onlineFeedStatus');
+ try{
+  if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
+  const [bankResponse,atlasResponse]=await Promise.all([
+   fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'}),
+   fetch('./alfaiz_figural_atlas.webp?fresh='+Date.now(),{method:'HEAD',cache:'no-store',credentials:'same-origin'})
+  ]);
+  if(!bankResponse.ok)throw new Error('Database HTTP '+bankResponse.status);
+  if(!atlasResponse.ok)throw new Error('Atlas figural HTTP '+atlasResponse.status);
+  const decompressed=bankResponse.body.pipeThrough(new DecompressionStream('gzip'));
+  const payload=JSON.parse(await new Response(decompressed).text());
+  if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
+  const expected={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0},ids=new Set(),accepted=[];
+  for(const item of payload.questions){
+   if(!item||typeof item.id!=='string'||!/^ALF-[A-Z0-9-]+$/.test(item.id)||ids.has(item.id))throw new Error('ID soal kosong, tidak valid, atau duplikat.');
+   if(!['TWK','TIU','TKP'].includes(item.section))throw new Error('Subtes tidak dikenal pada '+item.id+'.');
+   if(typeof item.question!=='string'||!item.question.trim())throw new Error('Teks soal kosong pada '+item.id+'.');
+   if(!Array.isArray(item.options)||item.options.length!==5||item.options.some(v=>typeof v!=='string'||!v.trim()))throw new Error('Lima opsi tidak lengkap pada '+item.id+'.');
+   if(!Number.isInteger(item.correctIndex)||item.correctIndex<0||item.correctIndex>4)throw new Error('Indeks kunci tidak valid pada '+item.id+'.');
+   if(typeof item.explanation!=='string'||!item.explanation.trim())throw new Error('Pembahasan kosong pada '+item.id+'.');
+   if(item.figureImageIndex!==undefined&&item.figureImageIndex!==null&&(!Number.isInteger(item.figureImageIndex)||item.figureImageIndex<0||item.figureImageIndex>=ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows))throw new Error('Indeks gambar di luar atlas pada '+item.id+'.');
+   ids.add(item.id);observed[item.section]++;
+   accepted.push({...item,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
+  }
+  if(accepted.length!==440||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah soal/subtes tidak sesuai manifest 440 soal.');
+  ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
+  option.textContent='Bank Al Faiz 2024 — '+ALFAIZ_BANK.length+' soal';option.disabled=false;
+  status.textContent='Bank Al Faiz aktif: 440 soal (TWK 147, TIU 237, TKP 56); 38 butir memiliki ilustrasi atlas. Sebanyak 110 butir lain tetap berada dalam antrean pemeriksaan.';
+ }catch(error){
+  ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length);
+  option.textContent='Bank Al Faiz 2024 — belum tersedia';option.disabled=true;
+  status.textContent='Bank Al Faiz belum dapat diaktifkan: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Bank utama tetap dapat digunakan.';
+ }
+}
+
 function validateQuestionBank(){
- const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK],errors=[],seen=new Set();
+ const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK,...ALFAIZ_BANK],errors=[],seen=new Set();
  if(BANK.length!==600)errors.push('Bank inti bukan 600 butir.');
  if(ENRICHMENT_BANK.length!==24)errors.push('Pengayaan TIU bukan 24 butir.');
  if(TWK_ENRICHMENT_BANK.length!==40)errors.push('Pengayaan TWK bukan 40 butir.');
@@ -1615,7 +1672,7 @@ function validateQuestionBank(){
 }
 
 $('startBtn').addEventListener('click',start);
-$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment',online=mode==='online';$('sectionSelect').disabled=sim||enrich||twkEnrich||online;$('levelSelect').disabled=sim||enrich||twkEnrich||online;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim){$('levelSelect').value='ALL';}updateSetupPreview();});
+$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment',online=mode==='online',alfaiz=mode==='alfaiz';$('sectionSelect').disabled=sim||enrich||twkEnrich||online;$('levelSelect').disabled=sim||enrich||twkEnrich||online||alfaiz;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim||alfaiz){$('levelSelect').value='ALL';}updateSetupPreview();});
 ['sectionSelect','levelSelect','durationSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
 $('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('fontDown').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))-.06));
@@ -1641,7 +1698,7 @@ window.addEventListener('pageshow',event=>{
 $('durationSelect').disabled=$('modeSelect').value!=='simulation';
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
-loadOnlineUpdates().finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
+Promise.all([loadOnlineUpdates(),loadAlfaizBank()]).finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
 
 </script>
 </body>
