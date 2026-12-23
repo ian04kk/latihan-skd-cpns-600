@@ -34,6 +34,7 @@ function extractLiteral(name,openChar,closeChar){
 const BANK=extractLiteral('BANK','[',']');
 const ENRICHMENT_BANK=extractLiteral('ENRICHMENT_BANK','[',']');
 const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
+const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}');
 
 const flagsMarker='const QUALITY_FLAGS=';
 const flagsStart=html.indexOf(flagsMarker);
@@ -64,7 +65,8 @@ vm.runInNewContext(functionsSource+';this.__api={getQuestionQualityWarning,shoul
 const api=sandbox.__api;
 
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
-const alfaizItems=(alfaiz.questions||[]).map(q=>({...q,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
+const alfaizItems=(alfaiz.questions||[]).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
+if(alfaizItems.find(q=>q.id==='ALF-TWK-02-024')?.correctIndex!==0||alfaizItems.find(q=>q.id==='ALF-TWK-02-025')?.correctIndex!==2)throw new Error('Koreksi editorial kunci TWK tidak diterapkan.');
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaizItems];
 const ids=new Set();
 for(const q of all){
