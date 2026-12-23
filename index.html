@@ -1099,7 +1099,7 @@ function start(){
   if(deadline){$('timerWrap').classList.remove('hidden');$('timerText').textContent='100:00';}else{$('timerWrap').classList.add('hidden');}
   $('resumeBtn').classList.add('hidden');startTimer();renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
 }
-function formatDuration(ms){function formatDuration(ms){
+function formatDuration(ms){
   const total=Math.max(0,Math.floor(ms/1000));
   const hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
   const mm=String(minutes).padStart(2,'0'),ss=String(seconds).padStart(2,'0');
@@ -1304,7 +1304,7 @@ function getQuickStudyGuide(q){
   return {id:'general',category:'Strategi pengerjaan',title:'Langkah cepat dan teliti',steps:['Identifikasi kompetensi yang diuji.','Tandai informasi dan batasan yang menentukan jawaban.','Eliminasi opsi yang melanggar premis.','Periksa kembali apakah jawaban memenuhi seluruh permintaan soal.'],example:'Tulis inti masalah dalam satu kalimat sebelum menilai opsi.',shortcut:'Sederhanakan masalah menjadi aturan atau langkah kecil sebelum memilih opsi.',warning:'Pastikan tidak ada syarat dalam soal yang terlewat.'};
 }
 
-function makeLearningElement(tag,className,text){function makeLearningElement(tag,className,text){
+function makeLearningElement(tag,className,text){
   const node=document.createElement(tag);
   if(className)node.className=className;
   if(text!==undefined)node.textContent=text;
@@ -1343,7 +1343,7 @@ function renderLearningSummary(reviewed){
   host.appendChild(makeLearningElement('p','learning-foot','Evaluasi per soal memuat jawaban Anda, kunci, pembahasan bank, dan analisis pengecoh bila tersedia. Strategi di atas merupakan panduan belajar, bukan pengganti pembuktian pada pembahasan tiap butir.'));
 }
 
-function renderReview(){function renderReview(){
+function renderReview(){
   const mode=$('reviewFilter').value,sec=$('reviewSection').value;
   const items=(window._reviewed||[]).filter(q=>(mode==='all'||(mode==='correct'?q.ok:!q.ok))&&(sec==='ALL'||q.section===sec));
   $('reviewCount').textContent=`${items.length} soal`;
@@ -1439,7 +1439,7 @@ function updateSetupPreview(){
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{const key=['TWK','TIU','TKP'][i],value=display[key],sum=display.TWK+display.TIU+display.TKP;$('preview'+name+'Count').textContent=value.toLocaleString('id-ID');$('preview'+name).style.width=(sum?value/sum*100:0)+'%';});
   $('sectionSelect').disabled=isSimulation;$('questionCountSelect').disabled=isSimulation;
 }
-function applyTheme(theme){function applyTheme(theme){
+function applyTheme(theme){
   const dark=theme==='dark';document.body.dataset.theme=dark?'dark':'light';
   $('themeIcon').textContent=dark?'☀':'☾';$('themeToggle').setAttribute('aria-label',dark?'Aktifkan tema terang':'Aktifkan tema gelap');
   try{localStorage.setItem('skd600_theme',dark?'dark':'light')}catch(e){}
