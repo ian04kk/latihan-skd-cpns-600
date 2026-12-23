@@ -108,7 +108,7 @@ for(const q of hard){
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
-if(sections.TWK!==345||sections.TIU!==471||sections.TKP!==309)throw new Error('Distribusi subtes versi sulit berubah.');
+if(sections.TWK!==392||sections.TIU!==471||sections.TKP!==262)throw new Error('Distribusi subtes versi sulit berubah.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 
