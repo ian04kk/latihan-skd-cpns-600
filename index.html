@@ -1696,7 +1696,7 @@ function veryHardTwk(q,seed){
       'Dari keseluruhan informasi, pernyataan yang paling aman secara inferensial adalah ...'
     ];
     const lead=prompts[veryHardHash(q.id+'|reading-prompt')%prompts.length];
-    return veryHardMake(q,lead+'\\n\\n'+x.p,x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
+    return veryHardMake(q,lead+' '+x.p,x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
   }
   if(topic.includes('kalimat')||topic.includes('bahasa indonesia')||topic.includes('redaksi')){
     const cases=[
@@ -1897,10 +1897,11 @@ function veryHardTiu(q,seed){
       'X ? Y — hubungan keduanya tidak dapat ditentukan',
       'X / Y — setidaknya satu ekspresi tidak terdefinisi'
     ];
-    const wrong=opts.filter(x=>x!==rel);
+    const correct=opts.find(x=>x.startsWith(rel));
+    const wrong=opts.filter(x=>!x.startsWith(rel));
     const stem='Diketahui bilangan bulat positif a dan b dengan a > b, a + b = '+sum+', serta a − b = '+diff+'. Didefinisikan X = (a² − b²)/(a − b) + 2b dan Y = 2a + b. Hubungan yang benar antara X dan Y adalah ...';
     const exp='Dari a+b='+sum+' dan a−b='+diff+' diperoleh 2a='+ (sum+diff)+', sehingga a='+(sum+diff)/2+' dan b='+(sum-diff)/2+'. Karena (a²−b²)/(a−b)=a+b, maka X=a+b+2b='+(a+3*b)+'. Sementara Y=2a+b='+(2*a+b)+'. Jadi '+rel+'.';
-    return veryHardMake(q,stem,rel,wrong,exp,'Gunakan identitas selisih kuadrat: (a²−b²)/(a−b)=a+b. Selesaikan a dan b dari jumlah serta selisih, lalu bandingkan dua bentuk linear yang tersisa.','TIU-XY','Aljabar: sistem jumlah-selisih dan identitas kuadrat',undefined,{a,b,sum,diff,X,Y,relation:rel});
+    return veryHardMake(q,stem,correct,wrong,exp,'Gunakan identitas selisih kuadrat: (a²−b²)/(a−b)=a+b. Selesaikan a dan b dari jumlah serta selisih, lalu bandingkan dua bentuk linear yang tersisa.','TIU-XY','Aljabar: sistem jumlah-selisih dan identitas kuadrat',undefined,{a,b,sum,diff,X,Y,relation:rel});
   }
   if(topic.includes('analogi')){
     const pairs=[
