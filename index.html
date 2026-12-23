@@ -2104,8 +2104,10 @@ function veryHardTiu(q,seed){
   if(topic.includes('figural')||topic.includes('analogi figural')){
     const shapes=['segitiga','lingkaran','persegi','belah ketupat'];
     const rotations=[0,90,180,270];
-    const rightStep=1+((seed>>>4)%3),downStep=1+((seed>>>8)%3);
-    const rightRotation=1+((seed>>>12)%3),downRotation=1+((seed>>>16)%3);
+    const rightStep=1+((seed>>>4)%3);let downStep=1+((seed>>>8)%3);
+    if(downStep===rightStep)downStep=downStep%3+1;
+    const rightRotation=1+((seed>>>12)%3);let downRotation=1+((seed>>>16)%3);
+    if(downRotation===rightRotation)downRotation=downRotation%3+1;
     const rowToggle=1+((seed>>>20)%2),columnToggle=(seed>>>22)%2,phase=(seed>>>24)%2;
     const shape=(r,c)=>shapes[(seed%4+r*downStep+c*rightStep)%4];
     const rot=(r,c)=>rotations[(seed%4+r*downRotation+c*rightRotation)%4];
