@@ -666,6 +666,16 @@ body[data-theme="dark"] .quality-standards summary{color:var(--ink)}
 .distractor-review li{margin:7px 0;text-align:justify;line-height:1.65}
 .distractor-review li b{font-weight:800}
 
+
+/* Al Faiz 2024 original page scans */
+.alfaiz-source-wrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.alfaiz-source-note{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.6}
+.alfaiz-scan-details{margin:10px 0;border:1px solid #dfe6f2;border-radius:12px;background:#fbfcff;overflow:hidden}
+.alfaiz-scan-details>summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:800;color:#334565}
+.alfaiz-scan-images{display:grid;gap:14px;padding:0 12px 14px}
+.alfaiz-scan-page{margin:0;padding:10px;border-radius:10px;background:white;border:1px solid #e5eaf2}
+.alfaiz-scan-page figcaption{font-size:11px;font-weight:800;color:#687894;margin-bottom:8px}
+.alfaiz-scan-page img{display:block;width:100%;height:auto;max-width:780px;margin:0 auto;cursor:zoom-in;border:1px solid #edf0f5}
 </style>
 </head>
 <body>
@@ -722,7 +732,7 @@ body[data-theme="dark"] .quality-standards summary{color:var(--ink)}
   <h2>Konfigurasi sesi latihan</h2>
   <p class="muted small">Atur mode latihan, subtes, tingkat kesulitan, dan urutan soal. Bank inti serta paket pengayaan tetap dipisahkan.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option><option value="online" disabled>Pengayaan online — sedang memuat…</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option><option value="online" disabled>Pengayaan online — sedang memuat…</option><option value="alfaiz" disabled>Bank Al Faiz 2024 — sedang memuat…</option></select></div>
     <div class="field"><label for="durationSelect">Durasi simulasi</label><select id="durationSelect"><option value="100">100 menit — standar SKD 2026</option><option value="130">130 menit — akomodasi disabilitas sensorik netra</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
@@ -735,6 +745,7 @@ body[data-theme="dark"] .quality-standards summary{color:var(--ink)}
     <div class="preview-side"><span class="preview-label">DISTRIBUSI SOAL</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">200</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">200</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">200</strong></span></div></div>
   </div>
   <div id="onlineFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa penambahan soal online…</div>
+  <div id="alfaizFeedStatus" class="online-feed-status muted small" aria-live="polite">Memuat bank Al Faiz 2024 dan halaman pindai asli…</div>
   <details class="quality-standards">
     <summary>Standar wajib pengayaan online — Kisi-kisi 2026 • Sangat Advance</summary>
     <div class="quality-standards-body">
@@ -916,6 +927,7 @@ if(spec){
 const noteText=typeof SOURCE_RECONSTRUCTIONS!=='undefined'?SOURCE_RECONSTRUCTIONS[q.id]:null;
 if(noteText&&!passage&&!spec){const note=document.createElement('div');note.className='visual-source-note';note.textContent=noteText;host.appendChild(note);shown=true;}
 if(q.sourceUrl&&q.sourceName){const citation=document.createElement('div');citation.className='online-source-cite';citation.appendChild(document.createTextNode('Dasar materi: '));const link=document.createElement('a');link.href=q.sourceUrl;link.target='_blank';link.rel='noopener';link.textContent=q.sourceName;citation.appendChild(link);if(q.sourceDate)citation.appendChild(document.createTextNode(' · sumber '+q.sourceDate));if(q.verifiedAt)citation.appendChild(document.createTextNode(' · diverifikasi '+q.verifiedAt));if(q.revalidateBy)citation.appendChild(document.createTextNode(' · cek ulang '+q.revalidateBy));host.appendChild(citation);shown=true;}
+if(q.sourceTitle){appendAlfaizSourceScans(q,host);shown=true;}
 host.classList.toggle('hidden',!shown);
 host.dataset.renderState=shown?'rendered':'empty';
 }
@@ -1185,6 +1197,105 @@ function applyQuestionScale(scale){
 }
 
 
+
+
+let ALFAIZ_BANK = [];
+let ALFAIZ_PAGE_SHARD = {};
+const ALFAIZ_PAGE_CACHE = new Map();
+const ALFAIZ_SHARD_CACHE = new Map();
+
+async function fetchGzipJson(path){
+  if(typeof DecompressionStream==='undefined')throw new Error('Browser tidak mendukung pembacaan arsip gzip.');
+  const response=await fetch(path,{cache:'force-cache',credentials:'same-origin'});
+  if(!response.ok)throw new Error('HTTP '+response.status+' saat memuat '+path);
+  const encoded=(await response.text()).trim();
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+async function loadAlfaizBank(){
+  const option=$('modeSelect').querySelector('option[value="alfaiz"]'),status=$('alfaizFeedStatus');
+  try{
+    const payload=await fetchGzipJson('./alfaiz-2024-data.json.gz.b64');
+    if(payload.schemaVersion!==2||!Array.isArray(payload.questions)||payload.questions.length!==549)throw new Error('Struktur bank tidak sesuai manifest.');
+    const required={TWK:185,TIU:274,TKP:90};
+    for(const section of Object.keys(required)){
+      if(payload.counts?.[section]!==required[section]||payload.questions.filter(q=>q.section===section).length!==required[section])throw new Error('Distribusi '+section+' tidak sesuai manifest.');
+    }
+    const seen=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK].map(q=>q.id));
+    for(const q of payload.questions){
+      if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section)||typeof q.question!=='string'||!q.question.trim()||!Array.isArray(q.options)||q.options.length!==5||q.options.some(v=>typeof v!=='string'||!v.trim())||!Array.isArray(q.sourceQuestionPdfPages)||!q.sourceQuestionPdfPages.length||!Array.isArray(q.sourceDiscussionPdfPages)||!q.sourceDiscussionPdfPages.length)throw new Error('Butir tidak valid: '+(q?.id||'tanpa ID'));
+      if(q.correctIndex!==null&&(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4))throw new Error('Kunci tidak valid: '+q.id);
+      seen.add(q.id);
+    }
+    ALFAIZ_PAGE_SHARD=payload.pageShardByPdfPage||{};
+    const pages=new Set(payload.questions.flatMap(q=>[...q.sourceQuestionPdfPages,...q.sourceDiscussionPdfPages].map(String)));
+    for(const page of pages)if(!ALFAIZ_PAGE_SHARD[page])throw new Error('Scan halaman '+page+' belum tersedia.');
+    ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...payload.questions);
+    option.textContent='Bank Al Faiz 2024 — '+ALFAIZ_BANK.length+' soal';option.disabled=false;
+    status.textContent='Siap: 549 soal (185 TWK, 274 TIU, 90 TKP) dan 354 halaman pindai soal/pembahasan. Database lama 664 soal tetap utuh; total bank lokal 1.213 soal. Kunci yang belum terbaca tidak ditebak dan tidak dinilai.';
+  }catch(error){
+    option.textContent='Bank Al Faiz 2024 — gagal dimuat';option.disabled=true;
+    status.textContent='Bank Al Faiz belum dapat dimuat: '+(error?.message||String(error))+'. Bank lama tetap tersedia.';
+  }
+}
+async function getAlfaizPageImage(page){
+  const key=String(page);
+  if(ALFAIZ_PAGE_CACHE.has(key))return ALFAIZ_PAGE_CACHE.get(key);
+  const shard=ALFAIZ_PAGE_SHARD[key];
+  if(!shard)throw new Error('Scan halaman '+key+' tidak terdaftar.');
+  let pending=ALFAIZ_SHARD_CACHE.get(shard);
+  if(!pending){
+    pending=fetchGzipJson('./alfaiz-2024-pages-'+String(shard).padStart(2,'0')+'.json.gz.b64');
+    ALFAIZ_SHARD_CACHE.set(shard,pending);
+  }
+  const payload=await pending;
+  for(const [pageNumber,data] of Object.entries(payload.pages||{}))ALFAIZ_PAGE_CACHE.set(String(pageNumber),data);
+  if(!ALFAIZ_PAGE_CACHE.has(key))throw new Error('Isi scan halaman '+key+' tidak ditemukan.');
+  return 'data:image/png;base64,'+ALFAIZ_PAGE_CACHE.get(key);
+}
+function appendAlfaizSourceScans(q,host){
+  if(!q?.sourceTitle||!host)return;
+  const wrap=document.createElement('section');wrap.className='alfaiz-source-wrap';
+  const note=document.createElement('p');note.className='alfaiz-source-note';
+  note.textContent=q.scanPrimary
+    ?'Transkripsi OCR pada soal ini memerlukan rujukan visual. Halaman pindai asli dibuka di bawah agar rumus, gambar, dan seluruh pilihan tetap utuh.'
+    :'Halaman pindai asli tersedia untuk memeriksa transkripsi soal dan pembahasan.';
+  wrap.appendChild(note);
+  const addGroup=(title,pages,open)=>{
+    if(!Array.isArray(pages)||!pages.length)return;
+    const unique=[...new Set(pages.map(Number).filter(Number.isInteger))];
+    const details=document.createElement('details');details.className='alfaiz-scan-details';details.open=Boolean(open);
+    const summary=document.createElement('summary');summary.textContent=title+' · '+unique.length+' halaman';details.appendChild(summary);
+    const images=document.createElement('div');images.className='alfaiz-scan-images';details.appendChild(images);
+    let loading=false,loaded=false;
+    const load=async()=>{
+      if(loading||loaded)return;
+      loading=true;images.replaceChildren();
+      const status=document.createElement('p');status.className='muted small';status.textContent='Memuat scan halaman sumber…';images.appendChild(status);
+      try{
+        for(const page of unique){
+          const figure=document.createElement('figure');figure.className='alfaiz-scan-page';
+          const caption=document.createElement('figcaption');caption.textContent='Halaman PDF '+page;
+          const img=document.createElement('img');img.loading='lazy';img.alt='Pindai asli halaman PDF '+page;
+          img.src=await getAlfaizPageImage(page);
+          img.addEventListener('click',()=>{const w=window.open();if(w){w.document.write('<title>Halaman sumber '+page+'</title><img style="max-width:100%;height:auto" src="'+img.src+'">');w.document.close();}});
+          figure.append(caption,img);images.appendChild(figure);
+        }
+        loaded=true;
+      }catch(error){
+        const msg=document.createElement('p');msg.className='qquality';msg.textContent='Scan tidak dapat dimuat: '+(error?.message||String(error));images.replaceChildren(msg);
+      }finally{loading=false;}
+    };
+    details.addEventListener('toggle',()=>{if(details.open)load();});
+    if(open)load();
+    wrap.appendChild(details);
+  };
+  addGroup('Halaman soal asli',q.sourceQuestionPdfPages||[q.sourcePdfPage],q.scanPrimary===true);
+  addGroup('Halaman pembahasan asli',q.sourceDiscussionPdfPages||[],false);
+  host.appendChild(wrap);
+}
 
 let ONLINE_UPDATE_BANK = [];
 
