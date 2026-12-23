@@ -1405,7 +1405,7 @@ function renderReview(){
 function getAlfaizExplanationWarning(q){
   if(!q||!(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024'))return '';
   const explanation=String(q.explanation||'');
-  const leadingNumber=explanation.match(/^\\s*(\\d{1,2})[.)]\\s*/);
+  const leadingNumber=explanation.match(/^\s*(\d{1,2})[.)]\s*/);
   if(leadingNumber&&Number.isInteger(Number(q.num))&&Number(leadingNumber[1])!==Number(q.num)){
     return 'Nomor pada awal pembahasan ('+leadingNumber[1]+') tidak cocok dengan nomor butir ('+q.num+'). Pembahasan disembunyikan dan butir dikeluarkan dari mode tantangan sampai dicocokkan dengan halaman sumber.';
   }
