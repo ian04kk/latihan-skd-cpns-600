@@ -65,7 +65,7 @@ const engineStart=html.indexOf('function veryHardHash');
 const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
 const sandbox={};
-vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank};',sandbox);
+vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
@@ -153,6 +153,16 @@ function verifyTiuProof(q){
     if(count!==d.expectedCount||direction!==d.expectedDirection||expected!==d.answer||!correct.startsWith(expected))throw new Error(q.id+': aturan matriks dua sumbu tidak menghasilkan kunci yang dinyatakan.');
   }
 }
+function allOptionPermutations(){
+  const out=[];
+  function build(prefix,remaining){
+    if(!remaining.length){out.push(prefix);return;}
+    for(let i=0;i<remaining.length;i++)build(prefix.concat(remaining[i]),remaining.slice(0,i).concat(remaining.slice(i+1)));
+  }
+  build([], [0,1,2,3,4]);
+  return out;
+}
+const optionPermutations=allOptionPermutations();
 const ids=new Set(),stems=new Set(),stemOwners=new Map(),sections={TWK:0,TIU:0,TKP:0};
 let duplicateStems=0,minStem=Infinity,minExplanation=Infinity,minQuick=Infinity;
 let maxOptionCv=0,optionCvOverLimit=0,tkpCount=0;
@@ -194,6 +204,25 @@ for(const q of hard){
     }
   }
   if(!Array.isArray(q.distractorAnalysis)||q.distractorAnalysis.length!==4)throw new Error(q.id+': analisis pengecoh tidak lengkap.');
+  if(q.veryHardVersion){
+    for(let correctIndex=0;correctIndex<5;correctIndex++){
+      const probe={correctIndex};
+      const mapped=[];
+      for(let sourceIndex=0;sourceIndex<5;sourceIndex++){
+        if(sourceIndex===correctIndex)continue;
+        const reasonIndex=api.getVeryHardDistractorAnalysisIndex(probe,sourceIndex);
+        if(reasonIndex<0||reasonIndex>=4)throw new Error(q.id+': pemetaan alasan pengecoh di luar rentang.');
+        mapped.push(reasonIndex);
+      }
+      if(mapped.slice().sort((a,b)=>a-b).some((value,index)=>value!==index))throw new Error(q.id+': pemetaan alasan pengecoh tidak bijektif.');
+      for(const order of optionPermutations){
+        const shown=order.map(sourceIndex=>({sourceIndex}));
+        const reasonOrder=shown.filter(option=>option.sourceIndex!==correctIndex)
+          .map(option=>api.getVeryHardDistractorAnalysisIndex(probe,option.sourceIndex));
+        if(new Set(reasonOrder).size!==4||reasonOrder.some(value=>value<0||value>3))throw new Error(q.id+': urutan alasan pengecoh rusak setelah pengacakan opsi.');
+      }
+    }
+  }
   const original=all.find(x=>x.id===q.id);
   if(q.sourceQuestion!==original.question)throw new Error(q.id+': arsip stem sumber tidak dipertahankan.');
   if(!Array.isArray(q.sourceOptions)||q.sourceOptions.length!==5||q.sourceCorrectIndex!==(Number.isInteger(original.sourceOriginalCorrectIndex)?original.sourceOriginalCorrectIndex:original.correctIndex))throw new Error(q.id+': arsip kunci/opsi sumber tidak dipertahankan.');
@@ -210,6 +239,8 @@ for(const q of hard){
   const distractorMean=lens.filter((_,i)=>i!==q.correctIndex).reduce((a,b)=>a+b,0)/4;
   const correctRatio=correctLength/Math.max(1,distractorMean);
   maxOptionCv=Math.max(maxOptionCv,cv);if(cv>0.75)optionCvOverLimit++;
+  if(cv>0.75)throw new Error(q.id+': opsi terlalu timpang menurut koefisien variasi panjang.');
+  if(correctRatio>1.6)throw new Error(q.id+': panjang kunci terlalu menonjol dibandingkan distraktor.');
   if(!optionStatsByType[q.veryHardType])optionStatsByType[q.veryHardType]={count:0,maxCv:0,cvOver075:0,maxCorrectRatio:0,keyLongerThan16:0,examples:[]};
   const os=optionStatsByType[q.veryHardType];os.count++;os.maxCv=Math.max(os.maxCv,cv);if(cv>0.75)os.cvOver075++;os.maxCorrectRatio=Math.max(os.maxCorrectRatio,correctRatio);if(correctRatio>1.6){os.keyLongerThan16++;if(os.examples.length<20)os.examples.push({id:q.id,keyLength:correctLength,distractorMean:Number(distractorMean.toFixed(1)),ratio:Number(correctRatio.toFixed(2)),options:q.options});}
   typeCounts[q.veryHardType]=(typeCounts[q.veryHardType]||0)+1;
@@ -224,6 +255,7 @@ for(const q of hard){
     });
   }else if(q.optionScores!==undefined)throw new Error(q.id+': rubrik TKP muncul pada TWK/TIU.');
 }
+if(duplicateStems!==0)throw new Error('Ada '+duplicateStems+' stem yang identik antarsumber; variasi soal belum unik.');
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
