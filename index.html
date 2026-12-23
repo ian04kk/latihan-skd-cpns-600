@@ -2032,7 +2032,7 @@ function veryHardTiu(q,seed){
     ];
     const x=cases[veryHardHash(q.id+'|sentence-case')%cases.length];
     const prompt=prompts[veryHardHash(q.id+'|sentence-prompt')%prompts.length];
-    return veryHardMake(q,prompt+x.stem,x.c,x.w,x.e,'Cari predikat inti, tentukan subjek dan objeknya, lalu uji fungsi klausa pewatas, komplemen, serta keterangan. Untuk deret, periksa kesejajaran bentuk; untuk kalimat majemuk, petakan hubungan antarklausanya sebelum memilih perbaikan.','TIU-SENTENCE','Tata Bahasa Baku Bahasa Indonesia; EYD V untuk ejaan dan tanda baca');
+    return veryHardMake(q,prompt+x.stem,x.c,x.w,x.e,'Cari predikat inti, tentukan subjek dan objeknya, lalu uji fungsi klausa pewatas, komplemen, serta keterangan. Untuk deret, periksa kesejajaran bentuk; untuk kalimat majemuk, petakan hubungan logis antarbagian kalimat sebelum memilih perbaikan.','TIU-SENTENCE','Tata Bahasa Baku Bahasa Indonesia; EYD V untuk ejaan dan tanda baca');
   }
   if(topic.includes('silogisme')||topic.includes('logika deduktif')){
     const domains=[
