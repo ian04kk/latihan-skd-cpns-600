@@ -1498,21 +1498,8 @@ function veryHardContextClause(q,kind,seed){
   const p=places[veryHardHash(q.id+'|scenario-location')%places.length],a=actors[veryHardHash(q.id+'|scenario-actors')%actors.length],c=constraints[veryHardHash(q.id+'|scenario-constraint')%constraints.length];
   return ' Kondisi uji tambahan: kasus berlangsung di '+p+', melibatkan '+a+', dan keputusan harus memastikan bahwa '+c+'.';
 }
-function veryHardOptionTail(kind){
-  if(kind==='TWK-BAHASA'||kind==='TWK-KALIMAT')return '';
-  if(String(kind).startsWith('TWK'))return ' dengan dasar kewenangan yang jelas dan dampak yang dapat dievaluasi.';
-  if(String(kind).startsWith('TKP'))return ' dengan alasan, jejak keputusan, dan tindak lanjut yang dapat diperiksa.';
-  if(kind==='TIU-FRACTION')return ' (nilai eksak)';
-  if(kind==='TIU-XY')return ' berdasarkan seluruh premis';
-  if(kind==='TIU-ANALOGI')return ' (kesetaraan relasi)';
-  if(kind==='TIU-SENTENCE')return ' (fungsi sintaktis)';
-  if(kind==='TIU-SILOGISME')return ' sesuai seluruh premis';
-  if(kind==='TIU-SERIES')return ' (suku deret)';
-  if(kind==='TIU-RATIO')return ' (jumlah minimum)';
-  if(kind==='TIU-FIGURAL')return ' (atribut bangun)';
-  if(kind==='TIU-ANALYTIC')return ' (urutan yang valid)';
-  if(kind==='TIU-TABLE')return ' (produktivitas efektif)';
-  return ' berdasarkan data dan batasan soal';
+function veryHardOptionTail(){
+  return '';
 }
 function veryHardDistractorReason(kind,index){
   const groups={
@@ -1572,9 +1559,9 @@ function veryHardDistractorReason(kind,index){
   const reasons=groups[kind]||['mengabaikan satu batasan penting pada soal','menggunakan relasi yang benar pada variabel yang keliru','menarik kesimpulan yang melampaui informasi','memakai prosedur relevan tetapi tidak memenuhi seluruh syarat'];
   return reasons[index]||'tidak konsisten dengan seluruh premis dan data';
 }
-function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData){
+function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
   const seed=veryHardHash(q.id);
-  stem=String(stem)+veryHardContextClause(q,kind,seed);
+  stem=veryHardContextClause(q,kind,seed)+String(stem);
   const tail=veryHardOptionTail(kind);
   const raw=[String(correct),...wrong.map(String)].map(value=>value+tail);
   const seen=new Set();
@@ -1611,6 +1598,9 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
   };
   if(Array.isArray(scoreOrder)){
     out.optionScores=order.map(i=>scoreOrder[i]);
+    if(Array.isArray(scoreReasons)&&scoreReasons.length===5){
+      out.optionScoringAnalysis=order.map(i=>({score:scoreOrder[i],reason:scoreReasons[i]}));
+    }
   }
   return out;
 }
@@ -1726,6 +1716,90 @@ function veryHardTwk(q,seed){
   const x=cases[seed%cases.length];
   return veryHardMake(q,x.stem,x.c,x.w,x.e,'Tentukan prinsip yang tidak boleh dikorbankan, lalu identifikasi penyesuaian yang dibenarkan oleh fakta. Bedakan kesetaraan formal dari keadilan substantif dan otonomi dari pemisahan negara.','TWK-GENERAL',x.ref);
 }
+function veryHardTkpAlternatives(topic,x,seed){
+  const t=String(topic||'').toLocaleLowerCase('id-ID');
+  let options,reasons;
+  if(t.includes('pelayanan')||t.includes('publik')){
+    options=[
+      'Menangani warga yang paling terdampak terlebih dahulu dan mencatat tindakan sementara, kemudian meminta evaluasi koordinator untuk menentukan perbaikan proses.',
+      'Mengikuti prosedur gangguan yang berlaku dan mengoordinasikan penanganan dengan petugas teknis, sambil mempertahankan alur layanan rutin.',
+      'Mengumpulkan seluruh data antrean dan bukti gangguan terlebih dahulu agar keputusan sementara tidak menimbulkan perbedaan perlakuan.',
+      'Mempertahankan kanal layanan yang tersedia dan menyampaikan pemberitahuan umum, lalu menunggu sistem pulih sebelum mengubah alur kerja.'
+    ];
+    reasons=[
+      'Skor 5: opsi ini menggabungkan respons segera, prioritas berdasarkan dampak, pencatatan, dan perbaikan yang dapat dievaluasi.',
+      'Skor 4: penanganan dan koordinasi sudah tepat, tetapi belum merinci prioritas warga rentan serta pengukuran keberhasilan pemulihan.',
+      'Skor 3: kehati-hatian dan pengumpulan bukti berguna, tetapi menunda perlindungan layanan ketika tindakan sementara sebenarnya dapat dilakukan.',
+      'Skor 2: komunikasi dilakukan, tetapi pendekatan ini membiarkan kelompok terdampak menanggung gangguan lebih lama dan tidak menyediakan mitigasi yang memadai.'
+    ];
+  }else if(t.includes('profesional')){
+    options=[
+      'Memvalidasi sumber, menghitung ulang kapasitas atau dampak tenggat, menyampaikan risiko secara tertulis, lalu menawarkan pilihan prioritas dan penyesuaian komitmen.',
+      'Memeriksa bagian data yang paling material dan menyampaikan keterbatasannya kepada pimpinan, kemudian melanjutkan pekerjaan sesuai tenggat awal.',
+      'Meminta unit pemilik data mengonfirmasi perbedaan sebelum mengambil keputusan, sambil menyiapkan draf yang belum dinyatakan final.',
+      'Mempertahankan target awal dan melakukan pemeriksaan tambahan setelah pekerjaan selesai agar jadwal yang telah diumumkan tidak berubah.'
+    ];
+    reasons=[
+      'Skor 5: keputusan didasarkan pada data tervalidasi, risiko terbuka, dan alternatif yang realistis; mutu serta komitmen dikelola bersama.',
+      'Skor 4: transparansi risiko sudah baik, tetapi opsi penyesuaian prioritas atau kapasitas belum dirumuskan sehingga pimpinan belum mendapat dasar keputusan lengkap.',
+      'Skor 3: konfirmasi sumber diperlukan, namun tanpa pengendalian sementara laporan atau pekerjaan tetap menghadapi risiko keterlambatan.',
+      'Skor 2: konsistensi jadwal dipertahankan, tetapi risiko mutu dan kapasitas baru ditangani setelah konsekuensi terjadi.'
+    ];
+  }else if(t.includes('jejaring')||t.includes('kerja')){
+    options=[
+      'Menyepakati definisi indikator dan pemilik data, memetakan padanan antarformat, menyimpan data asal, serta memvalidasi hasil bersama sebelum laporan diterbitkan.',
+      'Membuat tabel padanan untuk kolom yang paling penting dan meminta konfirmasi kedua unit atas angka agregat sebelum laporan digunakan.',
+      'Menggabungkan data yang sudah memiliki definisi sama, menandai kolom yang belum sebanding, dan menunda kesimpulan pada bagian yang belum tervalidasi.',
+      'Meminta satu unit menetapkan format sementara agar laporan dapat terbit tepat waktu, kemudian menyelaraskan definisi setelah laporan pertama selesai.'
+    ];
+    reasons=[
+      'Skor 5: definisi, kepemilikan, transformasi, jejak data, dan validasi dikelola sebagai satu tata kelola lintas unit.',
+      'Skor 4: pemeriksaan dan padanan data sudah dilakukan, tetapi belum menetapkan tata kelola pemutakhiran dan jejak transformasi secara lengkap.',
+      'Skor 3: kehati-hatian terhadap data yang belum sebanding tepat, tetapi hasil laporan menjadi parsial tanpa rencana rekonsiliasi dan pemilik tindak lanjut.',
+      'Skor 2: format sementara mempercepat publikasi, tetapi berisiko mengubah makna data dan membuat koreksi sulit ditelusuri.'
+    ];
+  }else if(t.includes('teknologi')||t.includes('informasi')){
+    options=[
+      'Memverifikasi kutipan dan angka terhadap dokumen primer, membatasi akses atau tindakan sesuai kewenangan, mendokumentasikan temuan, lalu menjalankan prosedur koreksi atau respons insiden.',
+      'Memeriksa bagian yang paling material, meminta konfirmasi fungsi teknis atau hukum, dan menahan publikasi atau perubahan sampai titik kritis terverifikasi.',
+      'Memberi penanda bahwa informasi masih berupa draf, lalu meminta pemeriksaan lanjutan dari unit terkait setelah tenggat awal terpenuhi.',
+      'Mengandalkan hasil sistem atau ringkasan yang tersedia selama belum ada keberatan formal, kemudian melakukan koreksi apabila ditemukan ketidaksesuaian.'
+    ];
+    reasons=[
+      'Skor 5: verifikasi sumber, pembatasan sesuai kewenangan, dokumentasi, dan tindak lanjut berjalan dalam satu rangkaian pengendalian.',
+      'Skor 4: titik kritis diperiksa dan eskalasi dilakukan, tetapi pemetaan dampak serta catatan koreksi belum lengkap.',
+      'Skor 3: transparansi draf membantu, namun publikasi atau keputusan masih berisiko berjalan sebelum verifikasi selesai.',
+      'Skor 2: tindakan korektif bergantung pada keberatan atau temuan setelah kejadian, bukan pengendalian proaktif.'
+    ];
+  }else if(t.includes('sosial budaya')){
+    options=[
+      'Mengalokasikan titik dan jadwal layanan berdasarkan peta kebutuhan, menyiapkan pendampingan komunikasi, melibatkan mitra lokal, dan mengevaluasi pemerataan hasil.',
+      'Menambah sesi pada wilayah dengan pemanfaatan rendah dan meminta masukan tokoh setempat, kemudian mengevaluasi perubahan jumlah pengguna.',
+      'Menerapkan jadwal rotasi yang sama untuk setiap desa dan membuka kanal pengaduan agar warga dapat meminta penyesuaian.',
+      'Memusatkan layanan pada lokasi dengan pemanfaatan tertinggi terlebih dahulu, lalu menggunakan data transaksi untuk menentukan apakah wilayah lain perlu dikunjungi.'
+    ];
+    reasons=[
+      'Skor 5: alokasi berbasis kebutuhan disertai aksesibilitas, keterlibatan lokal, dan pengukuran pemerataan hasil.',
+      'Skor 4: penambahan sesi dan konsultasi sudah tepat, tetapi belum mengurai hambatan bahasa, usia, disabilitas, atau faktor akses secara sistematis.',
+      'Skor 3: rotasi dan pengaduan memberi perlakuan formal yang setara, tetapi belum tentu menjawab ketimpangan kebutuhan aktual.',
+      'Skor 2: efisiensi jumlah transaksi diprioritaskan, sehingga kelompok dengan hambatan akses paling besar justru berisiko terus tertinggal.'
+    ];
+  }else{
+    options=[
+      'Memverifikasi fakta, menimbang dampak pada pihak terkait, bertindak sesuai kewenangan, mencatat keputusan, dan mengevaluasi hasilnya.',
+      'Mengambil langkah awal yang dapat dipulihkan, berkonsultasi dengan pihak terkait, dan menyampaikan perkembangan kepada koordinator.',
+      'Mengikuti prosedur baku dan meminta arahan atasan sebelum mengubah tindakan yang sedang berjalan.',
+      'Menunggu informasi tambahan agar keputusan akhir dibuat setelah seluruh pihak menyampaikan pandangan.'
+    ];
+    reasons=[
+      'Skor 5: opsi ini menyeimbangkan fakta, kepentingan publik, kewenangan, dokumentasi, dan evaluasi.',
+      'Skor 4: respons awal dan konsultasi sudah baik, tetapi pengendalian dampak serta ukuran keberhasilan belum cukup eksplisit.',
+      'Skor 3: kepatuhan prosedural dijaga, tetapi inisiatif untuk mengendalikan dampak belum terlihat.',
+      'Skor 2: pelibatan pihak terkait penting, tetapi penundaan tanpa mitigasi sementara berisiko memperpanjang dampak.'
+    ];
+  }
+  return {options,reasons};
+}
 function veryHardTkp(q,seed){
   const topic=String(q.topic||'').toLocaleLowerCase('id-ID');
   let cases;
@@ -1757,8 +1831,12 @@ function veryHardTkp(q,seed){
       {stem:'Dalam forum warga, seseorang menyampaikan kritik tajam terhadap kebijakan pemerintah dan sebagian peserta menganggap kritik tersebut sebagai tindakan anti-nasional. Tidak ada ajakan kekerasan atau diskriminasi. Sebagai fasilitator, tindakan terbaik adalah ...',c:'Menjaga ruang dialog, meminta kritik disampaikan dengan bukti dan tanpa serangan identitas, serta membedakan perbedaan pendapat damai dari ancaman kekerasan.',w:['Menghentikan forum dan melaporkan pengkritik karena kritik keras dapat mengganggu persatuan.','Memberi kesempatan tanpa batas kepada semua pernyataan karena kebebasan berpendapat menghapus kebutuhan aturan forum.','Meminta kelompok mayoritas menentukan apakah kritik tersebut dapat diterima oleh masyarakat.','Menghapus seluruh topik yang sensitif agar tidak ada perbedaan pandangan yang muncul di ruang publik.'],e:'Kritik damai merupakan bagian dari partisipasi. Fasilitator menjaga hak berpendapat sekaligus aturan dialog dan membedakan kritik kebijakan dari ajakan kekerasan atau diskriminasi.'}
     ];
   }
-  const x=cases[seed%cases.length];
-  return veryHardMake(q,x.stem,x.c,x.w,x.e,'Prioritaskan kepentingan publik, verifikasi fakta, bertindak dalam kewenangan, dokumentasikan keputusan, dan siapkan evaluasi. Hindari respons yang sekadar cepat tetapi menghilangkan kontrol atau hak pihak lain.','TKP-CASE','Prinsip pelayanan publik, profesionalisme, kolaborasi, etika digital, inklusi, dan anti-kekerasan',[5,4,3,2,1]);
+  const x=cases[veryHardHash(q.id+'|tkp-scenario')%cases.length];
+  const scoring=veryHardTkpAlternatives(topic,x,seed);
+  return veryHardMake(q,x.stem,x.c,scoring.options,x.e,'Pisahkan tindakan segera dari perbaikan akar masalah. Nilai setiap opsi berdasarkan kepentingan publik, urgensi, dasar data, batas kewenangan, dokumentasi, dan indikator tindak lanjut. Opsi terbaik biasanya menjaga layanan sekarang sekaligus mencegah masalah berulang.','TKP-CASE','Prinsip pelayanan publik, profesionalisme, kolaborasi, etika digital, inklusi, dan akuntabilitas',[5,4,3,2,1],null,[
+    'Skor 5: tindakan paling utuh dan proporsional untuk seluruh batasan kasus.',
+    ...scoring.reasons
+  ]);
 }
 function veryHardTiu(q,seed){
   const topic=String(q.topic||'').toLocaleLowerCase('id-ID');
