@@ -1765,7 +1765,7 @@ function veryHardTiu(q,seed){
     return veryHardMake(q,stem,veryHardFractionText(value),vals,exp,'Samakan penyebut atau gunakan perkalian silang pada pecahan. Sederhanakan faktor sebelum mengalikan, baru lakukan pengurangan; jangan membulatkan nilai antara.','TIU-FRACTION','Aritmetika rasional: operasi campuran pecahan',undefined,{a,b,c,d,m,p,r,s,value:veryHardFractionText(value),firstSum:veryHardFractionText(veryHardAdd(f1,f2)),multiplied:veryHardFractionText(veryHardMul(veryHardAdd(f1,f2),veryHardFraction(m,1))),subtrahend:veryHardFractionText(veryHardAdd(f3,f4))});
   }
   if(topic.includes('hubungan x')||topic.includes('kuantitatif')){
-    const a=7+(seed%8),b=3+((seed>>>4)%5),sum=a+b,diff=a-b;
+    const a=10+(seed%8),b=3+((seed>>>4)%5),sum=a+b,diff=a-b;
     const X=(a*a-b*b)/(a-b)+2*b;
     const Y=2*a+b;
     const rel=X>Y?'X > Y':X<Y?'X < Y':'X = Y';
