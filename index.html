@@ -812,14 +812,14 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
 </section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Bank soal dari seluruh sumber yang aktif digabungkan. Pilih subtes dan jumlah soal; tingkat kesulitan serta urutan soal akan dicampur secara otomatis.</p>
+  <p class="muted small">Mode tantangan memprioritaskan butir Advance/Sangat Advance dan soal Al Faiz dengan struktur opsi serta tuntutan penalaran lebih kuat. Pilih semua tingkat untuk mengakses seluruh bank aktif; tidak ada butir yang dihapus dari database.</p>
   <div class="grid" style="margin-top:18px">
     <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan adaptif — bank soal aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
     <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua subtes — memuat database aktif…</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
     <div class="field"><label for="questionCountSelect">Jumlah soal latihan</label><select id="questionCountSelect"><option value="20">20 soal</option><option value="40" selected>40 soal</option><option value="60">60 soal</option><option value="100">100 soal</option><option value="ALL">Semua soal tersedia</option></select></div>
-    <div class="field"><label>Variasi soal</label><div class="checks" style="margin-top:8px"><span>Kesulitan dicampur otomatis</span><span>Urutan soal dan opsi diacak</span></div></div>
+    <div class="field"><label for="difficultySelect">Tingkat kesulitan</label><select id="difficultySelect"><option value="challenge" selected>Mode tantangan — Advance+</option><option value="all">Semua tingkat — acak</option></select><div class="checks" style="margin-top:8px"><span>Soal dan opsi diacak</span></div></div>
   </div>
   <div class="setup-preview" aria-live="polite">
     <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">40 soal</strong><span id="previewSub" class="preview-sub">Campuran tingkat kesulitan • Seluruh bank aktif</span></div>
@@ -905,7 +905,7 @@ let deadline=null, timerHandle=null;
 let elapsedStartedAt=null, elapsedMsBase=0, pausedRemainingMs=null;
 const LETTERS=['A','B','C','D','E'];
 const STORAGE_KEY='skd600_progress_v2';
-const QUALITY_FLAGS={"TWK-091":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-092":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-093":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-094":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-095":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-177":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-178":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-179":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-180":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-181":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-182":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-183":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-184":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-185":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-186":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-187":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-188":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TIU-068":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-069":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-070":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-071":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-072":"Matriks arah direkonstruksi berdasarkan pola dan pembahasan bank; bukan gambar asli sumber.","TIU-074":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-076":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber."};
+const QUALITY_FLAGS={"TWK-091":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-092":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-093":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-094":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-095":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-177":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-178":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-179":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-180":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-181":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-182":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-183":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-184":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-185":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-186":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-187":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TWK-188":"Bacaan pelengkap telah direkonstruksi dari opsi dan pembahasan bank; bukan teks asli sumber.","TIU-068":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-069":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-070":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-071":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-072":"Matriks arah direkonstruksi berdasarkan pola dan pembahasan bank; bukan gambar asli sumber.","TIU-074":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","TIU-076":"Ilustrasi matriks direkonstruksi berdasarkan pola, opsi, dan pembahasan bank; bukan gambar asli sumber.","ALF-TIU-10-018":"Butir ini memerlukan verifikasi terhadap halaman sumber: aturan penempatan ruang dan pembahasan yang tersimpan tidak selaras, sehingga kunci belum dapat dianggap tervalidasi.","ALF-TIU-11-014":"Butir ini memerlukan verifikasi terhadap tabel sumber: data tabel hasil OCR tidak utuh dan pembahasan yang tersimpan membahas tabel berbeda.","ALF-TKP-06-012":"Pembahasan yang tersimpan tidak menjelaskan opsi kunci secara langsung. Periksa halaman sumber sebelum mengandalkan kunci ini."};
 /* reconstructed supporting material */
 
 const QUESTION_PASSAGES={"TWK-091":"Perpustakaan digital menghadirkan koleksi buku, jurnal, dan bahan belajar yang dapat diakses tanpa harus datang ke gedung perpustakaan. Kemudahan ini memperluas kesempatan belajar, terutama bagi masyarakat yang terkendala jarak atau waktu. Agar sumber yang digunakan tetap bermutu, pengguna perlu memeriksa kredibilitas informasi, sedangkan pengelola perlu melakukan kurasi koleksi secara berkala.","TWK-092":"Pengurangan sampah kota perlu dimulai sejak rumah tangga memilah dan mengurangi sampah. Pemerintah perlu menyediakan sistem pengumpulan, fasilitas pengolahan, serta edukasi yang konsisten. Karena itu, pengelolaan sampah dari sumbernya memerlukan partisipasi rumah tangga dan dukungan pemerintah.","TWK-093":"Transportasi umum yang menghubungkan bus, kereta, dan angkutan pengumpan membuat perpindahan antarmoda lebih mudah. Integrasi jadwal, tarif, serta titik perpindahan dapat membuat perjalanan lebih andal sehingga warga tidak selalu bergantung pada kendaraan pribadi. Pengembangan layanan tersebut harus disertai akses yang aman dan informasi yang terpadu.","TWK-094":"Dunia kerja membutuhkan tenaga yang menguasai keterampilan teknis sekaligus mampu berkomunikasi, berkolaborasi, dan memecahkan masalah. Pelatihan yang hanya menekankan satu sisi keterampilan dapat meninggalkan kesenjangan kompetensi. Oleh sebab itu, program pengembangan tenaga kerja perlu menyeimbangkan keterampilan teknis dan nonteknis.","TWK-095":"Ruang terbuka hijau menyediakan area resapan air, membantu menurunkan suhu lingkungan, memperbaiki kualitas udara, dan menjadi tempat interaksi warga. Manfaat tersebut hanya dapat dirasakan secara berkelanjutan apabila ruang hijau dipelihara dan dapat diakses masyarakat. Keberadaan serta pengelolaan ruang terbuka hijau karena itu penting bagi kualitas hidup perkotaan.","TWK-177":"Pemantauan kualitas udara menghasilkan data mengenai konsentrasi polutan dan perubahan kondisi lingkungan. Data yang terbuka dan dapat dipercaya membantu pemerintah menentukan lokasi prioritas, mengevaluasi kebijakan, serta memberi peringatan kesehatan. Namun, hasil pemantauan hanya bermanfaat apabila ditindaklanjuti dengan pengendalian sumber emisi dan langkah perlindungan warga.","TWK-178":"Layanan administrasi berbasis digital dapat mempercepat proses dan memudahkan warga yang memiliki akses internet serta kemampuan menggunakan aplikasi. Sebagian warga tetap menghadapi keterbatasan perangkat, jaringan, atau literasi digital. Karena itu, transformasi digital harus memperluas akses sekaligus menyediakan pendampingan dan kanal bantuan yang layak.","TWK-179":"Produktivitas organisasi tidak cukup dinilai dari banyaknya pekerjaan yang diselesaikan. Pekerjaan yang cepat tetapi tidak akurat dapat menimbulkan keluhan, biaya koreksi, dan pekerjaan ulang. Penilaian yang lebih bermakna perlu menggabungkan volume keluaran, mutu hasil, dan manfaat layanan bagi pengguna.","TWK-180":"Keamanan ruang publik dipengaruhi oleh penerangan, desain jalur, kondisi lingkungan, dan keterlibatan warga. Pengawasan dapat membantu mendeteksi kejadian, tetapi tidak cukup apabila ruang sulit diakses atau tidak didukung koordinasi sosial. Upaya keamanan yang menyeluruh menggabungkan perbaikan lingkungan, partisipasi masyarakat, dan penanganan sesuai prosedur.","TWK-181":"Informasi di media digital dapat dipotong, diubah, atau disebarkan tanpa konteks. Pembaca perlu memeriksa sumber asli, tanggal, bukti pendukung, serta kesesuaian isi dengan konteks sebelum membagikan informasi. Kebiasaan verifikasi membantu masyarakat menghindari penyebaran kabar yang keliru.","TWK-182":"Kawasan industri dapat membuka lapangan kerja dan meningkatkan aktivitas ekonomi daerah. Pada saat yang sama, pertumbuhan kawasan dapat menimbulkan beban lingkungan, kebutuhan infrastruktur, dan perubahan sosial. Manfaat ekonomi akan lebih berkelanjutan apabila disertai pengelolaan lingkungan, perlindungan pekerja, serta partisipasi masyarakat.","TWK-183":"Digitalisasi arsip memudahkan pencarian dan pertukaran dokumen. Namun, dokumen digital tetap membutuhkan metadata, pengaturan hak akses, pencadangan, dan penanggung jawab yang jelas. Tanpa tata kelola tersebut, proses digital dapat menimbulkan risiko kehilangan, kebocoran, atau penggunaan informasi yang tidak tepat.","TWK-184":"Jumlah gedung dan fasilitas kesehatan tidak dengan sendirinya menjamin layanan yang efektif. Warga juga memerlukan akses yang terjangkau, ketersediaan obat, tenaga yang kompeten, mutu layanan, dan kepercayaan kepada penyelenggara. Penilaian keberhasilan perlu melihat akses, mutu, kepercayaan, dan keberlanjutan secara bersama.","TWK-185":"Integrasi data antarlembaga sering terhambat oleh perbedaan definisi, format, frekuensi pembaruan, dan penanggung jawab data. Menambahkan aplikasi baru tidak otomatis menyelesaikan perbedaan tersebut. Sebelum teknologi disatukan, instansi perlu menyepakati standar, tata kelola, dan mekanisme pemutakhiran informasi.","TWK-186":"Trotoar yang dibangun pada satu ruas belum tentu membentuk jaringan yang dapat digunakan dengan nyaman. Perjalanan pejalan kaki juga bergantung pada kesinambungan jalur, penyeberangan yang aman, akses bagi penyandang disabilitas, dan hubungan dengan transportasi umum. Mutu fasilitas pejalan kaki perlu dinilai berdasarkan keterhubungan serta aksesibilitas jaringan secara menyeluruh.","TWK-187":"Target kuantitatif dapat mendorong organisasi memantau capaian, tetapi indikator tunggal berisiko mendorong perilaku mengejar angka. Pegawai dapat menutup banyak tugas tanpa memperbaiki mutu atau dampak layanan. Evaluasi yang baik menilai proses, kualitas, dampak, dan pembelajaran agar indikator tidak dimanipulasi.","TWK-188":"Pengangkutan sampah yang rutin tidak cukup apabila sampah belum dipilah dan volumenya terus bertambah. Perubahan perilaku warga perlu didukung sarana pemilahan, pengolahan yang memadai, dan koordinasi pemerintah. Sistem pengelolaan yang efektif memadukan partisipasi masyarakat, infrastruktur, dan edukasi berkelanjutan."};
@@ -1074,8 +1074,10 @@ function start(){
   if(session.length&&!submitted&&!confirm('Sesi sebelumnya belum selesai. Mulai sesi baru akan mengganti progres tersebut. Lanjutkan?'))return;
   if(session.length&&!submitted){clearInterval(timerHandle);clearProgress();}
   const mode=$('modeSelect').value,section=mode==='simulation'?'ALL':$('sectionSelect').value,duration=100,bank=getActiveQuestionBank();
-  lastConfig={section,mode,duration,questionCount:mode==='simulation'?110:$('questionCountSelect').value,shuffleQ:true,shuffleO:true};
-  const pool=bank.filter(q=>section==='ALL'||q.section===section);if(!pool.length){toast('Belum ada soal aktif pada subtes ini.');return;}
+  const difficultyMode=$('difficultySelect')?.value||'challenge';
+  const selectedBank=difficultyMode==='challenge'?getChallengeQuestionBank(bank):bank;
+  lastConfig={section,mode,duration,difficultyMode,questionCount:mode==='simulation'?110:$('questionCountSelect').value,shuffleQ:true,shuffleO:true};
+  const pool=selectedBank.filter(q=>section==='ALL'||q.section===section);if(!pool.length){toast('Belum ada soal aktif pada tingkat kesulitan ini. Pilih semua tingkat atau subtes lain.');return;}
   if(mode==='simulation'){
     const counts={TWK:30,TIU:35,TKP:45},chosen=[];
     for(const sec of ['TWK','TIU','TKP']){
@@ -1152,7 +1154,7 @@ function renderGrid(){
 }
 function renderQuestion(){
   const q=session[current];if(!q)return;
-  $('qSection').textContent=q.section;$('qLevel').textContent='Campuran';$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
+  $('qSection').textContent=q.section;$('qLevel').textContent=q.level==='Al Faiz 2024'?'Tantangan • Al Faiz 2024':(q.difficultyLabel||q.level||'Tantangan');$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
   $('qText').textContent=q.question;$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
   const warning=QUALITY_FLAGS[q.id];
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
@@ -1276,6 +1278,15 @@ function getQuickStudyGuide(q){
       'Eliminasi opsi yang hanya berkaitan tema tetapi relasinya berbeda.'
     ],example:'Pisau : memotong = gunting : menggunting. Relasinya alat terhadap fungsi.',shortcut:'Ucapkan hubungan A:B dalam satu frasa, lalu uji frasa yang sama pada setiap pilihan.',warning:'Kedekatan tema bukan bukti kesamaan relasi.'};
   }
+  if(q.section==='TIU'&&topic.includes('pola kalimat')){
+    return {id:'sentence-structure',category:'Verbal • struktur dan keefektifan kalimat',title:'Menganalisis pola S–P–O–Pel–K secara sistematis',steps:[
+      'Temukan predikat inti terlebih dahulu. Bedakan verba transitif (umumnya memerlukan objek) dari verba intransitif atau kopula yang dapat diikuti pelengkap.',
+      'Ajukan pertanyaan “siapa/apa yang melakukan atau mengalami predikat?” untuk menemukan subjek; frasa yang diawali preposisi biasanya bukan subjek.',
+      'Uji kandidat objek dengan mengubah kalimat aktif menjadi pasif. Unsur yang dapat menjadi subjek pasif umumnya merupakan objek.',
+      'Bedakan pelengkap dari keterangan: pelengkap menyempurnakan makna predikat, sedangkan keterangan memberi informasi waktu, tempat, cara, sebab, atau tujuan.',
+      'Untuk kalimat efektif, periksa kejelasan subjek-predikat, kesejajaran bentuk, kehematan, ketepatan diksi, dan hubungan logis antarklausa.'
+    ],example:'“Petugas memeriksa berkas di ruang arsip”: Petugas = S, memeriksa = P, berkas = O, di ruang arsip = K. Bentuk pasif “Berkas diperiksa petugas” membantu menguji fungsi objek.',shortcut:'Cari verba inti, lalu uji objek dengan mempasifkan kalimat. Setelah S-P-O ditemukan, pisahkan pelengkap dan keterangan.',warning:'Jangan menganggap kata pertama sebagai subjek. Frasa preposisional seperti “di ruang rapat” lazimnya keterangan, bukan subjek.'};
+  }
   if(q.section==='TIU'){
     return {id:'tiu-general',category:'Strategi umum TIU',title:'Mengelola waktu dan memilih metode hitung',steps:[
       'Baca apa yang ditanyakan lebih dahulu agar tahu keluaran yang dicari: nilai, selisih, urutan, hubungan, atau kesimpulan.',
@@ -1391,6 +1402,43 @@ function renderReview(){
   box.appendChild(frag);
 }
 
+function scoreLegacyChallengeQuestion(q){
+  const stem=String(q.question||''),topic=String(q.topic||'').toLocaleLowerCase('id-ID');
+  const options=Array.isArray(q.options)?q.options:[];
+  const lengths=options.map(option=>String(option||'').trim().length);
+  const keyLength=lengths[q.correctIndex]||0;
+  const distractors=lengths.filter((_,i)=>i!==q.correctIndex);
+  const distractorMean=distractors.length?distractors.reduce((a,b)=>a+b,0)/distractors.length:0;
+  let score=35;
+  if(stem.length>=320)score+=18;else if(stem.length>=220)score+=13;else if(stem.length>=150)score+=7;
+  if(/penalaran analitis|silogisme|hubungan x dan y|pola bilangan|figural|tabel|perbandingan senilai/.test(topic))score+=18;
+  if(/jika|apabila|kecuali|paling tepat|tidak dapat|urutan|pernyataan|berdasarkan seluruh|manakah hubungan|minimum|maksimum|setidaknya/i.test(stem))score+=10;
+  const numericTokens=(stem.match(/\d+(?:[.,]\d+)?/g)||[]).length;
+  if(numericTokens>=4)score+=8;
+  if(distractorMean>0&&keyLength/distractorMean<=1.25)score+=8;
+  else if(distractorMean>0&&keyLength/distractorMean>1.8)score-=12;
+  const lengthsSorted=lengths.slice().sort((a,b)=>a-b);
+  if(lengthsSorted.length===5&&lengthsSorted[4]-lengthsSorted[0]<Math.max(35,lengthsSorted[2]*0.75))score+=5;
+  if(/perhatikan gambar|pilihan [a-e]/i.test(stem))score-=3;
+  return score;
+}
+function getChallengeQuestionBank(items=getActiveQuestionBank()){
+  const fixed=items.filter(q=>q.difficultyLabel==='Sangat Advance'||q.level==='Advance');
+  const legacy=items.filter(q=>q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024');
+  const selectedLegacy=[];
+  for(const section of ['TWK','TIU','TKP']){
+    const ranked=legacy.filter(q=>q.section===section)
+      .map(q=>({q,score:scoreLegacyChallengeQuestion(q)}))
+      .sort((a,b)=>b.score-a.score||String(a.q.id).localeCompare(String(b.q.id)));
+    const take=Math.ceil(ranked.length*0.72);
+    selectedLegacy.push(...ranked.slice(0,take).map(item=>item.q));
+  }
+  const seen=new Set();
+  return [...fixed,...selectedLegacy].filter(q=>{
+    if(seen.has(q.id))return false;
+    seen.add(q.id);return true;
+  });
+}
 function getActiveQuestionBank(){
   const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK,ALFAIZ_BANK],seen=new Set(),active=[];
   for(const source of sources)for(const q of source){
@@ -1429,12 +1477,15 @@ function updateDatabaseStats(){
 }
 function updateSetupPreview(){
   updateDatabaseStats();
-  const mode=$('modeSelect').value,section=$('sectionSelect').value,bank=getActiveQuestionBank(),counts=getActiveSectionCounts(bank),isSimulation=mode==='simulation';
-  const eligible=isSimulation?bank:bank.filter(q=>section==='ALL'||q.section===section);
+  const mode=$('modeSelect').value,section=$('sectionSelect').value,bank=getActiveQuestionBank(),isSimulation=mode==='simulation';
+  const difficultyMode=$('difficultySelect')?.value||'challenge';
+  const selectedBank=difficultyMode==='challenge'?getChallengeQuestionBank(bank):bank;
+  const eligible=selectedBank.filter(q=>section==='ALL'||q.section===section);
+  const counts=getActiveSectionCounts(eligible);
   const display=isSimulation?{TWK:30,TIU:35,TKP:45}:{TWK:section==='ALL'||section==='TWK'?counts.TWK:0,TIU:section==='ALL'||section==='TIU'?counts.TIU:0,TKP:section==='ALL'||section==='TKP'?counts.TKP:0};
   const raw=isSimulation?110:$('questionCountSelect').value,requested=raw==='ALL'?eligible.length:Number(raw),total=Math.min(requested,eligible.length);
   $('previewCount').textContent=total.toLocaleString('id-ID')+' soal';
-  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • 100 menit':'Campuran tingkat kesulitan • '+(section==='ALL'?'Seluruh subtes':section)+' • Diambil acak dari database aktif';
+  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • 100 menit':(difficultyMode==='challenge'?'Mode tantangan • Advance+ dan opsi lebih seimbang':'Semua tingkat • '+(section==='ALL'?'Seluruh subtes':section)+' • Diambil acak dari bank aktif');
   $('previewDistributionLabel').textContent=isSimulation?'KOMPOSISI SIMULASI CAT':'SOAL AKTIF TERSEDIA';
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{const key=['TWK','TIU','TKP'][i],value=display[key],sum=display.TWK+display.TIU+display.TKP;$('preview'+name+'Count').textContent=value.toLocaleString('id-ID');$('preview'+name).style.width=(sum?value/sum*100:0)+'%';});
   $('sectionSelect').disabled=isSimulation;$('questionCountSelect').disabled=isSimulation;
@@ -1607,7 +1658,7 @@ function validateQuestionBank(){
 
 $('startBtn').addEventListener('click',start);
 $('modeSelect').addEventListener('change',()=>{const sim=$('modeSelect').value==='simulation';if(sim)$('sectionSelect').value='ALL';$('sectionSelect').disabled=sim;$('questionCountSelect').disabled=sim;updateSetupPreview();});
-['sectionSelect','questionCountSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
+['sectionSelect','questionCountSelect','difficultySelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
 $('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('fontDown').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))-.06));
 $('fontUp').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))+.06));
