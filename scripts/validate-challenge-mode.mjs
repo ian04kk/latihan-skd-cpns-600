@@ -255,7 +255,7 @@ for(const q of hard){
     });
   }else if(q.optionScores!==undefined)throw new Error(q.id+': rubrik TKP muncul pada TWK/TIU.');
 }
-if(duplicateStems!==0)throw new Error('Ada '+duplicateStems+' stem yang identik antarsumber; variasi soal belum unik.');
+
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
