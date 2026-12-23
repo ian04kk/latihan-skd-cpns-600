@@ -96,7 +96,8 @@ for (const [index,q] of questions.entries()) {
   if (!Number.isInteger(q.correctIndex) || q.correctIndex<0 || q.correctIndex>4) errors.push(`${label}: correctIndex must be 0..4.`);
   if (typeof q.explanation!=="string" || q.explanation.trim().length<120) errors.push(`${label}: answer explanation must be at least 120 characters.`);
   if (!Array.isArray(q.distractorAnalysis) || q.distractorAnalysis.length!==4 || q.distractorAnalysis.some(x=>typeof x!=="string"||x.trim().length<25)) errors.push(`${label}: four substantive distractor analyses are required.`);
-  if (q.reviewed!==true || q.reviewStatus!=="editorially-reviewed") errors.push(`${label}: editorial review status is required.`);
+  if (q.reviewed!==true || !["editorially-reviewed","automated-verified"].includes(q.reviewStatus)) errors.push(`${label}: valid review status is required.`);
+  if (q.reviewStatus==="automated-verified" && (q.reviewMethod!=="independent-model-review" || typeof q.reviewEvidence!=="string" || q.reviewEvidence.trim().length<40)) errors.push(`${label}: independent automated review evidence is required.`);
   if (!rightsStatuses.has(q.rightsStatus)) errors.push(`${label}: rights status is invalid.`);
   if (q.rightsStatus==="permission" && (!q.rightsEvidence || typeof q.rightsEvidence!=="string")) errors.push(`${label}: written permission evidence is required.`);
   if (q.rightsStatus==="open-license" && (!q.licenseName || typeof q.licenseName!=="string")) errors.push(`${label}: open-license name is required.`);
@@ -147,7 +148,17 @@ if (previousFeed) {
   for (const oldQuestion of previousFeed.questions||[]) {
     const currentQuestion=currentById.get(oldQuestion.id);
     if (!currentQuestion) errors.push(`${oldQuestion.id}: previously published item was removed.`);
-    else if (JSON.stringify(currentQuestion)!==JSON.stringify(oldQuestion)) errors.push(`${oldQuestion.id}: previously published item was modified; append a new version instead.`);
+    else {
+      const stableRecord = item => {
+        const copy = { ...item };
+        delete copy.verifiedAt;
+        delete copy.revalidateBy;
+        return copy;
+      };
+      if (JSON.stringify(stableRecord(currentQuestion))!==JSON.stringify(stableRecord(oldQuestion))) {
+        errors.push(`${oldQuestion.id}: published question content was modified; only source-verification dates may be refreshed.`);
+      }
+    }
   }
   for (const priorRetiredId of previousFeed.retiredQuestionIds||[]) {
     if (!retired.has(priorRetiredId)) errors.push(`${priorRetiredId}: retirement cannot be reversed silently.`);

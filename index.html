@@ -1238,7 +1238,8 @@ async function loadOnlineUpdates(){
       if(!Number.isInteger(item.correctIndex)||item.correctIndex<0||item.correctIndex>4)continue;
       if(typeof item.explanation!=='string'||item.explanation.trim().length<120)continue;
       if(!Array.isArray(item.distractorAnalysis)||item.distractorAnalysis.length!==4||item.distractorAnalysis.some(v=>typeof v!=='string'||v.trim().length<25))continue;
-      if(item.reviewed!==true||item.reviewStatus!=='editorially-reviewed')continue;
+      if(item.reviewed!==true||!['editorially-reviewed','automated-verified'].includes(item.reviewStatus))continue;
+      if(item.reviewStatus==='automated-verified'&&(item.reviewMethod!=='independent-model-review'||typeof item.reviewEvidence!=='string'||item.reviewEvidence.trim().length<40))continue;
       if(!['original','permission','open-license'].includes(item.rightsStatus))continue;
       if(item.rightsStatus==='permission'&&!item.rightsEvidence)continue;
       if(item.rightsStatus==='open-license'&&!item.licenseName)continue;

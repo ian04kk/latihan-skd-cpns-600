@@ -43,3 +43,14 @@ Aplikasi tidak mengirim jawaban ke server. Progres sesi disimpan di `localStorag
 ## Batasan
 
 Aplikasi ini merupakan alat latihan, bukan sistem CAT resmi dan bukan layanan pemerintah. Persentase hasil internal tidak boleh disamakan dengan skor/passing grade resmi.
+
+## Generator pengayaan otomatis
+
+- .github/workflows/generate-questions.yml menjalankan generator setiap Senin pukul 09.17 WIB dan dapat dijalankan manual dari tab Actions.
+- scripts/generate-questions.mjs memeriksa status instrumen resmi JDIH, membuat empat soal orisinal per batch, dan memilih kompetensi yang paling sedikit terwakili.
+- Generator menggunakan gpt-6.2-sol untuk penulisan serta gpt-6.3-astra sebagai pemeriksa independen.
+- Hanya soal Sangat Advance yang lolos pemeriksaan skema, opsi, kunci, pembahasan, duplikasi, dan relevansi kurikulum yang ditambahkan.
+- Feed aktif dimuat saat website dibuka online. Browser tidak menyimpan API key dan tidak membuat soal di perangkat pengunjung.
+- Aktivasi memerlukan GitHub Actions Secret OPENAI_API_KEY; ikuti GENERATOR_SETUP.md.
+- Generator menangani TWK, TKP, serta tujuh subkompetensi TIU verbal/numerik. Tiga jenis TIU figural memerlukan jalur aset visual terpisah.
+- Soal otomatis ditandai automated-verified, bukan telaah manusia atau soal resmi BKN. Audit manusia tetap disarankan.
