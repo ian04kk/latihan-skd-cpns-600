@@ -1232,7 +1232,7 @@ async function loadAlfaizBank(){
       seen.add(q.id);
     }
     ALFAIZ_PAGE_SHARD=payload.pageShardByPdfPage||{};
-    const pages=new Set(payload.questions.flatMap(q=>[...q.sourceQuestionPdfPages,...q.sourceDiscussionPdfPages].map(String)));
+    const pages=new Set(payload.questions.flatMap(q=>[...(q.scanPrimary?q.sourceQuestionPdfPages:[]),...(q.correctIndex===null?q.sourceDiscussionPdfPages:[])].map(String)));
     for(const page of pages)if(!ALFAIZ_PAGE_SHARD[page])throw new Error('Scan halaman '+page+' belum tersedia.');
     ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...payload.questions);
     option.textContent='Bank Al Faiz 2024 — '+ALFAIZ_BANK.length+' soal';option.disabled=false;
@@ -1294,8 +1294,8 @@ function appendAlfaizSourceScans(q,host){
     if(open)load();
     wrap.appendChild(details);
   };
-  addGroup('Halaman soal asli',q.sourceQuestionPdfPages||[q.sourcePdfPage],q.scanPrimary===true);
-  addGroup('Halaman pembahasan asli',q.sourceDiscussionPdfPages||[],false);
+  addGroup('Halaman soal asli',(q.sourceQuestionPdfPages||[q.sourcePdfPage]).filter(page=>ALFAIZ_PAGE_SHARD[String(page)]),q.scanPrimary===true);
+  addGroup('Halaman pembahasan asli',(q.sourceDiscussionPdfPages||[]).filter(page=>ALFAIZ_PAGE_SHARD[String(page)]),false);
   host.appendChild(wrap);
 }
 
