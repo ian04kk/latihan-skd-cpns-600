@@ -143,7 +143,7 @@ for(const q of hard){
     [/\bkordinasi\b/iu,'koordinasi'],[/\bmerubah\b/iu,'mengubah'],[/\bmerespon\b/iu,'merespons'],
     [/\bmempengaruhi\b/iu,'memengaruhi'],
     [/\bdi\s+(?:lakukan|gunakan|nyatakan|ukur|tetapkan|verifikasi|evaluasi|bandingkan|periksa|hitung|susun|tulis|pilih|ubah|catat|sampaikan)\b/iu,'gabungkan imbuhan di- dengan kata kerja'],
-    [/\b([\p{L}]+)\s+\1\b/iu,'hapus pengulangan kata yang tidak disengaja'],
+    [/\b([\p{L}]{2,})\s+\1\b/iu,'hapus pengulangan kata yang tidak disengaja'],
     [/ {2,}/u,'hapus spasi ganda'],[/(?<![.|])\s+[,;:?!](?!\.)/u,'hapus spasi sebelum tanda baca'],
     [/[,;:](?=\p{L})/u,'tambahkan spasi sesudah tanda baca']
   ];
