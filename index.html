@@ -1693,7 +1693,21 @@ function veryHardTwk(q,seed){
       'Apabila satu ringkasan harus mewakili keseluruhan paragraf secara akurat, ringkasan yang tepat adalah ...',
       'Pilihan yang mempertahankan hubungan antara klaim utama, bukti, dan batas inferensi adalah ...',
       'Kesimpulan yang paling proporsional terhadap bukti yang tersedia dalam paragraf adalah ...',
-      'Dari keseluruhan informasi, pernyataan yang paling aman secara inferensial adalah ...'
+      'Dari keseluruhan informasi, pernyataan yang paling aman secara inferensial adalah ...',
+      'Pilih simpulan yang mempertahankan cakupan subjek, kondisi, dan batasan yang disebut penulis.',
+      'Manakah inferensi yang tetap sah apabila setiap kalimat pada paragraf dianggap benar?',
+      'Rumusan yang paling akurat untuk menggambarkan posisi penulis adalah ...',
+      'Pernyataan yang didukung teks tanpa mengubah kemungkinan menjadi kepastian adalah ...',
+      'Kesimpulan yang tidak menyisipkan faktor penyebab baru adalah ...',
+      'Apabila informasi tersebut dipakai sebagai dasar keputusan, batas klaim yang dapat dipertahankan adalah ...',
+      'Pernyataan yang paling tepat membedakan fakta, interpretasi, dan hal yang belum dibuktikan adalah ...',
+      'Simpulan yang paling cermat terhadap hubungan antara bukti dan klaim penulis adalah ...',
+      'Pernyataan yang paling sesuai dengan keseluruhan paragraf, termasuk kalimat pembatasnya, adalah ...',
+      'Interpretasi yang tidak mengabaikan informasi yang berlawanan dengan klaim utama adalah ...',
+      'Manakah pernyataan yang dapat dipastikan benar tanpa memerlukan asumsi tambahan?',
+      'Pernyataan yang paling tepat menjaga perbedaan antara keterkaitan dan hubungan sebab-akibat adalah ...',
+      'Simpulan yang paling terukur berdasarkan informasi eksplisit pada paragraf adalah ...',
+      'Pilih pernyataan yang tetap berlaku meskipun pembaca tidak mengetahui informasi di luar paragraf.'
     ];
     const lead=prompts[veryHardHash(q.id+'|reading-prompt')%prompts.length];
     return veryHardMake(q,lead+' '+x.p,x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
