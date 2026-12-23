@@ -703,6 +703,38 @@ body[data-theme="dark"] .study-shortcut{background:#173b34;color:#b9f0d5;border-
 body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-color:#69522b}
 @media(max-width:760px){.learning-grid{grid-template-columns:1fr}.learning-panel{padding:15px}.learning-column{padding:12px}.study-guide{padding:13px}}
 
+
+/* DATABASE INVENTORY — live counts from loaded question collections */
+.database-card{padding:clamp(19px,2.4vw,28px);border:1px solid #dfe6f2;background:linear-gradient(120deg,#fff 0%,#f8faff 60%,#f3fbfc 100%)}
+.database-head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.database-kicker{display:inline-block;margin-bottom:7px;color:#6570a8;font-size:10px;font-weight:900;letter-spacing:.16em}
+.database-head h2{margin:0 0 5px;font-size:clamp(20px,2vw,24px)}
+.database-description{margin:0;color:#74819b;font-size:12px;line-height:1.65}
+.database-total{flex:0 0 auto;min-width:116px;padding:13px 17px;border:1px solid #dfe4fb;border-radius:16px;background:linear-gradient(135deg,#f0efff,#eef8ff);text-align:center}
+.database-total strong{display:block;color:#4554cc;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.database-total span{display:block;margin-top:5px;color:#69749a;font-size:9px;font-weight:900;letter-spacing:.13em}
+.database-subtests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+.database-subtest{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border:1px solid #e5eaf3;border-radius:13px;background:#fff}
+.database-subtest span{color:#64728d;font-size:11px;font-weight:800;letter-spacing:.05em}
+.database-subtest strong{color:#243452;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.database-sources{display:flex;align-items:center;gap:9px 18px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid #e6ebf4}
+.database-source{display:flex;align-items:center;gap:6px;color:#75819b;font-size:11px}
+.database-source strong{color:#34425f;font-size:12px;font-variant-numeric:tabular-nums}
+.database-sync{margin:11px 0 0;color:#8a95aa;font-size:10px;line-height:1.55}
+@media(max-width:560px){.database-head{align-items:flex-start}.database-total{min-width:90px;padding:11px 12px}.database-total strong{font-size:29px}.database-subtests{gap:7px}.database-subtest{padding:11px 9px;display:grid;gap:3px}.database-subtest strong{font-size:20px}.database-sources{gap:7px 13px}}
+[data-theme="dark"] .database-card{background:linear-gradient(120deg,#1b2740,#1a2a43 65%,#17353e);border-color:#344361}
+[data-theme="dark"] .database-kicker{color:#aeb9ff}
+[data-theme="dark"] .database-description,.database-sync{color:#a5b1c8}
+[data-theme="dark"] .database-total{background:linear-gradient(135deg,#2b315d,#1d4055);border-color:#48517c}
+[data-theme="dark"] .database-total strong{color:#b9c4ff}
+[data-theme="dark"] .database-total span{color:#c3cde3}
+[data-theme="dark"] .database-subtest{background:#202d47;border-color:#394761}
+[data-theme="dark"] .database-subtest span{color:#b2bfd6}
+[data-theme="dark"] .database-subtest strong{color:#f0f4ff}
+[data-theme="dark"] .database-sources{border-color:#394761}
+[data-theme="dark"] .database-source{color:#a7b4cb}
+[data-theme="dark"] .database-source strong{color:#e2e9f7}
+
 </style>
 </head>
 <body>
@@ -754,6 +786,27 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
     </div>
   </div>
   <p class="rules-foot">Rujukan: <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">dokumen resmi KepmenPANRB No. 674 Tahun 2026</a> · <a href="https://privatalfaiz.id/" target="_blank" rel="noopener">Al Faiz</a> sebagai referensi belajar eksternal. Konten berbayar atau materi personal tidak disalin otomatis.</p>
+</section>
+<section id="databaseStats" class="card database-card" aria-live="polite">
+  <div class="database-head">
+    <div>
+      <span class="database-kicker">DATABASE SOAL AKTIF</span>
+      <h2>Inventaris bank soal</h2>
+      <p class="database-description">Jumlah dihitung dari butir unik yang berhasil dimuat aplikasi. Angka dan distribusi subtes ikut berubah saat data bank atau feed online bertambah.</p>
+    </div>
+    <div class="database-total"><strong id="databaseTotal">664</strong><span>SOAL TERSEDIA</span></div>
+  </div>
+  <div class="database-subtests" aria-label="Distribusi soal per subtes">
+    <div class="database-subtest"><span>TWK</span><strong id="databaseTwkCount">240</strong></div>
+    <div class="database-subtest"><span>TIU</span><strong id="databaseTiuCount">224</strong></div>
+    <div class="database-subtest"><span>TKP</span><strong id="databaseTkpCount">200</strong></div>
+  </div>
+  <div class="database-sources" aria-label="Komposisi sumber bank">
+    <span class="database-source">Bank inti <strong id="databaseCoreCount">600</strong></span>
+    <span class="database-source">Pengayaan <strong id="databaseEnrichmentCount">64</strong></span>
+    <span class="database-source">Pembaruan online <strong id="databaseOnlineCount">0</strong></span>
+  </div>
+  <p id="databaseSyncState" class="database-sync">Menghitung database lokal dan memeriksa feed pembaruan online…</p>
 </section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
@@ -1379,7 +1432,43 @@ function renderReview(){
   box.appendChild(frag);
 }
 
+function updateDatabaseStats(){
+  const groups=[
+    {id:'core',items:BANK},
+    {id:'enrichment',items:[...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK]},
+    {id:'online',items:ONLINE_UPDATE_BANK}
+  ];
+  const seen=new Set();
+  const totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0};
+  for(const group of groups){
+    for(const q of group.items){
+      if(!q||typeof q.id!=='string'||seen.has(q.id))continue;
+      seen.add(q.id);
+      totals.all++;
+      totals[group.id]++;
+      if(Object.prototype.hasOwnProperty.call(totals,q.section))totals[q.section]++;
+    }
+  }
+  const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value);};
+  set('databaseTotal',totals.all);
+  set('databaseTwkCount',totals.TWK);
+  set('databaseTiuCount',totals.TIU);
+  set('databaseTkpCount',totals.TKP);
+  set('databaseCoreCount',totals.core);
+  set('databaseEnrichmentCount',totals.enrichment);
+  set('databaseOnlineCount',totals.online);
+  const state=$('databaseSyncState');
+  if(state){
+    const feedText=$('onlineFeedStatus')?.textContent||'';
+    state.textContent=feedText.startsWith('Tersinkron:')
+      ? 'Database dihitung ulang; '+totals.online+' soal pembaruan online lolos validasi dan sudah masuk dalam total.'
+      : feedText.startsWith('Feed online tidak dapat dimuat')
+        ? 'Feed online belum berhasil dimuat. Total menampilkan bank lokal yang tersedia dan akan diperbarui setelah sinkronisasi berhasil.'
+        : 'Menghitung bank lokal; sinkronisasi feed online sedang berlangsung.';
+  }
+}
 function updateSetupPreview(){
+  updateDatabaseStats();
   const mode=$('modeSelect').value,section=$('sectionSelect').value,level=$('levelSelect').value;
   const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
   const pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
