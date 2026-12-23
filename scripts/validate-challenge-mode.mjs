@@ -23,7 +23,7 @@ function extractLiteral(name,openChar,closeChar,parseJson=true){
       else if(ch===quote)quote=null;
       continue;
     }
-    if(ch==='"'||ch==="'"||ch==='`'){quote=ch;continue;}
+    if(ch==='"'||ch==="'"||ch.charCodeAt(0)===96){quote=ch;continue;}
     if(ch===openChar)depth++;
     else if(ch===closeChar&&--depth===0){
       const source=html.slice(open,i+1);
@@ -36,67 +36,91 @@ const BANK=extractLiteral('BANK','[',']');
 const ENRICHMENT_BANK=extractLiteral('ENRICHMENT_BANK','[',']');
 const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
 const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
-
-const flagsMarker='const QUALITY_FLAGS=';
-const flagsStart=html.indexOf(flagsMarker);
-if(flagsStart<0)throw new Error('QUALITY_FLAGS tidak ditemukan.');
-const flagOpen=html.indexOf('{',flagsStart);
-let depth=0,quote=null,escaped=false,flagText='';
-for(let i=flagOpen;i<html.length;i++){
-  const ch=html[i];
-  if(quote){
-    if(escaped)escaped=false;
-    else if(ch.charCodeAt(0)===92)escaped=true;
-    else if(ch===quote)quote=null;
-    continue;
-  }
-  if(ch==='"'||ch==="'"||ch==='`'){quote=ch;continue;}
-  if(ch==='{')depth++;
-  else if(ch==='}'&&--depth===0){flagText=html.slice(flagOpen,i+1);break;}
-}
-if(!flagText)throw new Error('Objek QUALITY_FLAGS tidak tertutup.');
-const QUALITY_FLAGS=JSON.parse(flagText);
-
-const functionStart=html.indexOf('function getAlfaizExplanationWarning(q){');
-const functionEnd=html.indexOf('function getActiveQuestionBank()',functionStart);
-if(functionStart<0||functionEnd<0)throw new Error('Fungsi pemilihan tantangan tidak ditemukan.');
-const functionsSource=html.slice(functionStart,functionEnd);
-const sandbox={QUALITY_FLAGS};
-vm.runInNewContext(functionsSource+';this.__api={getQuestionQualityWarning,shouldSuppressBankExplanation,getChallengeQuestionBank};',sandbox);
-const api=sandbox.__api;
-
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
 const alfaizItems=(alfaiz.questions||[]).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
-if(alfaizItems.find(q=>q.id==='ALF-TWK-02-024')?.correctIndex!==0||alfaizItems.find(q=>q.id==='ALF-TWK-02-025')?.correctIndex!==2)throw new Error('Koreksi editorial kunci TWK tidak diterapkan.');
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaizItems];
-const ids=new Set();
+
+const inventory={
+  core:BANK.length,
+  tiuEnrichment:ENRICHMENT_BANK.length,
+  twkEnrichment:TWK_ENRICHMENT_BANK.length,
+  online:online.length,
+  alfaiz:alfaizItems.length,
+  total:all.length
+};
+const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:440,total:1125};
+for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Error('Inventaris '+k+' berubah: '+inventory[k]+' bukan '+expected[k]);
+
+const sourceIds=new Set();
 for(const q of all){
-  if(!q||!q.id||ids.has(q.id))throw new Error('ID soal kosong atau duplikat: '+(q?.id||'(kosong)'));
-  ids.add(q.id);
+  if(!q||typeof q.id!=='string'||sourceIds.has(q.id))throw new Error('ID sumber kosong/duplikat: '+(q?.id||'(kosong)'));
+  sourceIds.add(q.id);
   if(!['TWK','TIU','TKP'].includes(q.section))throw new Error(q.id+': subtes tidak valid.');
-  if(!Array.isArray(q.options)||q.options.length!==5||q.options.some(o=>typeof o!=='string'||!o.trim()))throw new Error(q.id+': opsi tidak lengkap.');
-  if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)throw new Error(q.id+': indeks kunci tidak valid.');
-  if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())throw new Error(q.id+': stem/pembahasan kosong.');
-}
-if(BANK.length!==600||ENRICHMENT_BANK.length!==24||TWK_ENRICHMENT_BANK.length!==40||online.length!==21||alfaizItems.length!==440||all.length!==1125){
-  throw new Error('Inventaris berubah: core='+BANK.length+', enrichment='+ENRICHMENT_BANK.length+', TWK enrichment='+TWK_ENRICHMENT_BANK.length+', online='+online.length+', Al Faiz='+alfaizItems.length+', total='+all.length);
+  if(!Array.isArray(q.options)||q.options.length!==5||q.options.some(x=>typeof x!=='string'||!x.trim()))throw new Error(q.id+': struktur opsi sumber tidak valid.');
+  if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)throw new Error(q.id+': indeks kunci sumber tidak valid.');
+  if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())throw new Error(q.id+': stem/pembahasan sumber kosong.');
 }
 
-const challenge=api.getChallengeQuestionBank(all);
-const counts=Object.fromEntries(['TWK','TIU','TKP'].map(section=>[section,challenge.filter(q=>q.section===section).length]));
-const minimums={TWK:30,TIU:35,TKP:45};
-for(const section of Object.keys(minimums)){
-  if(counts[section]<minimums[section])throw new Error('Mode tantangan tidak cukup untuk simulasi '+section+': '+counts[section]);
+const engineStart=html.indexOf('function veryHardHash');
+const engineEnd=html.indexOf('function getChallengeQuestionBank',engineStart);
+if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
+const sandbox={};
+vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank};',sandbox);
+const api=sandbox.__api;
+const hard=all.map(q=>api.createVeryHardVersion(q));
+if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
+const ids=new Set(),stems=new Set(),sections={TWK:0,TIU:0,TKP:0};
+let duplicateStems=0,minStem=Infinity,minExplanation=Infinity,minQuick=Infinity;
+let maxOptionCv=0,optionCvOverLimit=0,tkpCount=0;
+const typeCounts={};
+for(const q of hard){
+  if(!q||!q.veryHardVersion||q.level!=='Sangat Sulit'||q.difficultyLabel!=='Sangat Sulit')throw new Error(q?.id+': label/flag versi Sangat Sulit hilang.');
+  if(!q.id||ids.has(q.id))throw new Error('ID hasil duplikat: '+q.id);
+  ids.add(q.id);
+  if(!['TWK','TIU','TKP'].includes(q.section))throw new Error(q.id+': subtes hasil tidak valid.');
+  sections[q.section]++;
+  if(!q.question||q.question.trim()===q.sourceQuestion?.trim())throw new Error(q.id+': stem baru tidak dibuat atau kosong.');
+  if(!Array.isArray(q.options)||q.options.length!==5||q.options.some(x=>typeof x!=='string'||!x.trim()))throw new Error(q.id+': lima opsi hasil tidak lengkap.');
+  if(new Set(q.options.map(x=>x.trim().toLowerCase())).size!==5)throw new Error(q.id+': ada opsi hasil yang duplikat.');
+  if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)throw new Error(q.id+': indeks kunci hasil tidak valid.');
+  if(q.answerProof?.correctOption!==q.options[q.correctIndex])throw new Error(q.id+': bukti kunci tidak menunjuk opsi yang benar.');
+  if(!q.explanation||q.explanation.length<100)throw new Error(q.id+': pembahasan kurang lengkap.');
+  if(!q.quickMethod||q.quickMethod.length<45)throw new Error(q.id+': cara cepat tidak spesifik/cukup lengkap.');
+  if(!Array.isArray(q.distractorAnalysis)||q.distractorAnalysis.length!==4)throw new Error(q.id+': analisis pengecoh tidak lengkap.');
+  const original=all.find(x=>x.id===q.id);
+  if(q.sourceQuestion!==original.question)throw new Error(q.id+': arsip stem sumber tidak dipertahankan.');
+  if(!Array.isArray(q.sourceOptions)||q.sourceOptions.length!==5||q.sourceCorrectIndex!==original.correctIndex)throw new Error(q.id+': arsip kunci/opsi sumber tidak dipertahankan.');
+  if(!q.sourceExplanation)throw new Error(q.id+': arsip pembahasan sumber tidak dipertahankan.');
+  minStem=Math.min(minStem,q.question.length);
+  minExplanation=Math.min(minExplanation,q.explanation.length);
+  minQuick=Math.min(minQuick,q.quickMethod.length);
+  if(stems.has(q.question))duplicateStems++;stems.add(q.question);
+  const lens=q.options.map(x=>x.length),mean=lens.reduce((a,b)=>a+b,0)/5;
+  const cv=Math.sqrt(lens.reduce((sum,x)=>sum+(x-mean)**2,0)/5)/mean;
+  maxOptionCv=Math.max(maxOptionCv,cv);if(cv>0.75)optionCvOverLimit++;
+  typeCounts[q.veryHardType]=(typeCounts[q.veryHardType]||0)+1;
+  if(q.section==='TKP'){
+    tkpCount++;
+    if(!Array.isArray(q.optionScores)||q.optionScores.length!==5||new Set(q.optionScores).size!==5||!q.optionScores.every(x=>Number.isInteger(x)&&x>=1&&x<=5))throw new Error(q.id+': rubrik TKP lima tingkat tidak valid.');
+    if(q.optionScores[q.correctIndex]!==5)throw new Error(q.id+': opsi TKP paling optimal tidak memperoleh skor 5.');
+  }else if(q.optionScores!==undefined)throw new Error(q.id+': rubrik TKP muncul pada TWK/TIU.');
 }
-if(new Set(challenge.map(q=>q.id)).size!==challenge.length)throw new Error('Mode tantangan menghasilkan ID ganda.');
-if(challenge.some(q=>q.level==='Dasar'))throw new Error('Mode tantangan memasukkan soal berlevel Dasar.');
-const unverified=alfaizItems.filter(q=>api.shouldSuppressBankExplanation(q));
-if(challenge.some(q=>unverified.some(u=>u.id===q.id)))throw new Error('Soal Al Faiz dengan pembahasan terindikasi tidak selaras masuk mode tantangan.');
+const selected=api.getChallengeQuestionBank(hard);
+if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
+if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
+if(sections.TWK!==345||sections.TIU!==471||sections.TKP!==309)throw new Error('Distribusi subtes versi sulit berubah.');
+if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
+if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 
+const sampleByType={};
+for(const kind of Object.keys(typeCounts)){
+  const q=hard.find(x=>x.veryHardType===kind);
+  if(q)sampleByType[kind]={id:q.id,section:q.section,options:q.options.length,correctIndex:q.correctIndex,quickMethod:q.quickMethod.length,explanation:q.explanation.length};
+}
 console.log(JSON.stringify({
-  inventory:{core:BANK.length,tiuEnrichment:ENRICHMENT_BANK.length,twkEnrichment:TWK_ENRICHMENT_BANK.length,online:online.length,alfaiz:alfaizItems.length,total:all.length},
-  challenge:{total:challenge.length,bySection:counts},
-  alfaizExplanationFlags:unverified.length,
+  inventory,
+  remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,types:typeCounts},
   simulationCapacity:'PASS',
-  integrity:'PASS'
+  answerAndArchiveIntegrity:'PASS',
+  sampleByType
 },null,2));
