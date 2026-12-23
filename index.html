@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="Platform latihan SKD CPNS 2026 dengan 600 soal inti, 40 soal pengayaan TWK penalaran, 24 soal pengayaan TIU, dan diagram SVG offline.">
+<meta name="description" content="Platform latihan SKD CPNS dengan bank soal aktif TWK, TIU, TKP, latihan acak, pembahasan, dan simulasi CAT 110 soal.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY5NThlZCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMzQ3OGVkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMThhNmI4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTcgMTJoMjVhNSA1IDAgMCAxIDUgNXYzMUgyMmE1IDUgMCAwIDEtNS01eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNSAyNWgxNE0yNSAzM2gxNE0yNSA0MWg4TTEzIDE5djI4YTUgNSAwIDAgMCA1IDVoMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5ZmJmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>Latihan SKD CPNS — 600 Soal + Pengayaan TWK | Advanced 2026</title>
+<title>Latihan SKD CPNS — Bank Aktif & Simulasi CAT BKN 2026</title>
 <style>
 :root{--ink:#182536;--muted:#64748b;--line:#dbe3ec;--paper:#f3f6fa;--white:#fff;--navy:#132b46;--blue:#2563eb;--blue2:#eaf1ff;--green:#16845b;--greenbg:#e8f6ef;--red:#c0394b;--redbg:#fff0f1;--amber:#986000;--amberbg:#fff6df;--shadow:0 12px 32px rgba(19,43,70,.08)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1100px;margin:auto;padding:24px 18px 60px}.top{background:linear-gradient(120deg,#132b46,#214b73);color:white;padding:28px 30px;border-radius:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.top:after{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-135px;border:1px solid #ffffff2b;border-radius:50%;box-shadow:0 0 0 28px #ffffff0d,0 0 0 56px #ffffff08}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b9cbe0;font-weight:700}.top h1{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0}.top p{margin:8px 0 0;color:#d8e4f1;max-width:720px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chip{border:1px solid #ffffff42;border-radius:999px;padding:5px 10px;font-size:12px;color:#edf4fb}
@@ -1181,13 +1181,12 @@ function submit(force=false){
 }
 function renderResults(){
   const total=session.length;let correct=0,unanswered=0;
-  const stats={TWK:{total:0,correct:0},TIU:{total:0,correct:0},TKP:{total:0,correct:0},Dasar:{total:0,correct:0},Advance:{total:0,correct:0}};
+  const stats={TWK:{total:0,correct:0},TIU:{total:0,correct:0},TKP:{total:0,correct:0}};
   const reviewed=session.map(q=>{
     const selected=answers.get(q.id),ok=selected!==undefined&&selected===q.correctDisplayIndex;
     if(selected===undefined)unanswered++;if(ok)correct++;
-    if(!stats[q.level])stats[q.level]={total:0,correct:0};
-    stats[q.section].total++;stats[q.level].total++;
-    if(ok){stats[q.section].correct++;stats[q.level].correct++;}
+    stats[q.section].total++;
+    if(ok)stats[q.section].correct++;
     return {...q,selected,ok};
   });
   const pct=total?correct/total*100:0;
@@ -1195,9 +1194,7 @@ function renderResults(){
   $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${correct} dari ${total} jawaban tepat</b><div class="muted small">${total-correct-unanswered} jawaban belum tepat • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Persentase ini skor latihan internal, bukan nilai CAT resmi.</div>':''}</div>`;
   $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${total-correct-unanswered}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
   const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
-  const levelKeys=['Dasar','Advance',...Object.keys(stats).filter(s=>!['TWK','TIU','TKP','Dasar','Advance'].includes(s))];
-  const levels=levelKeys.filter(s=>stats[s]?.total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
-  $('sectionBars').innerHTML=shown+levels;
+  $('sectionBars').innerHTML=shown;
   if(isSim)$('sectionBars').insertAdjacentHTML('beforeend','<p class="footnote">Format jumlah soal dan durasi mengacu pada KepmenPANRB No. 674 Tahun 2026. Persentase di atas adalah akurasi terhadap kunci latihan, bukan skor CAT BKN. Bobot TKP 1–5 untuk tiap opsi belum tersedia secara konsisten di seluruh bank.</p>');
   window._reviewed=reviewed;renderLearningSummary(reviewed);$('reviewFilter').value='all';$('reviewSection').value='ALL';renderReview();
 }
