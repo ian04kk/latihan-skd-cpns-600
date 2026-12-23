@@ -1520,6 +1520,16 @@ function applyQuestionScale(scale){
 let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
+const ALFAIZ_EDITORIAL_OVERRIDES={
+  "ALF-TWK-02-024":{
+    correctIndex:0,
+    explanation:"Menurut UU Nomor 24 Tahun 2009 Pasal 3, pengaturan bendera, bahasa, lambang negara, dan lagu kebangsaan bertujuan memperkuat persatuan dan kesatuan bangsa, menjaga kehormatan yang menunjukkan kedaulatan bangsa dan NKRI, serta menciptakan ketertiban dan standardisasi penggunaannya. Dari opsi yang tersedia, A paling sesuai dengan tujuan menjaga kehormatan dan kedaulatan. Opsi tentang perbatasan atau pulau terpencil bukan tujuan pengaturan simbol negara; opsi identitas menggambarkan fungsi simbol secara umum, bukan rumusan tujuan Pasal 3."
+  },
+  "ALF-TWK-02-025":{
+    correctIndex:2,
+    explanation:"Hubungan kausal-organis berarti Pembukaan UUD 1945 menjadi landasan fundamental bagi keberadaan UUD, sedangkan pokok-pokok pikiran dan nilai yang terkandung di dalamnya dijabarkan ke dalam pasal-pasal Batang Tubuh. Karena itu nilai-nilai pada Pembukaan menjadi dasar bagi perumusan tiap pasal; opsi C paling tepat. Opsi E membalik hubungan, sedangkan opsi D terlalu luas karena Batang Tubuh bukan sekadar penjelasan seluruh aspek Pembukaan, melainkan penjabaran prinsip dan pokok pikiran konstitusional."
+  }
+};
 
 function isValidOnlineFigureToken(token){
   if(typeof token!=='string')return false;
@@ -1631,7 +1641,8 @@ async function loadAlfaizBank(){
    if(typeof item.explanation!=='string'||!item.explanation.trim())throw new Error('Pembahasan kosong pada '+item.id+'.');
    if(item.figureImageIndex!==undefined&&item.figureImageIndex!==null&&(!Number.isInteger(item.figureImageIndex)||item.figureImageIndex<0||item.figureImageIndex>=ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows))throw new Error('Indeks gambar di luar atlas pada '+item.id+'.');
    ids.add(item.id);observed[item.section]++;
-   accepted.push({...item,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
+   const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
+   accepted.push({...item,...editorial,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
   if(accepted.length!==440||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah soal/subtes tidak sesuai manifest 440 soal.');
   // Commit atomik: bank aktif diganti hanya setelah seluruh 440 butir lolos validasi.
