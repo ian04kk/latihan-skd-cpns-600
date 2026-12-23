@@ -812,44 +812,23 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
 </section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Atur mode latihan, subtes, tingkat kesulitan, dan urutan soal. Bank inti serta paket pengayaan tetap dipisahkan.</p>
+  <p class="muted small">Bank soal dari seluruh sumber yang aktif digabungkan. Pilih subtes dan jumlah soal; tingkat kesulitan serta urutan soal akan dicampur secara otomatis.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan bank soal — pilih jumlah sesuai filter</option><option value="simulation">Simulasi SKD CPNS 2026 — 110 soal / 100 menit</option><option value="enrichment">Pengayaan TIU — 24 soal advance</option><option value="twk_enrichment">Pengayaan TWK — 40 soal penalaran lanjutan</option><option value="online" disabled>Pengayaan online — sedang memuat…</option><option value="alfaiz" disabled>Bank Al Faiz 2024 — sedang memuat…</option></select></div>
-    <div class="field"><label for="durationSelect">Durasi simulasi</label><select id="durationSelect"><option value="100">100 menit — standar SKD 2026</option><option value="130">130 menit — akomodasi disabilitas sensorik netra</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan adaptif — bank soal aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
+    <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua subtes — memuat database aktif…</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Seluruh subtes — 600 soal</option><option value="TWK">TWK — 200 soal</option><option value="TIU">TIU — 200 soal</option><option value="TKP">TKP — 200 soal</option></select></div>
-    <div class="field"><label for="levelSelect">Tingkat kesulitan</label><select id="levelSelect"><option value="ALL">Semua — dasar + advance</option><option value="Dasar">Paket dasar — 100 per bagian</option><option value="Advance">Paket advance — 100 per bagian</option></select></div>
+    <div class="field"><label for="questionCountSelect">Jumlah soal latihan</label><select id="questionCountSelect"><option value="20">20 soal</option><option value="40" selected>40 soal</option><option value="60">60 soal</option><option value="100">100 soal</option><option value="ALL">Semua soal tersedia</option></select></div>
+    <div class="field"><label>Variasi soal</label><div class="checks" style="margin-top:8px"><span>Kesulitan dicampur otomatis</span><span>Urutan soal dan opsi diacak</span></div></div>
   </div>
-  <div class="checks"><label><input id="shuffleQ" type="checkbox" checked> Acak urutan soal</label><label><input id="shuffleO" type="checkbox"> Acak urutan pilihan jawaban</label></div>
   <div class="setup-preview" aria-live="polite">
-    <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">600 soal</strong><span id="previewSub" class="preview-sub">Semua bagian • Dasar + Advance</span></div>
-    <div class="preview-side"><span class="preview-label">DISTRIBUSI SOAL</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">200</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">200</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">200</strong></span></div></div>
+    <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">40 soal</strong><span id="previewSub" class="preview-sub">Campuran tingkat kesulitan • Seluruh bank aktif</span></div>
+    <div class="preview-side"><span class="preview-label" id="previewDistributionLabel">SOAL AKTIF TERSEDIA</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">0</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">0</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">0</strong></span></div></div>
   </div>
-  <div id="onlineFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa penambahan soal online…</div>
-  <div id="alfaizFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa database Al Faiz 2024…</div>
-  <details class="quality-standards">
-    <summary>Standar wajib pengayaan online — Kisi-kisi 2026 • Sangat Advance</summary>
-    <div class="quality-standards-body">
-      <p><b>Acuan tunggal:</b> KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F. Soal harus dipetakan ke salah satu subkompetensi resmi berikut; materi di luar daftar ini tidak boleh masuk ke bank pengayaan.</p>
-      <div class="quality-map">
-        <section><b>TWK — 5 kompetensi</b><p>Nasionalisme; Integritas; Bela negara; Empat konsensus kebangsaan; Bahasa Indonesia.</p></section>
-        <section><b>TIU — 10 kemampuan</b><p>Silogisme; Penalaran induktif; Analitis; Berhitung; Deret angka; Perbandingan kuantitatif; Soal cerita; Serial figural; Analogi figural; Penalaran matriks.</p></section>
-        <section><b>TKP — 6 kompetensi</b><p>Pelayanan publik; Jejaring kerja; Sosial budaya; Adaptasi terhadap perkembangan TIK; Profesionalisme; Anti-radikalisme.</p></section>
-      </div>
-      <div class="quality-rules">
-        <p><b>Tingkat kesulitan:</b> Sangat Advance. Utamakan kasus panjang, banyak variabel atau batasan, analisis beberapa langkah, evaluasi bukti, dan keputusan dengan konsekuensi yang perlu ditimbang. Panjang soal bukan tujuan tersendiri; kompleksitas penalaran harus nyata.</p>
-        <p><b>Mutu butir:</b> tepat satu jawaban terbaik yang dapat dipertanggungjawabkan, lima opsi berbeda dan masuk akal, pembahasan minimal 120 karakter, serta analisis untuk empat pengecoh. Soal ambigu, hafalan dangkal, duplikat, atau kunci yang tidak dapat dibuktikan wajib ditolak.</p>
-        <p><b>Kemutakhiran:</b> setiap soal harus memiliki sumber, tanggal sumber, tanggal pemeriksaan, dan batas pemeriksaan ulang. Materi atau aturan lama hanya dapat digunakan apabila masih tepat pada kisi-kisi dan ketentuan TA 2026. Aturan yang sudah berubah, konteks yang kedaluwarsa, dan topik di luar Lampiran I huruf F tidak boleh diimpor.</p>
-        <p><b>Hak penggunaan:</b> soal harus ditulis ulang secara orisinal atau berasal dari sumber berlisensi terbuka/izin tertulis. Bank soal berbayar, rekaman, modul, dan pembahasan pihak lain tidak boleh disalin atau di-scrape tanpa hak yang sah.</p>
-        <p class="quality-foot">Pemeriksaan otomatis memeriksa struktur, pemetaan kisi-kisi, sumber, tanggal, dan kelengkapan. Pemeriksaan tersebut bukan pengesahan atau prediksi soal resmi BKN.</p>
-      </div>
-      <p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka dokumen resmi KepmenPANRB No. 674 Tahun 2026</a></p>
-    </div>
-  </details>
-  <div id="bankAudit" class="hidden" aria-hidden="true"></div>
+  <p id="simulationInfo" class="footnote">Simulasi mengikuti komposisi SKD TA 2026: 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit. Format soal dan waktu mengikuti ketentuan; skor TKP aplikasi belum dapat disamakan dengan CAT BKN karena bobot 1–5 setiap opsi belum tersedia pada seluruh bank.</p>
+  <div id="onlineFeedStatus" class="hidden" aria-hidden="true"></div><div id="alfaizFeedStatus" class="hidden" aria-hidden="true"></div><div id="bankAudit" class="hidden" aria-hidden="true"></div>
   <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button><button id="resumeBtn" class="btn secondary hidden" type="button">Lanjutkan sesi aktif</button></div>
-  <p class="footnote">Aplikasi berjalan lokal di browser dan tidak mengirim jawaban ke server. Progres sesi disimpan otomatis di browser/perangkat ini; pemulihan tersedia saat halaman dibuka kembali di browser yang sama.</p>
+  <p class="footnote">Jawaban dan progres tersimpan di browser/perangkat ini. Setelah sesi, setiap soal dapat ditinjau kembali beserta kunci, pembahasan, dan strategi pengerjaan.</p>
 </section>
 
 <section id="exam" class="hidden">
@@ -1094,39 +1073,33 @@ function resumeSession(){
 function start(){
   if(session.length&&!submitted&&!confirm('Sesi sebelumnya belum selesai. Mulai sesi baru akan mengganti progres tersebut. Lanjutkan?'))return;
   if(session.length&&!submitted){clearInterval(timerHandle);clearProgress();}
-  const mode=$('modeSelect').value,section=$('sectionSelect').value,selectedLevel=$('levelSelect').value;
-  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||mode==='alfaiz')?'ALL':selectedLevel;
-  const duration=Number($('durationSelect').value)||100;
-  lastConfig={section,level,shuffleQ:$('shuffleQ').checked,shuffleO:$('shuffleO').checked,mode,duration};
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:mode==='alfaiz'?ALFAIZ_BANK:BANK;
-  let pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
-  if(!pool.length){toast('Tidak ada soal pada konfigurasi ini. Periksa kembali pilihan sesi.');return;}
+  const mode=$('modeSelect').value,section=mode==='simulation'?'ALL':$('sectionSelect').value,duration=100,bank=getActiveQuestionBank();
+  lastConfig={section,mode,duration,questionCount:mode==='simulation'?110:$('questionCountSelect').value,shuffleQ:true,shuffleO:true};
+  const pool=bank.filter(q=>section==='ALL'||q.section===section);if(!pool.length){toast('Belum ada soal aktif pada subtes ini.');return;}
   if(mode==='simulation'){
-    const counts={TWK:30,TIU:35,TKP:45};
-    const chosen=[];
+    const counts={TWK:30,TIU:35,TKP:45},chosen=[];
     for(const sec of ['TWK','TIU','TKP']){
-      const available=pool.filter(q=>q.section===sec).slice();const part=lastConfig.shuffleQ?shuffle(available):available;
-      if(part.length<counts[sec]){toast(`Bank ${sec} tidak cukup untuk simulasi 2026.`);return;}
-      chosen.push(...part.slice(0,counts[sec]));
+      const available=shuffle(pool.filter(q=>q.section===sec).slice());
+      if(available.length<counts[sec]){toast('Soal '+sec+' aktif belum mencukupi. Simulasi memerlukan '+counts[sec]+' soal; tersedia '+available.length+'.');return;}
+      chosen.push(...available.slice(0,counts[sec]));
     }
-    session=chosen;
-  }else session=pool.slice();
+    session=shuffle(chosen);
+  }else{
+    const raw=$('questionCountSelect').value,amount=raw==='ALL'?pool.length:Math.min(pool.length,Number(raw)||40);
+    session=shuffle(pool.slice()).slice(0,amount);
+  }
   session=session.map(q=>{
     const opts=q.options.map((text,index)=>({text,sourceIndex:index,visualToken:(q.figureChoices||CHOICE_VISUALS[q.id]||[])[index]||null}));
-    if(lastConfig.shuffleO)shuffle(opts);
-    return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
+    shuffle(opts);return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
   });
-  if(lastConfig.shuffleQ)shuffle(session);
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':mode==='alfaiz'?'Bank Soal Al Faiz 2024':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
-  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:mode==='alfaiz'?`${session.length} SOAL • AL FAIZ 2024`:`${session.length} SOAL`;
-  if(deadline){$('timerWrap').classList.remove('hidden');}else{$('timerWrap').classList.add('hidden');}
-  $('resumeBtn').classList.add('hidden');
-  startTimer();
-  renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
+  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CAT BKN 2026':'Latihan '+(section==='ALL'?'Semua Subtes':section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
+  $('examTag').textContent=mode==='simulation'?'110 SOAL • 100 MENIT':'KESULITAN ACAK • '+session.length+' SOAL';$('qLevel').textContent='Campuran';
+  if(deadline){$('timerWrap').classList.remove('hidden');$('timerText').textContent='100:00';}else{$('timerWrap').classList.add('hidden');}
+  $('resumeBtn').classList.add('hidden');startTimer();renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
 }
-function formatDuration(ms){
+function formatDuration(ms){function formatDuration(ms){
   const total=Math.max(0,Math.floor(ms/1000));
   const hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
   const mm=String(minutes).padStart(2,'0'),ss=String(seconds).padStart(2,'0');
@@ -1179,7 +1152,7 @@ function renderGrid(){
 }
 function renderQuestion(){
   const q=session[current];if(!q)return;
-  $('qSection').textContent=q.section;$('qLevel').textContent=q.difficultyLabel||q.level;$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
+  $('qSection').textContent=q.section;$('qLevel').textContent='Campuran';$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
   $('qText').textContent=q.question;$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
   const warning=QUALITY_FLAGS[q.id];
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
@@ -1230,114 +1203,111 @@ function renderResults(){
 }
 
 function getQuickStudyGuide(q){
-  const topic=String(q.topic||'').toLocaleLowerCase('id-ID');
-  const stem=String(q.question||'').toLocaleLowerCase('id-ID');
-  const combined=topic+' '+stem;
-  if(q.section==='TIU'&&(topic.includes('pecahan')||topic.includes('desimal')||/\bpersen\b|\b\d+(?:[,.]\d+)?%/.test(stem))){
-    return {id:'fraction-percent',category:'Perhitungan cepat',title:'Pecahan, desimal, dan persentase',steps:[
-      'Ubah persen yang mudah menjadi pecahan: 50% = 1/2, 25% = 1/4, 20% = 1/5, 12,5% = 1/8, dan 75% = 3/4.',
-      'Untuk tambah/kurang pecahan, samakan penyebut dengan KPK. Untuk kali/bagi, sederhanakan silang sebelum mengalikan; pembagian pecahan berarti mengalikan dengan kebalikannya.',
+  const topic=String(q.topic||'').toLocaleLowerCase('id-ID'),stem=String(q.question||'').toLocaleLowerCase('id-ID'),combined=topic+' '+stem;
+  if(q.section==='TIU'&&(topic.includes('pecahan')||topic.includes('desimal')||/\bpersen\b|%|desimal|pecahan/.test(stem))){
+    return {id:'fraction-percent',category:'Numerik • pecahan dan persentase',title:'Pecahan, desimal, persentase, dan operasi campuran',steps:[
+      'Kerjakan sesuai urutan operasi: tanda kurung, pangkat/akar, kali-bagi dari kiri ke kanan, kemudian tambah-kurang dari kiri ke kanan.',
+      'Ubah persen sederhana menjadi pecahan: 50%=1/2, 25%=1/4, 20%=1/5, 12,5%=1/8, 10%=1/10, dan 5%=1/20.',
+      'Untuk tambah/kurang pecahan, samakan penyebut memakai KPK. Untuk kali/bagi, sederhanakan silang sebelum mengalikan; pembagian pecahan berarti mengalikan dengan kebalikan.',
       'Untuk pembagian desimal, geser koma pada kedua bilangan dengan faktor 10 yang sama sampai pembagi menjadi bilangan bulat.',
-      'Perkirakan besar hasil sebelum memilih opsi, lalu cek kembali satuan dan posisi koma.'
-    ],shortcut:'Cari bentuk yang bisa disederhanakan lebih dahulu. Contoh: 12,5% × 480 langsung menjadi 480 ÷ 8, bukan mengubah 12,5% ke 0,125 lalu mengalikan panjang.',warning:'Jangan menjumlahkan pembilang dan penyebut secara langsung; dan jangan mengubah koma hanya pada satu bilangan.'};
+      'Tentukan tanda positif/negatif lebih dahulu untuk operasi bilangan bulat, kemudian hitung nilai absolutnya.'
+    ],example:'12,5% × 480 = 1/8 × 480 = 60. 0,24 ÷ 0,08 = 24 ÷ 8 = 3 karena koma pada kedua bilangan digeser dua tempat.',shortcut:'Sederhanakan sebelum mengalikan. Ubah persen ke pecahan sederhana, coret faktor yang sama, lalu hitung angka tersisa.',warning:'Jangan menjumlahkan pembilang dan penyebut secara langsung. Jangan menggeser koma hanya pada satu bilangan saat pembagian desimal.'};
   }
   if(q.section==='TIU'&&(topic.includes('hubungan x')||/\bX\s*=|\bY\s*=/.test(q.question||''))){
-    return {id:'xy-compare',category:'Perbandingan kuantitatif',title:'Membandingkan nilai X dan Y',steps:[
-      'Hitung atau sederhanakan X dan Y secara terpisah; jangan mencampur operasi keduanya.',
-      'Pertahankan bentuk pecahan jika memungkinkan. Untuk pecahan berpenyebut positif, bandingkan dengan perkalian silang.',
-      'Periksa apakah ada variabel atau kondisi yang belum ditentukan. Bila nilainya masih dapat berubah, jangan menyimpulkan X lebih besar/kecil.',
-      'Uji hubungan akhir: X > Y, X < Y, X = Y, atau tidak dapat ditentukan.'
-    ],shortcut:'Sederhanakan pecahan dan coret faktor yang sama sebelum menghitung desimal. Ini biasanya lebih cepat dan mengurangi pembulatan.',warning:'Pastikan tanda pertidaksamaan tidak berubah saat mengalikan dengan bilangan negatif.'};
+    return {id:'xy-compare',category:'Numerik • perbandingan kuantitatif',title:'Membandingkan nilai X dan Y',steps:[
+      'Sederhanakan bentuk X dan Y secara terpisah; jangan mencampur operasi kedua kuantitas.',
+      'Pertahankan bentuk pecahan. Untuk penyebut positif, gunakan perkalian silang agar tidak perlu mengubah ke desimal.',
+      'Jika ada variabel atau kondisi yang belum pasti, uji nilai batas yang masih memenuhi informasi soal.',
+      'Tentukan apakah X lebih besar, Y lebih besar, sama, atau hubungan tidak dapat ditentukan.'
+    ],example:'Jika X=3/4 dan Y=5/8, bandingkan 3×8 dengan 5×4: 24>20, sehingga X>Y.',shortcut:'Gunakan perkalian silang untuk pecahan positif dan uji nilai batas untuk variabel. Hindari menghitung desimal bila bentuk pecahan sudah cukup.',warning:'Jika mengalikan pertidaksamaan dengan bilangan negatif, arah tanda harus dibalik.'};
   }
   if(q.section==='TIU'&&(topic.includes('pola bilangan')||topic.includes('deret')||topic.includes('penalaran induktif'))){
-    return {id:'number-pattern',category:'Pola dan deret',title:'Membaca pola bilangan secara sistematis',steps:[
-      'Hitung selisih antarangka terlebih dahulu. Jika selisih belum teratur, hitung selisih tingkat kedua.',
-      'Jika selisih tidak membantu, uji rasio/perkalian, pembagian, kuadrat atau kubik, dan pola selang-seling.',
-      'Pisahkan posisi ganjil dan genap bila pola tampak bergantian.',
-      'Uji aturan yang ditemukan pada seluruh suku, bukan hanya dua suku terakhir.'
-    ],shortcut:'Buat baris selisih di bawah deret. Pola +3, +4, +5, +6 mengarahkan ke selisih berikutnya +7; jangan langsung menebak dari angka terakhir.',warning:'Dua atau tiga angka dapat cocok dengan banyak pola. Pilih pola paling sederhana yang konsisten dengan semua suku.'};
+    return {id:'number-pattern',category:'Numerik • deret dan pola bilangan',title:'Menemukan pola deret dengan selisih bertingkat',steps:[
+      'Hitung selisih antarangka terlebih dahulu. Jika belum teratur, hitung selisih tingkat kedua atau ketiga.',
+      'Jika selisih tidak membantu, periksa rasio/perkalian, pembagian, kuadrat/kubik, atau pola selang-seling.',
+      'Pisahkan posisi ganjil dan genap bila dua pola tampak bergantian.',
+      'Uji aturan terhadap seluruh suku sebelum menentukan angka berikutnya.'
+    ],example:'Deret 4, 7, 11, 16, 22 memiliki selisih +3, +4, +5, +6; selisih berikutnya +7 sehingga suku berikutnya 29.',shortcut:'Tulis baris selisih di bawah deret. Ini lebih cepat daripada menebak rumus langsung dari angka pertama dan terakhir.',warning:'Pilih pola paling sederhana yang konsisten dengan seluruh suku, bukan pola yang hanya cocok pada dua angka.'};
   }
-  if(q.section==='TIU'&&(topic.includes('perbandingan senilai')||topic.includes('tak senilai')||/kecepatan|waktu kerja|jumlah pekerja|produktivitas/.test(stem))){
-    return {id:'ratio-rate',category:'Perbandingan dan laju',title:'Perbandingan senilai, berbalik nilai, dan produktivitas',steps:[
-      'Tentukan dulu jenis hubungan: senilai jika satu besaran naik dan besaran lain ikut naik; berbalik nilai jika satu naik sementara yang lain turun dengan hasil kali tetap.',
-      'Untuk pekerjaan dengan laju sama, gunakan total pekerjaan = jumlah pekerja × waktu × laju per pekerja.',
-      'Cari nilai satu unit terlebih dahulu, kemudian kalikan atau bagi ke target yang ditanyakan.',
-      'Samakan satuan waktu, jarak, volume, atau jumlah pekerjaan sebelum menghitung.'
-    ],shortcut:'Gunakan metode satuan: hitung kapasitas satu pekerja per jam, lalu kalikan kebutuhan total. Untuk jumlah pekerja dan waktu pada pekerjaan tetap, hasil kali pekerja × waktu yang dijaga.',warning:'Jangan memakai perbandingan senilai untuk hubungan yang sebenarnya berbalik nilai; baca apakah total pekerjaan tetap.'};
+  if(q.section==='TIU'&&(topic.includes('perbandingan senilai')||topic.includes('tak senilai')||/kecepatan|waktu kerja|jumlah pekerja|produktivitas|debit/.test(stem))){
+    return {id:'ratio-rate',category:'Numerik • rasio dan laju',title:'Perbandingan senilai, berbalik nilai, dan produktivitas',steps:[
+      'Tentukan hubungan terlebih dahulu: senilai berarti kedua besaran berubah searah; berbalik nilai berarti satu naik ketika yang lain turun untuk hasil tetap.',
+      'Untuk pekerjaan, gunakan pekerjaan = jumlah pekerja × waktu × produktivitas per pekerja.',
+      'Untuk kecepatan, jarak = kecepatan × waktu. Untuk debit, volume = debit × waktu.',
+      'Cari nilai satu unit terlebih dahulu, lalu skalakan ke target.',
+      'Samakan satuan menit-jam, meter-kilometer, atau liter-mililiter sebelum menghitung.'
+    ],example:'Jika 4 pekerja menyelesaikan pekerjaan dalam 6 hari, kebutuhan 8 pekerja dengan produktivitas sama adalah 4×6÷8 = 3 hari.',shortcut:'Tandai besaran yang tetap. Pekerja×waktu, kecepatan×waktu, atau debit×waktu sering langsung memberi relasi yang dibutuhkan.',warning:'Jangan memakai perbandingan senilai untuk jumlah pekerja dan waktu pada total pekerjaan yang tetap.'};
   }
-  if(q.section==='TIU'&&topic.includes('tabel')){
-    return {id:'table-data',category:'Numerik berbasis data',title:'Membaca tabel dan menghitung data',steps:[
-      'Baca kata kunci pertanyaan lebih dulu: jumlah, selisih, proporsi, nilai tertinggi, atau rata-rata.',
-      'Ambil hanya baris/kolom yang memenuhi syarat. Tandai satuan dan periode data.',
-      'Untuk jumlah aktual dari persentase, kalikan basis dengan persentase; untuk rata-rata gabungan, gunakan total nilai dibagi total unit, bukan rata-rata sederhana persentase.',
-      'Bandingkan hasil akhir dengan opsi dan periksa pembulatan.'
-    ],shortcut:'Tulis pembilang dan penyebut yang benar sebelum menghitung. Persentase tertinggi belum tentu menghasilkan jumlah aktual terbesar jika basis datanya berbeda.',warning:'Jangan membandingkan persentase tanpa memperhatikan jumlah dasar atau denominator.'};
+  if(q.section==='TIU'&&(topic.includes('tabel')||/rata-rata|rerata|persentase|kenaikan|penurunan/.test(stem))){
+    return {id:'table-data',category:'Numerik • tabel, rata-rata, dan persentase',title:'Membaca tabel dan mengolah data',steps:[
+      'Baca apa yang diminta: total, selisih, rasio, persentase, rata-rata, atau perubahan antarperiode.',
+      'Tentukan pembilang dan penyebut dari baris/kolom yang benar. Periksa tahun, kelompok, serta satuan data.',
+      'Rata-rata gabungan = total seluruh nilai ÷ total unit. Jangan merata-ratakan persentase antar kelompok tanpa bobot.',
+      'Persentase perubahan = (nilai baru − nilai awal) ÷ nilai awal × 100%. Basisnya adalah nilai awal.',
+      'Estimasi hasil sebelum menghitung tepat, lalu cek satuan dan pembulatan pada opsi.'
+    ],example:'Dari 80 menjadi 100 berarti naik 20/80×100%=25%, bukan 20%. Rata-rata gabungan harus mempertimbangkan jumlah anggota tiap kelompok.',shortcut:'Tulis pembilang, penyebut, dan basis perbandingan sebelum menghitung. Untuk rata-rata gabungan, jumlahkan nilai dan unit dahulu.',warning:'Persentase tertinggi belum tentu jumlah aktual terbesar karena basis tiap kelompok dapat berbeda.'};
   }
-  if(q.section==='TIU'&&topic.includes('silogisme')){
-    return {id:'syllogism',category:'Penalaran verbal',title:'Silogisme tanpa membalik premis',steps:[
-      'Ubah setiap premis menjadi relasi kelompok: semua A termasuk B; sebagian A termasuk B; atau tidak ada A yang B.',
-      'Tarik kesimpulan hanya dari irisan/relasi yang dipastikan oleh premis.',
-      'Uji opsi dengan mencari contoh tandingan. Jika satu kemungkinan memenuhi premis tetapi menggugurkan opsi, opsi itu bukan kesimpulan pasti.',
-      'Periksa kuantor: semua, sebagian, tidak satu pun, dan mungkin tidak boleh dipertukarkan.'
-    ],shortcut:'Buat diagram himpunan kecil. Aturan “semua A adalah B” tidak berarti “semua B adalah A”.',warning:'Jangan menganggap “sebagian” berarti “sebagian besar” atau “semua”.'};
+  if(q.section==='TIU'&&(topic.includes('silogisme')||/semua .*sebagian|tidak satu pun|seluruh .*merupakan/.test(stem))){
+    return {id:'syllogism',category:'Verbal • silogisme',title:'Menarik kesimpulan tanpa membalik premis',steps:[
+      'Ubah premis menjadi relasi himpunan: semua A termasuk B, sebagian A termasuk B, atau tidak ada A yang B.',
+      'Tarik hanya kesimpulan yang wajib benar dari premis, bukan yang sekadar mungkin benar.',
+      'Uji setiap opsi dengan contoh tandingan. Jika satu kemungkinan memenuhi premis tetapi membuat opsi salah, opsi itu gugur.',
+      'Perhatikan kuantor “semua”, “sebagian”, “sebagian tidak”, dan “tidak satu pun”.'
+    ],example:'“Semua dokter adalah tenaga kesehatan” tidak berarti “semua tenaga kesehatan adalah dokter”. Arah relasinya tidak boleh dibalik.',shortcut:'Gambarkan relasi A→B atau diagram himpunan kecil. Jangan mengubah A→B menjadi B→A.',warning:'“Sebagian” tidak berarti “sebagian besar”, dan “tidak semua” tidak sama dengan “tidak satu pun”.'};
   }
   if(q.section==='TIU'&&topic.includes('penalaran analitis')){
-    return {id:'analytic-constraints',category:'Penalaran analitis',title:'Menyusun batasan dan urutan',steps:[
-      'Ubah setiap kalimat menjadi aturan singkat: sebelum, sesudah, tepat sebelum, tidak boleh di posisi tertentu, atau harus berdekatan.',
-      'Tempatkan aturan yang paling membatasi terlebih dahulu, terutama posisi tetap dan pasangan “tepat sebelum”.',
-      'Buat tabel/garis posisi lalu uji opsi satu per satu terhadap semua aturan.',
-      'Pastikan urutan yang dipilih memenuhi seluruh syarat sekaligus, bukan hanya sebagian.'
-    ],shortcut:'Mulai dari syarat paling ketat. Satu pasangan “tepat sebelum” sering membentuk blok yang bisa dipindahkan sebagai satu unit.',warning:'“A sebelum B” tidak selalu berarti A tepat di depan B.'};
+    return {id:'analytic-constraints',category:'Analitis • urutan dan batasan',title:'Menyusun kondisi dan urutan secara efisien',steps:[
+      'Ubah setiap kalimat menjadi aturan pendek: sebelum, sesudah, tepat sebelum, tidak boleh di posisi tertentu, atau harus berdampingan.',
+      'Tempatkan syarat paling ketat lebih dahulu, seperti posisi tetap atau pasangan berurutan.',
+      'Buat tabel posisi dan perlakukan pasangan yang harus berdampingan sebagai satu blok.',
+      'Uji pilihan terhadap seluruh aturan sekaligus; satu aturan yang dilanggar cukup untuk menggugurkan opsi.'
+    ],example:'Jika A harus tepat sebelum B, perlakukan AB sebagai satu blok ketika menyusun posisi peserta lain.',shortcut:'Mulai dari batasan paling kuat dan coret opsi yang langsung bertentangan sebelum menyusun seluruh kemungkinan.',warning:'“A sebelum B” tidak berarti A harus tepat di depan B kecuali tertulis “tepat sebelum”.'};
   }
-  if(q.section==='TIU'&&(topic.includes('figural')||q.figureData||q.figureAnalogy)){
-    return {id:'figural',category:'Penalaran figural',title:'Membaca pola visual',steps:[
-      'Periksa satu atribut pada satu waktu: bentuk, jumlah, ukuran, isi/arsir, arah, dan posisi.',
-      'Bandingkan perubahan per baris dan per kolom; jangan mengasumsikan aturan hanya berjalan ke kanan.',
-      'Uji apakah pola berupa rotasi, refleksi, penambahan/pengurangan, pergantian, atau kombinasi dua atribut.',
-      'Cocokkan pilihan dengan semua atribut sekaligus.'
-    ],shortcut:'Gunakan checklist atribut dan coret opsi segera setelah satu atributnya tidak cocok.',warning:'Jangan terpaku pada satu ciri seperti bentuk bila jumlah, orientasi, atau arsiran juga berubah.'};
+  if(q.section==='TIU'&&(topic.includes('figural')||q.figureData||q.figureAnalogy||Number.isInteger(q.figureImageIndex))){
+    return {id:'figural',category:'Visual • penalaran figural',title:'Membaca perubahan pola visual',steps:[
+      'Periksa atribut secara terpisah: bentuk, jumlah, ukuran, arsiran, arah, rotasi, dan posisi.',
+      'Bandingkan pola mendatar dan vertikal; pada matriks, aturan dapat berbeda antarbaris dan antarkolom.',
+      'Uji rotasi, refleksi, penambahan/pengurangan elemen, pergantian, atau gabungan dua aturan.',
+      'Cocokkan jawaban dengan seluruh atribut, bukan hanya bentuk utamanya.'
+    ],example:'Jika simbol berputar 90° searah jarum jam dan arsiran berganti selang-seling, jawaban harus memenuhi kedua pola sekaligus.',shortcut:'Buat checklist atribut dan eliminasi opsi begitu satu ciri tidak cocok.',warning:'Jangan terpaku pada bentuk jika jumlah, arah, atau arsiran juga berubah.'};
   }
-  if(q.section==='TIU'&&topic.includes('induktif')){
-    return {id:'inductive',category:'Inferensi data',title:'Menarik kesimpulan induktif',steps:[
-      'Pisahkan fakta yang benar-benar diamati dari penjelasan sebab-akibat yang belum diuji.',
-      'Pertahankan cakupan data: lokasi, jumlah kasus, waktu, dan kelompok yang disebut.',
-      'Pilih kesimpulan yang paling kuat tetapi tidak melampaui bukti; hindari “selalu”, “pasti”, dan “satu-satunya” tanpa dukungan.',
-      'Periksa faktor lain yang mungkin memengaruhi hasil.'
-    ],shortcut:'Gunakan rumus berpikir: “data menunjukkan pola/berasosiasi”, bukan otomatis “X menyebabkan Y”.',warning:'Jangan menggeneralisasi sampel terbatas menjadi hukum universal.'};
+  if(q.section==='TIU'&&/analogi|padanan kata|sinonim|antonim|makna kata/.test(combined)){
+    return {id:'verbal-analogy',category:'Verbal • analogi dan makna',title:'Menentukan hubungan kata secara presisi',steps:[
+      'Tentukan hubungan pasangan pertama dengan frasa sederhana: alat-fungsi, sebab-akibat, bagian-keseluruhan, atau sinonim.',
+      'Terapkan relasi yang sama pada opsi, bukan sekadar mencari kata yang terasa mirip.',
+      'Periksa arah hubungan. “Dokter merawat pasien” tidak sama dengan “pasien merawat dokter”.',
+      'Eliminasi opsi yang hanya berkaitan tema tetapi relasinya berbeda.'
+    ],example:'Pisau : memotong = gunting : menggunting. Relasinya alat terhadap fungsi.',shortcut:'Ucapkan hubungan A:B dalam satu frasa, lalu uji frasa yang sama pada setiap pilihan.',warning:'Kedekatan tema bukan bukti kesamaan relasi.'};
   }
   if(q.section==='TIU'){
-    return {id:'tiu-general',category:'Strategi TIU',title:'Strategi cepat TIU',steps:[
-      'Baca apa yang diminta sebelum mengolah seluruh informasi.',
-      'Tandai data, syarat, dan satuan yang benar-benar relevan.',
-      'Gunakan eliminasi opsi setelah aturan atau hitungan diperoleh.',
-      'Sisihkan butir yang memakan waktu dan kembali setelah menyelesaikan butir lain bila format sesi memungkinkan.'
-    ],shortcut:'Tentukan jenis masalah terlebih dahulu—hitung, bandingkan, simpulkan, atau susun urutan—baru pilih metode.',warning:'Jangan mengorbankan ketepatan hanya untuk mengejar kecepatan.'};
+    return {id:'tiu-general',category:'Strategi umum TIU',title:'Mengelola waktu dan memilih metode hitung',steps:[
+      'Baca apa yang ditanyakan lebih dahulu agar tahu keluaran yang dicari: nilai, selisih, urutan, hubungan, atau kesimpulan.',
+      'Tandai data relevan dan satuannya; abaikan narasi yang tidak memengaruhi jawaban.',
+      'Pilih metode paling pendek: penyederhanaan, estimasi, eliminasi, tabel kecil, atau substitusi angka.',
+      'Batasi waktu pada satu butir. Tandai soal panjang dan kembali setelah butir yang lebih cepat selesai.',
+      'Periksa tanda positif-negatif, satuan, basis persentase, serta pembulatan sebelum memilih.'
+    ],example:'Jika opsi berjauhan, estimasi sering cukup untuk mengeliminasi pilihan tanpa menghitung sampai digit terakhir.',shortcut:'Cari cara mengurangi operasi, bukan sekadar menghitung lebih cepat: sederhanakan, estimasi, lalu verifikasi.',warning:'Jangan mengorbankan ketepatan dengan menebak pola yang belum diuji.'};
   }
   if(q.section==='TWK'){
     return {id:'twk',category:'Strategi TWK',title:'Memilih jawaban TWK yang paling kuat',steps:[
       'Identifikasi prinsip yang diuji: Pancasila, konstitusi, persatuan, integritas, bela negara, atau Bahasa Indonesia.',
-      'Pisahkan fakta dalam soal dari opini atau tekanan kelompok.',
+      'Pisahkan fakta dalam soal dari opini, tekanan kelompok, atau kepentingan pribadi.',
       'Uji pilihan terhadap hak konstitusional, kepentingan umum, integritas, dan prosedur yang sah.',
-      'Pilih tindakan yang paling proporsional dan dapat dipertanggungjawabkan.'
-    ],shortcut:'Coret opsi yang diskriminatif, melanggar hak, menyembunyikan konflik kepentingan, atau bertindak di luar kewenangan tanpa dasar.',warning:'Jangan memilih jawaban hanya karena terdengar tegas atau menguntungkan mayoritas.'};
+      'Pilih tindakan yang proporsional, inklusif, dan dapat dipertanggungjawabkan.'
+    ],example:'Dalam konflik kepentingan, ungkapkan konflik dan ikuti prosedur pengendalian, bukan menyembunyikannya.',shortcut:'Coret opsi yang diskriminatif, melanggar hak, menyembunyikan konflik kepentingan, atau bertindak di luar kewenangan.',warning:'Jawaban yang terdengar tegas belum tentu sesuai prinsip konstitusi dan tata kelola.'};
   }
   if(q.section==='TKP'){
     return {id:'tkp',category:'Strategi TKP',title:'Menilai respons TKP secara profesional',steps:[
-      'Kenali nilai utama dalam situasi: pelayanan, kolaborasi, inklusivitas, adaptasi, profesionalisme, atau anti-radikalisme.',
-      'Cari tindakan yang menyelesaikan masalah tanpa melanggar aturan, etika, atau keamanan.',
+      'Kenali nilai utama: pelayanan, kolaborasi, inklusivitas, adaptasi, profesionalisme, atau anti-radikalisme.',
+      'Cari tindakan yang menyelesaikan masalah tanpa melanggar aturan, etika, atau keselamatan.',
       'Utamakan komunikasi jelas, tanggung jawab, koordinasi, dan tindak lanjut yang terukur.',
       'Bandingkan dampak setiap opsi terhadap masyarakat, tim, dan institusi.'
-    ],shortcut:'Cari respons yang aktif, solutif, inklusif, patuh prosedur, dan bertanggung jawab—bukan sekadar menghindari masalah.',warning:'Respons yang paling ramah belum tentu tepat bila mengabaikan aturan atau keselamatan.'};
+    ],example:'Respons terbaik tetap aktif membantu, tetapi tidak mengambil jalan pintas yang melanggar prosedur atau keselamatan.',shortcut:'Cari respons yang aktif, solutif, inklusif, patuh prosedur, dan bertanggung jawab.',warning:'Respons yang paling ramah belum tentu tepat bila mengabaikan aturan atau keselamatan.'};
   }
-  return {id:'general',category:'Strategi pengerjaan',title:'Langkah cepat dan teliti',steps:[
-    'Identifikasi kompetensi yang diuji.',
-    'Tandai informasi dan batasan yang menentukan jawaban.',
-    'Eliminasi opsi yang melanggar premis.',
-    'Periksa kembali apakah jawaban memenuhi seluruh permintaan soal.'
-  ],shortcut:'Sederhanakan masalah menjadi aturan atau langkah kecil sebelum memilih opsi.',warning:'Pastikan tidak ada syarat dalam soal yang terlewat.'};
+  return {id:'general',category:'Strategi pengerjaan',title:'Langkah cepat dan teliti',steps:['Identifikasi kompetensi yang diuji.','Tandai informasi dan batasan yang menentukan jawaban.','Eliminasi opsi yang melanggar premis.','Periksa kembali apakah jawaban memenuhi seluruh permintaan soal.'],example:'Tulis inti masalah dalam satu kalimat sebelum menilai opsi.',shortcut:'Sederhanakan masalah menjadi aturan atau langkah kecil sebelum memilih opsi.',warning:'Pastikan tidak ada syarat dalam soal yang terlewat.'};
 }
 
-function makeLearningElement(tag,className,text){
+function makeLearningElement(tag,className,text){function makeLearningElement(tag,className,text){
   const node=document.createElement(tag);
   if(className)node.className=className;
   if(text!==undefined)node.textContent=text;
@@ -1345,62 +1315,38 @@ function makeLearningElement(tag,className,text){
 }
 
 function renderLearningSummary(reviewed){
-  const host=$('learningSummary');
-  if(!host)return;
-  host.replaceChildren();
-  const title=makeLearningElement('h3','learning-title','Rencana belajar berdasarkan hasil sesi');
-  const intro=makeLearningElement('p','learning-intro','Ringkasan ini membaca pola benar/salah berdasarkan topik yang muncul pada sesi ini. Gunakan sebagai petunjuk belajar, bukan diagnosis kemampuan permanen.');
-  host.append(title,intro);
-
+  const host=$('learningSummary');if(!host)return;host.replaceChildren();
+  host.append(makeLearningElement('h3','learning-title','Pembahasan dan strategi peningkatan hasil'),
+    makeLearningElement('p','learning-intro','Gunakan rekap ini untuk melihat pola kesalahan, memahami alasan kunci, dan mempelajari metode yang lebih efisien. Seluruh soal beserta pembahasannya tersedia pada bagian Evaluasi Jawaban.'));
   const groups=new Map();
-  reviewed.forEach(q=>{
-    const topic=q.topic||'Topik belum diklasifikasikan';
-    const key=q.section+'::'+topic;
-    if(!groups.has(key))groups.set(key,{section:q.section,topic:topic,total:0,correct:0,missed:0});
-    const g=groups.get(key);g.total++;
-    if(q.ok)g.correct++;else g.missed++;
+  reviewed.forEach(q=>{const topic=q.topic||'Topik belum diklasifikasikan',key=q.section+'::'+topic;if(!groups.has(key))groups.set(key,{section:q.section,topic,total:0,correct:0,missed:0});const g=groups.get(key);g.total++;if(q.ok)g.correct++;else g.missed++;});
+  const needs=[...groups.values()].filter(g=>g.missed>0).sort((a,b)=>(a.correct/a.total)-(b.correct/b.total)||b.missed-a.missed||b.total-a.total).slice(0,8);
+  const left=makeLearningElement('section','learning-column');left.appendChild(makeLearningElement('h4','','Prioritas materi berdasarkan hasil'));
+  if(!needs.length)left.appendChild(makeLearningElement('p','learning-muted','Tidak ada jawaban salah atau kosong pada sesi ini. Pertahankan konsistensi dan tingkatkan kecepatan melalui variasi soal.'));
+  else needs.forEach(g=>{
+    const row=makeLearningElement('div','learning-topic'),head=makeLearningElement('div','learning-topic-head');
+    head.append(makeLearningElement('b','',g.section+' • '+g.topic),makeLearningElement('span','',g.correct+'/'+g.total+' tepat'));
+    const track=makeLearningElement('div','learning-track'),fill=makeLearningElement('i','');fill.style.width=(g.correct/g.total*100)+'%';track.appendChild(fill);
+    const guide=getQuickStudyGuide({section:g.section,topic:g.topic,question:''});
+    row.append(head,track,makeLearningElement('p','learning-muted','Fokus: '+guide.title+'. '+(g.total<3?'Jumlah soal terbatas; gunakan hasil sebagai indikasi awal.':'Pelajari kembali prinsip dan kerjakan variasi soal sejenis.')));left.appendChild(row);
   });
-  const needs=[...groups.values()].filter(g=>g.missed>0)
-    .sort((a,b)=>(a.correct/a.total)-(b.correct/b.total)||b.missed-a.missed||b.total-a.total).slice(0,5);
-  const left=makeLearningElement('section','learning-column');
-  left.appendChild(makeLearningElement('h4','','Topik yang perlu ditinjau'));
-  if(!needs.length){
-    left.appendChild(makeLearningElement('p','learning-muted','Tidak ada jawaban yang keliru atau kosong pada sesi ini. Pertahankan konsistensi dan coba variasi soal baru.'));
-  }else{
-    needs.forEach(g=>{
-      const row=makeLearningElement('div','learning-topic');
-      const head=makeLearningElement('div','learning-topic-head');
-      head.append(makeLearningElement('b','',g.section+' • '+g.topic),makeLearningElement('span','',g.correct+'/'+g.total+' tepat'));
-      const track=makeLearningElement('div','learning-track');
-      const fill=makeLearningElement('i','');fill.style.width=(g.correct/g.total*100)+'%';track.appendChild(fill);
-      const hint=getQuickStudyGuide({section:g.section,topic:g.topic,question:''});
-      row.append(head,track,makeLearningElement('p','learning-muted','Fokus ulang: '+hint.title+'. '+(g.total<3?'Jumlah butir pada sesi ini terbatas; gunakan hasil sebagai indikasi awal.':'Ulangi konsep, lalu kerjakan variasi soal dengan kondisi berbeda.')));
-      left.appendChild(row);
-    });
-  }
-  const right=makeLearningElement('section','learning-column');
-  right.appendChild(makeLearningElement('h4','','Trik cepat yang relevan dengan sesi'));
-  const guides=new Map();
-  reviewed.forEach(q=>{
-    const g=getQuickStudyGuide(q);
-    if(q.section==='TIU'&&['fraction-percent','xy-compare','number-pattern','ratio-rate','table-data'].includes(g.id))guides.set(g.id,g);
+  const right=makeLearningElement('section','learning-column');right.appendChild(makeLearningElement('h4','','Metode cepat dan trik pengerjaan'));
+  const guides=new Map();reviewed.forEach(q=>{if(q.section==='TIU'){const g=getQuickStudyGuide(q);guides.set(g.id,g);}});
+  if(!guides.size)right.appendChild(makeLearningElement('p','learning-muted','Sesi ini tidak memuat TIU. Strategi TWK dan TKP tersedia pada pembahasan setiap soal.'));
+  else guides.forEach(g=>{
+    const card=makeLearningElement('article','learning-tip');card.appendChild(makeLearningElement('b','',g.category+' — '+g.title));
+    const steps=document.createElement('ol');steps.className='study-steps';g.steps.forEach(step=>steps.appendChild(makeLearningElement('li','',step)));card.appendChild(steps);
+    if(g.example)card.appendChild(makeLearningElement('p','learning-muted','Contoh cepat: '+g.example));
+    card.appendChild(makeLearningElement('p','study-shortcut','TRIK: '+g.shortcut));card.appendChild(makeLearningElement('p','study-warning','HINDARI: '+g.warning));right.appendChild(card);
   });
-  if(!guides.size){
-    right.appendChild(makeLearningElement('p','learning-muted','Tidak ada tipe hitungan TIU pada sesi ini. Pembahasan dan strategi untuk setiap butir tetap tersedia pada bagian evaluasi jawaban.'));
-  }else{
-    guides.forEach(g=>{
-      const card=makeLearningElement('article','learning-tip');
-      card.append(makeLearningElement('b','',g.title),makeLearningElement('p','',g.shortcut));
-      right.appendChild(card);
-    });
-  }
-  const grid=makeLearningElement('div','learning-grid');
-  grid.append(left,right);
-  host.appendChild(grid);
-  host.appendChild(makeLearningElement('p','learning-foot','Catatan: persentase per topik dihitung hanya dari butir pada sesi ini. Jumlah soal yang sedikit tidak cukup untuk menyimpulkan penguasaan materi secara menyeluruh.'));
+  const time=makeLearningElement('section','learning-column');time.appendChild(makeLearningElement('h4','','Manajemen waktu'));
+  time.appendChild(makeLearningElement('p','learning-muted',lastConfig.mode==='simulation'?'Simulasi memberi rata-rata sekitar 55 detik per soal. Gunakan putaran pertama untuk butir yang dapat diselesaikan dengan yakin; tandai soal hitungan panjang atau analisis bercabang, lalu kembali setelah soal yang lebih cepat selesai.':'Latihan mengambil soal secara acak dari database aktif. Catat tipe soal yang paling menyita waktu, lalu ulangi dengan metode yang lebih ringkas tanpa menurunkan ketepatan.'));
+  time.appendChild(makeLearningElement('p','learning-muted','Untuk TIU numerik, prioritaskan penyederhanaan pecahan, estimasi, perkalian silang, metode satuan, dan penentuan basis persentase sebelum melakukan hitungan panjang.'));
+  const grid=makeLearningElement('div','learning-grid');grid.append(left,right);host.appendChild(grid);host.appendChild(time);
+  host.appendChild(makeLearningElement('p','learning-foot','Evaluasi per soal memuat jawaban Anda, kunci, pembahasan bank, dan analisis pengecoh bila tersedia. Strategi di atas merupakan panduan belajar, bukan pengganti pembuktian pada pembahasan tiap butir.'));
 }
 
-function renderReview(){
+function renderReview(){function renderReview(){
   const mode=$('reviewFilter').value,sec=$('reviewSection').value;
   const items=(window._reviewed||[]).filter(q=>(mode==='all'||(mode==='correct'?q.ok:!q.ok))&&(sec==='ALL'||q.section===sec));
   $('reviewCount').textContent=`${items.length} soal`;
@@ -1448,63 +1394,55 @@ function renderReview(){
   box.appendChild(frag);
 }
 
+function getActiveQuestionBank(){
+  const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK,ALFAIZ_BANK],seen=new Set(),active=[];
+  for(const source of sources)for(const q of source){
+    if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
+    if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)continue;
+    if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())continue;
+    seen.add(q.id);active.push(q);
+  }
+  return active;
+}
+function getActiveSectionCounts(items=getActiveQuestionBank()){
+  return {TWK:items.filter(q=>q.section==='TWK').length,TIU:items.filter(q=>q.section==='TIU').length,TKP:items.filter(q=>q.section==='TKP').length};
+}
+function updateSectionOptions(counts=getActiveSectionCounts()){
+  const select=$('sectionSelect');if(!select)return;
+  const previous=select.value,total=counts.TWK+counts.TIU+counts.TKP;
+  const items=[['ALL','Semua subtes',total],['TWK','TWK',counts.TWK],['TIU','TIU',counts.TIU],['TKP','TKP',counts.TKP]];
+  select.replaceChildren();
+  for(const [value,label,count] of items){const option=document.createElement('option');option.value=value;option.textContent=label+' — '+count.toLocaleString('id-ID')+' soal';option.disabled=count===0;select.appendChild(option);}
+  select.value=items.some(x=>x[0]===previous&&x[2]>0)?previous:'ALL';
+}
 function updateDatabaseStats(){
-  const groups=[
-    {id:'core',items:BANK},
-    {id:'enrichment',items:[...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK]},
-    {id:'online',items:ONLINE_UPDATE_BANK},
-    {id:'alfaiz',items:ALFAIZ_BANK}
-  ];
-  const seen=new Set();
-  const totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0,alfaiz:0};
-  for(const group of groups){
-    for(const q of group.items){
-      if(!q||typeof q.id!=='string'||seen.has(q.id))continue;
-      seen.add(q.id);
-      totals.all++;
-      totals[group.id]++;
-      if(Object.prototype.hasOwnProperty.call(totals,q.section))totals[q.section]++;
-    }
+  const groups=[{id:'core',items:BANK},{id:'enrichment',items:[...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK]},{id:'online',items:ONLINE_UPDATE_BANK},{id:'alfaiz',items:ALFAIZ_BANK}];
+  const seen=new Set(),totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0,alfaiz:0};
+  for(const group of groups)for(const q of group.items){
+    if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
+    if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4||!q.question||!q.explanation)continue;
+    seen.add(q.id);totals.all++;totals[group.id]++;totals[q.section]++;
   }
   const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value);};
-  set('databaseTotal',totals.all);
-  set('databaseTwkCount',totals.TWK);
-  set('databaseTiuCount',totals.TIU);
-  set('databaseTkpCount',totals.TKP);
-  set('databaseCoreCount',totals.core);
-  set('databaseEnrichmentCount',totals.enrichment);
-  set('databaseOnlineCount',totals.online);
-  set('databaseAlfaizCount',totals.alfaiz);
-  const state=$('databaseSyncState');
-  if(state){
-    const feedText=$('onlineFeedStatus')?.textContent||'';
-    const syncMessage=feedText.startsWith('Tersinkron:')
-      ? 'Database dihitung ulang; '+totals.online+' soal pembaruan online lolos validasi dan sudah masuk dalam total.'
-      : feedText.startsWith('Feed online diperiksa:')
-        ? feedText+' Total database hanya menghitung butir yang lolos validasi.'
-        : feedText.startsWith('Feed online tidak dapat dimuat')
-          ? 'Feed online belum berhasil dimuat. Bank lokal tetap tersedia.'
-          : 'Menghitung bank lokal; sinkronisasi feed online sedang berlangsung.';
-    state.textContent=syncMessage+' Bank Al Faiz aktif: '+totals.alfaiz+' soal.';
-  }
+  set('databaseTotal',totals.all);set('databaseTwkCount',totals.TWK);set('databaseTiuCount',totals.TIU);set('databaseTkpCount',totals.TKP);
+  set('databaseCoreCount',totals.core);set('databaseEnrichmentCount',totals.enrichment);set('databaseOnlineCount',totals.online);set('databaseAlfaizCount',totals.alfaiz);
+  const footer=$('footerQuestionCount');if(footer)footer.textContent=totals.all.toLocaleString('id-ID')+' soal aktif';
+  updateSectionOptions({TWK:totals.TWK,TIU:totals.TIU,TKP:totals.TKP});
+  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.';
 }
 function updateSetupPreview(){
   updateDatabaseStats();
-  const mode=$('modeSelect').value,section=$('sectionSelect').value,level=$('levelSelect').value;
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:mode==='alfaiz'?ALFAIZ_BANK:BANK;
-  const pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
-  const counts={TWK:pool.filter(q=>q.section==='TWK').length,TIU:pool.filter(q=>q.section==='TIU').length,TKP:pool.filter(q=>q.section==='TKP').length};
-  const display=mode==='simulation'?{TWK:30,TIU:35,TKP:45}:mode==='enrichment'?{TWK:0,TIU:24,TKP:0}:mode==='twk_enrichment'?{TWK:TWK_ENRICHMENT_BANK.length,TIU:0,TKP:0}:counts;
-  const total=mode==='simulation'?110:pool.length;
-  $('previewCount').textContent=`${total} soal`;
-  $('previewSub').textContent=mode==='simulation'?`Simulasi SKD 2026 • ${$('durationSelect').value} menit`:mode==='enrichment'?'Pengayaan TIU • Penalaran induktif dan analogi figural':mode==='twk_enrichment'?'Pengayaan TWK • Lima ranah kompetensi resmi':mode==='alfaiz'?`Al Faiz 2024 • ${section==='ALL'?'Semua subtes':section}`:`${section==='ALL'?'Semua subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
-  ['Twk','Tiu','Tkp'].forEach((name,i)=>{
-    const key=['TWK','TIU','TKP'][i],value=display[key];
-    $(`preview${name}Count`).textContent=value;
-    $(`preview${name}`).style.width=(total?value/total*100:0)+'%';
-  });
+  const mode=$('modeSelect').value,section=$('sectionSelect').value,bank=getActiveQuestionBank(),counts=getActiveSectionCounts(bank),isSimulation=mode==='simulation';
+  const eligible=isSimulation?bank:bank.filter(q=>section==='ALL'||q.section===section);
+  const display=isSimulation?{TWK:30,TIU:35,TKP:45}:{TWK:section==='ALL'||section==='TWK'?counts.TWK:0,TIU:section==='ALL'||section==='TIU'?counts.TIU:0,TKP:section==='ALL'||section==='TKP'?counts.TKP:0};
+  const raw=isSimulation?110:$('questionCountSelect').value,requested=raw==='ALL'?eligible.length:Number(raw),total=Math.min(requested,eligible.length);
+  $('previewCount').textContent=total.toLocaleString('id-ID')+' soal';
+  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • 100 menit':'Campuran tingkat kesulitan • '+(section==='ALL'?'Seluruh subtes':section)+' • Diambil acak dari database aktif';
+  $('previewDistributionLabel').textContent=isSimulation?'KOMPOSISI SIMULASI CAT':'SOAL AKTIF TERSEDIA';
+  ['Twk','Tiu','Tkp'].forEach((name,i)=>{const key=['TWK','TIU','TKP'][i],value=display[key],sum=display.TWK+display.TIU+display.TKP;$('preview'+name+'Count').textContent=value.toLocaleString('id-ID');$('preview'+name).style.width=(sum?value/sum*100:0)+'%';});
+  $('sectionSelect').disabled=isSimulation;$('questionCountSelect').disabled=isSimulation;
 }
-function applyTheme(theme){
+function applyTheme(theme){function applyTheme(theme){
   const dark=theme==='dark';document.body.dataset.theme=dark?'dark':'light';
   $('themeIcon').textContent=dark?'☀':'☾';$('themeToggle').setAttribute('aria-label',dark?'Aktifkan tema terang':'Aktifkan tema gelap');
   try{localStorage.setItem('skd600_theme',dark?'dark':'light')}catch(e){}
@@ -1673,9 +1611,9 @@ function validateQuestionBank(){
 }
 
 $('startBtn').addEventListener('click',start);
-$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment',online=mode==='online',alfaiz=mode==='alfaiz';$('sectionSelect').disabled=sim||enrich||twkEnrich||online;$('levelSelect').disabled=sim||enrich||twkEnrich||online||alfaiz;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim||alfaiz){$('levelSelect').value='ALL';}updateSetupPreview();});
-['sectionSelect','levelSelect','durationSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
-$('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
+$('modeSelect').addEventListener('change',()=>{const sim=$('modeSelect').value==='simulation';if(sim)$('sectionSelect').value='ALL';$('sectionSelect').disabled=sim;$('questionCountSelect').disabled=sim;updateSetupPreview();});
+['sectionSelect','questionCountSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
+$('themeToggle').addEventListener('click'$('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('fontDown').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))-.06));
 $('fontUp').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))+.06));
 $('focusToggle').addEventListener('click',()=>{const active=document.body.classList.toggle('focus-mode');$('focusToggle').setAttribute('aria-pressed',String(active));$('focusToggle').innerHTML=active?'<span>◉</span><span class="tool-label">Fokus aktif</span>':'<span>◎</span><span class="tool-label">Fokus</span>';});
@@ -1696,7 +1634,7 @@ window.addEventListener('pageshow',event=>{
     elapsedStartedAt=Date.now();startTimer();
   }
 });
-$('durationSelect').disabled=$('modeSelect').value!=='simulation';
+$('sectionSelect').disabled=$('modeSelect').value==='simulation';$('questionCountSelect').disabled=$('modeSelect').value==='simulation';
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
 Promise.all([loadOnlineUpdates(),loadAlfaizBank()]).finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
