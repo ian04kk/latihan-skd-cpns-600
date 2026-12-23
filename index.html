@@ -1689,11 +1689,22 @@ function veryHardTiu(q,seed){
       {a:'kalibrasi : akurasi pengukuran',c:'validasi : kelayakan hasil',w:['depresiasi : nilai buku','agregasi : kerahasiaan data','amortisasi : audit kepatuhan','rekonsiliasi : otorisasi'],why:'Kalibrasi meningkatkan keterandalan pengukuran; validasi menilai kelayakan hasil terhadap kriteria.'},
       {a:'arsip : retensi dokumen',c:'repositori : pengelolaan artefak digital',w:['indeks : pemusnahan data','metadata : duplikasi transaksi','audit : pengesahan anggaran','anotasi : enkripsi jaringan'],why:'Keduanya menghubungkan wadah/layanan pengelolaan dengan objek yang dikelolanya.'},
       {a:'amandemen : perubahan konstitusi',c:'revisi : penyempurnaan naskah',w:['ratifikasi : pengujian yudisial','promulgasi : pembatalan norma','judicial review : pembentukan kabinet','kodifikasi : penghapusan hierarki'],why:'Amandemen dan revisi sama-sama perubahan terstruktur terhadap dokumen normatif, walau objek dan prosedurnya berbeda.'},
-      {a:'anemometer : kecepatan angin',c:'seismograf : getaran gempa',w:['barometer : curah hujan','higrometer : tekanan udara','altimeter : kelembapan','odometer : suhu'],why:'Kedua pasangan memasangkan instrumen dengan fenomena yang diukurnya.'}
+      {a:'anemometer : kecepatan angin',c:'seismograf : getaran gempa',w:['barometer : curah hujan','higrometer : tekanan udara','altimeter : kelembapan','odometer : suhu'],why:'Kedua pasangan memasangkan instrumen dengan fenomena yang diukurnya.'},
+      {a:'geologi : struktur bumi',c:'hidrologi : dinamika air',w:['meteorologi : komposisi batuan','ekologi : reaksi inti atom','demografi : morfologi bahasa','seismologi : persebaran penduduk'],why:'Bidang ilmu dipasangkan dengan objek kajian utamanya.'},
+      {a:'premis : kesimpulan',c:'data : inferensi',w:['hipotesis : observasi','variabel : replikasi','metode : sampel','indikator : populasi'],why:'Premis menjadi landasan penarikan kesimpulan; data menjadi landasan penarikan inferensi.'},
+      {a:'protokol : komunikasi jaringan',c:'skema : interpretasi basis data',w:['antarmuka : pembakaran bahan bakar','algoritma : kapasitas baterai','server : kompresi dokumen','metadata : kecepatan prosesor'],why:'Keduanya merupakan aturan/struktur yang mengatur cara komponen atau data dipahami dan berinteraksi.'},
+      {a:'indikator : kinerja',c:'parameter : model',w:['sampel : populasi','hipotesis : alat ukur','observasi : variabel laten','residual : desain eksperimen'],why:'Indikator merepresentasikan aspek kinerja; parameter merepresentasikan karakteristik model.'},
+      {a:'mitigasi : pengurangan risiko',c:'adaptasi : penyesuaian terhadap dampak',w:['audit : pengesahan kebijakan','evaluasi : penghapusan indikator','monitoring : penetapan anggaran','validasi : pengumpulan sampel'],why:'Keduanya merupakan jenis respons kebijakan yang berbeda terhadap risiko atau perubahan.'},
+      {a:'oksidasi : pelepasan elektron',c:'reduksi : penerimaan elektron',w:['kondensasi : pelepasan kalor','difusi : perubahan wujud','osmosis : perpindahan zat terlarut','katalisis : penambahan massa'],why:'Pasangan menunjukkan proses kimia yang berlawanan secara definisional dalam transfer elektron.'},
+      {a:'elastisitas : respons terhadap perubahan harga',c:'sensitivitas : respons terhadap perubahan parameter',w:['likuiditas : ketepatan waktu laporan','solvabilitas : fluktuasi permintaan','produktivitas : tingkat inflasi','efisiensi : ketidakpastian sampel'],why:'Keduanya menyatakan respons suatu variabel terhadap perubahan variabel pemicu.'},
+      {a:'kompas : orientasi',c:'indeks : penelusuran',w:['termometer : kelembapan','mikroskop : massa','kronometer : tekanan','teleskop : suhu'],why:'Alat dipasangkan dengan fungsi utama yang dihasilkannya.'},
+      {a:'kodifikasi : konsolidasi norma',c:'standardisasi : harmonisasi spesifikasi',w:['privatisasi : keterbukaan data','desentralisasi : pemusatan kewenangan','deregulasi : penambahan prosedur','ratifikasi : pengujian konstitusi'],why:'Keduanya menata aturan atau spesifikasi agar konsisten dan dapat diterapkan.'},
+      {a:'sampling : estimasi populasi',c:'sensus : pencacahan seluruh unit',w:['randomisasi : penghilangan variabel','stratifikasi : pengacakan hasil','replikasi : penghapusan galat','regresi : pengumpulan seluruh populasi'],why:'Keduanya merupakan pendekatan pengumpulan data dengan cakupan unit yang berbeda.'},
+      {a:'neraca : posisi keuangan',c:'laporan arus kas : pergerakan kas',w:['laporan laba rugi : saldo aset','buku besar : opini audit','anggaran : realisasi historis','rekonsiliasi : nilai pasar'],why:'Laporan keuangan dipasangkan dengan informasi utama yang disajikannya.'}
     ];
     const x=pairs[seed%pairs.length];
     const wrong=veryHardShuffle(x.w,seed^0xabcdef);
-    return veryHardMake(q,'Analisis relasi konseptual pada pasangan “'+x.a+'”. Pasangan manakah yang mempertahankan jenis relasi yang sama, bukan sekadar berada dalam bidang pengetahuan yang berdekatan?',x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, misalnya “alat untuk mengukur besaran”. Terapkan kalimat yang sama pada setiap opsi; jangan memilih hanya karena istilahnya satu bidang.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
+    return veryHardMake(q,'Analisis relasi konseptual pada pasangan “'+x.a+'”. Pasangan manakah yang mempertahankan jenis relasi yang sama, bukan sekadar berada dalam bidang pengetahuan yang berdekatan?',x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
   }
   if(topic.includes('pola kalimat')||topic.includes('sintaksis')){
     const cases=[
@@ -1705,8 +1716,31 @@ function veryHardTiu(q,seed){
     return veryHardMake(q,x.stem,x.c,x.w,x.e,'Cari predikat inti, tentukan siapa pelakunya, lalu uji objek dengan mengubah kalimat aktif menjadi pasif. Bedakan pelengkap yang mengisi makna predikat dari keterangan waktu/tempat/cara.','TIU-SENTENCE','Tata bahasa: fungsi sintaktis S-P-O-Pel-K');
   }
   if(topic.includes('silogisme')||topic.includes('logika deduktif')){
-    const stem='Premis 1: Semua laporan yang memuat transaksi berisiko tinggi wajib diperiksa oleh auditor independen.\\nPremis 2: Tidak ada dokumen yang belum diperiksa auditor independen yang boleh menjadi dasar keputusan pembayaran final.\\nPremis 3: Sebagian dokumen pengadaan memuat transaksi berisiko tinggi.\\nKesimpulan yang pasti benar adalah ...';
-    return veryHardMake(q,stem,'Sebagian dokumen pengadaan belum boleh menjadi dasar keputusan pembayaran final sebelum pemeriksaan independen selesai.',['Seluruh dokumen pengadaan wajib diperiksa auditor independen tanpa memandang tingkat risikonya.','Tidak ada dokumen pengadaan yang dapat menjadi dasar pembayaran final dalam keadaan apa pun.','Sebagian dokumen yang telah diperiksa auditor independen pasti memuat transaksi berisiko tinggi.','Seluruh laporan berisiko tinggi merupakan dokumen pengadaan.'],'Sebagian dokumen pengadaan termasuk laporan berisiko tinggi. Berdasarkan premis pertama, bagian tersebut wajib diperiksa auditor independen. Premis kedua melarang dokumen yang belum diperiksa menjadi dasar pembayaran final. Maka kesimpulan yang pasti berlaku hanya pada sebagian dokumen tersebut, bukan seluruh dokumen pengadaan.','Tandai kata kuantor “semua”, “sebagian”, dan “tidak ada”. Rantai implikasi hanya berlaku pada himpunan yang disebut premis; jangan mengubah “sebagian” menjadi “semua” atau membalik implikasi.','TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, dan syarat perlu');
+    const domains=[
+      ['laporan investigatif','dokumen rahasia','laporan audit','dipublikasikan sebelum anonimisasi'],
+      ['transaksi berisiko tinggi','objek pemeriksaan independen','berkas pengadaan','disetujui sebelum pemeriksaan'],
+      ['insiden keselamatan kategori kritis','temuan wajib ditindaklanjuti','laporan operasional','ditutup tanpa tindakan korektif'],
+      ['permohonan dengan data tidak konsisten','permohonan yang wajib diverifikasi','berkas bantuan sosial','ditetapkan sebelum verifikasi'],
+      ['perangkat yang mengakses data sensitif','perangkat yang wajib melewati autentikasi kuat','perangkat inventaris unit','diberi akses sebelum autentikasi'],
+      ['kontrak bernilai strategis','kontrak yang wajib melalui uji kepatuhan','kontrak pengadaan','ditandatangani sebelum uji kepatuhan'],
+      ['klaim dengan anomali material','klaim yang wajib ditelaah auditor','klaim pembayaran','dibayar sebelum telaah'],
+      ['dokumen yang memuat data pribadi','dokumen yang wajib dibatasi aksesnya','arsip layanan','dibuka tanpa dasar pemrosesan'],
+      ['permohonan yang melewati ambang risiko','permohonan yang wajib mendapat persetujuan berlapis','permohonan izin','disetujui tanpa persetujuan berlapis'],
+      ['perubahan sistem yang memengaruhi keamanan','perubahan yang wajib diuji sebelum rilis','versi aplikasi','dirilis sebelum pengujian'],
+      ['kegiatan dengan dampak lingkungan signifikan','kegiatan yang wajib dinilai dampaknya','rencana investasi','dijalankan sebelum penilaian'],
+      ['rekomendasi yang berpotensi konflik kepentingan','rekomendasi yang harus ditinjau independen','rekomendasi tim','diterapkan sebelum telaah independen']
+    ];
+    const [x,y,w,z]=domains[seed%domains.length];
+    const stem='Premis 1: Semua '+x+' termasuk '+y+'.\\nPremis 2: Tidak satu pun '+y+' boleh '+z+'.\\nPremis 3: Sebagian '+w+' termasuk '+x+'.\\nKesimpulan yang pasti benar adalah ...';
+    const c='Sebagian '+w+' tidak boleh '+z+'.';
+    const wrong=[
+      'Semua '+w+' termasuk '+y+'.',
+      'Tidak ada '+w+' yang dapat '+z+' dalam keadaan apa pun, tanpa memandang klasifikasinya.',
+      'Sebagian '+y+' pasti bukan '+x+'.',
+      'Semua '+x+' merupakan '+w+'.'
+    ];
+    const exp='Premis pertama menyatakan inklusi: setiap anggota kelas “'+x+'” juga merupakan anggota kelas “'+y+'”. Premis kedua menyatakan bahwa anggota kelas “'+y+'” tidak boleh melakukan kondisi “'+z+'”. Premis ketiga memastikan ada sebagian “'+w+'” yang termasuk “'+x+'”; bagian tersebut otomatis termasuk “'+y+'” dan terkena larangan pada premis kedua. Tidak ada premis yang membenarkan perluasan kesimpulan ke seluruh “'+w+'”.';
+    return veryHardMake(q,stem,c,wrong,exp,'Gambarkan tiga himpunan secara bertingkat. Tarik irisan yang dinyatakan oleh kata “sebagian”, lalu terapkan larangan universal. Uji setiap opsi dengan kuantor; jangan ubah sebagian menjadi semua atau membalik implikasi.','TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, dan proposisi negatif universal');
   }
   if(topic.includes('pola bilangan')||topic.includes('deret')||topic.includes('induktif')){
     const oA=2+(seed%7),oB=3+((seed>>>4)%6),oC=2+((seed>>>8)%4);
@@ -1735,16 +1769,19 @@ function veryHardTiu(q,seed){
   if(topic.includes('figural')||topic.includes('analogi figural')){
     const shapes=['segitiga','lingkaran','persegi','belah ketupat'];
     const rotations=[0,90,180,270];
-    const shape=(r,c)=>shapes[(seed%4+r+c)%4];
-    const rot=(r,c)=>rotations[(seed%4+2*r+c)%4];
-    const fill=(r)=>((seed+r)%2===0?'penuh':'kosong');
+    const rightStep=1+((seed>>>4)%3),downStep=1+((seed>>>8)%3);
+    const rightRotation=1+((seed>>>12)%3),downRotation=1+((seed>>>16)%3);
+    const rowToggle=1+((seed>>>20)%2),columnToggle=(seed>>>22)%2,phase=(seed>>>24)%2;
+    const shape=(r,c)=>shapes[(seed%4+r*downStep+c*rightStep)%4];
+    const rot=(r,c)=>rotations[(seed%4+r*downRotation+c*rightRotation)%4];
+    const fill=(r,c)=>((r*rowToggle+c*columnToggle+phase)%2===0?'penuh':'kosong');
     const cells=[];
-    for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':shape(r,c)+' / '+rot(r,c)+'° / '+fill(r));
-    const answer=shape(2,2)+' / '+rot(2,2)+'° / '+fill(2);
-    const wrong=[shape(2,2)+' / '+rot(2,1)+'° / '+fill(2),shape(2,1)+' / '+rot(2,2)+'° / '+fill(2),shape(2,2)+' / '+rot(2,2)+'° / '+(fill(2)==='penuh'?'kosong':'penuh'),shape(1,2)+' / '+rot(2,2)+'° / '+fill(1)];
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':shape(r,c)+' / '+rot(r,c)+'° / '+fill(r,c));
+    const answer=shape(2,2)+' / '+rot(2,2)+'° / '+fill(2,2);
+    const wrong=[shape(2,2)+' / '+rot(2,1)+'° / '+fill(2,2),shape(2,1)+' / '+rot(2,2)+'° / '+fill(2,2),shape(2,2)+' / '+rot(2,2)+'° / '+(fill(2,2)==='penuh'?'kosong':'penuh'),shape(1,2)+' / '+rot(2,2)+'° / '+fill(1,2)];
     const stem='Perhatikan matriks 3 × 3. Setiap sel memuat bentuk, orientasi, dan jenis arsiran.\\n'+cells.slice(0,3).join(' | ')+'\\n'+cells.slice(3,6).join(' | ')+'\\n'+cells.slice(6,9).join(' | ')+'\\nTentukan sel yang hilang dengan memperhatikan ketiga atribut secara bersamaan.';
-    const exp='Pola bentuk bergeser satu tingkat setiap bergerak ke kanan maupun ke bawah pada siklus empat bentuk. Orientasi bertambah 90° ke kanan dan 180° ke bawah. Arsiran berubah menurut baris. Sel kanan bawah karena itu adalah '+answer+'.';
-    return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Temukan aturan arah baris/kolom, lalu gabungkan ketiganya untuk sel yang hilang.','TIU-FIGURAL','Penalaran figural: transformasi multiatribut');
+    const exp='Pola bentuk bergerak '+rightStep+' langkah ke kanan dan '+downStep+' langkah ke bawah pada siklus empat bentuk. Orientasi berubah '+(rightRotation*90)+'° ke kanan dan '+(downRotation*90)+'° ke bawah. Arsiran mengikuti aturan baris/kolom yang dinyatakan oleh toggle, dengan fase awal '+phase+'. Sel kanan bawah karena itu adalah '+answer+'.';
+    return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Hitung langkah perpindahan kanan dan bawah secara modular; jangan menganggap semua atribut mengikuti arah atau besar perubahan yang sama.','TIU-FIGURAL','Penalaran figural: transformasi multiatribut');
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
     const people=['Alya','Bima','Citra','Damar','Eka'];
@@ -1777,7 +1814,7 @@ function veryHardTiu(q,seed){
       if(txt!==correct.join(' – ')&&!alternatives.includes(txt))alternatives.push(txt);
     }
     while(alternatives.length<4){const candidate=correct.slice().reverse();const txt=candidate.join(' – ');if(!alternatives.includes(txt))alternatives.push(txt);else alternatives.push(people.join(' – '));}
-    const stem='Lima dokumen P, Q, R, S, dan T harus disajikan berurutan dari awal sampai akhir. Identitas dokumen diwakili oleh '+people.join(', ')+'. Berlaku seluruh ketentuan berikut: '+selected.map(x=>x.text).join(' ')+' Urutan yang memenuhi semua ketentuan adalah ...';
+    const stem='Lima agenda harus dipresentasikan berurutan oleh lima petugas: '+people.join(', ')+'. Berlaku seluruh ketentuan berikut: '+selected.map(x=>x.text).join(' ')+' Urutan yang memenuhi semua ketentuan adalah ...';
     const exp='Ubah setiap petunjuk menjadi batas posisi atau relasi urutan, lalu eliminasi permutasi yang melanggar satu saja petunjuk. Hanya urutan '+correct.join(' – ')+' yang memenuhi seluruh batasan.';
     return veryHardMake(q,stem,correct.join(' – '),alternatives,exp,'Buat tabel posisi 1–5, tetapkan petunjuk posisi pasti terlebih dahulu, lalu terapkan relasi “sebelum”, “tepat sebelum”, dan “tidak bersebelahan”. Uji kandidat terhadap semua petunjuk, bukan hanya satu petunjuk terakhir.','TIU-ANALYTIC','Permutasi terbatas: eliminasi seluruh kendala');
   }
