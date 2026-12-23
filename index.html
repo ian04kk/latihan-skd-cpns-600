@@ -2036,7 +2036,7 @@ function veryHardTiu(q,seed){
     const wrong=[answer+oC,answer-oC,even(4),answer+oB];
     const opts=[];for(const x of wrong)if(!opts.includes(x)&&x!==answer)opts.push(x);
     while(opts.length<4)opts.push(answer+opts.length+11);
-    const stem='Deret disusun dari dua pola yang saling berselang-seling: '+seq.join(', ')+', ... . Suku ke-9 adalah ...';
+    const stem='Deret disusun dari dua pola yang saling berselang-seling. Posisi ganjil dan posisi genap masing-masing membentuk subsekuens kuadratik dengan selisih tingkat kedua tetap: '+seq.join(', ')+', ... . Suku ke-9 adalah ...';
     const exp='Pisahkan posisi ganjil dan genap. Posisi ganjil: '+[odd(0),odd(1),odd(2),odd(3)].join(', ')+'; selisihnya bertambah tetap '+(2*oC)+', sehingga suku ganjil berikutnya '+answer+'. Posisi genap mengikuti pola kuadrat tersendiri dan tidak boleh dicampur dengan posisi ganjil.';
     return veryHardMake(q,stem,String(answer),opts.map(String),exp,'Pisahkan suku ganjil dan genap terlebih dahulu. Hitung selisih tingkat kedua pada masing-masing subderet; jangan menerapkan satu operasi ke seluruh deret jika pola berselang-seling.','TIU-SERIES','Pola bilangan: dua subderet kuadratik',undefined,{oddSequence:[odd(0),odd(1),odd(2),odd(3)],evenSequence:[even(0),even(1),even(2),even(3)],nextOdd:answer,secondDifference:2*oC});
   }
@@ -2163,7 +2163,13 @@ function veryHardTiu(q,seed){
       const hours=80+((seed>>>(i*4+1))%5)*10;
       rows.push({name:['A','B','C','D'][i],gross,defect,hours,good:gross*(100-defect)/100});
     }
+    for(let attempt=0;attempt<100;attempt++){
+      const ratesNow=rows.map(x=>(x.good/x.hours).toFixed(10));
+      if(new Set(ratesNow).size===rows.length)break;
+      rows[(seed+attempt)%rows.length].hours+=1;
+    }
     const rates=rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
+    if(new Set(rates.map(x=>x.rate.toFixed(10))).size!==rows.length)throw new Error('Nilai produktivitas tabel tidak dapat dibedakan untuk '+q.id);
     const best=rates[0];
     const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+(x.good/x.hours).toFixed(2)+' unit baik/jam)');
     options.push(best.name+' ('+(best.gross/best.hours).toFixed(2)+' unit bruto/jam; cacat diabaikan)');
