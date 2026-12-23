@@ -8,7 +8,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const updates=JSON.parse(fs.readFileSync(path.join(root,'updates.json'),'utf8'));
 const alfaiz=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'alfaiz_bank.json.gz'))).toString('utf8'));
 
-function extractLiteral(name,openChar,closeChar){
+function extractLiteral(name,openChar,closeChar,parseJson=true){
   const marker='const '+name+'=';
   const start=html.indexOf(marker);
   if(start<0)throw new Error('Deklarasi '+name+' tidak ditemukan.');
@@ -26,7 +26,7 @@ function extractLiteral(name,openChar,closeChar){
     if(ch==='"'||ch==="'"||ch==='`'){quote=ch;continue;}
     if(ch===openChar)depth++;
     else if(ch===closeChar&&--depth===0){
-      return JSON.parse(html.slice(open,i+1));
+      const source=html.slice(open,i+1);\n      return parseJson?JSON.parse(source):vm.runInNewContext('('+source+')');
     }
   }
   throw new Error('Literal '+name+' tidak tertutup.');
@@ -34,7 +34,7 @@ function extractLiteral(name,openChar,closeChar){
 const BANK=extractLiteral('BANK','[',']');
 const ENRICHMENT_BANK=extractLiteral('ENRICHMENT_BANK','[',']');
 const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
-const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}');
+const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
 
 const flagsMarker='const QUALITY_FLAGS=';
 const flagsStart=html.indexOf(flagsMarker);
