@@ -827,6 +827,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
     <div class="preview-side"><span class="preview-label">DISTRIBUSI SOAL</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">200</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">200</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">200</strong></span></div></div>
   </div>
   <div id="onlineFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa penambahan soal online…</div>
+  <div id="alfaizFeedStatus" class="online-feed-status muted small" aria-live="polite">Memeriksa database Al Faiz 2024…</div>
   <details class="quality-standards">
     <summary>Standar wajib pengayaan online — Kisi-kisi 2026 • Sangat Advance</summary>
     <div class="quality-standards-body">
@@ -1611,7 +1612,7 @@ async function loadOnlineUpdates(){
 
 async function loadAlfaizBank(){
  const option=$('modeSelect').querySelector('option[value="alfaiz"]');
- const status=$('onlineFeedStatus');
+ const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
   const [bankResponse,atlasResponse]=await Promise.all([
