@@ -204,7 +204,7 @@ const spellText=hard.flatMap(q=>[
   ...(q.optionScoringAnalysis||[]).map(x=>x.reason),
   q.sourceReference||''
 ]).join('\\n');
-const spellPath=path.join(process.env.RUNNER_TEMP||'/tmp','skd-active-questions-spellcheck.txt');
+const spellPath=path.join(root,'skd-active-questions-spellcheck.txt');
 fs.writeFileSync(spellPath,spellText,'utf8');
 console.log(JSON.stringify({
   inventory,
