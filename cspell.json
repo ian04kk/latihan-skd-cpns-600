@@ -168,7 +168,12 @@
     "koordinatifnya",
     "subderet",
     "Pengecoh",
-    "pengecoh"
+    "pengecoh",
+    "poka",
+    "andon",
+    "jidoka",
+    "takt",
+    "utilisasi"
   ],
   "ignorePaths": [
     ".git/**",
