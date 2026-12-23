@@ -1766,11 +1766,11 @@ function veryHardTiu(q,seed){
     }
     const rates=rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
     const best=rates[0];
-    const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+x.rate.toFixed(2)+' unit baik/jam)');
+    const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+(x.good/x.hours).toFixed(2)+' unit baik/jam)');
     options.push(best.name+' ('+(best.gross/best.hours).toFixed(2)+' unit bruto/jam; cacat diabaikan)');
     const table=rows.map(x=>x.name+': produksi bruto '+x.gross+' unit; cacat '+x.defect+'%; jam kerja '+x.hours).join('\\n');
     const stem='Empat unit memiliki data berikut.\\n'+table+'\\nProduktivitas efektif didefinisikan sebagai jumlah unit baik per jam kerja, dengan unit baik = produksi bruto × (1 − tingkat cacat). Unit dengan produktivitas efektif tertinggi adalah ...';
-    const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% / '+x.hours+' = '+x.rate.toFixed(3)+' unit baik/jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
+    const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% / '+x.hours+' = '+(x.good/x.hours).toFixed(3)+' unit baik/jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
     return veryHardMake(q,stem,best.name+' ('+best.rate.toFixed(2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung unit baik setelah mengurangi cacat, lalu bagi dengan jam kerja untuk memperoleh produktivitas yang sebanding.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat');
   }
   return veryHardMake(q,'Dalam evaluasi empat alternatif, setiap kesimpulan harus mengikuti seluruh premis yang diberikan dan tidak boleh menambahkan asumsi. '+String(q.topic||'Penalaran umum')+': pilih simpulan yang paling kuat berdasarkan informasi terukur dan batasan yang disebutkan.', 'Kesimpulan yang mempertahankan seluruh premis dan tidak melampaui cakupan data.',[
