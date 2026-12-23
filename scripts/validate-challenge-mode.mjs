@@ -19,7 +19,7 @@ function extractLiteral(name,openChar,closeChar){
     const ch=html[i];
     if(quote){
       if(escaped)escaped=false;
-      else if(ch==='\\\\')escaped=true;
+      else if(ch.charCodeAt(0)===92)escaped=true;
       else if(ch===quote)quote=null;
       continue;
     }
@@ -44,7 +44,7 @@ for(let i=flagOpen;i<html.length;i++){
   const ch=html[i];
   if(quote){
     if(escaped)escaped=false;
-    else if(ch==='\\\\')escaped=true;
+    else if(ch.charCodeAt(0)===92)escaped=true;
     else if(ch===quote)quote=null;
     continue;
   }
