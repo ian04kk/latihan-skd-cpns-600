@@ -1706,7 +1706,16 @@ function veryHardTwk(q,seed){
       'Saat memeriksa konsistensi redaksi surat keputusan, ',
       'Dalam evaluasi kejelasan bahasa administrasi publik, ',
       'Agar subjek, predikat, dan unsur pelengkap tidak tertukar, ',
-      'Dalam penyelarasan gaya bahasa laporan audit, '
+      'Dalam penyelarasan gaya bahasa laporan audit, ',
+      'Sebelum naskah diterbitkan sebagai pedoman kerja, ',
+      'Pada proses penyusunan laporan pemeriksaan, ',
+      'Dalam pengujian keterbacaan surat edaran, ',
+      'Saat melakukan telaah akhir dokumen pelayanan, ',
+      'Untuk mencegah penafsiran ganda dalam instruksi, ',
+      'Dalam pengendalian mutu naskah kebijakan publik, ',
+      'Ketika menyunting laporan evaluasi program, ',
+      'Pada verifikasi redaksi dokumen keputusan, ',
+      'Dalam penyusunan pedoman teknis lintas unit, '
     ];
     return veryHardMake(q,introductions[veryHardHash(q.id+'|sentence-prompt')%introductions.length]+x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
   }
@@ -1765,7 +1774,7 @@ function veryHardTiu(q,seed){
     return veryHardMake(q,stem,veryHardFractionText(value),vals,exp,'Samakan penyebut atau gunakan perkalian silang pada pecahan. Sederhanakan faktor sebelum mengalikan, baru lakukan pengurangan; jangan membulatkan nilai antara.','TIU-FRACTION','Aritmetika rasional: operasi campuran pecahan',undefined,{a,b,c,d,m,p,r,s,value:veryHardFractionText(value),firstSum:veryHardFractionText(veryHardAdd(f1,f2)),multiplied:veryHardFractionText(veryHardMul(veryHardAdd(f1,f2),veryHardFraction(m,1))),subtrahend:veryHardFractionText(veryHardAdd(f3,f4))});
   }
   if(topic.includes('hubungan x')||topic.includes('kuantitatif')){
-    const a=17+(veryHardHash(q.id+'|xy-a')%23),b=3+(veryHardHash(q.id+'|xy-b')%13),sum=a+b,diff=a-b;
+    const a=20+(veryHardHash(q.id+'|xy-a')%101),b=1+(veryHardHash(q.id+'|xy-b')%19),sum=a+b,diff=a-b;
     const X=(a*a-b*b)/(a-b)+2*b;
     const Y=2*a+b;
     const rel=X>Y?'X > Y':X<Y?'X < Y':'X = Y';
@@ -1847,7 +1856,22 @@ function veryHardTiu(q,seed){
     ];
     const x=pairs[veryHardHash(q.id+'|analogy-pair')%pairs.length];
     const wrong=veryHardShuffle(x.w,seed^0xabcdef);
-    return veryHardMake(q,'Analisis relasi konseptual pada pasangan “'+x.a+'”. Pasangan manakah yang mempertahankan jenis relasi yang sama, bukan sekadar berada dalam bidang pengetahuan yang berdekatan?',x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
+    const analogyFrames=[
+      'Tentukan pasangan yang mempertahankan arah hubungan konseptual, bukan sekadar kesamaan bidang.',
+      'Pilih analogi yang isomorfik pada fungsi dan objek relasinya; kedekatan istilah tidak cukup.',
+      'Identifikasi pasangan dengan jenis relasi yang sama serta arah pemetaan yang tetap.',
+      'Bandingkan struktur hubungan antarkonsep, bukan tingkat keumuman atau kemiripan kata.',
+      'Pilih pasangan yang dapat dijelaskan dengan pola relasi yang identik secara semantik.',
+      'Uji apakah hubungan pada pasangan jawaban mempertahankan peran kedua unsur, bukan hanya asosiasi.',
+      'Pasangan jawaban harus memiliki relasi fungsional yang sama, bukan sekadar berada pada domain serupa.',
+      'Gunakan definisi operasional kedua unsur untuk menentukan pasangan yang paling sepadan.',
+      'Kesetaraan yang dicari berada pada struktur hubungan, bukan pada bentuk atau kategori katanya.',
+      'Tentukan jawaban dengan menguji peran unsur pertama terhadap unsur kedua secara konsisten.',
+      'Pilih pasangan yang menjaga hubungan sebab-fungsi, alat-besaran, atau konsep-objek sesuai pasangan awal.',
+      'Analisis relasi dua arah secara hati-hati; jangan membalik pelaku, objek, atau hasil hubungan.'
+    ];
+    const frame=analogyFrames[veryHardHash(q.id+'|analogy-frame')%analogyFrames.length];
+    return veryHardMake(q,'Pasangan acuan: “'+x.a+'”. '+frame,x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
   }
   if(topic.includes('pola kalimat')||topic.includes('sintaksis')){
     const cases=[
