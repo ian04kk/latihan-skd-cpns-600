@@ -1156,7 +1156,7 @@ function renderQuestion(){
   const q=session[current];if(!q)return;
   $('qSection').textContent=q.section;$('qLevel').textContent=q.level==='Al Faiz 2024'?'Tantangan • Al Faiz 2024':(q.difficultyLabel||q.level||'Tantangan');$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
   $('qText').textContent=q.question;$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
-  const warning=QUALITY_FLAGS[q.id];
+  const warning=getQuestionQualityWarning(q);
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
   const options=$('options');options.innerHTML='';
   q.displayOptions.forEach((o,j)=>{
@@ -1365,14 +1365,14 @@ function renderReview(){
     const d=document.createElement('details');d.className='reviewitem';
     const s=document.createElement('summary');
     const status=document.createElement('span');status.className='mark '+(q.ok?'good':'bad');status.textContent=q.ok?'TEPAT':(q.selected===undefined?'KOSONG':'CEK LAGI');
-    const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${QUALITY_FLAGS[q.id]?' • Perlu verifikasi sumber':''}`;
+    const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${getQuestionQualityWarning(q)?' • Perlu verifikasi sumber':''}`;
     s.append(status,label);d.appendChild(s);
     const body=document.createElement('div');body.className='reviewbody';renderQuestionExtras(q,body);
     const p=document.createElement('p');p.style.fontWeight='700';p.textContent=q.question;body.appendChild(p);
-    if(QUALITY_FLAGS[q.id]){const warn=document.createElement('p');warn.className='qquality';warn.textContent=QUALITY_FLAGS[q.id];body.appendChild(warn);}
+    if(getQuestionQualityWarning(q)){const warn=document.createElement('p');warn.className='qquality';warn.textContent=getQuestionQualityWarning(q);body.appendChild(warn);}
     const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';you.appendChild(document.createTextNode(q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`));if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
     const right=document.createElement('p');right.innerHTML='<b>Kunci bank:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
-    const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan bank:</b> ';exp.appendChild(document.createTextNode(q.explanation));body.appendChild(exp);
+    const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan bank:</b> ';exp.appendChild(document.createTextNode(shouldSuppressBankExplanation(q)?'Disembunyikan sementara karena nomor atau isi pembahasan tidak selaras dengan butir ini. Gunakan pembahasan hanya setelah diverifikasi terhadap halaman sumber.':q.explanation));body.appendChild(exp);
     if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4){
       const analysis=document.createElement('section');analysis.className='distractor-review';
       const heading=document.createElement('b');heading.textContent='Analisis empat opsi pengecoh';analysis.appendChild(heading);
@@ -1402,6 +1402,22 @@ function renderReview(){
   box.appendChild(frag);
 }
 
+function getAlfaizExplanationWarning(q){
+  if(!q||!(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024'))return '';
+  const explanation=String(q.explanation||'');
+  const leadingNumber=explanation.match(/^\\s*(\\d{1,2})[.)]\\s*/);
+  if(leadingNumber&&Number.isInteger(Number(q.num))&&Number(leadingNumber[1])!==Number(q.num)){
+    return 'Nomor pada awal pembahasan ('+leadingNumber[1]+') tidak cocok dengan nomor butir ('+q.num+'). Pembahasan disembunyikan dan butir dikeluarkan dari mode tantangan sampai dicocokkan dengan halaman sumber.';
+  }
+  return QUALITY_FLAGS[q.id]||'';
+}
+function getQuestionQualityWarning(q){
+  return (q&&QUALITY_FLAGS[q.id])||getAlfaizExplanationWarning(q);
+}
+function shouldSuppressBankExplanation(q){
+  return !!(q&&(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024')&&getQuestionQualityWarning(q));
+}
+
 function scoreLegacyChallengeQuestion(q){
   const stem=String(q.question||''),topic=String(q.topic||'').toLocaleLowerCase('id-ID');
   const options=Array.isArray(q.options)?q.options:[];
@@ -1423,7 +1439,7 @@ function scoreLegacyChallengeQuestion(q){
 }
 function getChallengeQuestionBank(items=getActiveQuestionBank()){
   const fixed=items.filter(q=>q.difficultyLabel==='Sangat Advance'||q.level==='Advance');
-  const legacy=items.filter(q=>q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024');
+  const legacy=items.filter(q=>(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024')&&!shouldSuppressBankExplanation(q));
   const selectedLegacy=[];
   for(const section of ['TWK','TIU','TKP']){
     const ranked=legacy.filter(q=>q.section===section)
