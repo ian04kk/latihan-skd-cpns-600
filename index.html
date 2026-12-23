@@ -1236,7 +1236,7 @@ async function loadAlfaizBank(){
     for(const page of pages)if(!ALFAIZ_PAGE_SHARD[page])throw new Error('Scan halaman '+page+' belum tersedia.');
     ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...payload.questions);
     option.textContent='Bank Al Faiz 2024 — '+ALFAIZ_BANK.length+' soal';option.disabled=false;
-    status.textContent='Siap: 549 soal (185 TWK, 274 TIU, 90 TKP) dan 354 halaman pindai soal/pembahasan. Database lama 664 soal tetap utuh; total bank lokal 1.213 soal. Kunci yang belum terbaca tidak ditebak dan tidak dinilai.';
+    status.textContent='Siap: 549 soal (185 TWK, 274 TIU, 90 TKP) dan 113 halaman pindai asli untuk soal/visual yang memerlukan pemeriksaan. Database lama 664 soal tetap utuh; total bank lokal 1.213 soal. Kunci yang belum terbaca tidak ditebak dan tidak dinilai.';
   }catch(error){
     option.textContent='Bank Al Faiz 2024 — gagal dimuat';option.disabled=true;
     status.textContent='Bank Al Faiz belum dapat dimuat: '+(error?.message||String(error))+'. Bank lama tetap tersedia.';
