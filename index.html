@@ -1697,7 +1697,7 @@ function veryHardTwk(q,seed){
       {stem:'Daerah hulu dan hilir memiliki kebutuhan air yang saling terkait. Kelompok pengguna di hulu meminta seluruh alokasi diputuskan berdasarkan jumlah penduduk, sementara wilayah hilir menunjukkan risiko kekurangan air pada musim kemarau. Prinsip kebijakan yang paling tepat adalah ...',c:'Menyusun alokasi berbasis kebutuhan dasar, ketersediaan, risiko kekurangan, dan dampak antardaerah melalui mekanisme koordinasi yang transparan.',w:['Mengalokasikan air sepenuhnya menurut jumlah penduduk karena indikator tunggal mengurangi potensi perbedaan pendapat.','Memberi seluruh alokasi kepada wilayah hilir karena risiko kekurangan air menghapus kebutuhan pengguna di hulu.','Menetapkan kuota sama per kecamatan tanpa mempertimbangkan sumber air, pola penggunaan, dan kondisi musim.','Menyerahkan keputusan kepada wilayah dengan kontribusi ekonomi tertinggi karena pertumbuhan ekonomi merupakan dasar tunggal distribusi sumber daya.'],e:'Persatuan dan keadilan sosial memerlukan pembagian yang mempertimbangkan kebutuhan, keterbatasan sumber daya, dan dampak lintas wilayah. Keputusan harus transparan dan dapat ditinjau.'},
       {stem:'Pemerintah daerah menyusun program pelestarian budaya dengan anggaran terbatas. Dua komunitas mengajukan kegiatan yang sama-sama memenuhi syarat; satu memiliki peserta lebih banyak, sedangkan yang lain menjaga praktik budaya yang rentan hilang. Kriteria penilaian yang paling adil adalah ...',c:'Menggunakan kriteria terbuka yang menilai urgensi pelestarian, manfaat publik, keterlibatan komunitas, dan kelayakan pelaksanaan.',w:['Memilih kegiatan dengan peserta terbanyak karena ukuran partisipasi selalu mencerminkan nilai budaya yang lebih tinggi.','Memilih komunitas yang telah lebih dahulu mengajukan proposal tanpa mempertimbangkan tujuan dan manfaat kegiatan.','Memberi seluruh anggaran kepada praktik yang paling rentan tanpa menguji kelayakan dan manfaat bagi masyarakat.','Membagi anggaran sama rata tanpa menilai apakah kebutuhan biaya, skala kegiatan, dan hasil yang diharapkan sebanding.'],e:'Penilaian yang adil menggunakan kriteria relevan dan diumumkan sebelumnya. Jumlah peserta, urgensi pelestarian, manfaat, dan kelayakan perlu dipertimbangkan bersama, bukan dijadikan satu-satunya ukuran.'}
     ];
-    const ordinal=Number(String(q.id).match(/(\\d+)$/)?.[1]||seed);
+    const ordinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
     const x=cases[ordinal%cases.length];
     return veryHardMake(q,x.stem,x.c,x.w,x.e,'Identifikasi prinsip konstitusional yang harus dijaga, lalu bandingkan dampak kebijakan pada kelompok dengan kebutuhan berbeda. Hindari keseragaman nominal jika kondisi awal tidak setara.','TWK-PANCASILA-NASIONALISME','Pancasila, Bhinneka Tunggal Ika, persamaan warga negara, dan prinsip NKRI');
   }
@@ -1759,7 +1759,7 @@ function veryHardTwk(q,seed){
       'Simpulan yang paling sesuai dengan keseluruhan argumen, bukan satu kalimat yang dipisahkan dari keseluruhan konteks, adalah ...',
       'Manakah pernyataan yang tetap benar ketika semua pengecualian dalam paragraf diperhitungkan?'
     ];
-    const readingOrdinal=Number(String(q.id).match(/(\\d+)$/)?.[1]||seed);
+    const readingOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
     const lead=prompts[readingOrdinal%prompts.length];
     return veryHardMake(q,lead+' '+x.p,x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
   }
@@ -1816,7 +1816,7 @@ function veryHardTwk(q,seed){
       'Dalam penyuntingan surat dinas, editor menilai ketepatan rujukan frasa dan klausa.',
       'Pada pemeriksaan kualitas komunikasi organisasi, kalimat perlu efektif tanpa mengubah maksud penulis.'
     ];
-    const sentenceOrdinal=Number(String(q.id).match(/(\\d+)$/)?.[1]||seed);
+    const sentenceOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
     return veryHardMake(q,introductions[sentenceOrdinal%introductions.length]+x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
   }
   if(topic.includes('empat konsensus')||topic.includes('bhinneka tunggal ika')||topic.includes('musyawarah dan hak minoritas')||topic.includes('tertib hukum')||topic.includes('persatuan dan identitas')){
@@ -2093,7 +2093,7 @@ function veryHardTiu(q,seed){
       'Bandingkan peran gramatikal dan konseptual kedua unsur untuk menghindari asosiasi yang terlalu umum.',
       'Hubungan yang benar harus tetap berlaku pada seluruh konteks penggunaan istilah, bukan hanya satu contoh.'
     ];
-    const analogyOrdinal=Number(String(q.id).match(/(\\d+)$/)?.[1]||seed);
+    const analogyOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
     const frame=analogyFrames[analogyOrdinal%analogyFrames.length];
     return veryHardMake(q,'Pasangan acuan: “'+x.a+'”. '+frame,x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
   }
