@@ -141,7 +141,7 @@ for(const q of hard){
     [/\bkwalitas\b/iu,'kualitas'],[/\bkwantitas\b/iu,'kuantitas'],[/\bprosentase\b/iu,'persentase'],
     [/\befektifitas\b/iu,'efektivitas'],[/\bproduktifitas\b/iu,'produktivitas'],
     [/\bkordinasi\b/iu,'koordinasi'],[/\bmerubah\b/iu,'mengubah'],[/\bmerespon\b/iu,'merespons'],
-    [/\bmempengaruhi\b/iu,'memengaruhi'],[/\bdi\s+(?:atas|bawah|dalam|luar|samping|depan|belakang|antara|sekitar)\b/iu,'periksa pemisahan di- dan kata depan'],
+    [/\bmempengaruhi\b/iu,'memengaruhi'],
     [/\b(?:di|ke)\s+(?:lakukan|gunakan|nyatakan|ukur|tetapkan|verifikasi|evaluasi|bandingkan|periksa|hitung|susun|tulis|pilih|ubah|catat|sampaikan)\b/iu,'gabungkan imbuhan di-/ke- dengan kata kerja'],
     [/\b([\p{L}]+)\s+\1\b/iu,'hapus pengulangan kata yang tidak disengaja'],
     [/ {2,}/u,'hapus spasi ganda'],[/(?<!\.)\s+[,.;:?!](?!\.)/u,'hapus spasi sebelum tanda baca'],
