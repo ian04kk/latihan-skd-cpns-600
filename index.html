@@ -1570,7 +1570,7 @@ function veryHardDistractorReason(kind,index){
   const reasons=groups[kind]||['mengabaikan satu batasan penting pada soal','menggunakan relasi yang benar pada variabel yang keliru','menarik kesimpulan yang melampaui informasi','memakai prosedur relevan tetapi tidak memenuhi seluruh syarat'];
   return reasons[index]||'tidak konsisten dengan seluruh premis dan data';
 }
-function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder){
+function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData){
   const seed=veryHardHash(q.id);
   stem=String(stem)+veryHardContextClause(q,kind,seed);
   const tail=veryHardOptionTail(kind);
@@ -1605,7 +1605,7 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
     veryHardVersion:true,
     veryHardType:kind,
     sourceReference:reference||'Penalaran internal berdasarkan premis soal',
-    answerProof:{type:kind,correctOption:options[correctIndex],method:quick}
+    answerProof:{type:kind,correctOption:options[correctIndex],method:quick,details:proofData||null}
   };
   if(Array.isArray(scoreOrder)){
     out.optionScores=order.map(i=>scoreOrder[i]);
@@ -1760,7 +1760,7 @@ function veryHardTiu(q,seed){
     while(vals.length<4)vals.push(veryHardFractionText(veryHardAdd(value,veryHardFraction(vals.length+1,7))));
     const stem='Sebuah indeks gabungan dihitung dengan rumus I = {[( '+a+'/'+b+' + '+c+'/'+d+' ) × '+m+'] − [ '+p+'/'+r+' + 1/'+s+' ]}. Seluruh pecahan merupakan nilai eksak dan tidak boleh dibulatkan pada tahap antara. Nilai I adalah ...';
     const exp='Hitung bagian dalam kurung terlebih dahulu: '+a+'/'+b+' + '+c+'/'+d+' = '+veryHardFractionText(veryHardAdd(f1,f2))+'. Kalikan dengan '+m+' sehingga diperoleh '+veryHardFractionText(veryHardMul(veryHardAdd(f1,f2),veryHardFraction(m,1)))+'. Selanjutnya kurangi '+veryHardFractionText(veryHardAdd(f3,f4))+'; hasil akhir adalah '+veryHardFractionText(value)+'.';
-    return veryHardMake(q,stem,veryHardFractionText(value),vals,exp,'Samakan penyebut atau gunakan perkalian silang pada pecahan. Sederhanakan faktor sebelum mengalikan, baru lakukan pengurangan; jangan membulatkan nilai antara.','TIU-FRACTION','Aritmetika rasional: operasi campuran pecahan');
+    return veryHardMake(q,stem,veryHardFractionText(value),vals,exp,'Samakan penyebut atau gunakan perkalian silang pada pecahan. Sederhanakan faktor sebelum mengalikan, baru lakukan pengurangan; jangan membulatkan nilai antara.','TIU-FRACTION','Aritmetika rasional: operasi campuran pecahan',undefined,{value:veryHardFractionText(value),firstSum:veryHardFractionText(veryHardAdd(f1,f2)),multiplied:veryHardFractionText(veryHardMul(veryHardAdd(f1,f2),veryHardFraction(m,1))),subtrahend:veryHardFractionText(veryHardAdd(f3,f4))});
   }
   if(topic.includes('hubungan x')||topic.includes('kuantitatif')){
     const a=7+(seed%8),b=3+((seed>>>4)%5),sum=a+b,diff=a-b;
@@ -1771,7 +1771,7 @@ function veryHardTiu(q,seed){
     const wrong=opts.filter(x=>x!==rel);
     const stem='Diketahui bilangan bulat positif a dan b dengan a > b, a + b = '+sum+', serta a − b = '+diff+'. Didefinisikan X = (a² − b²)/(a − b) + 2b dan Y = 2a + b. Hubungan yang benar antara X dan Y adalah ...';
     const exp='Dari a+b='+sum+' dan a−b='+diff+' diperoleh 2a='+ (sum+diff)+', sehingga a='+(sum+diff)/2+' dan b='+(sum-diff)/2+'. Karena (a²−b²)/(a−b)=a+b, maka X=a+b+2b='+(a+3*b)+'. Sementara Y=2a+b='+(2*a+b)+'. Jadi '+rel+'.';
-    return veryHardMake(q,stem,rel,wrong,exp,'Gunakan identitas selisih kuadrat: (a²−b²)/(a−b)=a+b. Selesaikan a dan b dari jumlah serta selisih, lalu bandingkan dua bentuk linear yang tersisa.','TIU-XY','Aljabar: sistem jumlah-selisih dan identitas kuadrat');
+    return veryHardMake(q,stem,rel,wrong,exp,'Gunakan identitas selisih kuadrat: (a²−b²)/(a−b)=a+b. Selesaikan a dan b dari jumlah serta selisih, lalu bandingkan dua bentuk linear yang tersisa.','TIU-XY','Aljabar: sistem jumlah-selisih dan identitas kuadrat',undefined,{a,b,sum,diff,X,Y,relation:rel});
   }
   if(topic.includes('analogi')){
     const pairs=[
@@ -1849,7 +1849,7 @@ function veryHardTiu(q,seed){
     while(opts.length<4)opts.push(answer+opts.length+11);
     const stem='Deret disusun dari dua pola yang saling berselang-seling: '+seq.join(', ')+', ... . Suku ke-9 adalah ...';
     const exp='Pisahkan posisi ganjil dan genap. Posisi ganjil: '+[odd(0),odd(1),odd(2),odd(3)].join(', ')+'; selisihnya bertambah tetap '+(2*oC)+', sehingga suku ganjil berikutnya '+answer+'. Posisi genap mengikuti pola kuadrat tersendiri dan tidak boleh dicampur dengan posisi ganjil.';
-    return veryHardMake(q,stem,String(answer),opts.map(String),exp,'Pisahkan suku ganjil dan genap terlebih dahulu. Hitung selisih tingkat kedua pada masing-masing subsekuens; jangan menerapkan satu operasi ke seluruh deret jika pola berselang-seling.','TIU-SERIES','Pola bilangan: dua subsekuens kuadratik');
+    return veryHardMake(q,stem,String(answer),opts.map(String),exp,'Pisahkan suku ganjil dan genap terlebih dahulu. Hitung selisih tingkat kedua pada masing-masing subsekuens; jangan menerapkan satu operasi ke seluruh deret jika pola berselang-seling.','TIU-SERIES','Pola bilangan: dua subsekuens kuadratik',undefined,{oddSequence:[odd(0),odd(1),odd(2),odd(3)],evenSequence:[even(0),even(1),even(2),even(3)],nextOdd:answer,secondDifference:2*oC});
   }
   if(topic.includes('perbandingan')||topic.includes('tak senilai')||topic.includes('produktivitas')||topic.includes('rasio')){
     const total=4800+20*(seed%8),completed=total*(25+(seed%4)*5)/100;
@@ -1859,7 +1859,7 @@ function veryHardTiu(q,seed){
     const wrong=[Math.max(1,need-1),need+1,need+2,Math.max(1,Math.round(remaining/(hours*rate)))];
     const stem='Suatu paket pekerjaan terdiri atas '+total+' unit. Sampai akhir hari ke-2 telah selesai '+(100*completed/total)+'% dari total. Sisa pekerjaan harus selesai dalam '+days+' hari kerja. Setiap pekerja efektif bekerja '+hours+' jam per hari dan menghasilkan '+rate+' unit per jam. Jumlah minimum pekerja yang dibutuhkan untuk menyelesaikan sisa pekerjaan tepat waktu adalah ...';
     const exp='Pekerjaan tersisa = '+total+' − '+completed+' = '+remaining+' unit. Kapasitas satu pekerja selama '+days+' hari = '+hours+' × '+rate+' × '+days+' = '+(hours*rate*days)+' unit. Kebutuhan pekerja = '+remaining+' / '+(hours*rate*days)+' = '+(remaining/(hours*rate*days))+'; karena orang harus bilangan bulat dan target minimal, dibulatkan ke atas menjadi '+need+' pekerja.';
-    return veryHardMake(q,stem,String(need)+' pekerja',wrong.map(x=>String(x)+' pekerja'),exp,'Ubah target menjadi sisa pekerjaan terlebih dahulu. Hitung kapasitas satu pekerja selama waktu tersisa, lalu gunakan pembulatan ke atas karena jumlah pekerja harus bilangan bulat.','TIU-RATIO','Perbandingan berbalik nilai dan produktivitas kerja');
+    return veryHardMake(q,stem,String(need)+' pekerja',wrong.map(x=>String(x)+' pekerja'),exp,'Ubah target menjadi sisa pekerjaan terlebih dahulu. Hitung kapasitas satu pekerja selama waktu tersisa, lalu gunakan pembulatan ke atas karena jumlah pekerja harus bilangan bulat.','TIU-RATIO','Perbandingan berbalik nilai dan produktivitas kerja',undefined,{total,completed,remaining,hours,rate,days,capacity:hours*rate*days,exactWorkers:remaining/(hours*rate*days),need});
   }
   if(topic.includes('figural')||topic.includes('analogi figural')){
     const shapes=['segitiga','lingkaran','persegi','belah ketupat'];
@@ -1876,7 +1876,7 @@ function veryHardTiu(q,seed){
     const wrong=[shape(2,2)+' / '+rot(2,1)+'° / '+fill(2,2),shape(2,1)+' / '+rot(2,2)+'° / '+fill(2,2),shape(2,2)+' / '+rot(2,2)+'° / '+(fill(2,2)==='penuh'?'kosong':'penuh'),shape(1,2)+' / '+rot(2,2)+'° / '+fill(1,2)];
     const stem='Perhatikan matriks 3 × 3. Setiap sel memuat bentuk, orientasi, dan jenis arsiran.\\n'+cells.slice(0,3).join(' | ')+'\\n'+cells.slice(3,6).join(' | ')+'\\n'+cells.slice(6,9).join(' | ')+'\\nTentukan sel yang hilang dengan memperhatikan ketiga atribut secara bersamaan.';
     const exp='Pola bentuk bergerak '+rightStep+' langkah ke kanan dan '+downStep+' langkah ke bawah pada siklus empat bentuk. Orientasi berubah '+(rightRotation*90)+'° ke kanan dan '+(downRotation*90)+'° ke bawah. Arsiran mengikuti aturan baris/kolom yang dinyatakan oleh toggle, dengan fase awal '+phase+'. Sel kanan bawah karena itu adalah '+answer+'.';
-    return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Hitung langkah perpindahan kanan dan bawah secara modular; jangan menganggap semua atribut mengikuti arah atau besar perubahan yang sama.','TIU-FIGURAL','Penalaran figural: transformasi multiatribut');
+    return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Hitung langkah perpindahan kanan dan bawah secara modular; jangan menganggap semua atribut mengikuti arah atau besar perubahan yang sama.','TIU-FIGURAL','Penalaran figural: transformasi multiatribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,expectedCell:answer});
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
     const people=['Alya','Bima','Citra','Damar','Eka'];
@@ -1911,7 +1911,7 @@ function veryHardTiu(q,seed){
     while(alternatives.length<4){const candidate=correct.slice().reverse();const txt=candidate.join(' – ');if(!alternatives.includes(txt))alternatives.push(txt);else alternatives.push(people.join(' – '));}
     const stem='Lima agenda harus dipresentasikan berurutan oleh lima petugas: '+people.join(', ')+'. Berlaku seluruh ketentuan berikut: '+selected.map(x=>x.text).join(' ')+' Urutan yang memenuhi semua ketentuan adalah ...';
     const exp='Ubah setiap petunjuk menjadi batas posisi atau relasi urutan, lalu eliminasi permutasi yang melanggar satu saja petunjuk. Hanya urutan '+correct.join(' – ')+' yang memenuhi seluruh batasan.';
-    return veryHardMake(q,stem,correct.join(' – '),alternatives,exp,'Buat tabel posisi 1–5, tetapkan petunjuk posisi pasti terlebih dahulu, lalu terapkan relasi “sebelum”, “tepat sebelum”, dan “tidak bersebelahan”. Uji kandidat terhadap semua petunjuk, bukan hanya satu petunjuk terakhir.','TIU-ANALYTIC','Permutasi terbatas: eliminasi seluruh kendala');
+    return veryHardMake(q,stem,correct.join(' – '),alternatives,exp,'Buat tabel posisi 1–5, tetapkan petunjuk posisi pasti terlebih dahulu, lalu terapkan relasi “sebelum”, “tepat sebelum”, dan “tidak bersebelahan”. Uji kandidat terhadap semua petunjuk, bukan hanya satu petunjuk terakhir.','TIU-ANALYTIC','Permutasi terbatas: eliminasi seluruh kendala',undefined,{constraints:selected.map(x=>x.text),solution:correct,uniqueSolutionCount:matches.length});
   }
   if(topic.includes('tabel')||topic.includes('data')||topic.includes('statistik')){
     const rows=[];
@@ -1928,7 +1928,7 @@ function veryHardTiu(q,seed){
     const table=rows.map(x=>x.name+': produksi bruto '+x.gross+' unit; cacat '+x.defect+'%; jam kerja '+x.hours).join('\\n');
     const stem='Empat unit memiliki data berikut.\\n'+table+'\\nProduktivitas efektif didefinisikan sebagai jumlah unit baik per jam kerja, dengan unit baik = produksi bruto × (1 − tingkat cacat). Unit dengan produktivitas efektif tertinggi adalah ...';
     const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% / '+x.hours+' = '+(x.good/x.hours).toFixed(3)+' unit baik/jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
-    return veryHardMake(q,stem,best.name+' ('+best.rate.toFixed(2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung unit baik setelah mengurangi cacat, lalu bagi dengan jam kerja untuk memperoleh produktivitas yang sebanding.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat');
+    return veryHardMake(q,stem,best.name+' ('+best.rate.toFixed(2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung unit baik setelah mengurangi cacat, lalu bagi dengan jam kerja untuk memperoleh produktivitas yang sebanding.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat',undefined,{rows:rows.map(x=>({name:x.name,gross:x.gross,defect:x.defect,hours:x.hours,good:x.good,rate:x.good/x.hours})),winner:best.name,winnerRate:best.good/best.hours});
   }
   return veryHardMake(q,'Dalam evaluasi empat alternatif, setiap kesimpulan harus mengikuti seluruh premis yang diberikan dan tidak boleh menambahkan asumsi. '+String(q.topic||'Penalaran umum')+': pilih simpulan yang paling kuat berdasarkan informasi terukur dan batasan yang disebutkan.', 'Kesimpulan yang mempertahankan seluruh premis dan tidak melampaui cakupan data.',[
     'Kesimpulan yang menggeneralisasi hasil satu kasus ke seluruh populasi tanpa pembanding.',
