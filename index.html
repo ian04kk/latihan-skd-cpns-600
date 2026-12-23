@@ -814,7 +814,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
   <h2>Konfigurasi sesi latihan</h2>
   <p class="muted small">Seluruh 1.125 butir disajikan dalam versi Sangat Sulit yang ditulis ulang dengan lima opsi pengecoh seimbang, pembahasan langkah demi langkah, dan cara cepat spesifik. Redaksi sumber tetap diarsipkan untuk audit; jumlah soal tidak dikurangi.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan adaptif — bank soal aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan Sangat Sulit — seluruh bank aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
     <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua subtes — memuat database aktif…</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
@@ -825,7 +825,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
     <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">40 soal</strong><span id="previewSub" class="preview-sub">Campuran tingkat kesulitan • Seluruh bank aktif</span></div>
     <div class="preview-side"><span class="preview-label" id="previewDistributionLabel">SOAL AKTIF TERSEDIA</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">0</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">0</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">0</strong></span></div></div>
   </div>
-  <p id="simulationInfo" class="footnote">Simulasi mengikuti komposisi SKD TA 2026: 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit. <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener">Lihat KepmenPANRB No. 674 Tahun 2026</a>. Catatan: akurasi latihan belum sama dengan skor CAT resmi karena bobot TKP 1–5 tiap opsi belum tersimpan di seluruh bank.</p>
+  <p id="simulationInfo" class="footnote">Simulasi mengikuti komposisi SKD TA 2026: 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit. <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener">Lihat KepmenPANRB No. 674 Tahun 2026</a>. Catatan: TKP menggunakan rubrik latihan internal berjenjang 1–5 pada setiap opsi. Rubrik ini merupakan simulasi pembelajaran, bukan bobot resmi per butir dari BKN.</p>
   <div id="onlineFeedStatus" class="hidden" aria-hidden="true"></div><div id="alfaizFeedStatus" class="hidden" aria-hidden="true"></div><div id="bankAudit" class="hidden" aria-hidden="true"></div>
   <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button><button id="resumeBtn" class="btn secondary hidden" type="button">Lanjutkan sesi aktif</button></div>
   <p class="footnote">Jawaban dan progres tersimpan di browser/perangkat ini. Setelah sesi, setiap soal dapat ditinjau kembali beserta kunci, pembahasan, dan strategi pengerjaan.</p>
@@ -947,6 +947,7 @@ else{let x0=(width-(n*w+(n-1)*gap))/2;(items||[]).forEach((token,i)=>{let x=x0+i
 function renderQuestionExtras(q,host){
 if(!host)return;
 host.replaceChildren();
+if(q&&q.veryHardVersion)return;
 let shown=false;
 if(Number.isInteger(q.figureImageIndex)&&q.figureImageIndex>=0&&q.figureImageIndex<ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows){
  const index=q.figureImageIndex,col=index%ALFAIZ_ATLAS_CONFIG.columns,row=Math.floor(index/ALFAIZ_ATLAS_CONFIG.columns);
@@ -1182,22 +1183,23 @@ function submit(force=false){
   $('exam').classList.add('hidden');$('results').classList.remove('hidden');renderResults();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderResults(){
-  const total=session.length;let correct=0,unanswered=0;
-  const stats={TWK:{total:0,correct:0},TIU:{total:0,correct:0},TKP:{total:0,correct:0}};
+  const total=session.length;let perfect=0,unanswered=0,totalPoints=0,maxPoints=total*5;
+  const stats={TWK:{total:0,points:0,max:0,perfect:0},TIU:{total:0,points:0,max:0,perfect:0},TKP:{total:0,points:0,max:0,perfect:0}};
   const reviewed=session.map(q=>{
     const selected=answers.get(q.id),ok=selected!==undefined&&selected===q.correctDisplayIndex;
-    if(selected===undefined)unanswered++;if(ok)correct++;
-    stats[q.section].total++;
-    if(ok)stats[q.section].correct++;
-    return {...q,selected,ok};
+    const score=selected===undefined?0:(q.section==='TKP'&&Array.isArray(q.optionScores)?q.optionScores[selected]:(ok?5:0));
+    if(selected===undefined)unanswered++;if(ok)perfect++;
+    totalPoints+=score;stats[q.section].total++;stats[q.section].max+=5;stats[q.section].points+=score;
+    if(ok)stats[q.section].perfect++;
+    return {...q,selected,ok,score,maxScore:5};
   });
-  const pct=total?correct/total*100:0;
+  const pct=maxPoints?totalPoints/maxPoints*100:0;
   const isSim=lastConfig.mode==='simulation';
-  $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${correct} dari ${total} jawaban tepat</b><div class="muted small">${total-correct-unanswered} jawaban belum tepat • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Persentase ini skor latihan internal, bukan nilai CAT resmi.</div>':''}</div>`;
-  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${total-correct-unanswered}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
-  const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
+  $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${totalPoints} dari ${maxPoints} poin latihan</b><div class="muted small">${perfect} opsi paling optimal • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Model ini mengikuti struktur poin TWK/TIU 5 atau 0 dan TKP 1–5, tetapi hasilnya tetap skor latihan internal, bukan penetapan nilai CAT BKN.</div>':''}</div>`;
+  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${totalPoints}</strong><span>Poin latihan</span></div><div class="metric"><strong>${maxPoints}</strong><span>Poin maksimum</span></div><div class="metric"><strong>${perfect}</strong><span>Opsi paling optimal</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
+  const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.max?x.points/x.max*100:0;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.points}/${x.max}</b></div>`;}).join('');
   $('sectionBars').innerHTML=shown;
-  if(isSim)$('sectionBars').insertAdjacentHTML('beforeend','<p class="footnote">Format jumlah soal dan durasi mengacu pada KepmenPANRB No. 674 Tahun 2026. Persentase di atas adalah akurasi terhadap kunci latihan, bukan skor CAT BKN. Bobot TKP 1–5 untuk tiap opsi belum tersedia secara konsisten di seluruh bank.</p>');
+  if(isSim)$('sectionBars').insertAdjacentHTML('beforeend','<p class="footnote">Komposisi simulasi mengacu pada KepmenPANRB No. 674 Tahun 2026. Skor TKP memakai rubrik internal berjenjang untuk latihan; skor akhir CAT tetap mengikuti penilaian resmi BKN.</p>');
   window._reviewed=reviewed;renderLearningSummary(reviewed);$('reviewFilter').value='all';$('reviewSection').value='ALL';renderReview();
 }
 
@@ -1364,14 +1366,14 @@ function renderReview(){
   items.forEach(q=>{
     const d=document.createElement('details');d.className='reviewitem';
     const s=document.createElement('summary');
-    const status=document.createElement('span');status.className='mark '+(q.ok?'good':'bad');status.textContent=q.ok?'TEPAT':(q.selected===undefined?'KOSONG':'CEK LAGI');
+    const isTkp=q.section==='TKP'&&q.selected!==undefined&&Array.isArray(q.optionScores);const status=document.createElement('span');status.className='mark '+(q.ok?'good':'bad');status.textContent=q.selected===undefined?'KOSONG':(isTkp?'SKOR '+q.score+'/5':(q.ok?'TEPAT':'CEK LAGI'));
     const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${getQuestionQualityWarning(q)?' • Perlu verifikasi sumber':''}`;
     s.append(status,label);d.appendChild(s);
     const body=document.createElement('div');body.className='reviewbody';renderQuestionExtras(q,body);
     const p=document.createElement('p');p.style.fontWeight='700';p.textContent=q.question;body.appendChild(p);
     if(getQuestionQualityWarning(q)){const warn=document.createElement('p');warn.className='qquality';warn.textContent=getQuestionQualityWarning(q);body.appendChild(warn);}
     const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';you.appendChild(document.createTextNode(q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`));if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
-    const right=document.createElement('p');right.innerHTML='<b>Kunci bank:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
+    const right=document.createElement('p');right.innerHTML=q.section==='TKP'?'<b>Opsi dengan skor tertinggi (5/5):</b> ':'<b>Kunci jawaban:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
     const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan analitis:</b> ';exp.appendChild(document.createTextNode(q.explanation));body.appendChild(exp);
     if(q.quickMethod){const quick=document.createElement('p');quick.className='study-shortcut';quick.textContent='CARA CEPAT: '+q.quickMethod;body.appendChild(quick);}
     if(q.sourceQuestion){const source=document.createElement('details');source.className='source-audit';const summary=document.createElement('summary');summary.textContent='Lihat arsip soal sumber';const sourceBody=document.createElement('div');sourceBody.className='reviewbody';const p0=document.createElement('p');p0.textContent=q.sourceQuestion;sourceBody.appendChild(p0);if(Array.isArray(q.sourceOptions)){q.sourceOptions.forEach((v,i)=>{const p=document.createElement('p');p.textContent=String.fromCharCode(65+i)+'. '+v;sourceBody.appendChild(p);});}source.append(summary,sourceBody);body.appendChild(source);}
@@ -1383,7 +1385,7 @@ function renderReview(){
         if(option.sourceIndex===q.correctIndex)return;
         const reasonIndex=option.sourceIndex<q.correctIndex?option.sourceIndex:option.sourceIndex-1;
         const item=document.createElement('li');
-        const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. '+option.text+' — ';
+        const tkpScore=Array.isArray(q.optionScores)?' [skor '+q.optionScores[option.sourceIndex]+'/5]':'';const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. '+option.text+tkpScore+' — ';
         item.append(label,document.createTextNode(q.distractorAnalysis[reasonIndex]||''));
         list.appendChild(item);
       });
