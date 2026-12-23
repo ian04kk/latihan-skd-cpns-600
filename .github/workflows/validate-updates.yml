@@ -8,6 +8,8 @@ on:
       - "updates.json"
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
+      - "scripts/generate-questions.mjs"
+      - ".github/workflows/generate-questions.yml"
       - ".github/workflows/validate-updates.yml"
   pull_request:
     paths:
@@ -15,6 +17,8 @@ on:
       - "updates.json"
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
+      - "scripts/generate-questions.mjs"
+      - ".github/workflows/generate-questions.yml"
       - ".github/workflows/validate-updates.yml"
   workflow_dispatch:
 
@@ -35,5 +39,7 @@ jobs:
           node-version: 22
       - name: Validate online question feed
         run: node scripts/validate-updates.mjs
+      - name: Check generator syntax
+        run: node --check scripts/generate-questions.mjs
       - name: Check inline JavaScript syntax
         run: node scripts/check-html.mjs
