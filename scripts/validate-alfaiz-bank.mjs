@@ -61,9 +61,23 @@ try {
 }
 
 const html = fs.readFileSync(htmlPath, "utf8");
-for (const token of ["value=\"alfaiz\"", "async function loadAlfaizBank", "databaseAlfaizCount", "figureImageIndex"]) {
-  check(html.includes(token), `index.html is missing Al Faiz integration token: ${token}.`);
+for (const token of [
+  "async function loadAlfaizBank",
+  "databaseAlfaizCount",
+  "figureImageIndex",
+  "function getActiveQuestionBank",
+  "function getActiveSectionCounts",
+  "id=\"questionCountSelect\"",
+  "value=\"simulation\"",
+  "30,TIU:35,TKP:45",
+  "100 menit",
+  "function getQuickStudyGuide"
+]) {
+  check(html.includes(token), `index.html is missing practice/simulation integration token: ${token}.`);
 }
+check(!html.includes("id=\"levelSelect\""), "Difficulty selector should be removed; sessions mix levels automatically.");
+check(!html.includes("id=\"durationSelect\""), "Simulation duration should be fixed at 100 minutes.");
+check(!html.includes("class=\"quality-standards\""), "Structural audit panel should not be visible in the setup UI.");
 
 if (errors.length) {
   console.error("AL FAIZ VALIDATION FAILED");

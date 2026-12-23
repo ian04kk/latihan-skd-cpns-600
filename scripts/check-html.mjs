@@ -26,7 +26,12 @@ for (const feature of ["function goHome(", "function resumeSession(", "function 
 
 
 const requiredQualityGates = [
-  "Standar wajib pengayaan online",
+  "id=\"questionCountSelect\"",
+  "value=\"simulation\"",
+  "30,TIU:35,TKP:45",
+  "100 menit",
+  "function getActiveQuestionBank",
+  "function getQuickStudyGuide",
   "Sangat Advance",
   "competencyCode",
   "distractorAnalysis",
