@@ -1376,7 +1376,11 @@ function renderReview(){
     const right=document.createElement('p');right.innerHTML=q.section==='TKP'?'<b>Opsi dengan skor tertinggi (5/5):</b> ':'<b>Kunci jawaban:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
     const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan analitis:</b> ';exp.appendChild(document.createTextNode(q.explanation));body.appendChild(exp);
     if(q.quickMethod){const quick=document.createElement('p');quick.className='study-shortcut';quick.textContent='CARA CEPAT: '+q.quickMethod;body.appendChild(quick);}
-    if(q.sourceQuestion){const source=document.createElement('details');source.className='source-audit';const summary=document.createElement('summary');summary.textContent='Lihat arsip soal sumber';const sourceBody=document.createElement('div');sourceBody.className='reviewbody';const p0=document.createElement('p');p0.textContent=q.sourceQuestion;sourceBody.appendChild(p0);if(Array.isArray(q.sourceOptions)){q.sourceOptions.forEach((v,i)=>{const p=document.createElement('p');p.textContent=String.fromCharCode(65+i)+'. '+v;sourceBody.appendChild(p);});}source.append(summary,sourceBody);body.appendChild(source);}
+    if(q.sourceQuestion){const source=document.createElement('details');source.className='source-audit';const summary=document.createElement('summary');summary.textContent='Lihat arsip soal sumber';const sourceBody=document.createElement('div');sourceBody.className='reviewbody';const p0=document.createElement('p');p0.textContent=q.sourceQuestion;sourceBody.appendChild(p0);if(Array.isArray(q.sourceOptions)){q.sourceOptions.forEach((v,i)=>{const p=document.createElement('p');p.textContent=String.fromCharCode(65+i)+'. '+v;sourceBody.appendChild(p);});}
+    const sourceKey=document.createElement('p');sourceKey.textContent='Kunci arsip lama: '+(Number.isInteger(q.sourceCorrectIndex)?String.fromCharCode(65+q.sourceCorrectIndex):'tidak tersedia');sourceBody.appendChild(sourceKey);
+    if(q.sourceExplanation){const sourceExp=document.createElement('p');sourceExp.textContent='Pembahasan arsip lama: '+q.sourceExplanation;sourceBody.appendChild(sourceExp);}
+    if(QUALITY_FLAGS[q.id]){const sourceWarning=document.createElement('p');sourceWarning.className='qquality';sourceWarning.textContent='PERINGATAN ARSIP: '+QUALITY_FLAGS[q.id]+' Arsip ini tidak dipakai untuk menentukan kunci versi Sangat Sulit.';sourceBody.appendChild(sourceWarning);}
+    source.append(summary,sourceBody);body.appendChild(source);}
     if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4){
       const analysis=document.createElement('section');analysis.className='distractor-review';
       const heading=document.createElement('b');heading.textContent='Analisis empat opsi pengecoh';analysis.appendChild(heading);
@@ -1416,9 +1420,11 @@ function getAlfaizExplanationWarning(q){
   return QUALITY_FLAGS[q.id]||'';
 }
 function getQuestionQualityWarning(q){
+  if(q&&q.veryHardVersion)return '';
   return (q&&QUALITY_FLAGS[q.id])||getAlfaizExplanationWarning(q);
 }
 function shouldSuppressBankExplanation(q){
+  if(q&&q.veryHardVersion)return false;
   return !!(q&&(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024')&&getQuestionQualityWarning(q));
 }
 
