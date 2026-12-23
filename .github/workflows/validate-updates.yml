@@ -10,6 +10,7 @@ on:
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
       - "scripts/validate-challenge-mode.mjs"
+      - "cspell.json"
       - "alfaiz_bank.json.gz"
       - "alfaiz_figural_atlas.webp"
       - "scripts/generate-questions.mjs"
@@ -45,12 +46,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install Indonesian spell-check dictionaries
+        run: npm install --no-save --no-package-lock cspell@10.7.0 @cspell/dict-id-id@1.0.7
       - name: Validate online question feed
         run: node scripts/validate-updates.mjs
       - name: Validate Al Faiz question bank and figural atlas
         run: node scripts/validate-alfaiz-bank.mjs
       - name: Validate complete inventory and challenge-mode capacity
         run: node scripts/validate-challenge-mode.mjs
+      - name: Check spelling of all active question text
+        run: ./node_modules/.bin/cspell --no-progress --no-summary --config cspell.json "$RUNNER_TEMP/skd-active-questions-spellcheck.txt"
       - name: Check generator syntax
         run: node --check scripts/generate-questions.mjs
       - name: Check inline JavaScript syntax
