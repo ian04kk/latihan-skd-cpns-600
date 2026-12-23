@@ -1894,8 +1894,8 @@ function veryHardTiu(q,seed){
       'X > Y — nilai X lebih besar daripada nilai Y',
       'X < Y — nilai X lebih kecil daripada nilai Y',
       'X = Y — nilai X sama dengan nilai Y',
-      'X ? Y — hubungan keduanya tidak dapat ditentukan',
-      'X / Y — setidaknya satu ekspresi tidak terdefinisi'
+      'Hubungan X dan Y belum dapat ditentukan dari informasi yang tersedia',
+      'Setidaknya satu ekspresi X atau Y tidak terdefinisi pada batas nilai yang diberikan'
     ];
     const correct=opts.find(x=>x.startsWith(rel));
     const wrong=opts.filter(x=>!x.startsWith(rel));
