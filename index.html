@@ -2047,19 +2047,78 @@ function veryHardTiu(q,seed){
       ['permohonan yang melewati ambang risiko','permohonan yang wajib mendapat persetujuan berlapis','permohonan izin','disetujui tanpa persetujuan berlapis'],
       ['perubahan sistem yang memengaruhi keamanan','perubahan yang wajib diuji sebelum rilis','versi aplikasi','dirilis sebelum pengujian'],
       ['kegiatan dengan dampak lingkungan signifikan','kegiatan yang wajib dinilai dampaknya','rencana investasi','dijalankan sebelum penilaian'],
-      ['rekomendasi yang berpotensi konflik kepentingan','rekomendasi yang harus ditinjau independen','rekomendasi tim','diterapkan sebelum telaah independen']
+      ['rekomendasi yang berpotensi konflik kepentingan','rekomendasi yang harus ditinjau independen','rekomendasi tim','diterapkan sebelum telaah independen'],
+      ['data yang memuat identitas pribadi','data yang wajib dikendalikan aksesnya','rekaman layanan','dibagikan tanpa dasar pemrosesan'],
+      ['pengadaan dengan spesifikasi kritis','pengadaan yang wajib diuji kesesuaiannya','kontrak perangkat','diterima sebelum pengujian selesai'],
+      ['hasil pengukuran di luar batas kendali','hasil yang wajib diinvestigasi','catatan produksi','dinyatakan memenuhi syarat tanpa pemeriksaan'],
+      ['laporan dengan indikasi manipulasi','laporan yang wajib ditelaah forensik','dokumen pertanggungjawaban','disahkan sebelum telaah selesai'],
+      ['perubahan proses yang memengaruhi keselamatan','perubahan yang wajib melalui kajian risiko','instruksi kerja','diberlakukan sebelum persetujuan teknis'],
+      ['aset dengan nilai material','aset yang wajib diverifikasi keberadaannya','daftar inventaris','dihapus sebelum verifikasi fisik'],
+      ['permintaan akses di luar tugas resmi','permintaan yang wajib ditinjau','permohonan akun','disetujui tanpa otorisasi'],
+      ['kegiatan dengan potensi pencemaran','kegiatan yang wajib memenuhi baku mutu','rencana operasi','dijalankan sebelum persetujuan lingkungan'],
+      ['hasil uji dengan ketidakpastian tinggi','hasil yang wajib dikonfirmasi ulang','laporan laboratorium','dipakai sebagai dasar keputusan tanpa konfirmasi'],
+      ['perubahan anggaran lintas program','perubahan yang wajib mendapat persetujuan berwenang','dokumen revisi anggaran','dijalankan sebelum persetujuan'],
+      ['sengketa dengan bukti digital','bukti yang wajib dijaga keutuhannya','arsip elektronik','diubah tanpa pencatatan jejak audit'],
+      ['layanan dengan dampak pada hak warga','layanan yang wajib memiliki mekanisme keberatan','keputusan administrasi','ditetapkan tanpa membuka jalur keberatan']
     ];
-    const [x,y,w,z]=domains[seed%domains.length];
-    const stem='Premis 1: Semua '+x+' termasuk '+y+'.\\nPremis 2: Tidak satu pun '+y+' boleh '+z+'.\\nPremis 3: Sebagian '+w+' termasuk '+x+'.\\nKesimpulan yang pasti benar adalah ...';
-    const c='Sebagian '+w+' tidak boleh '+z+'.';
-    const wrong=[
-      'Semua '+w+' termasuk '+y+'.',
-      'Tidak ada '+w+' yang dapat '+z+' dalam keadaan apa pun, tanpa memandang klasifikasinya.',
-      'Sebagian '+y+' pasti bukan '+x+'.',
-      'Semua '+x+' merupakan '+w+'.'
+    const schemas=[
+      {
+        id:'A',
+        premises:(x,y,w,z)=>['Semua '+x+' termasuk '+y,'Tidak satu pun '+y+' boleh '+z,'Sebagian '+w+' termasuk '+x],
+        conclusion:(x,y,w,z)=>'Sebagian '+w+' tidak boleh '+z+'.',
+        wrong:(x,y,w,z)=>['Semua '+w+' termasuk '+y+'.','Tidak satu pun '+w+' boleh '+z+'.','Sebagian '+y+' tidak termasuk '+x+'.','Semua '+x+' termasuk '+w+'.'],
+        explanation:(x,y,w,z)=>'Premis pertama menempatkan seluruh anggota kelas '+x+' di dalam kelas '+y+'. Premis kedua melarang anggota kelas '+y+' melakukan '+z+'. Premis ketiga memastikan terdapat sebagian '+w+' yang termasuk '+x+': bagian tersebut juga termasuk '+y+', sehingga tidak boleh '+z+'. Kesimpulan hanya berlaku pada sebagian '+w+', bukan seluruhnya.'
+      },
+      {
+        id:'B',
+        premises:(x,y,w,z)=>['Semua '+x+' termasuk '+y,'Sebagian '+x+' termasuk '+z,'Semua '+z+' termasuk '+w],
+        conclusion:(x,y,w,z)=>'Sebagian '+w+' termasuk '+y+'.',
+        wrong:(x,y,w,z)=>['Semua '+w+' termasuk '+y+'.','Semua '+y+' termasuk '+w+'.','Tidak satu pun '+w+' termasuk '+y+'.','Sebagian '+y+' tidak termasuk '+w+'.'],
+        explanation:(x,y,w,z)=>'Sebagian anggota '+x+' juga merupakan anggota '+z+'. Karena semua '+x+' termasuk '+y+' dan semua '+z+' termasuk '+w+', bagian yang sama pasti berada sekaligus di dalam '+y+' dan '+w+'. Dengan demikian, sebagian '+w+' termasuk '+y+': kuantor “sebagian” tidak boleh diperluas menjadi “semua”.'
+      },
+      {
+        id:'C',
+        premises:(x,y,w,z)=>['Semua '+x+' termasuk '+y,'Sebagian '+w+' termasuk '+x,'Semua '+y+' termasuk '+z],
+        conclusion:(x,y,w,z)=>'Sebagian '+w+' termasuk '+z+'.',
+        wrong:(x,y,w,z)=>['Semua '+w+' termasuk '+z+'.','Semua '+z+' termasuk '+w+'.','Sebagian '+w+' tidak termasuk '+y+'.','Semua '+x+' termasuk '+w+'.'],
+        explanation:(x,y,w,z)=>'Sebagian '+w+' termasuk '+x+'. Karena semua '+x+' termasuk '+y+' dan seluruh '+y+' termasuk '+z+', bagian '+w+' yang berada di dalam '+x+' pasti juga berada di dalam '+z+'. Premis tidak menyatakan bahwa seluruh '+w+' termasuk '+z+'.'
+      },
+      {
+        id:'D',
+        premises:(x,y,w,z)=>['Tidak satu pun '+x+' termasuk '+y,'Sebagian '+z+' termasuk '+x],
+        conclusion:(x,y,w,z)=>'Sebagian '+z+' bukan '+y+'.',
+        wrong:(x,y,w,z)=>['Tidak satu pun '+z+' termasuk '+y+'.','Semua '+z+' termasuk '+x+'.','Sebagian '+y+' termasuk '+x+'.','Semua '+x+' termasuk '+z+'.'],
+        explanation:(x,y,w,z)=>'Premis pertama menyatakan bahwa kelas '+x+' dan '+y+' tidak beririsan. Premis kedua memastikan sebagian '+z+' berada di dalam '+x+'. Bagian '+z+' tersebut karena itu tidak mungkin termasuk '+y+'. Tidak ada dasar untuk menyimpulkan bahwa seluruh '+z+' berada di dalam '+x+' atau seluruhnya berada di luar '+y+'.'
+      },
+      {
+        id:'E',
+        premises:(x,y,w,z)=>['Sebagian '+x+' termasuk '+y,'Semua '+y+' termasuk '+z,'Tidak satu pun '+z+' termasuk '+w],
+        conclusion:(x,y,w,z)=>'Sebagian '+x+' bukan '+w+'.',
+        wrong:(x,y,w,z)=>['Semua '+x+' bukan '+w+'.','Tidak satu pun '+x+' termasuk '+w+'.','Sebagian '+x+' termasuk '+w+'.','Semua '+w+' termasuk '+x+'.'],
+        explanation:(x,y,w,z)=>'Sebagian '+x+' berada di dalam '+y+'. Seluruh '+y+' termasuk '+z+' dan tidak satu pun '+z+' termasuk '+w+'. Bagian '+x+' yang berada pada '+y+' tersebut dengan demikian pasti bukan '+w+'. Premis tidak menjelaskan seluruh anggota '+x+' lainnya.'
+      }
     ];
-    const exp='Premis pertama menyatakan inklusi: setiap anggota kelas “'+x+'” juga merupakan anggota kelas “'+y+'”. Premis kedua menyatakan bahwa anggota kelas “'+y+'” tidak boleh melakukan kondisi “'+z+'”. Premis ketiga memastikan ada sebagian “'+w+'” yang termasuk “'+x+'”; bagian tersebut otomatis termasuk “'+y+'” dan terkena larangan pada premis kedua. Tidak ada premis yang membenarkan perluasan kesimpulan ke seluruh “'+w+'”.';
-    return veryHardMake(q,stem,c,wrong,exp,'Gambarkan tiga himpunan secara bertingkat. Tarik irisan yang dinyatakan oleh kata “sebagian”, lalu terapkan larangan universal. Uji setiap opsi dengan kuantor; jangan ubah sebagian menjadi semua atau membalik implikasi.','TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, dan proposisi negatif universal');
+    const domain=domains[veryHardHash(q.id+'|syllogism-domain')%domains.length];
+    const schema=schemas[veryHardHash(q.id+'|syllogism-schema')%schemas.length];
+    const frameOptions=[
+      'Perhatikan seluruh premis berikut dan gunakan hanya informasi yang dinyatakan.',
+      'Suatu sistem klasifikasi menetapkan ketentuan berikut; jangan menambahkan asumsi di luar premis.',
+      'Dalam penalaran formal berikut, setiap kata kuantor harus dipertahankan maknanya.',
+      'Tiga ketentuan berikut berlaku secara bersamaan. Simpulan harus benar untuk setiap model yang memenuhi semuanya.',
+      'Evaluasilah konsekuensi logis dari premis berikut tanpa membalik implikasi atau memperluas kuantor.',
+      'Anggap seluruh premis berikut benar. Pilih konsekuensi yang pasti berlaku, bukan sekadar mungkin terjadi.',
+      'Gunakan relasi himpunan dan kuantor pada premis berikut untuk menentukan simpulan yang niscaya.',
+      'Simpulan yang dipilih harus tetap benar pada semua kemungkinan susunan anggota himpunan yang sesuai dengan premis.'
+    ];
+    const frame=frameOptions[veryHardHash(q.id+'|syllogism-frame')%frameOptions.length];
+    const [x,y,w,z]=domain;
+    const premises=schema.premises(x,y,w,z);
+    const stem=frame+' '+premises.map((p,i)=>'Premis '+(i+1)+': '+p+'.').join(' ')+' Simpulan yang pasti benar adalah ...';
+    const correct=schema.conclusion(x,y,w,z);
+    const wrong=schema.wrong(x,y,w,z);
+    const explanation=schema.explanation(x,y,w,z);
+    const quick='Ubah setiap premis menjadi relasi himpunan atau implikasi. Tandai kata “semua”, “sebagian”, dan “tidak satu pun”; pertahankan arah relasi, lalu uji opsi terhadap seluruh premis. Jangan mengubah pernyataan eksistensial menjadi universal atau membalik implikasi.';
+    return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, eksistensi, dan proposisi negatif',undefined,{schema:schema.id,x,y,w,z,conclusion:correct});
   }
   if(topic.includes('pola bilangan')||topic.includes('deret')||topic.includes('induktif')){
     const oA=2+(seed%7),oB=3+((seed>>>4)%6),oC=2+((seed>>>8)%4);
