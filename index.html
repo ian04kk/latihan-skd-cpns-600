@@ -1802,6 +1802,54 @@ function veryHardUniqueTwkFrame(q,kind,seed){
         'Jangan menghapus log atau bukti yang diperlukan untuk penanganan insiden.',
         'Pilih tindakan yang proporsional terhadap risiko dan dapat dievaluasi.'
       ]
+    },
+    'TWK-EMPAT-KONSENSUS':{
+      open:[
+        'Dalam musyawarah kebijakan publik, ',
+        'Pada penilaian hubungan antara persatuan dan hak warga, ',
+        'Untuk menerapkan prinsip Bhinneka Tunggal Ika, ',
+        'Dalam penyelesaian perbedaan kepentingan masyarakat, ',
+        'Saat menilai kebijakan yang berdampak pada kelompok minoritas, ',
+        'Pada pembentukan aturan yang berlaku bagi seluruh warga, ',
+        'Dalam penerapan prinsip negara hukum di tingkat daerah, ',
+        'Untuk membedakan kesepakatan mayoritas dari keadilan substantif, ',
+        'Ketika identitas budaya berhadapan dengan kewajiban konstitusional, ',
+        'Dalam pengelolaan fasilitas dan sumber daya bersama, ',
+        'Pada proses harmonisasi peraturan daerah, ',
+        'Saat menimbang bukti baru dalam keputusan musyawarah, ',
+        'Dalam penyusunan mekanisme partisipasi kelompok terdampak, ',
+        'Untuk memastikan keputusan publik menghormati keragaman, '
+      ],
+      focus:[
+        'hak kelompok kecil tetap harus dilindungi meskipun keputusan awal didukung mayoritas; ',
+        'bukti baru yang material harus dibahas sebelum keputusan akhir dijalankan; ',
+        'budaya lokal dihormati dalam batas konstitusi dan kewajiban hukum nasional; ',
+        'akses sumber daya publik harus menggunakan kriteria netral dan dapat diperiksa; ',
+        'kepentingan umum perlu ditimbang bersama dampak nyata pada warga terdampak; ',
+        'perbedaan metode pelaksanaan dapat diterima selama standar hasil dan hak warga terjaga; ',
+        'peraturan daerah harus selaras dengan norma yang lebih tinggi sebelum diberlakukan; ',
+        'musyawarah membutuhkan informasi yang cukup dan kesempatan partisipasi yang bermakna; ',
+        'komunikasi antar kelompok harus setara tanpa memaksakan identitas mayoritas; ',
+        'keberatan pihak terdampak perlu dinilai berdasarkan bukti, bukan jumlah pendukung; ',
+        'penyesuaian yang wajar diperlukan bila kondisi awal dan hambatan akses berbeda; ',
+        'kewenangan pemerintah harus digunakan dengan dasar hukum dan prosedur yang tepat; ',
+        'persatuan tidak boleh dijadikan alasan untuk meniadakan perlindungan konstitusional; ',
+        'keputusan harus mempertimbangkan akibat lintas kelompok dan lintas wilayah; ',
+        'standar layanan dapat seragam pada hasil, tetapi metodenya dapat menyesuaikan kondisi; '
+      ],
+      limit:[
+        'Hindari menyamakan suara terbanyak dengan pembenaran otomatis atas setiap keputusan.',
+        'Tolak penyeragaman yang tidak memiliki dasar kebutuhan atau alasan hukum.',
+        'Pilih mekanisme yang transparan, proporsional, dan dapat diajukan keberatan.',
+        'Jangan mengabaikan hierarki norma demi kecepatan pelaksanaan.',
+        'Bedakan pengakuan budaya dari pembebasan kewajiban konstitusional.',
+        'Pastikan kelompok terdampak memperoleh informasi dan kesempatan didengar.',
+        'Gunakan kriteria yang diumumkan sebelum keputusan diambil.',
+        'Jangan memberi hak eksklusif tanpa dasar yang objektif dan sah.',
+        'Periksa dampak terhadap hak dasar sebelum menyimpulkan keputusan telah adil.',
+        'Jaga persatuan melalui perlakuan setara, bukan penghilangan perbedaan.',
+        'Setiap keputusan harus memiliki alasan yang dapat ditelusuri dan ditinjau.'
+      ]
     }
   };
   const pool=pools[kind];
@@ -1942,7 +1990,7 @@ function veryHardTwk(q,seed){
       {stem:'Perhatikan kalimat: “Keputusan ditunda hingga verifikasi selesai karena dokumen belum lengkap.” Jika informasi yang belum lengkap adalah dokumen, susunan yang paling jelas untuk menonjolkan sebab tersebut adalah ...',c:'Karena dokumen belum lengkap, keputusan ditunda hingga verifikasi selesai.',w:['Verifikasi ditunda hingga keputusan selesai karena dokumen belum lengkap.','Keputusan ditunda karena verifikasi selesai hingga dokumen belum lengkap.','Dokumen belum lengkap hingga keputusan ditunda karena verifikasi selesai.','Karena keputusan ditunda, dokumen belum lengkap hingga verifikasi selesai.'],e:'Keterangan sebab diletakkan di awal untuk menegaskan bahwa ketidaklengkapan dokumen menjadi alasan penundaan. Hubungan waktu pada klausa “hingga verifikasi selesai” tetap terjaga.'}
     ];
     const localOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
-    const sourceOffset=String(q.id).startsWith('ALF-')?13:(String(q.id).startsWith('ONL-')?7:0);
+    const sourceOffset=String(q.id).startsWith('ALF-')?1000:(String(q.id).startsWith('ONL-')?2000:0);
     const twkSentenceOrdinal=localOrdinal+sourceOffset;
     const x=cases[twkSentenceOrdinal%cases.length];
     const introductions=[
@@ -1996,8 +2044,9 @@ function veryHardTwk(q,seed){
       {stem:'Dua kelompok masyarakat mengajukan penggunaan ruang publik pada waktu yang sama. Satu kelompok lebih besar jumlah anggotanya, tetapi kelompok lain sudah memperoleh persetujuan lebih dahulu dan memenuhi seluruh persyaratan. Pengelola hendak mengubah jadwal berdasarkan tekanan kelompok mayoritas. Keputusan yang tepat adalah ...',c:'Menerapkan ketentuan penggunaan ruang secara konsisten, menilai permohonan perubahan berdasarkan kriteria yang sama, dan menyediakan mekanisme keberatan yang terbuka.',w:['Memberikan ruang kepada kelompok terbesar karena efisiensi pemanfaatan fasilitas lebih penting daripada urutan persetujuan.','Membatalkan seluruh persetujuan karena konflik antarkelompok menunjukkan fasilitas tidak dapat digunakan.','Meminta kelompok yang lebih kecil mengalah secara sukarela agar hubungan sosial tidak terganggu.','Menentukan jadwal secara tertutup oleh pengelola tanpa memberi alasan kepada pihak yang terdampak.'],e:'Kesetaraan dan tertib administrasi menuntut keputusan konsisten dengan kriteria yang diumumkan. Mayoritas tidak otomatis membenarkan pengabaian hak pihak lain.',ref:'Prinsip persamaan di hadapan hukum dan Bhinneka Tunggal Ika'},
       {stem:'Dalam penyusunan peraturan daerah, tim menemukan ketentuan yang berpotensi bertentangan dengan undang-undang. Sebagian anggota mengusulkan agar aturan tetap disahkan lalu diperbaiki setelah ada gugatan. Langkah paling tepat adalah ...',c:'Melakukan harmonisasi dan telaah hierarki norma sebelum pengesahan, mendokumentasikan dasar hukum, serta memperbaiki rancangan melalui prosedur pembentukan peraturan.',w:['Mengesahkan rancangan karena pengujian yudisial dapat digunakan untuk menyelesaikan seluruh kekurangan teknis setelah berlaku.','Menghapus seluruh materi lokal dari rancangan agar tidak memerlukan harmonisasi dengan undang-undang.','Mempertahankan ketentuan yang dipersoalkan dan mengandalkan kebiasaan pelaksanaan sebagai dasar legalitas.','Meminta persetujuan informal dari pejabat terkait tanpa melakukan penelaahan tertulis.'],e:'Tertib hukum bersifat preventif dan korektif. Harmonisasi sebelum pengesahan mengurangi risiko konflik norma, menjaga kepastian hukum, serta memperjelas dasar tindakan pemerintah.',ref:'UUD NRI Tahun 1945 Pasal 24A ayat (1); prinsip hierarki peraturan perundang-undangan'}
     ];
-    const x=cases[veryHardHash(q.id+'|four-consensus-case')%cases.length];
-    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Uji keputusan dengan empat langkah: pastikan hak dan kewajiban konstitusional, periksa hierarki atau aturan yang relevan, nilai dampak pada kelompok berbeda, lalu pilih prosedur yang transparan dan dapat dipertanggungjawabkan.','TWK-EMPAT-KONSENSUS',x.ref);
+    const x=cases[veryHardQuestionOrdinal(q,seed)%cases.length];
+    const framedStem=veryHardUniqueTwkFrame(q,'TWK-EMPAT-KONSENSUS',seed)+x.stem;
+    return veryHardMake(q,framedStem,x.c,x.w,x.e,'Uji keputusan dengan empat langkah: pastikan hak dan kewajiban konstitusional, periksa hierarki atau aturan yang relevan, nilai dampak pada kelompok berbeda, lalu pilih prosedur yang transparan dan dapat dipertanggungjawabkan.','TWK-EMPAT-KONSENSUS',x.ref);
   }
   const cases=[
     {stem:'Pemerintah harus menetapkan kebijakan yang menjaga persatuan tanpa meniadakan perbedaan yang dilindungi hukum. Dalam pelaksanaannya, satu kelompok meminta perlakuan istimewa, sementara kelompok lain memiliki hambatan akses yang terukur. Pendekatan paling sesuai dengan nasionalisme inklusif adalah ...',c:'Menerapkan kriteria yang setara secara substantif, mengoreksi hambatan akses yang terbukti, dan membuka dasar keputusan bagi seluruh kelompok.',w:['Memberi prioritas permanen kepada kelompok mayoritas karena stabilitas sosial identik dengan keseragaman.','Menyeragamkan semua bentuk layanan walaupun kondisi geografis dan hambatan akses antarkelompok berbeda nyata.','Menyerahkan keputusan kepada kelompok yang paling kuat secara politik agar hasilnya lebih mudah diterima.','Menghindari pengakuan terhadap perbedaan budaya agar identitas nasional tidak memiliki banyak penafsiran.'],e:'Nasionalisme inklusif menjaga kesatuan politik tanpa menuntut penyeragaman. Keadilan substantif membolehkan penyesuaian berdasarkan hambatan yang relevan, dengan kriteria terbuka.',ref:'Pancasila, Bhinneka Tunggal Ika, dan prinsip persamaan warga negara'},
