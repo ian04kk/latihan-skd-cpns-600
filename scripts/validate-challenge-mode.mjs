@@ -144,7 +144,7 @@ for(const q of hard){
     [/\bmempengaruhi\b/iu,'memengaruhi'],
     [/\bdi\s+(?:lakukan|gunakan|nyatakan|ukur|tetapkan|verifikasi|evaluasi|bandingkan|periksa|hitung|susun|tulis|pilih|ubah|catat|sampaikan)\b/iu,'gabungkan imbuhan di- dengan kata kerja'],
     [/\b([\p{L}]+)\s+\1\b/iu,'hapus pengulangan kata yang tidak disengaja'],
-    [/ {2,}/u,'hapus spasi ganda'],[/(?<!\.)\s+[,.;:?!](?!\.)/u,'hapus spasi sebelum tanda baca'],
+    [/ {2,}/u,'hapus spasi ganda'],[/(?<![.|])\s+[,;:?!](?!\.)/u,'hapus spasi sebelum tanda baca'],
     [/[,;:](?=\p{L})/u,'tambahkan spasi sesudah tanda baca']
   ];
   for(const [pattern,correction] of typoRules){
