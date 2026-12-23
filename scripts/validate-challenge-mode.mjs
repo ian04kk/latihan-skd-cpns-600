@@ -279,6 +279,10 @@ for(const [stem,owners] of stemOwners.entries()){
   duplicateByType[kind].excess+=owners.length-1;
   if(duplicateByType[kind].examples.length<5)duplicateByType[kind].examples.push({stem:stem.slice(0,180),ids:owners.map(x=>x.id)});
 }
+const duplicateDetails=[...stemOwners.entries()]
+  .filter(([,owners])=>owners.length>1)
+  .map(([stem,owners])=>({stem:stem.slice(0,160),ids:owners.map(item=>item.id)}));
+if(duplicateStems!==0)throw new Error('Stem hasil tidak unik ('+duplicateStems+' duplikasi): '+JSON.stringify(duplicateDetails));
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
