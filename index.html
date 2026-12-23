@@ -1610,7 +1610,7 @@ function validateQuestionBank(){
 $('startBtn').addEventListener('click',start);
 $('modeSelect').addEventListener('change',()=>{const sim=$('modeSelect').value==='simulation';if(sim)$('sectionSelect').value='ALL';$('sectionSelect').disabled=sim;$('questionCountSelect').disabled=sim;updateSetupPreview();});
 ['sectionSelect','questionCountSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
-$('themeToggle').addEventListener('click'$('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
+$('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('fontDown').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))-.06));
 $('fontUp').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))+.06));
 $('focusToggle').addEventListener('click',()=>{const active=document.body.classList.toggle('focus-mode');$('focusToggle').setAttribute('aria-pressed',String(active));$('focusToggle').innerHTML=active?'<span>◉</span><span class="tool-label">Fokus aktif</span>':'<span>◎</span><span class="tool-label">Fokus</span>';});
