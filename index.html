@@ -1647,6 +1647,171 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
   }
   return out;
 }
+function veryHardQuestionOrdinal(q,fallback=0){
+  const id=String(q&&q.id||'');
+  const numbers=(id.match(/\d+/g)||[]).map(Number);
+  const last=numbers.length?numbers[numbers.length-1]:Number(fallback)||0;
+  if(id.startsWith('ALF-TWK-'))return 1000+(Number(numbers[numbers.length-2])||0)*100+last;
+  if(id.startsWith('ALF-'))return 1000+(Number(numbers[numbers.length-2])||0)*100+last;
+  if(id.startsWith('ONL-'))return 2000+last;
+  if(id.startsWith('TWK-ENR'))return 500+last;
+  return last;
+}
+function veryHardUniqueTwkFrame(q,kind,seed){
+  const pools={
+    'TWK-UUD':{
+      open:[
+        'Dalam analisis kewenangan konstitusional, ',
+        'Untuk menentukan lembaga yang berwenang, ',
+        'Dalam menilai hubungan antarnorma dasar, ',
+        'Pada pemeriksaan perkara ketatanegaraan, ',
+        'Saat menelaah batas kewenangan lembaga negara, ',
+        'Dalam pengujian hierarki peraturan, ',
+        'Untuk membedakan fungsi lembaga menurut UUD, ',
+        'Pada telaah proses perubahan konstitusi, ',
+        'Dalam penilaian sengketa kewenangan konstitusional, ',
+        'Ketika menilai keberlakuan suatu norma, ',
+        'Dalam pemeriksaan dasar pengujian peraturan, ',
+        'Untuk membaca pembagian fungsi konstitusional, ',
+        'Pada analisis kewenangan pengawasan negara, ',
+        'Dalam penyusunan pendapat hukum ketatanegaraan, '
+      ],
+      focus:[
+        'objek, batu uji, dan lembaga penguji harus diidentifikasi secara terpisah; ',
+        'fungsi legislasi, pengujian, pemeriksaan, dan perubahan UUD tidak boleh dipertukarkan; ',
+        'kewenangan lembaga harus ditentukan dari jenis objek yang diperiksa; ',
+        'dasar konstitusional lebih menentukan daripada nama atau tingkat lembaga; ',
+        'perbedaan antara undang-undang dan peraturan di bawahnya menjadi titik penentu; ',
+        'prosedur pengajuan, kuorum, dan persetujuan harus dibaca sebagai syarat yang berbeda; ',
+        'kewenangan yang dinyatakan secara limitatif tidak dapat diperluas dengan analogi; ',
+        'hasil pemeriksaan harus dibedakan dari keputusan pembentukan norma; ',
+        'batas kewenangan lembaga harus sesuai dengan objek dan batu uji; ',
+        'pokok pikiran konstitusi harus dibedakan dari aturan pelaksanaan; ',
+        'kewenangan perwakilan daerah harus dibedakan dari kewenangan legislasi umum; ',
+        'fungsi pemeriksaan keuangan tidak sama dengan pengujian konstitusionalitas; ',
+        'perubahan konstitusi mengikuti prosedur khusus, bukan prosedur legislasi biasa; ',
+        'sengketa kewenangan harus dibedakan dari sengketa norma dan sengketa administrasi; ',
+        'penalaran harus bertumpu pada objek perkara, dasar hukum, dan akibat keputusan; '
+      ],
+      limit:[
+        'Kesimpulan tidak boleh menambahkan kewenangan yang tidak diberikan UUD.',
+        'Pilih lembaga berdasarkan objek pengujian, bukan berdasarkan tingkat hierarkinya saja.',
+        'Bedakan kewenangan menguji norma dari kewenangan membentuk atau mengubah norma.',
+        'Jangan menyamakan pengawasan politik dengan pemeriksaan yudisial.',
+        'Setiap prosedur harus dinilai menurut syarat konstitusional yang tepat.',
+        'Gunakan norma yang mengatur kewenangan secara langsung sebagai dasar jawaban.',
+        'Hindari menarik kewenangan dari kemiripan nama atau fungsi lembaga.',
+        'Periksa apakah objeknya undang-undang, peraturan pelaksana, atau tindakan administratif.',
+        'Kesimpulan harus tetap berada dalam ruang lingkup kewenangan yang disebut konstitusi.',
+        'Pisahkan kewenangan utama, kewenangan pendukung, dan mekanisme tindak lanjut.',
+        'Pilih jawaban yang menjaga batas antara pembentukan norma dan pengujian norma.'
+      ]
+    },
+    'TWK-INTEGRITAS':{
+      open:[
+        'Dalam pengambilan keputusan jabatan publik, ',
+        'Pada penilaian integritas proses pengadaan, ',
+        'Untuk menjaga akuntabilitas keputusan administratif, ',
+        'Dalam pengelolaan risiko etik di lingkungan kerja, ',
+        'Saat menelaah potensi konflik kepentingan, ',
+        'Pada pemeriksaan ketepatan pelaporan kinerja, ',
+        'Dalam pengendalian gratifikasi dan pemberian pihak luar, ',
+        'Ketika menerima arahan yang berpotensi mengubah temuan, ',
+        'Untuk menjaga independensi penilaian, ',
+        'Dalam penanganan informasi yang bersifat rahasia, ',
+        'Pada audit kepatuhan proses pengambilan keputusan, ',
+        'Saat memastikan perlakuan setara terhadap pemohon, ',
+        'Dalam pengelolaan bukti dan dokumentasi keputusan, ',
+        'Untuk menjaga kepercayaan publik terhadap instansi, '
+      ],
+      focus:[
+        'hubungan pribadi harus diungkap sebelum penilaian memengaruhi keputusan; ',
+        'pemberian dari pihak berkepentingan dinilai berdasarkan jabatan dan kewajiban penerima; ',
+        'koreksi data harus dapat ditelusuri dari nilai awal hingga perubahan akhir; ',
+        'temuan material tidak boleh dihilangkan hanya untuk memperbaiki citra laporan; ',
+        'pembatasan kewenangan dan pengunduran diri dari penilaian harus terdokumentasi; ',
+        'setiap keputusan harus memiliki dasar, penanggung jawab, dan rekam perubahan; ',
+        'kerahasiaan informasi harus dijaga tanpa menghilangkan kewajiban pelaporan; ',
+        'atasan tidak dapat menghapus tanggung jawab profesional atas ketepatan laporan; ',
+        'perlakuan setara harus didasarkan pada kriteria yang relevan dan dapat diuji; ',
+        'pemberian hadiah tidak otomatis menjadi bebas risiko hanya karena proses telah selesai; ',
+        'konflik kepentingan dapat timbul meskipun belum ada kerugian yang nyata; ',
+        'bukti pendukung harus dipertahankan selama pemeriksaan dan tindak lanjut; ',
+        'mekanisme pelaporan harus digunakan sebelum risiko berkembang menjadi pelanggaran; ',
+        'tindakan korektif harus menyasar penyebab, bukan sekadar memperbaiki tampilan hasil; ',
+        'pemisahan tugas harus disertai kejelasan peran dan jalur eskalasi; '
+      ],
+      limit:[
+        'Utamakan pencegahan, keterbukaan yang proporsional, dan dokumentasi.',
+        'Jangan menganggap niat baik menghapus potensi konflik kepentingan.',
+        'Hindari tindakan di luar kewenangan atau penghilangan jejak audit.',
+        'Pilih langkah yang melindungi netralitas keputusan serta hak pihak terkait.',
+        'Bedakan pengungkapan konflik dari penanganan konflik yang efektif.',
+        'Gunakan saluran resmi dan simpan bukti yang relevan.',
+        'Nilai tindakan berdasarkan kewajiban jabatan, bukan hubungan pribadi.',
+        'Pastikan koreksi tidak mengubah substansi temuan yang telah diverifikasi.',
+        'Perlakukan setiap pengecualian berdasarkan dasar tertulis yang dapat diperiksa.',
+        'Jangan menukar akuntabilitas dengan kecepatan atau kenyamanan internal.',
+        'Keputusan harus dapat dijelaskan kepada pengawas dan pihak yang terdampak.'
+      ]
+    },
+    'TWK-BELA-NEGARA':{
+      open:[
+        'Dalam menjaga ketahanan sosial dan keamanan publik, ',
+        'Pada penanganan informasi yang berpotensi memicu konflik, ',
+        'Untuk melindungi kesinambungan layanan masyarakat, ',
+        'Saat menghadapi gangguan keamanan informasi, ',
+        'Dalam koordinasi tanggap darurat lintas wilayah, ',
+        'Ketika menerima kabar yang belum dapat diverifikasi, ',
+        'Pada perlindungan ruang digital dan persatuan warga, ',
+        'Dalam menghadapi ancaman terhadap fasilitas publik, ',
+        'Untuk menjaga ketertiban tanpa membatasi hak warga secara sewenang-wenang, ',
+        'Saat terjadi gangguan pada layanan yang bersifat esensial, ',
+        'Dalam memperkuat ketahanan komunitas terhadap provokasi, ',
+        'Pada penyebaran informasi selama keadaan darurat, ',
+        'Ketika akses komunikasi dan transportasi terganggu, ',
+        'Dalam pelaksanaan kewaspadaan nasional di lingkungan kerja, '
+      ],
+      focus:[
+        'verifikasi informasi harus mendahului penyebaran kepada masyarakat; ',
+        'bukti digital perlu dipertahankan tanpa mengambil alih kewenangan aparat; ',
+        'kesinambungan layanan harus berjalan bersama pengendalian akses dan pencatatan; ',
+        'perlindungan warga rentan harus menjadi bagian dari prioritas tanggap darurat; ',
+        'perbedaan pendapat damai harus dibedakan dari ajakan kekerasan; ',
+        'koordinasi lintas instansi memerlukan pembagian peran dan informasi yang jelas; ',
+        'ancaman harus dilaporkan melalui kanal yang berwenang dan dapat ditelusuri; ',
+        'pesan yang belum terkonfirmasi tidak boleh diperlakukan sebagai fakta; ',
+        'pemulihan layanan harus menjaga keamanan data dan rekam insiden; ',
+        'alokasi bantuan harus mempertimbangkan kerentanan, urgensi, dan akses wilayah; ',
+        'komunikasi publik harus mencegah kepanikan dan tidak memperluas provokasi; ',
+        'perlindungan fasilitas umum harus memperhitungkan keselamatan dan hak warga; ',
+        'tindakan lapangan perlu mengutamakan keselamatan, bukti, dan jalur komando; ',
+        'informasi yang berbeda perlu diperiksa sumber, waktu, dan konteksnya; ',
+        'ketahanan nasional memerlukan partisipasi warga yang sesuai kewenangan; '
+      ],
+      limit:[
+        'Gunakan kewenangan yang tepat dan jangan menyebarkan dugaan sebagai fakta.',
+        'Utamakan keselamatan publik, bukti, dan komunikasi yang terverifikasi.',
+        'Jangan mengambil tindakan investigatif tanpa otorisasi.',
+        'Pertahankan layanan esensial tanpa melewati kontrol keamanan.',
+        'Hindari generalisasi terhadap kelompok berdasarkan identitas.',
+        'Dokumentasikan keputusan dan tindak lanjutnya.',
+        'Pisahkan informasi sementara dari informasi yang telah dikonfirmasi.',
+        'Pastikan perlindungan warga rentan tidak terabaikan.',
+        'Koordinasikan respons melalui jalur resmi dan pembagian peran yang jelas.',
+        'Jangan menghapus log atau bukti yang diperlukan untuk penanganan insiden.',
+        'Pilih tindakan yang proporsional terhadap risiko dan dapat dievaluasi.'
+      ]
+    }
+  };
+  const pool=pools[kind];
+  if(!pool)return '';
+  const ordinal=veryHardQuestionOrdinal(q,seed);
+  const opening=pool.open[ordinal%pool.open.length];
+  const focus=pool.focus[Math.floor(ordinal/pool.open.length)%pool.focus.length];
+  const limit=pool.limit[Math.floor(ordinal/(pool.open.length*pool.focus.length))%pool.limit.length];
+  return opening+focus+limit+' ';
+}
 function veryHardTwk(q,seed){
   const topic=String(q.topic||'').toLocaleLowerCase('id-ID');
   if(topic.includes('uud')||topic.includes('konstitusi')||topic.includes('ketatanegaraan')||topic.includes('lembaga negara')){
@@ -1658,7 +1823,7 @@ function veryHardTwk(q,seed){
       {stem:'Usulan perubahan terhadap pasal-pasal UUD NRI Tahun 1945 diajukan dengan memenuhi syarat kuorum dan persetujuan sebagaimana ditentukan konstitusi. Lembaga yang berwenang mengubah dan menetapkan UUD adalah ...',c:'Majelis Permusyawaratan Rakyat, dengan mengikuti syarat pengajuan, kuorum, dan persetujuan dalam Pasal 37 UUD.',w:['DPR sendiri, karena kewenangan membentuk undang-undang mencakup kewenangan mengubah UUD.','Presiden sendiri, karena pemegang kekuasaan pemerintahan dapat mengubah norma konstitusi melalui peraturan presiden.','Mahkamah Konstitusi, karena kewenangan menguji undang-undang juga mencakup kewenangan mengubah UUD.','Mahkamah Agung, karena kewenangan menguji peraturan di bawah undang-undang mencakup penetapan konstitusi baru.'],e:'Perubahan dan penetapan UUD merupakan kewenangan MPR dan tunduk pada prosedur khusus Pasal 37. Kewenangan legislasi DPR atau pengujian yudisial tidak menggantikannya.',ref:'UUD NRI Tahun 1945 Pasal 3 ayat (1) dan Pasal 37'}
     ];
     const x=cases[veryHardHash(q.id+'|'+topic+'|case')%cases.length];
-    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Identifikasi dahulu jenis norma yang disengketakan atau fungsi konstitusional yang diminta. Cocokkan objek dan kewenangannya; jangan menyamakan fungsi legislasi, pengujian, audit, dan perubahan UUD.','TWK-UUD',x.ref);
+    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-UUD',seed)+x.stem,x.c,x.w,x.e,'Identifikasi dahulu jenis norma yang disengketakan atau fungsi konstitusional yang diminta. Cocokkan objek dan kewenangannya; jangan menyamakan fungsi legislasi, pengujian, audit, dan perubahan UUD.','TWK-UUD',x.ref);
   }
   if(topic.includes('integritas')||topic.includes('gratifikasi')||topic.includes('konflik kepentingan')){
     const cases=[
@@ -1668,7 +1833,7 @@ function veryHardTwk(q,seed){
       {stem:'Atasan meminta dua temuan negatif dihapus dari laporan risiko karena hasilnya akan dipresentasikan kepada pejabat tinggi. Kedua temuan telah diverifikasi, berdampak material, dan didukung bukti. Anda bertanggung jawab atas konsistensi metodologi laporan. Respons paling berintegritas adalah ...',c:'Mempertahankan temuan terverifikasi, menjelaskan tingkat keyakinan, mencatat arahan, dan memakai jalur eskalasi resmi bila tekanan berlanjut.',w:['Menghapus temuan dari ringkasan utama, tetapi menyimpan catatan internal dan meminta persetujuan atasan atas perubahan tersebut sebelum laporan disampaikan.','Mengubah rumusan temuan agar terdengar lebih netral, lalu memindahkan rincian risikonya ke lampiran tanpa mengubah angka agregat laporan.','Menolak permintaan atasan secara tertulis dan mempertahankan redaksi awal tanpa menawarkan penjelasan metodologis atau mekanisme penyelesaian.','Meneruskan temuan lengkap kepada pihak eksternal yang dianggap independen sebelum berkonsultasi dengan unit kepatuhan dan memperhatikan batas kerahasiaan.'],e:'Temuan material yang terverifikasi harus dipertahankan. Penyajian dapat menjelaskan konteks serta tingkat keyakinan, tetapi perubahan substansi harus ditolak, dicatat, dan ditangani melalui jalur eskalasi resmi tanpa melanggar kerahasiaan.',ref:'Prinsip integritas pelaporan, kerahasiaan, dan akuntabilitas'}
     ];
     const x=cases[seed%cases.length];
-    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Pisahkan fakta, potensi konflik, kewenangan, dan jejak dokumentasi. Pilih tindakan yang mengungkap risiko sebelum keputusan, menjaga bukti, dan memakai kanal resmi.','TWK-INTEGRITAS',x.ref);
+    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-INTEGRITAS',seed)+x.stem,x.c,x.w,x.e,'Pisahkan fakta, potensi konflik, kewenangan, dan jejak dokumentasi. Pilih tindakan yang mengungkap risiko sebelum keputusan, menjaga bukti, dan memakai kanal resmi.','TWK-INTEGRITAS',x.ref);
   }
   if(topic.includes('bela negara')||topic.includes('radikalisme')||topic.includes('keamanan siber')){
     const cases=[
@@ -1681,7 +1846,7 @@ function veryHardTwk(q,seed){
       {stem:'Akun resmi sebuah instansi disusupi dan digunakan untuk mengunggah ajakan pembalasan terhadap kelompok tertentu. Anda mengetahui unggahan itu belum dihapus, tetapi tidak memiliki hak administrator untuk mengendalikan akun. Tindakan awal paling tepat adalah ...',c:'Simpan bukti, laporkan kepada fungsi keamanan, verifikasi melalui kanal resmi cadangan, dan hentikan penyebaran konten provokatif.',w:['Membalas unggahan dari akun pribadi agar masyarakat mengetahui bahwa pesan tersebut tidak mewakili instansi.','Menghapus komentar warga yang mengkritik unggahan tanpa menyimpan bukti karena kritik dapat memperbesar konflik.','Menyebarkan tangkapan layar ke seluruh grup agar masyarakat mengetahui isi unggahan sebelum pihak instansi memberi penjelasan.','Mengakses akun menggunakan kredensial rekan kerja agar unggahan dapat dihapus tanpa menunggu persetujuan pengelola.'],e:'Insiden akun resmi memerlukan pelaporan melalui fungsi keamanan dan jalur kewenangan, pelestarian bukti, dan komunikasi yang terverifikasi. Penggunaan kredensial tanpa otorisasi atau memperluas unggahan dapat memperburuk risiko.',ref:'Prinsip keamanan informasi, akuntabilitas, dan pencegahan provokasi'}
     ];
     const x=cases[seed%cases.length];
-    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Urutkan respons: lindungi warga/layanan, verifikasi informasi, gunakan kewenangan yang tepat, simpan bukti, lalu komunikasikan fakta yang sudah terkonfirmasi.','TWK-BELA-NEGARA',x.ref);
+    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-BELA-NEGARA',seed)+x.stem,x.c,x.w,x.e,'Urutkan respons: lindungi warga/layanan, verifikasi informasi, gunakan kewenangan yang tepat, simpan bukti, lalu komunikasikan fakta yang sudah terkonfirmasi.','TWK-BELA-NEGARA',x.ref);
   }
   if(topic.includes('pancasila')||topic.includes('nasionalisme')||topic.includes('pilar nkri')||topic.includes('nkri')||topic.includes('kebangsaan')){
     const cases=[
