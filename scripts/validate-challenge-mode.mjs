@@ -26,7 +26,8 @@ function extractLiteral(name,openChar,closeChar,parseJson=true){
     if(ch==='"'||ch==="'"||ch==='`'){quote=ch;continue;}
     if(ch===openChar)depth++;
     else if(ch===closeChar&&--depth===0){
-      const source=html.slice(open,i+1);\n      return parseJson?JSON.parse(source):vm.runInNewContext('('+source+')');
+      const source=html.slice(open,i+1);
+      return parseJson?JSON.parse(source):vm.runInNewContext('('+source+')');
     }
   }
   throw new Error('Literal '+name+' tidak tertutup.');
