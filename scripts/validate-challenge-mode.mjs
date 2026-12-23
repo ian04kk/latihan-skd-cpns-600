@@ -210,6 +210,7 @@ console.log(JSON.stringify({
   inventory,
   remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,types:typeCounts},
   duplicateByType,
+  unmappedTopicSamples:hard.filter(q=>String(q.veryHardType).endsWith('GENERAL')).map(q=>({id:q.id,section:q.section,topic:q.topic,sourceQuestion:q.sourceQuestion})),
   simulationCapacity:'PASS',
   answerAndArchiveIntegrity:'PASS',
   sampleByType
