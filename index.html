@@ -1533,15 +1533,13 @@ async function loadOnlineUpdates(){
       accepted.push(normalized);ids.add(item.id);stems.add(stem);
     }
     ONLINE_UPDATE_BANK.splice(0,ONLINE_UPDATE_BANK.length,...accepted);
-    option.textContent='Pengayaan online — '+ONLINE_UPDATE_BANK.length+' soal sangat advance';
-    option.disabled=ONLINE_UPDATE_BANK.length===0;
+    if(option){option.textContent='Pengayaan online — '+ONLINE_UPDATE_BANK.length+' soal sangat advance';option.disabled=ONLINE_UPDATE_BANK.length===0;}
     status.textContent=ONLINE_UPDATE_BANK.length
       ? 'Tersinkron: '+ONLINE_UPDATE_BANK.length+' soal sangat advance yang sesuai seluruh subkompetensi SKD 2026. Soal lama yang tidak memenuhi standar baru tetap diarsipkan dan tidak ditayangkan.'
       : 'Feed online diperiksa: '+sourceItems.length+' butir ditemukan, '+ONLINE_UPDATE_BANK.length+' aktif, '+(sourceItems.length-ONLINE_UPDATE_BANK.length)+' ditahan oleh validasi. Bank lokal tetap tersedia.';
   }catch(error){
-    option.textContent='Pengayaan online — belum tersambung';
-    option.disabled=true;
-    status.textContent='Feed online tidak dapat dimuat. Bank lokal tetap dapat digunakan; periksa koneksi sebelum menyinkronkan penambahan.';
+    if(option){option.textContent='Pengayaan online — belum tersambung';option.disabled=true;}
+    status.textContent='Feed online tidak dapat dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Bank lokal tetap tersedia.';
   }
 }
 
@@ -1549,12 +1547,11 @@ async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
-  const [bankResponse,atlasResponse]=await Promise.all([
-   fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'}),
-   fetch('./alfaiz_figural_atlas.webp?fresh='+Date.now(),{method:'HEAD',cache:'no-store',credentials:'same-origin'})
-  ]);
+  // Bank soal dan atlas adalah aset terpisah. Kegagalan pemeriksaan atlas
+  // tidak boleh menggagalkan pemuatan 440 butir teks yang valid.
+  const bankResponse=await fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'});
   if(!bankResponse.ok)throw new Error('Database HTTP '+bankResponse.status);
-  if(!atlasResponse.ok)throw new Error('Atlas figural HTTP '+atlasResponse.status);
+  if(!bankResponse.body)throw new Error('Respons database tidak memiliki stream data.');
   const decompressed=bankResponse.body.pipeThrough(new DecompressionStream('gzip'));
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
@@ -1571,12 +1568,16 @@ async function loadAlfaizBank(){
    accepted.push({...item,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
   if(accepted.length!==440||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah soal/subtes tidak sesuai manifest 440 soal.');
+  // Commit atomik: bank aktif diganti hanya setelah seluruh 440 butir lolos validasi.
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
-  status.textContent='Bank Al Faiz aktif: 440 soal (TWK 147, TIU 237, TKP 56); 38 butir memiliki ilustrasi atlas. Sebanyak 110 butir lain tetap berada dalam antrean pemeriksaan.';
+  status.textContent='Bank Al Faiz aktif: 440 soal (TWK 147, TIU 237, TKP 56); 38 butir memiliki ilustrasi atlas.';
  }catch(error){
-  ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length);
-  status.textContent='Bank Al Faiz belum dapat diaktifkan: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Bank utama tetap dapat digunakan.';
+  // Jangan pernah mengosongkan bank yang sudah termuat akibat kegagalan aset tambahan.
+  status.textContent='Bank Al Faiz gagal dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Data sumber tidak dihapus; bank lain tetap tersedia.';
+  const state=$('databaseSyncState');
+  if(state)state.textContent=status.textContent;
  }
+ updateDatabaseStats();
 }
 
 function validateQuestionBank(){
@@ -1631,7 +1632,7 @@ window.addEventListener('pageshow',event=>{
 $('sectionSelect').disabled=$('modeSelect').value==='simulation';$('questionCountSelect').disabled=$('modeSelect').value==='simulation';
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
-Promise.all([loadOnlineUpdates(),loadAlfaizBank()]).finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
+Promise.allSettled([loadOnlineUpdates(),loadAlfaizBank()]).then(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
 
 </script>
 </body>
