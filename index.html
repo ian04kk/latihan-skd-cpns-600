@@ -2076,7 +2076,19 @@ function veryHardTiu(q,seed){
       'Kesetaraan yang dicari berada pada struktur hubungan, bukan pada bentuk atau kategori katanya.',
       'Tentukan jawaban dengan menguji peran unsur pertama terhadap unsur kedua secara konsisten.',
       'Pilih pasangan yang menjaga hubungan sebab-fungsi, alat-besaran, atau konsep-objek sesuai pasangan awal.',
-      'Analisis relasi dua arah secara hati-hati; jangan membalik pelaku, objek, atau hasil hubungan.'
+      'Analisis relasi dua arah secara hati-hati; jangan membalik pelaku, objek, atau hasil hubungan.',
+      'Nyatakan relasi acuan dengan satu predikat yang spesifik, lalu uji setiap pasangan terhadap predikat tersebut.',
+      'Pasangan yang benar harus mempertahankan fungsi unsur pertama terhadap unsur kedua, bukan hanya kedekatan makna.',
+      'Perhatikan apakah unsur kedua merupakan objek, hasil, ukuran, atau fungsi dari unsur pertama.',
+      'Pilih pasangan yang tetap sepadan ketika kedua istilah dijelaskan tanpa menggunakan kata-kata pada pasangan acuan.',
+      'Uji relasi melalui contoh konkret dan pastikan arah hubungan tidak berubah.',
+      'Jangan memilih pasangan yang hanya berbagi bidang ilmu; yang diuji adalah struktur hubungan konseptual.',
+      'Identifikasi apakah pasangan menunjukkan alat-pengukuran, proses-hasil, atau konsep-objek, lalu terapkan jenis yang sama.',
+      'Periksa apakah hubungan pada opsi bersifat definisional, fungsional, kausal, atau representasional.',
+      'Pasangan yang paling tepat mempertahankan kedua peran semantik tanpa menambahkan hubungan baru.',
+      'Pilih opsi yang memiliki relasi paling spesifik dan dapat dirumuskan dengan kalimat definisi yang sama.',
+      'Bandingkan peran gramatikal dan konseptual kedua unsur untuk menghindari asosiasi yang terlalu umum.',
+      'Hubungan yang benar harus tetap berlaku pada seluruh konteks penggunaan istilah, bukan hanya satu contoh.'
     ];
     const frame=analogyFrames[veryHardHash(q.id+'|analogy-frame')%analogyFrames.length];
     return veryHardMake(q,'Pasangan acuan: “'+x.a+'”. '+frame,x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
@@ -2117,7 +2129,21 @@ function veryHardTiu(q,seed){
       'Untuk memastikan tidak ada penafsiran ganda, ',
       'Dalam pemeriksaan kesejajaran unsur kalimat, ',
       'Pada telaah akhir laporan hasil pemeriksaan, ',
-      'Agar informasi pelaku, tindakan, dan sasaran jelas, '
+      'Agar informasi pelaku, tindakan, dan sasaran jelas, ',
+      'Sebelum redaksi dimasukkan ke dalam dokumen final, konstruksinya perlu diuji.',
+      'Dalam review bahasa dokumen lintas unit, satu kalimat perlu ditata agar fungsi unsurnya tegas.',
+      'Untuk memastikan hubungan subjek dan predikat tidak bergeser, perhatikan redaksi berikut.',
+      'Pada penyusunan ringkasan hasil audit, struktur kalimat harus menjaga makna sumber.',
+      'Sebuah tim pengendali dokumen menemukan susunan yang berpotensi menimbulkan salah tafsir.',
+      'Dalam penyuntingan naskah keputusan, editor perlu memeriksa letak klausa pewatas.',
+      'Untuk menguji ketepatan fungsi frasa, perhatikan konstruksi kalimat berikut.',
+      'Pada evaluasi instruksi kerja, bentuk aktif dan pasif harus digunakan secara konsisten.',
+      'Sebelum surat dinas ditandatangani, bagian kalimat yang kurang efektif harus diperbaiki.',
+      'Dalam pemutakhiran pedoman prosedur, editor diminta menjaga kesejajaran unsur kalimat.',
+      'Pada pemeriksaan bahasa laporan teknis, satu konstruksi perlu dianalisis dari sisi fungsi sintaktis.',
+      'Untuk menghindari rujukan yang kabur, penyunting perlu menata kembali klausa relatif.',
+      'Sebuah naskah layanan publik perlu disunting agar tidak memunculkan tafsir ganda.',
+      'Dalam proses finalisasi dokumen, pilihan konjungsi dan susunan klausa diperiksa kembali.'
     ];
     const x=cases[veryHardHash(q.id+'|sentence-case')%cases.length];
     const prompt=prompts[veryHardHash(q.id+'|sentence-prompt')%prompts.length];
