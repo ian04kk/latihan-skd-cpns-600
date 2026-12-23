@@ -2036,7 +2036,7 @@ function veryHardTiu(q,seed){
     const wrong=[answer+oC,answer-oC,even(4),answer+oB];
     const opts=[];for(const x of wrong)if(!opts.includes(x)&&x!==answer)opts.push(x);
     while(opts.length<4)opts.push(answer+opts.length+11);
-    const stem='Deret disusun dari dua pola yang saling berselang-seling. Posisi ganjil dan posisi genap masing-masing membentuk subsekuens kuadratik dengan selisih tingkat kedua tetap: '+seq.join(', ')+', ... . Suku ke-9 adalah ...';
+    const stem='Deret disusun dari dua pola yang saling berselang-seling. Posisi ganjil dan posisi genap masing-masing membentuk subderet kuadratik dengan selisih tingkat kedua tetap: '+seq.join(', ')+', ... . Suku ke-9 adalah ...';
     const exp='Pisahkan posisi ganjil dan genap. Posisi ganjil: '+[odd(0),odd(1),odd(2),odd(3)].join(', ')+'; selisihnya bertambah tetap '+(2*oC)+', sehingga suku ganjil berikutnya '+answer+'. Posisi genap mengikuti pola kuadrat tersendiri dan tidak boleh dicampur dengan posisi ganjil.';
     return veryHardMake(q,stem,String(answer),opts.map(String),exp,'Pisahkan suku ganjil dan genap terlebih dahulu. Hitung selisih tingkat kedua pada masing-masing subderet; jangan menerapkan satu operasi ke seluruh deret jika pola berselang-seling.','TIU-SERIES','Pola bilangan: dua subderet kuadratik',undefined,{oddSequence:[odd(0),odd(1),odd(2),odd(3)],evenSequence:[even(0),even(1),even(2),even(3)],nextOdd:answer,secondDifference:2*oC});
   }
