@@ -133,6 +133,24 @@ for(const q of hard){
   if(q.answerProof?.correctOption!==q.options[q.correctIndex])throw new Error(q.id+': bukti kunci tidak menunjuk opsi yang benar.');
   if(!q.explanation||q.explanation.length<100)throw new Error(q.id+': pembahasan kurang lengkap.');
   if(!q.quickMethod||q.quickMethod.length<45)throw new Error(q.id+': cara cepat tidak spesifik/cukup lengkap.');
+  const textToAudit=[q.question,...q.options,q.explanation,q.quickMethod,...(q.distractorAnalysis||[])].join(' ');
+  const typoRules=[
+    [/\baktifitas\b/iu,'aktivitas'],[/\bresiko\b/iu,'risiko'],[/\bpraktek\b/iu,'praktik'],
+    [/\bsekedar\b/iu,'sekadar'],[/\bsilahkan\b/iu,'silakan'],[/\bijin\b/iu,'izin'],
+    [/\bobyek\b/iu,'objek'],[/\bsubyek\b/iu,'subjek'],[/\btehnik\b/iu,'teknik'],
+    [/\bkwalitas\b/iu,'kualitas'],[/\bkwantitas\b/iu,'kuantitas'],[/\bprosentase\b/iu,'persentase'],
+    [/\befektifitas\b/iu,'efektivitas'],[/\bproduktifitas\b/iu,'produktivitas'],
+    [/\bkordinasi\b/iu,'koordinasi'],[/\bmerubah\b/iu,'mengubah'],[/\bmerespon\b/iu,'merespons'],
+    [/\bmempengaruhi\b/iu,'memengaruhi'],[/\bdi\s+(?:atas|bawah|dalam|luar|samping|depan|belakang|antara|sekitar)\b/iu,'periksa pemisahan di- dan kata depan'],
+    [/\b(?:di|ke)\s+(?:lakukan|gunakan|nyatakan|ukur|tetapkan|verifikasi|evaluasi|bandingkan|periksa|hitung|susun|tulis|pilih|ubah|catat|sampaikan)\b/iu,'gabungkan imbuhan di-/ke- dengan kata kerja'],
+    [/\b([\p{L}]+)\s+\1\b/iu,'hapus pengulangan kata yang tidak disengaja'],
+    [/ {2,}/u,'hapus spasi ganda'],[/\s+[,.;:?!]/u,'hapus spasi sebelum tanda baca'],
+    [/[,;:](?=\p{L})/u,'tambahkan spasi sesudah tanda baca']
+  ];
+  for(const [pattern,correction] of typoRules){
+    const match=textToAudit.match(pattern);
+    if(match)throw new Error(q.id+': kemungkinan salah eja/format "'+match[0]+'"; perbaikan: '+correction+'.');
+  }
   if(!Array.isArray(q.distractorAnalysis)||q.distractorAnalysis.length!==4)throw new Error(q.id+': analisis pengecoh tidak lengkap.');
   const original=all.find(x=>x.id===q.id);
   if(q.sourceQuestion!==original.question)throw new Error(q.id+': arsip stem sumber tidak dipertahankan.');
@@ -153,6 +171,10 @@ for(const q of hard){
     tkpCount++;
     if(!Array.isArray(q.optionScores)||q.optionScores.length!==5||new Set(q.optionScores).size!==5||!q.optionScores.every(x=>Number.isInteger(x)&&x>=1&&x<=5))throw new Error(q.id+': rubrik TKP lima tingkat tidak valid.');
     if(q.optionScores[q.correctIndex]!==5)throw new Error(q.id+': opsi TKP paling optimal tidak memperoleh skor 5.');
+    if(!Array.isArray(q.optionScoringAnalysis)||q.optionScoringAnalysis.length!==5)throw new Error(q.id+': alasan skor TKP harus mencakup kelima opsi.');
+    q.optionScoringAnalysis.forEach((item,i)=>{
+      if(item.score!==q.optionScores[i]||typeof item.reason!=='string'||item.reason.length<45)throw new Error(q.id+': pemetaan skor atau alasan opsi TKP tidak konsisten pada opsi '+(i+1)+'.');
+    });
   }else if(q.optionScores!==undefined)throw new Error(q.id+': rubrik TKP muncul pada TWK/TIU.');
 }
 const selected=api.getChallengeQuestionBank(hard);
@@ -176,6 +198,14 @@ for(const [stem,owners] of stemOwners.entries()){
   duplicateByType[kind].excess+=owners.length-1;
   if(duplicateByType[kind].examples.length<5)duplicateByType[kind].examples.push({stem:stem.slice(0,180),ids:owners.map(x=>x.id)});
 }
+const spellText=hard.flatMap(q=>[
+  q.question,...q.options,q.explanation,q.quickMethod,
+  ...(q.distractorAnalysis||[]),
+  ...(q.optionScoringAnalysis||[]).map(x=>x.reason),
+  q.sourceReference||''
+]).join('\\n');
+const spellPath=path.join(process.env.RUNNER_TEMP||'/tmp','skd-active-questions-spellcheck.txt');
+fs.writeFileSync(spellPath,spellText,'utf8');
 console.log(JSON.stringify({
   inventory,
   remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,types:typeCounts},
