@@ -221,7 +221,7 @@ const spellText=hard.flatMap(q=>[
   ...(q.distractorAnalysis||[]),
   ...(q.optionScoringAnalysis||[]).map(x=>x.reason),
   q.sourceReference||''
-]).join('\\n');
+]).join('\n');
 const spellPath=path.join(root,'skd-active-questions-spellcheck.txt');
 fs.writeFileSync(spellPath,spellText,'utf8');
 console.log(JSON.stringify({
