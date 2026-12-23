@@ -1576,9 +1576,9 @@ function veryHardDistractorReason(kind,index){
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
   const seed=veryHardHash(q.id);
   stem=veryHardContextClause(q,kind,seed)+String(stem);
-  if(kind==='TIU-ANALOGI')stem=stem.replace(/\\s+:/g,':');
+  if(kind==='TIU-ANALOGI')stem=stem.replace(/\s+:/g,':');
   const tail=veryHardOptionTail(kind);
-  const raw=[String(correct),...wrong.map(String)].map(value=>(kind==='TIU-ANALOGI'?value.replace(/\\s+:/g,':'):value)+tail);
+  const raw=[String(correct),...wrong.map(String)].map(value=>(kind==='TIU-ANALOGI'?value.replace(/\s+:/g,':'):value)+tail);
   const seen=new Set();
   for(let i=0;i<raw.length;i++){
     if(seen.has(raw[i])){
