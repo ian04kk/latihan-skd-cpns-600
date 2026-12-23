@@ -186,7 +186,8 @@
     "pemeringkatan",
     "signifikansinya",
     "verifikator",
-    "konsekuensinya"
+    "konsekuensinya",
+    "beririsan"
   ],
   "ignorePaths": [
     ".git/**",
