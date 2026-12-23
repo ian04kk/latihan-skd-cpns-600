@@ -69,7 +69,7 @@ vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHar
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
-const ids=new Set(),stems=new Set(),sections={TWK:0,TIU:0,TKP:0};
+const ids=new Set(),stems=new Set(),stemOwners=new Map(),sections={TWK:0,TIU:0,TKP:0};
 let duplicateStems=0,minStem=Infinity,minExplanation=Infinity,minQuick=Infinity;
 let maxOptionCv=0,optionCvOverLimit=0,tkpCount=0;
 const typeCounts={};
@@ -95,6 +95,8 @@ for(const q of hard){
   minExplanation=Math.min(minExplanation,q.explanation.length);
   minQuick=Math.min(minQuick,q.quickMethod.length);
   if(stems.has(q.question))duplicateStems++;stems.add(q.question);
+  if(!stemOwners.has(q.question))stemOwners.set(q.question,[]);
+  stemOwners.get(q.question).push({id:q.id,section:q.section,kind:q.veryHardType,sourceTopic:q.topic});
   const lens=q.options.map(x=>x.length),mean=lens.reduce((a,b)=>a+b,0)/5;
   const cv=Math.sqrt(lens.reduce((sum,x)=>sum+(x-mean)**2,0)/5)/mean;
   maxOptionCv=Math.max(maxOptionCv,cv);if(cv>0.75)optionCvOverLimit++;
@@ -120,6 +122,7 @@ for(const kind of Object.keys(typeCounts)){
 console.log(JSON.stringify({
   inventory,
   remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,types:typeCounts},
+  duplicateSamples:[...stemOwners.entries()].filter(([,owners])=>owners.length>1).slice(0,35).map(([stem,owners])=>({stem:stem.slice(0,260),owners})),
   simulationCapacity:'PASS',
   answerAndArchiveIntegrity:'PASS',
   sampleByType
