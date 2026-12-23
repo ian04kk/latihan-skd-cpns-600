@@ -1179,6 +1179,8 @@ function updateSetupPreview(){
   const display=mode==='simulation'?{TWK:30,TIU:35,TKP:45}:mode==='enrichment'?{TWK:0,TIU:24,TKP:0}:mode==='twk_enrichment'?{TWK:TWK_ENRICHMENT_BANK.length,TIU:0,TKP:0}:counts;
   const total=mode==='simulation'?110:pool.length;
   $('previewCount').textContent=`${total} soal`;
+  const sectionLabels=mode==='alfaiz'?['Seluruh subtes — 549 soal','TWK — 185 soal','TIU — 274 soal','TKP — 90 soal']:['Seluruh subtes — 600 soal','TWK — 200 soal','TIU — 200 soal','TKP — 200 soal'];
+  Array.from($('sectionSelect').options).forEach((option,index)=>{if(sectionLabels[index])option.textContent=sectionLabels[index];});
   $('previewSub').textContent=mode==='simulation'?`Simulasi SKD 2026 • ${$('durationSelect').value} menit`:mode==='enrichment'?'Pengayaan TIU • Penalaran induktif dan analogi figural':mode==='twk_enrichment'?'Pengayaan TWK • Lima ranah kompetensi resmi':mode==='alfaiz'?'Buku Al Faiz 2024 • soal dan halaman pembahasan asli':`${section==='ALL'?'Semua subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{
     const key=['TWK','TIU','TKP'][i],value=display[key];
@@ -1442,7 +1444,7 @@ window.addEventListener('pageshow',event=>{
 $('durationSelect').disabled=$('modeSelect').value!=='simulation';
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
-loadOnlineUpdates().finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
+Promise.all([loadOnlineUpdates(),loadAlfaizBank()]).finally(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
 
 </script>
 </body>
