@@ -1510,6 +1510,64 @@ function veryHardOptionTail(kind){
   if(kind==='TIU-TABLE')return ' (produktivitas efektif)';
   return ' berdasarkan data dan batasan soal';
 }
+function veryHardDistractorReason(kind,index){
+  const groups={
+    'TWK-UUD':[
+      'tertukar objek pengujian undang-undang dengan peraturan di bawah undang-undang',
+      'mengalihkan kewenangan lembaga perwakilan kepada lembaga yudisial',
+      'mencampur fungsi perubahan UUD, legislasi, dan pengujian norma',
+      'menghubungkan audit keuangan dengan kewenangan pengujian konstitusional'
+    ],
+    'TWK-INTEGRITAS':[
+      'mengungkap konflik setelah keputusan, bukan sebelum proses penilaian',
+      'mengandalkan pengalihan formal tanpa memastikan konflik substantif dikelola',
+      'menghilangkan jejak audit atau dokumentasi perubahan yang material',
+      'membuka informasi secara tidak proporsional atau melampaui kanal kewenangan'
+    ],
+    'TWK-BELA-NEGARA':[
+      'menyebarkan informasi ancaman yang belum terverifikasi',
+      'mengambil alih kewenangan penyelidikan atau penegakan hukum',
+      'mengabaikan bukti digital dan prosedur pelaporan insiden',
+      'menggeneralisasi kelompok berdasarkan identitas, bukan perilaku yang terbukti'
+    ],
+    'TWK-PANCASILA-NASIONALISME':[
+      'menyamakan keadilan dengan pembagian nominal yang identik meskipun kebutuhan berbeda',
+      'mengutamakan kepentingan kelompok tertentu tanpa dasar yang relevan',
+      'mengorbankan hak minoritas atau akses kelompok rentan demi keseragaman',
+      'mengabaikan akuntabilitas, proporsionalitas, atau batas kewenangan'
+    ],
+    'TWK-BAHASA':[
+      'menggeneralisasi klaim melebihi cakupan informasi paragraf',
+      'mengubah hubungan korelasi menjadi sebab-akibat tanpa bukti',
+      'mengabaikan pengecualian atau kalimat pembatas dalam teks',
+      'menambahkan asumsi yang tidak dinyatakan oleh penulis'
+    ],
+    'TWK-KALIMAT':[
+      'membiarkan subjek atau pelaku tindakan tetap tidak jelas',
+      'mencampur bentuk aktif, pasif, dan nominal dalam unsur yang harus sejajar',
+      'mengubah makna kalimat ketika memperbaiki struktur sintaktis',
+      'menggunakan bentuk yang tidak baku atau hubungan antarklausa yang tidak logis'
+    ],
+    'TKP-CASE':[
+      'menanggapi gejala tanpa memverifikasi akar masalah atau dampaknya',
+      'mengabaikan pihak terdampak dan akses kelompok yang membutuhkan layanan',
+      'melangkahi kewenangan, kontrol internal, atau prosedur dokumentasi',
+      'mengutamakan kecepatan/kenyamanan internal dengan mengorbankan akuntabilitas'
+    ],
+    'TIU-FRACTION':['salah menetapkan urutan operasi','tidak menyamakan atau menyederhanakan pecahan dengan benar','mengubah tanda atau penyebut saat operasi pembagian','membulatkan nilai antara sehingga hasil eksak berubah'],
+    'TIU-XY':['mengabaikan salah satu syarat jumlah atau selisih variabel','menggunakan identitas aljabar pada penyebut yang tidak memenuhi syarat','membandingkan nilai sebelum menyederhanakan ekspresi','memilih hubungan yang hanya berlaku untuk satu nilai variabel'],
+    'TIU-ANALOGI':['mempertahankan bidang topik tetapi bukan jenis relasi','membalik arah hubungan antara istilah dan fungsinya','memilih pasangan yang hanya berdekatan secara asosiasi','mencampur instrumen, objek, dan besaran yang berbeda'],
+    'TIU-SENTENCE':['salah mengidentifikasi subjek atau predikat inti','menganggap frasa preposisional sebagai objek tanpa uji sintaktis','mencampur pelengkap dengan keterangan','mengubah konstruksi sehingga makna atau hubungan logis bergeser'],
+    'TIU-SILOGISME':['mengubah kuantor sebagian menjadi semua','membalik implikasi atau mengambil konversi yang tidak sah','menarik kesimpulan di luar irisan himpunan yang dinyatakan','mengabaikan proposisi negatif universal pada premis'],
+    'TIU-SERIES':['mencampur dua subsekuens yang berjalan selang-seling','menggunakan selisih tingkat pertama ketika pola ada pada tingkat kedua','mengambil pola yang hanya cocok pada sebagian suku','mengabaikan perubahan selisih atau rasio antarposisi'],
+    'TIU-RATIO':['menggunakan total awal, bukan sisa pekerjaan','menerapkan perbandingan senilai pada hubungan berbalik nilai','mengabaikan produktivitas per jam atau waktu tersedia','membulatkan ke bawah padahal jumlah minimum harus memenuhi kapasitas'],
+    'TIU-FIGURAL':['hanya mencocokkan bentuk tanpa memperhitungkan orientasi','menerapkan rotasi yang salah pada sumbu baris atau kolom','mengabaikan pola arsiran yang berubah menurut posisi','menggabungkan dua atribut yang benar dengan satu atribut yang keliru'],
+    'TIU-ANALYTIC':['melanggar satu batasan posisi atau urutan','memenuhi hubungan “sebelum” tetapi tidak memenuhi “tepat sebelum”','mengabaikan larangan posisi bersebelahan','menghasilkan urutan yang mungkin secara lokal tetapi tidak konsisten secara global'],
+    'TIU-TABLE':['membandingkan produksi bruto tanpa mengoreksi tingkat cacat','menggunakan jam kerja yang berbeda sebagai penyebut tanpa normalisasi','mengabaikan satuan atau basis perbandingan','menghitung rata-rata atau persentase dengan denominator yang keliru']
+  };
+  const reasons=groups[kind]||['mengabaikan satu batasan penting pada soal','menggunakan relasi yang benar pada variabel yang keliru','menarik kesimpulan yang melampaui informasi','memakai prosedur relevan tetapi tidak memenuhi seluruh syarat'];
+  return reasons[index]||'tidak konsisten dengan seluruh premis dan data';
+}
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder){
   const seed=veryHardHash(q.id);
   stem=String(stem)+veryHardContextClause(q,kind,seed);
@@ -1526,12 +1584,7 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
   const order=veryHardShuffle([0,1,2,3,4],seed);
   const options=order.map(i=>raw[i]);
   const correctIndex=order.indexOf(0);
-  const distractorByOriginal=wrong.map((_,i)=>'Distraktor '+String.fromCharCode(65+i+1)+': '+[
-    'mengabaikan satu batasan penting pada soal',
-    'menggunakan relasi yang benar tetapi menerapkannya pada variabel yang keliru',
-    'menarik kesimpulan yang melampaui informasi yang diberikan',
-    'memakai prosedur yang tampak relevan tetapi tidak memenuhi seluruh syarat'
-  ][i]);
+  const distractorByOriginal=wrong.map((_,i)=>'Distraktor: '+veryHardDistractorReason(kind,i)+'.');
   const distractorAnalysis=order.filter(i=>i!==0).map(i=>distractorByOriginal[i-1]||'Opsi ini tidak konsisten dengan seluruh premis.');
   const out={
     ...q,
