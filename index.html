@@ -2141,7 +2141,7 @@ function veryHardTiu(q,seed){
         premises:(x,y,w,z)=>['Sebagian '+x+' termasuk '+y,'Semua '+y+' termasuk '+z,'Tidak satu pun '+z+' termasuk '+w],
         conclusion:(x,y,w,z)=>'Sebagian '+x+' bukan '+w+'.',
         wrong:(x,y,w,z)=>['Semua '+x+' bukan '+w+'.','Tidak satu pun '+x+' termasuk '+w+'.','Sebagian '+x+' termasuk '+w+'.','Semua '+w+' termasuk '+x+'.'],
-        explanation:(x,y,w,z)=>'Sebagian '+x+' berada di dalam '+y+'. Seluruh '+y+' termasuk '+z+' dan tidak satu pun '+z+' termasuk '+w+'. Bagian '+x+' yang berada pada '+y+' tersebut dengan demikian pasti bukan '+w+'. Premis tidak menjelaskan seluruh anggota '+x+' lainnya.'
+        explanation:(x,y,w,z)=>'Sebagian '+x+' berada di dalam '+y+'. Seluruh '+y+' termasuk '+z+' dan tidak satu pun '+z+' termasuk '+w+'. Karena itu, sebagian anggota '+x+' yang berada di dalam '+y+' pasti bukan '+w+'. Premis tidak menjelaskan seluruh anggota '+x+' lainnya.'
       }
     ];
     const domain=domains[veryHardHash(q.id+'|syllogism-domain')%domains.length];
