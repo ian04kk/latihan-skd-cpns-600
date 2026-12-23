@@ -2104,7 +2104,7 @@ function veryHardTiu(q,seed){
       'Perhatikan seluruh premis berikut dan gunakan hanya informasi yang dinyatakan.',
       'Suatu sistem klasifikasi menetapkan ketentuan berikut; jangan menambahkan asumsi di luar premis.',
       'Dalam penalaran formal berikut, setiap kata kuantor harus dipertahankan maknanya.',
-      'Tiga ketentuan berikut berlaku secara bersamaan. Simpulan harus benar untuk setiap model yang memenuhi semuanya.',
+      'Seluruh ketentuan berikut berlaku secara bersamaan. Simpulan harus benar untuk setiap model yang memenuhi semuanya.',
       'Evaluasilah konsekuensi logis dari premis berikut tanpa membalik implikasi atau memperluas kuantor.',
       'Anggap seluruh premis berikut benar. Pilih konsekuensi yang pasti berlaku, bukan sekadar mungkin terjadi.',
       'Gunakan relasi himpunan dan kuantor pada premis berikut untuk menentukan simpulan yang niscaya.',
@@ -2118,7 +2118,7 @@ function veryHardTiu(q,seed){
     const wrong=schema.wrong(x,y,w,z);
     const explanation=schema.explanation(x,y,w,z);
     const quick='Ubah setiap premis menjadi relasi himpunan atau implikasi. Tandai kata “semua”, “sebagian”, dan “tidak satu pun”; pertahankan arah relasi, lalu uji opsi terhadap seluruh premis. Jangan mengubah pernyataan eksistensial menjadi universal atau membalik implikasi.';
-    return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, eksistensi, dan proposisi negatif',undefined,{schema:schema.id,x,y,w,z,conclusion:correct});
+    return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, eksistensi, dan proposisi negatif',undefined,{schema:schema.id,x,y,w,z,premises,conclusion:correct});
   }
   if(topic.includes('pola bilangan')||topic.includes('deret')||topic.includes('induktif')){
     const oA=2+(seed%7),oB=3+((seed>>>4)%6),oC=2+((seed>>>8)%4);
