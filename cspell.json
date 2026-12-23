@@ -173,7 +173,8 @@
     "andon",
     "jidoka",
     "takt",
-    "utilisasi"
+    "utilisasi",
+    "diringkas"
   ],
   "ignorePaths": [
     ".git/**",
