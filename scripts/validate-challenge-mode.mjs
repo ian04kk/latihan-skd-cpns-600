@@ -62,7 +62,7 @@ for(const q of all){
 }
 
 const engineStart=html.indexOf('function veryHardHash');
-const engineEnd=html.indexOf('function getChallengeQuestionBank',engineStart);
+const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
 const sandbox={};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank};',sandbox);
