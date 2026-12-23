@@ -1418,12 +1418,22 @@ function shouldSuppressBankExplanation(q){
   return !!(q&&(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024')&&getQuestionQualityWarning(q));
 }
 
+function hasPlausibleOptionShape(q){
+  const options=Array.isArray(q.options)?q.options:[];
+  if(options.length!==5)return false;
+  const lengths=options.map(option=>String(option||'').trim().length);
+  if(lengths.some(length=>length===0))return false;
+  const mean=lengths.reduce((a,b)=>a+b,0)/lengths.length;
+  if(!mean)return false;
+  const cv=Math.sqrt(lengths.reduce((sum,value)=>sum+(value-mean)**2,0)/lengths.length)/mean;
+  const maxToMean=Math.max(...lengths)/mean;
+  return cv<=0.35&&maxToMean<=1.65;
+}
 function scoreLegacyChallengeQuestion(q){
   const stem=String(q.question||''),topic=String(q.topic||'').toLocaleLowerCase('id-ID');
-  const options=Array.isArray(q.options)?q.options:[];
-  const lengths=options.map(option=>String(option||'').trim().length);
-  const meanLength=lengths.length?lengths.reduce((a,b)=>a+b,0)/lengths.length:0;
-  const variance=meanLength?lengths.reduce((sum,value)=>sum+(value-meanLength)**2,0)/lengths.length:0;
+  const lengths=q.options.map(option=>String(option||'').trim().length);
+  const meanLength=lengths.reduce((a,b)=>a+b,0)/lengths.length;
+  const variance=lengths.reduce((sum,value)=>sum+(value-meanLength)**2,0)/lengths.length;
   const coefficientOfVariation=meanLength?Math.sqrt(variance)/meanLength:1;
   const maxToMean=meanLength?Math.max(...lengths)/meanLength:Infinity;
   let score=35;
@@ -1432,14 +1442,14 @@ function scoreLegacyChallengeQuestion(q){
   if(/jika|apabila|kecuali|paling tepat|tidak dapat|urutan|pernyataan|berdasarkan seluruh|manakah hubungan|minimum|maksimum|setidaknya/i.test(stem))score+=10;
   const numericTokens=(stem.match(/\d+(?:[.,]\d+)?/g)||[]).length;
   if(numericTokens>=4)score+=8;
-  if(coefficientOfVariation<=0.2)score+=10;else if(coefficientOfVariation>=0.5)score-=10;
-  if(maxToMean<=1.45)score+=5;else if(maxToMean>=2)score-=12;
+  if(coefficientOfVariation<=0.2)score+=10;else if(coefficientOfVariation>=0.32)score-=10;
+  if(maxToMean<=1.4)score+=5;else if(maxToMean>=1.55)score-=12;
   if(/perhatikan gambar|pilihan [a-e]/i.test(stem))score-=3;
   return score;
 }
 function getChallengeQuestionBank(items=getActiveQuestionBank()){
-  const fixed=items.filter(q=>q.difficultyLabel==='Sangat Advance'||q.level==='Advance');
-  const legacy=items.filter(q=>(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024')&&!shouldSuppressBankExplanation(q));
+  const fixed=items.filter(q=>(q.difficultyLabel==='Sangat Advance'||q.level==='Advance')&&hasPlausibleOptionShape(q));
+  const legacy=items.filter(q=>(q.level==='Al Faiz 2024'||q.difficultyLabel==='Al Faiz 2024')&&!shouldSuppressBankExplanation(q)&&hasPlausibleOptionShape(q));
   const selectedLegacy=[];
   for(const section of ['TWK','TIU','TKP']){
     const ranked=legacy.filter(q=>q.section===section)
