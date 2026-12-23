@@ -1741,7 +1741,22 @@ function veryHardTwk(q,seed){
       'Manakah pernyataan yang dapat dipastikan benar tanpa memerlukan asumsi tambahan?',
       'Pernyataan yang paling tepat menjaga perbedaan antara keterkaitan dan hubungan sebab-akibat adalah ...',
       'Simpulan yang paling terukur berdasarkan informasi eksplisit pada paragraf adalah ...',
-      'Pilih pernyataan yang tetap berlaku meskipun pembaca tidak mengetahui informasi di luar paragraf.'
+      'Pilih pernyataan yang tetap berlaku meskipun pembaca tidak mengetahui informasi di luar paragraf.',
+      'Kesimpulan yang paling kuat tanpa meniadakan pengecualian atau syarat yang dicantumkan penulis adalah ...',
+      'Pernyataan yang dapat diturunkan secara logis dari teks, bukan dari pengetahuan luar, adalah ...',
+      'Pilih interpretasi yang tetap sesuai apabila setiap batasan pada paragraf diperlakukan sebagai syarat penting.',
+      'Simpulan yang paling tepat untuk menghindari generalisasi berlebihan adalah ...',
+      'Rumusan yang mempertahankan tingkat kepastian sebagaimana dinyatakan penulis adalah ...',
+      'Manakah kesimpulan yang tidak melampaui cakupan populasi, waktu, dan kondisi yang disebutkan?',
+      'Pernyataan yang paling tepat membedakan bukti langsung dari dugaan penjelas adalah ...',
+      'Jika paragraf menjadi satu-satunya sumber, kesimpulan yang masih dapat dipertanggungjawabkan adalah ...',
+      'Pernyataan yang paling tepat mempertahankan hubungan antara indikator dan hasil yang diukur adalah ...',
+      'Kesimpulan yang paling konsisten dengan bukti sekaligus mengakui keterbatasan data adalah ...',
+      'Pilih pernyataan yang tidak mengubah temuan parsial menjadi klaim universal.',
+      'Interpretasi yang paling hati-hati terhadap informasi kuantitatif dalam teks adalah ...',
+      'Pernyataan yang mempertahankan perbedaan antara tujuan program dan bukti pencapaiannya adalah ...',
+      'Simpulan yang paling sesuai dengan keseluruhan argumen, bukan satu kalimat yang dipisahkan dari konteksnya, adalah ...',
+      'Manakah pernyataan yang tetap benar ketika semua pengecualian dalam paragraf diperhitungkan?'
     ];
     const lead=prompts[veryHardHash(q.id+'|reading-prompt')%prompts.length];
     return veryHardMake(q,lead+' '+x.p,x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
