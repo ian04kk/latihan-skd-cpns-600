@@ -167,10 +167,19 @@ for(const kind of Object.keys(typeCounts)){
   const q=hard.find(x=>x.veryHardType===kind);
   if(q)sampleByType[kind]={id:q.id,section:q.section,options:q.options.length,correctIndex:q.correctIndex,quickMethod:q.quickMethod.length,explanation:q.explanation.length};
 }
+const duplicateByType={};
+for(const [stem,owners] of stemOwners.entries()){
+  if(owners.length<=1)continue;
+  const kind=owners[0].kind;
+  if(!duplicateByType[kind])duplicateByType[kind]={groups:0,excess:0,examples:[]};
+  duplicateByType[kind].groups++;
+  duplicateByType[kind].excess+=owners.length-1;
+  if(duplicateByType[kind].examples.length<5)duplicateByType[kind].examples.push({stem:stem.slice(0,180),ids:owners.map(x=>x.id)});
+}
 console.log(JSON.stringify({
   inventory,
   remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,types:typeCounts},
-  duplicateSamples:[...stemOwners.entries()].filter(([,owners])=>owners.length>1).slice(0,35).map(([stem,owners])=>({stem:stem.slice(0,260),owners})),
+  duplicateByType,
   simulationCapacity:'PASS',
   answerAndArchiveIntegrity:'PASS',
   sampleByType
