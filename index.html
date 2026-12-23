@@ -825,7 +825,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
     <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">40 soal</strong><span id="previewSub" class="preview-sub">Campuran tingkat kesulitan • Seluruh bank aktif</span></div>
     <div class="preview-side"><span class="preview-label" id="previewDistributionLabel">SOAL AKTIF TERSEDIA</span><div class="preview-bars"><i id="previewTwk"></i><i id="previewTiu"></i><i id="previewTkp"></i></div><div class="preview-legend"><span><b class="swatch twk"></b>TWK <strong id="previewTwkCount">0</strong></span><span><b class="swatch tiu"></b>TIU <strong id="previewTiuCount">0</strong></span><span><b class="swatch tkp"></b>TKP <strong id="previewTkpCount">0</strong></span></div></div>
   </div>
-  <p id="simulationInfo" class="footnote">Simulasi mengikuti komposisi SKD TA 2026: 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit. Format soal dan waktu mengikuti ketentuan; skor TKP aplikasi belum dapat disamakan dengan CAT BKN karena bobot 1–5 setiap opsi belum tersedia pada seluruh bank.</p>
+  <p id="simulationInfo" class="footnote">Simulasi mengikuti komposisi SKD TA 2026: 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit. <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener">Lihat KepmenPANRB No. 674 Tahun 2026</a>. Catatan: akurasi latihan belum sama dengan skor CAT resmi karena bobot TKP 1–5 tiap opsi belum tersimpan di seluruh bank.</p>
   <div id="onlineFeedStatus" class="hidden" aria-hidden="true"></div><div id="alfaizFeedStatus" class="hidden" aria-hidden="true"></div><div id="bankAudit" class="hidden" aria-hidden="true"></div>
   <div class="actions"><button id="startBtn" class="btn primary">Mulai latihan</button><button id="resumeBtn" class="btn secondary hidden" type="button">Lanjutkan sesi aktif</button></div>
   <p class="footnote">Jawaban dan progres tersimpan di browser/perangkat ini. Setelah sesi, setiap soal dapat ditinjau kembali beserta kunci, pembahasan, dan strategi pengerjaan.</p>
@@ -886,7 +886,7 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
 </section>
 <footer class="app-footer">
   <div class="footer-brand"><span class="footer-mark" aria-hidden="true">✓</span><span><strong>Latihan SKD CPNS</strong><small>Platform latihan persiapan SKD</small></span></div>
-  <div class="footer-meta"><span>600 soal • TWK, TIU, TKP</span><span>Offline-ready • Data tersimpan lokal</span></div>
+  <div class="footer-meta"><span id="footerQuestionCount">Menghitung soal aktif…</span><span>TWK • TIU • TKP • Progres tersimpan lokal</span></div>
 </footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1198,8 +1198,8 @@ function renderResults(){
   const levelKeys=['Dasar','Advance',...Object.keys(stats).filter(s=>!['TWK','TIU','TKP','Dasar','Advance'].includes(s))];
   const levels=levelKeys.filter(s=>stats[s]?.total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
   $('sectionBars').innerHTML=shown+levels;
-  if(isSim)$('sectionBars').insertAdjacentHTML('beforeend','<p class="footnote">Dalam SKD resmi 2026, TWK dan TIU bernilai 5 untuk jawaban benar; TKP bernilai 1–5 per opsi. Karena bank ini tidak memuat bobot per opsi TKP, aplikasi hanya melaporkan kecocokan dengan kunci terbaik dan tidak mengklaim nilai CAT.</p>');
-  window._reviewed=reviewed;renderLearningSummary(reviewed);$('reviewFilter').value='wrong';$('reviewSection').value='ALL';renderReview();
+  if(isSim)$('sectionBars').insertAdjacentHTML('beforeend','<p class="footnote">Format jumlah soal dan durasi mengacu pada KepmenPANRB No. 674 Tahun 2026. Persentase di atas adalah akurasi terhadap kunci latihan, bukan skor CAT BKN. Bobot TKP 1–5 untuk tiap opsi belum tersedia secara konsisten di seluruh bank.</p>');
+  window._reviewed=reviewed;renderLearningSummary(reviewed);$('reviewFilter').value='all';$('reviewSection').value='ALL';renderReview();
 }
 
 function getQuickStudyGuide(q){
