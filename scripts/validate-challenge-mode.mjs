@@ -86,7 +86,7 @@ function fractionString(a){
   return d===1n?String(n):String(n)+'/'+String(d);
 }
 function verifyTiuProof(q){
-  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX']);
+  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME']);
   if(!supported.has(q.veryHardType))return;
   const d=q.answerProof?.details;
   if(!d)throw new Error(q.id+': jejak perhitungan independen TIU tidak tersedia.');
@@ -124,6 +124,19 @@ function verifyTiuProof(q){
     const total=firstOutput+secondOutput;
     if(firstRate!==d.firstRate||firstOutput!==d.firstOutput||secondM!==d.secondM||secondN!==d.secondN||secondOutput!==d.secondOutput||total!==d.answer||!correct.startsWith(String(total)+' berkas'))throw new Error(q.id+': perhitungan kapasitas dua fase tidak konsisten.');
     if(d.crewM<=d.moved||d.laterHours<=0||d.firstHours<=0||d.firstHours+d.laterHours!==d.hours)throw new Error(q.id+': parameter kapasitas berada di luar batas yang dinyatakan.');
+  }else if(q.veryHardType==='TIU-SILOGISME'){
+    const x=String(d.x),y=String(d.y),w=String(d.w),z=String(d.z);
+    let expected='';
+    if(d.schema==='A')expected='Sebagian '+w+' tidak boleh '+z+'.';
+    else if(d.schema==='B')expected='Sebagian '+w+' termasuk '+y+'.';
+    else if(d.schema==='C')expected='Sebagian '+w+' termasuk '+z+'.';
+    else if(d.schema==='D')expected='Sebagian '+z+' bukan '+y+'.';
+    else if(d.schema==='E')expected='Sebagian '+x+' bukan '+w+'.';
+    else throw new Error(q.id+': skema silogisme tidak dikenal.');
+    if(d.conclusion!==expected||q.options[q.correctIndex]!==expected)throw new Error(q.id+': kesimpulan silogisme tidak cocok dengan pembuktian independen.');
+    const stem=q.question;
+    const premiseCount=(stem.match(/Premis \d+:/g)||[]).length;
+    if(premiseCount!==(d.schema==='D'?2:3))throw new Error(q.id+': jumlah premis tidak sesuai dengan skema logika.');
   }else if(q.veryHardType==='TIU-MATRIX'){
     const count=d.baseCount+2*d.rightIncrement+2*d.downIncrement;
     const direction=(d.baseDirection+2*d.rightRotation+2*d.downRotation)%4;
