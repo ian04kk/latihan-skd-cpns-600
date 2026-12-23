@@ -86,7 +86,7 @@ function fractionString(a){
   return d===1n?String(n):String(n)+'/'+String(d);
 }
 function verifyTiuProof(q){
-  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE']);
+  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX']);
   if(!supported.has(q.veryHardType))return;
   const d=q.answerProof?.details;
   if(!d)throw new Error(q.id+': jejak perhitungan independen TIU tidak tersedia.');
@@ -114,6 +114,21 @@ function verifyTiuProof(q){
   }else if(q.veryHardType==='TIU-TABLE'){
     const rows=d.rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
     if(rows[0].name!==d.winner||Math.abs(rows[0].rate-d.winnerRate)>1e-9||!correct.startsWith(d.winner+' ('))throw new Error(q.id+': produktivitas tabel tidak cocok dengan perhitungan ulang.');
+  }else if(q.veryHardType==='TIU-CAPACITY'){
+    const firstRate=d.crewM*d.rateM+d.crewN*d.rateN;
+    const firstOutput=firstRate*d.firstHours;
+    const secondM=(d.crewM-d.moved)*d.rateM;
+    const secondN=(d.crewN+d.moved)*d.effectiveN;
+    const secondOutput=(secondM+secondN)*d.laterHours;
+    const total=firstOutput+secondOutput;
+    if(firstRate!==d.firstRate||firstOutput!==d.firstOutput||secondM!==d.secondM||secondN!==d.secondN||secondOutput!==d.secondOutput||total!==d.answer||!correct.startsWith(String(total)+' berkas'))throw new Error(q.id+': perhitungan kapasitas dua fase tidak konsisten.');
+    if(d.crewM<=d.moved||d.laterHours<=0||d.firstHours<=0||d.firstHours+d.laterHours!==d.hours)throw new Error(q.id+': parameter kapasitas berada di luar batas yang dinyatakan.');
+  }else if(q.veryHardType==='TIU-MATRIX'){
+    const count=d.baseCount+2*d.rightIncrement+2*d.downIncrement;
+    const direction=(d.baseDirection+2*d.rightRotation+2*d.downRotation)%4;
+    const arrows=['↑','→','↓','←'];
+    const expected=count+' titik '+arrows[direction];
+    if(count!==d.expectedCount||direction!==d.expectedDirection||expected!==d.answer||!correct.startsWith(expected))throw new Error(q.id+': aturan matriks dua sumbu tidak menghasilkan kunci yang dinyatakan.');
   }
 }
 const ids=new Set(),stems=new Set(),stemOwners=new Map(),sections={TWK:0,TIU:0,TKP:0};
@@ -183,6 +198,8 @@ if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Erro
 if(sections.TWK!==392||sections.TIU!==471||sections.TKP!==262)throw new Error('Distribusi subtes versi sulit berubah.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
+if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
+if(!typeCounts['TIU-CAPACITY']||!typeCounts['TIU-MATRIX'])throw new Error('Generator kapasitas atau matriks TIU tidak digunakan oleh inventaris yang relevan.');
 
 const sampleByType={};
 for(const kind of Object.keys(typeCounts)){
