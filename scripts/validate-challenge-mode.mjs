@@ -187,7 +187,11 @@ for(const q of hard){
   ];
   for(const [pattern,correction] of typoRules){
     const match=textToAudit.match(pattern);
-    if(match)throw new Error(q.id+': kemungkinan salah eja/format "'+match[0]+'"; perbaikan: '+correction+'.');
+    if(match){
+      const at=textToAudit.indexOf(match[0]);
+      const context=textToAudit.slice(Math.max(0,at-100),Math.min(textToAudit.length,at+match[0].length+100));
+      throw new Error(q.id+': kemungkinan salah eja/format "'+match[0]+'"; perbaikan: '+correction+'. Konteks: '+context);
+    }
   }
   if(!Array.isArray(q.distractorAnalysis)||q.distractorAnalysis.length!==4)throw new Error(q.id+': analisis pengecoh tidak lengkap.');
   const original=all.find(x=>x.id===q.id);
