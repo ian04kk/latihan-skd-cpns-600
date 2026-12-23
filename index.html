@@ -1777,7 +1777,10 @@ function veryHardTwk(q,seed){
       {stem:'Kalimat laporan berbunyi: “Pemeriksaan dilakukan untuk mengetahui apakah seluruh transaksi sudah dicatat dengan benar secara akurat.” Perbaikan yang paling tepat untuk menghindari pemborosan makna adalah ...',c:'Pemeriksaan dilakukan untuk memastikan seluruh transaksi telah dicatat dengan benar.',w:['Pemeriksaan dilakukan untuk mengetahui apakah seluruh transaksi telah dicatat dengan benar secara akurat dan tepat.','Pemeriksaan dilakukan agar dapat mengetahui seluruh transaksi yang benar telah dicatat secara akurat.','Pemeriksaan dilakukan untuk mengetahui kebenaran pencatatan seluruh transaksi secara benar dan akurat.','Pemeriksaan dilakukan guna memastikan apakah seluruh transaksi telah benar-benar dicatat secara akurat dan benar.'],e:'Frasa “dengan benar” dan “secara akurat” saling tumpang tindih pada konteks ini. Bentuk ringkas mempertahankan tujuan pemeriksaan tanpa mengulang gagasan ketepatan.'},
       {stem:'Perhatikan kalimat: “Keputusan ditunda hingga verifikasi selesai karena dokumen belum lengkap.” Jika informasi yang belum lengkap adalah dokumen, susunan yang paling jelas untuk menonjolkan sebab tersebut adalah ...',c:'Karena dokumen belum lengkap, keputusan ditunda hingga verifikasi selesai.',w:['Verifikasi ditunda hingga keputusan selesai karena dokumen belum lengkap.','Keputusan ditunda karena verifikasi selesai hingga dokumen belum lengkap.','Dokumen belum lengkap hingga keputusan ditunda karena verifikasi selesai.','Karena keputusan ditunda, dokumen belum lengkap hingga verifikasi selesai.'],e:'Keterangan sebab diletakkan di awal untuk menegaskan bahwa ketidaklengkapan dokumen menjadi alasan penundaan. Hubungan waktu pada klausa “hingga verifikasi selesai” tetap terjaga.'}
     ];
-    const x=cases[seed%cases.length];
+    const localOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
+    const sourceOffset=String(q.id).startsWith('ALF-')?13:(String(q.id).startsWith('ONL-')?7:0);
+    const twkSentenceOrdinal=localOrdinal+sourceOffset;
+    const x=cases[twkSentenceOrdinal%cases.length];
     const introductions=[
       'Dalam penyuntingan laporan pertanggungjawaban, editor menemukan rumusan yang perlu diperiksa.',
       'Pada pemeriksaan mutu bahasa dokumen pengadaan, tim menemukan konstruksi yang berpotensi ambigu.',
@@ -1816,8 +1819,7 @@ function veryHardTwk(q,seed){
       'Dalam penyuntingan surat dinas, editor menilai ketepatan rujukan frasa dan klausa.',
       'Pada pemeriksaan kualitas komunikasi organisasi, kalimat perlu efektif tanpa mengubah maksud penulis.'
     ];
-    const sentenceOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
-    return veryHardMake(q,introductions[sentenceOrdinal%introductions.length]+x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
+    return veryHardMake(q,introductions[twkSentenceOrdinal%introductions.length]+' '+x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
   }
   if(topic.includes('empat konsensus')||topic.includes('bhinneka tunggal ika')||topic.includes('musyawarah dan hak minoritas')||topic.includes('tertib hukum')||topic.includes('persatuan dan identitas')){
     const cases=[
@@ -2149,8 +2151,9 @@ function veryHardTiu(q,seed){
       'Sebuah naskah layanan publik perlu disunting agar tidak memunculkan tafsir ganda.',
       'Dalam proses finalisasi dokumen, pilihan konjungsi dan susunan klausa diperiksa kembali.'
     ];
-    const x=cases[veryHardHash(q.id+'|sentence-case')%cases.length];
-    const prompt=prompts[veryHardHash(q.id+'|sentence-prompt')%prompts.length];
+    const sentenceOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
+    const x=cases[sentenceOrdinal%cases.length];
+    const prompt=prompts[sentenceOrdinal%prompts.length];
     return veryHardMake(q,prompt+x.stem,x.c,x.w,x.e,'Cari predikat inti, tentukan subjek dan objeknya, lalu uji fungsi klausa pewatas, komplemen, serta keterangan. Untuk deret, periksa kesejajaran bentuk; untuk kalimat majemuk, petakan hubungan logis antarbagian kalimat sebelum memilih perbaikan.','TIU-SENTENCE','Tata Bahasa Baku Bahasa Indonesia; EYD V untuk ejaan dan tanda baca');
   }
   if(topic.includes('silogisme')||topic.includes('logika deduktif')){
