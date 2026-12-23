@@ -1594,7 +1594,7 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
     ...q,
     sourceQuestion:q.question,
     sourceOptions:Array.isArray(q.options)?q.options.slice():[],
-    sourceCorrectIndex:q.correctIndex,
+    sourceCorrectIndex:Number.isInteger(q.sourceOriginalCorrectIndex)?q.sourceOriginalCorrectIndex:q.correctIndex,
     sourceExplanation:q.explanation,
     question:stem,
     options,
@@ -2213,7 +2213,7 @@ async function loadAlfaizBank(){
    if(item.figureImageIndex!==undefined&&item.figureImageIndex!==null&&(!Number.isInteger(item.figureImageIndex)||item.figureImageIndex<0||item.figureImageIndex>=ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows))throw new Error('Indeks gambar di luar atlas pada '+item.id+'.');
    ids.add(item.id);observed[item.section]++;
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
-   accepted.push({...item,...editorial,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
+   accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
   if(accepted.length!==440||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah soal/subtes tidak sesuai manifest 440 soal.');
   // Commit atomik: bank aktif diganti hanya setelah seluruh 440 butir lolos validasi.
