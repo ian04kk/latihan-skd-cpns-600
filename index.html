@@ -949,8 +949,8 @@ function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
   let saved;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){clearProgress();return;}
   if(!saved||saved.version!==2||!Array.isArray(saved.session)||!saved.session.length)return;
-  const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK].map(q=>q.id));
-  const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
+  const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ALFAIZ_BANK,...ONLINE_UPDATE_BANK].map(q=>q.id));
+  const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=-1&&q.correctDisplayIndex<5);
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
   session=saved.session;
   const sessionIds=new Set(session.map(q=>q.id));
@@ -1002,10 +1002,10 @@ function start(){
   if(session.length&&!submitted&&!confirm('Sesi sebelumnya belum selesai. Mulai sesi baru akan mengganti progres tersebut. Lanjutkan?'))return;
   if(session.length&&!submitted){clearInterval(timerHandle);clearProgress();}
   const mode=$('modeSelect').value,section=$('sectionSelect').value,selectedLevel=$('levelSelect').value;
-  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online')?'ALL':selectedLevel;
+  const level=(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||mode==='alfaiz')?'ALL':selectedLevel;
   const duration=Number($('durationSelect').value)||100;
   lastConfig={section,level,shuffleQ:$('shuffleQ').checked,shuffleO:$('shuffleO').checked,mode,duration};
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
+  const sourceBank=mode==='alfaiz'?ALFAIZ_BANK:mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
   let pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
   if(!pool.length){toast('Tidak ada soal pada konfigurasi ini. Periksa kembali pilihan sesi.');return;}
   if(mode==='simulation'){
@@ -1026,8 +1026,8 @@ function start(){
   if(lastConfig.shuffleQ)shuffle(session);
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
-  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:`${session.length} SOAL`;
+  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CPNS 2026':mode==='enrichment'?'Paket Pengayaan TIU 2026':mode==='twk_enrichment'?'Pengayaan TWK — Penalaran Lanjutan':mode==='online'?'Pengayaan Online — Soal Tambahan':mode==='alfaiz'?'Bank Soal Al Faiz CPNS 2024':`${section==='ALL'?'Seluruh Subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
+  $('examTag').textContent=mode==='simulation'?'110 SOAL • CAT 2026':mode==='enrichment'?`${session.length} BUTIR • ADVANCE`:mode==='twk_enrichment'?`${session.length} BUTIR • TWK PENALARAN`:mode==='online'?`${session.length} BUTIR • ONLINE`:mode==='alfaiz'?`${session.length} BUTIR • AL FAIZ 2024`:`${session.length} SOAL`;
   if(deadline){$('timerWrap').classList.remove('hidden');}else{$('timerWrap').classList.add('hidden');}
   $('resumeBtn').classList.add('hidden');
   startTimer();
@@ -1173,13 +1173,13 @@ function renderReview(){
 
 function updateSetupPreview(){
   const mode=$('modeSelect').value,section=$('sectionSelect').value,level=$('levelSelect').value;
-  const sourceBank=mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
+  const sourceBank=mode==='alfaiz'?ALFAIZ_BANK:mode==='enrichment'?ENRICHMENT_BANK:mode==='twk_enrichment'?TWK_ENRICHMENT_BANK:mode==='online'?ONLINE_UPDATE_BANK:BANK;
   const pool=sourceBank.filter(q=>(mode==='simulation'||mode==='enrichment'||mode==='twk_enrichment'||mode==='online'||section==='ALL'||q.section===section)&&(level==='ALL'||q.level===level));
   const counts={TWK:pool.filter(q=>q.section==='TWK').length,TIU:pool.filter(q=>q.section==='TIU').length,TKP:pool.filter(q=>q.section==='TKP').length};
   const display=mode==='simulation'?{TWK:30,TIU:35,TKP:45}:mode==='enrichment'?{TWK:0,TIU:24,TKP:0}:mode==='twk_enrichment'?{TWK:TWK_ENRICHMENT_BANK.length,TIU:0,TKP:0}:counts;
   const total=mode==='simulation'?110:pool.length;
   $('previewCount').textContent=`${total} soal`;
-  $('previewSub').textContent=mode==='simulation'?`Simulasi SKD 2026 • ${$('durationSelect').value} menit`:mode==='enrichment'?'Pengayaan TIU • Penalaran induktif dan analogi figural':mode==='twk_enrichment'?'Pengayaan TWK • Lima ranah kompetensi resmi':`${section==='ALL'?'Semua subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
+  $('previewSub').textContent=mode==='simulation'?`Simulasi SKD 2026 • ${$('durationSelect').value} menit`:mode==='enrichment'?'Pengayaan TIU • Penalaran induktif dan analogi figural':mode==='twk_enrichment'?'Pengayaan TWK • Lima ranah kompetensi resmi':mode==='alfaiz'?'Buku Al Faiz 2024 • soal dan halaman pembahasan asli':`${section==='ALL'?'Semua subtes':section} • ${level==='ALL'?'Dasar + Advance':level}`;
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{
     const key=['TWK','TIU','TKP'][i],value=display[key];
     $(`preview${name}Count`).textContent=value;
@@ -1326,7 +1326,7 @@ async function loadOnlineUpdates(){
     const payload=await response.json();
     const sourceItems=Array.isArray(payload.questions)?payload.questions:[];
     const retired=new Set(Array.isArray(payload.retiredQuestionIds)?payload.retiredQuestionIds:[]);
-    const known=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK];
+    const known=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ALFAIZ_BANK];
     const ids=new Set(known.map(q=>q.id));
     const stems=new Set(known.map(q=>String(q.question||'').toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,'')));
     const allowed={
@@ -1389,16 +1389,18 @@ async function loadOnlineUpdates(){
 }
 
 function validateQuestionBank(){
- const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK],errors=[],seen=new Set();
+ const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ALFAIZ_BANK,...ONLINE_UPDATE_BANK],errors=[],seen=new Set();
  if(BANK.length!==600)errors.push('Bank inti bukan 600 butir.');
  if(ENRICHMENT_BANK.length!==24)errors.push('Pengayaan TIU bukan 24 butir.');
  if(TWK_ENRICHMENT_BANK.length!==40)errors.push('Pengayaan TWK bukan 40 butir.');
+ if(ALFAIZ_BANK.length&&ALFAIZ_BANK.length!==549)errors.push('Bank Al Faiz bukan 549 butir.');
  for(const q of all){
   if(!q||typeof q.id!=='string'){errors.push('Butir tanpa identitas.');continue;}
   if(seen.has(q.id))errors.push('ID ganda: '+q.id);seen.add(q.id);
   if(!q.question||!q.question.trim())errors.push(q.id+': stem kosong.');
   if(!Array.isArray(q.options)||q.options.length!==5)errors.push(q.id+': jumlah opsi tidak lima.');
-  if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)errors.push(q.id+': kunci tidak valid.');
+  if(q.correctIndex!==null&&(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4))errors.push(q.id+': kunci tidak valid.');
+  if(q.correctIndex===null&&!q.sourceTitle)errors.push(q.id+': kunci kosong tanpa penanda sumber.');
   if(!q.explanation||!q.explanation.trim())errors.push(q.id+': pembahasan kosong.');
  }
  if(BANK.filter(q=>q.section==='TWK').length!==200||BANK.filter(q=>q.section==='TIU').length!==200||BANK.filter(q=>q.section==='TKP').length!==200)errors.push('Distribusi bank inti berubah.');
@@ -1408,13 +1410,13 @@ function validateQuestionBank(){
  const panel=$('bankAudit');
  if(panel){
   panel.className='audit-status'+(errors.length?' error':'');
-  panel.textContent=errors.length?'AUDIT STRUKTUR MEMERLUKAN PERBAIKAN: '+errors.slice(0,5).join(' | '):'AUDIT STRUKTUR LULUS • 600 soal inti (200 per subtes) • 40 pengayaan TWK • 24 pengayaan TIU • 33 diagram SVG • lima opsi dan indeks kunci valid. Audit struktur tidak menggantikan telaah akademik setiap kunci.';
+  panel.textContent=errors.length?'AUDIT STRUKTUR MEMERLUKAN PERBAIKAN: '+errors.slice(0,5).join(' | '):'AUDIT STRUKTUR LULUS • 600 soal inti • 40 pengayaan TWK • 24 pengayaan TIU • '+ALFAIZ_BANK.length+' soal Al Faiz 2024 • lima opsi per butir • scan sumber tersedia. Kunci yang tidak terverifikasi tidak dipaksakan.';
  }
  return {ok:errors.length===0,errors};
 }
 
 $('startBtn').addEventListener('click',start);
-$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment',online=mode==='online';$('sectionSelect').disabled=sim||enrich||twkEnrich||online;$('levelSelect').disabled=sim||enrich||twkEnrich||online;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim){$('levelSelect').value='ALL';}updateSetupPreview();});
+$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',enrich=mode==='enrichment',twkEnrich=mode==='twk_enrichment',online=mode==='online',alfaiz=mode==='alfaiz';$('sectionSelect').disabled=sim||enrich||twkEnrich||online;$('levelSelect').disabled=sim||enrich||twkEnrich||online||alfaiz;$('durationSelect').disabled=!sim;if(enrich){$('sectionSelect').value='TIU';$('levelSelect').value='Advance';}else if(twkEnrich){$('sectionSelect').value='TWK';$('levelSelect').value='Advance';}else if(sim||alfaiz){$('levelSelect').value='ALL';}updateSetupPreview();});
 ['sectionSelect','levelSelect','durationSelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
 $('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('fontDown').addEventListener('click',()=>applyQuestionScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qscale'))-.06));
