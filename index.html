@@ -1383,7 +1383,7 @@ function renderReview(){
     if(q.sourceExplanation){const sourceExp=document.createElement('p');sourceExp.textContent='Pembahasan arsip lama: '+q.sourceExplanation;sourceBody.appendChild(sourceExp);}
     if(QUALITY_FLAGS[q.id]){const sourceWarning=document.createElement('p');sourceWarning.className='qquality';sourceWarning.textContent='PERINGATAN ARSIP: '+QUALITY_FLAGS[q.id]+' Arsip ini tidak dipakai untuk menentukan kunci versi Sangat Sulit.';sourceBody.appendChild(sourceWarning);}
     source.append(summary,sourceBody);body.appendChild(source);}
-    if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4){
+    if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4&&!Array.isArray(q.optionScoringAnalysis)){
       const analysis=document.createElement('section');analysis.className='distractor-review';
       const heading=document.createElement('b');heading.textContent='Analisis empat opsi pengecoh';analysis.appendChild(heading);
       const list=document.createElement('ol');
@@ -1398,6 +1398,20 @@ function renderReview(){
         list.appendChild(item);
       });
       analysis.appendChild(list);body.appendChild(analysis);
+    }
+    if(Array.isArray(q.optionScoringAnalysis)&&q.optionScoringAnalysis.length===5){
+      const scorePanel=document.createElement('section');scorePanel.className='distractor-review';
+      const scoreTitle=document.createElement('b');scoreTitle.textContent='Rubrik penilaian TKP — alasan setiap tingkat skor';scorePanel.appendChild(scoreTitle);
+      const scoreList=document.createElement('ol');
+      q.displayOptions.forEach((option,displayIndex)=>{
+        const item=document.createElement('li');
+        const detail=q.optionScoringAnalysis[option.sourceIndex]||{};
+        const label=document.createElement('b');
+        label.textContent=LETTERS[displayIndex]+'. '+option.text+' — '+String(detail.score||0)+'/5. ';
+        item.append(label,document.createTextNode(detail.reason||'Alasan skor belum tersedia.'));
+        scoreList.appendChild(item);
+      });
+      scorePanel.appendChild(scoreList);body.appendChild(scorePanel);
     }
     const guide=getQuickStudyGuide(q);
     const study=document.createElement('section');study.className='study-guide';
@@ -1496,7 +1510,7 @@ function veryHardContextClause(q,kind,seed){
   const actors=['warga rentan, pemerintah daerah, dan pengawas internal','kelompok mayoritas dan minoritas serta aparat layanan','dua instansi yang berbagi kewenangan operasional','pemerintah pusat, provinsi, dan kabupaten','pemohon layanan, penyedia barang, dan tim verifikasi','kelompok nelayan, petani, dan pelaku usaha lokal','unit audit, unit pelaksana, dan penerima manfaat','masyarakat adat, generasi muda, dan pemangku kebijakan','petugas layanan, pengguna, dan perwakilan masyarakat','instansi, mitra nonpemerintah, dan penerima layanan','operator sistem, pengelola data, dan auditor keamanan','tenaga kesehatan, pasien, dan administrator fasilitas','komunitas lokal, pengelola kawasan, dan investor','guru, orang tua, dan pengawas penyelenggaraan pendidikan','pelaku usaha kecil, koperasi, dan distributor','pejabat pembuat komitmen, penyedia, dan tim teknis','relawan, petugas tanggap darurat, dan koordinator lapangan','pengguna transportasi, operator, dan regulator','warga lanjut usia, penyandang disabilitas, dan petugas akses','lembaga pengawasan, unit hukum, dan pelaksana program'];
   const constraints=['keputusan memiliki indikator hasil terukur dan jadwal evaluasi triwulan','data awal berasal dari tiga sumber dengan jadwal pembaruan berbeda','anggaran tidak dapat ditambah dan keputusan harus selesai dalam 14 hari kerja','setiap pengecualian memiliki dasar tertulis dan dapat ditinjau independen','kelompok dengan hambatan akses tidak boleh dikeluarkan dari konsultasi','pelaksanaan menjaga privasi dan hak keberatan pihak terdampak','dampak lintas wilayah diperhitungkan sebelum keputusan ditetapkan','hasil diukur berdasarkan outcome, bukan hanya jumlah keluaran','perubahan memiliki jejak audit dari rancangan hingga pelaksanaan','keputusan transparan dan tidak memberi keistimewaan tanpa dasar relevan','target harus dibedakan antara keluaran, hasil, dan dampak jangka panjang','seluruh asumsi disertai sumber data dan tingkat ketidakpastian','kepatuhan prosedural tidak boleh mengesampingkan keselamatan publik','alternatif kebijakan dibandingkan dengan biaya siklus hidup','data pribadi hanya dibuka sesuai dasar dan tujuan pemrosesan','penyelesaian harus menjaga kesinambungan layanan esensial','indikator tidak boleh mendorong manipulasi atau pemilihan kasus mudah','pembagian risiko dan manfaat antarwilayah harus dapat ditelusuri','keputusan memuat mitigasi dampak yang tidak dapat dipulihkan','mekanisme pengaduan dan koreksi harus dapat diakses pihak terdampak'];
   const p=places[veryHardHash(q.id+'|scenario-location')%places.length],a=actors[veryHardHash(q.id+'|scenario-actors')%actors.length],c=constraints[veryHardHash(q.id+'|scenario-constraint')%constraints.length];
-  return ' Kondisi uji tambahan: kasus berlangsung di '+p+', melibatkan '+a+', dan keputusan harus memastikan bahwa '+c+'.';
+  return 'Konteks kasus: '+p+'; pemangku kepentingan utama meliputi '+a+'. Batas keputusan: '+c+'. ';
 }
 function veryHardOptionTail(){
   return '';
@@ -1833,10 +1847,12 @@ function veryHardTkp(q,seed){
   }
   const x=cases[veryHardHash(q.id+'|tkp-scenario')%cases.length];
   const scoring=veryHardTkpAlternatives(topic,x,seed);
-  return veryHardMake(q,x.stem,x.c,scoring.options,x.e,'Pisahkan tindakan segera dari perbaikan akar masalah. Nilai setiap opsi berdasarkan kepentingan publik, urgensi, dasar data, batas kewenangan, dokumentasi, dan indikator tindak lanjut. Opsi terbaik biasanya menjaga layanan sekarang sekaligus mencegah masalah berulang.','TKP-CASE','Prinsip pelayanan publik, profesionalisme, kolaborasi, etika digital, inklusi, dan akuntabilitas',[5,4,3,2,1],null,[
+  const scoreReasons=[
     'Skor 5: tindakan paling utuh dan proporsional untuk seluruh batasan kasus.',
-    ...scoring.reasons
-  ]);
+    ...scoring.reasons.slice(1),
+    'Skor 1: opsi ini tidak mengendalikan risiko utama atau justru menambah risiko layanan, mutu, etika, atau akuntabilitas.'
+  ];
+  return veryHardMake(q,x.stem,x.c,scoring.options,x.e,'Pisahkan tindakan segera dari perbaikan akar masalah. Nilai setiap opsi berdasarkan kepentingan publik, urgensi, dasar data, batas kewenangan, dokumentasi, dan indikator tindak lanjut. Opsi terbaik biasanya menjaga layanan sekarang sekaligus mencegah masalah berulang.','TKP-CASE','Prinsip pelayanan publik, profesionalisme, kolaborasi, etika digital, inklusi, dan akuntabilitas',[5,4,3,2,1],null,scoreReasons);
 }
 function veryHardTiu(q,seed){
   const topic=String(q.topic||'').toLocaleLowerCase('id-ID');
