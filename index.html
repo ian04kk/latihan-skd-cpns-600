@@ -2082,10 +2082,12 @@ function veryHardTiu(q,seed){
     const arrows=['↑','→','↓','←'];
     const baseCount=1+(veryHardHash(q.id+'|matrix-base')%4);
     const rightIncrement=1+(veryHardHash(q.id+'|matrix-right-count')%3);
-    let downIncrement=1+(veryHardHash(q.id+'|matrix-down-count')%3);\n    if(downIncrement===rightIncrement)downIncrement=downIncrement%3+1;
+    let downIncrement=1+(veryHardHash(q.id+'|matrix-down-count')%3);
+    if(downIncrement===rightIncrement)downIncrement=downIncrement%3+1;
     const baseDirection=veryHardHash(q.id+'|matrix-direction')%4;
     const rightRotation=1+(veryHardHash(q.id+'|matrix-right-rotation')%3);
-    let downRotation=1+(veryHardHash(q.id+'|matrix-down-rotation')%3);\n    if(downRotation===rightRotation)downRotation=downRotation%3+1;
+    let downRotation=1+(veryHardHash(q.id+'|matrix-down-rotation')%3);
+    if(downRotation===rightRotation)downRotation=downRotation%3+1;
     const cell=(r,c)=>({count:baseCount+c*rightIncrement+r*downIncrement,direction:(baseDirection+c*rightRotation+r*downRotation)%4});
     const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c).count+' titik '+arrows[cell(r,c).direction]);
     const answerCell=cell(2,2),answer=answerCell.count+' titik '+arrows[answerCell.direction];
