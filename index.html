@@ -1114,19 +1114,19 @@ function submit(force=false){
   $('exam').classList.add('hidden');$('results').classList.remove('hidden');renderResults();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderResults(){
-  const total=session.length;let correct=0,unanswered=0;
+  const total=session.length;let correct=0,unanswered=0,unscored=0,scored=0;
   const stats={TWK:{total:0,correct:0},TIU:{total:0,correct:0},TKP:{total:0,correct:0},Dasar:{total:0,correct:0},Advance:{total:0,correct:0}};
   const reviewed=session.map(q=>{
-    const selected=answers.get(q.id),ok=selected!==undefined&&selected===q.correctDisplayIndex;
-    if(selected===undefined)unanswered++;if(ok)correct++;
-    stats[q.section].total++;stats[q.level].total++;
-    if(ok){stats[q.section].correct++;stats[q.level].correct++;}
-    return {...q,selected,ok};
+    const selected=answers.get(q.id),hasKey=Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0,ok=hasKey&&selected!==undefined&&selected===q.correctDisplayIndex;
+    if(selected===undefined)unanswered++;
+    if(!hasKey)unscored++;else{scored++;stats[q.section].total++;stats[q.level].total++;}
+    if(ok){correct++;stats[q.section].correct++;stats[q.level].correct++;}
+    return {...q,selected,ok,hasKey};
   });
-  const pct=total?correct/total*100:0;
+  const pct=scored?correct/scored*100:0;
   const isSim=lastConfig.mode==='simulation';
-  $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${correct} dari ${total} jawaban tepat</b><div class="muted small">${total-correct-unanswered} jawaban belum tepat • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Persentase ini skor latihan internal, bukan nilai CAT resmi.</div>':''}</div>`;
-  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${total-correct-unanswered}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
+  $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${correct} dari ${scored} soal berkunci tepat</b><div class="muted small">${scored-correct} belum tepat • ${unanswered} belum dijawab • ${unscored} belum dinilai karena kunci sumber belum terverifikasi</div>${isSim?'<div class="muted small">Persentase ini skor latihan internal, bukan nilai CAT resmi.</div>':''}</div>`;
+  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${correct}</strong><span>Benar</span></div><div class="metric"><strong>${scored-correct}</strong><span>Belum tepat</span></div><div class="metric"><strong>${unanswered}</strong><span>Kosong</span></div><div class="metric"><strong>${unscored}</strong><span>Belum dinilai</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
   const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
   const levels=['Dasar','Advance'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.correct/x.total*100;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.correct}/${x.total}</b></div>`;}).join('');
   $('sectionBars').innerHTML=shown+levels;
@@ -1143,14 +1143,14 @@ function renderReview(){
   items.forEach(q=>{
     const d=document.createElement('details');d.className='reviewitem';
     const s=document.createElement('summary');
-    const status=document.createElement('span');status.className='mark '+(q.ok?'good':'bad');status.textContent=q.ok?'TEPAT':(q.selected===undefined?'KOSONG':'CEK LAGI');
+    const status=document.createElement('span');status.className='mark '+(!q.hasKey?'':(q.ok?'good':'bad'));status.textContent=!q.hasKey?'KUNCI BELUM TERVERIFIKASI':(q.ok?'TEPAT':(q.selected===undefined?'KOSONG':'CEK LAGI'));
     const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${QUALITY_FLAGS[q.id]?' • Perlu verifikasi sumber':''}`;
     s.append(status,label);d.appendChild(s);
     const body=document.createElement('div');body.className='reviewbody';renderQuestionExtras(q,body);
     const p=document.createElement('p');p.style.fontWeight='700';p.textContent=q.question;body.appendChild(p);
     if(QUALITY_FLAGS[q.id]){const warn=document.createElement('p');warn.className='qquality';warn.textContent=QUALITY_FLAGS[q.id];body.appendChild(warn);}
     const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';you.appendChild(document.createTextNode(q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`));if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
-    const right=document.createElement('p');right.innerHTML='<b>Kunci bank:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
+    const right=document.createElement('p');right.innerHTML='<b>Kunci bank:</b> ';if(q.correctDisplayIndex>=0){right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));}else{right.appendChild(document.createTextNode('Belum dapat diverifikasi dari transkripsi; periksa halaman pembahasan asli yang dilampirkan.'));}body.appendChild(right);
     const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan bank:</b> ';exp.appendChild(document.createTextNode(q.explanation));body.appendChild(exp);
     if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4){
       const analysis=document.createElement('section');analysis.className='distractor-review';
