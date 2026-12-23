@@ -2356,23 +2356,24 @@ function veryHardTiu(q,seed){
     return veryHardMake(q,stem,answer,wrong,exp,'Hitung atribut secara terpisah. Untuk jumlah titik, tambahkan dua kali perubahan horizontal dan dua kali perubahan vertikal. Untuk panah, jumlahkan rotasi horizontal dan vertikal secara modular 360°, lalu cocokkan keduanya pada sel yang hilang.','TIU-MATRIX','Penalaran figural: transformasi matriks dua sumbu',undefined,{baseCount,rightIncrement,downIncrement,baseDirection,rightRotation,downRotation,expectedCount:answerCell.count,expectedDirection:answerCell.direction,answer});
   }
   if(topic.includes('figural')||topic.includes('analogi figural')){
-    const shapes=['segitiga','lingkaran','persegi','belah ketupat'];
+    const shapes=['segitiga','lingkaran','persegi','belah ketupat','segilima','segienam','trapesium'];
     const rotations=[0,90,180,270];
-    const rightStep=1+((seed>>>4)%3);let downStep=1+((seed>>>8)%3);
-    if(downStep===rightStep)downStep=downStep%3+1;
+    const baseShapeIndex=seed%shapes.length,baseRotationIndex=seed%rotations.length;
+    const rightStep=1+((seed>>>4)%6);let downStep=1+((seed>>>8)%6);
+    if(downStep===rightStep)downStep=downStep%6+1;
     const rightRotation=1+((seed>>>12)%3);let downRotation=1+((seed>>>16)%3);
     if(downRotation===rightRotation)downRotation=downRotation%3+1;
     const rowToggle=1+((seed>>>20)%2),columnToggle=(seed>>>22)%2,phase=(seed>>>24)%2;
-    const shape=(r,c)=>shapes[(seed%4+r*downStep+c*rightStep)%4];
-    const rot=(r,c)=>rotations[(seed%4+r*downRotation+c*rightRotation)%4];
+    const shape=(r,c)=>shapes[(baseShapeIndex+r*downStep+c*rightStep)%shapes.length];
+    const rot=(r,c)=>rotations[(baseRotationIndex+r*downRotation+c*rightRotation)%rotations.length];
     const fill=(r,c)=>((r*rowToggle+c*columnToggle+phase)%2===0?'penuh':'kosong');
     const cells=[];
     for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':shape(r,c)+' / '+rot(r,c)+'° / '+fill(r,c));
     const answer=shape(2,2)+' / '+rot(2,2)+'° / '+fill(2,2);
     const wrong=[shape(2,2)+' / '+rot(2,1)+'° / '+fill(2,2),shape(2,1)+' / '+rot(2,2)+'° / '+fill(2,2),shape(2,2)+' / '+rot(2,2)+'° / '+(fill(2,2)==='penuh'?'kosong':'penuh'),shape(1,2)+' / '+rot(2,2)+'° / '+fill(1,2)];
     const stem='Perhatikan matriks 3 × 3. Setiap sel memuat bentuk, orientasi, dan jenis arsiran.\\n'+cells.slice(0,3).join(' | ')+'\\n'+cells.slice(3,6).join(' | ')+'\\n'+cells.slice(6,9).join(' | ')+'\\nTentukan sel yang hilang dengan memperhatikan ketiga atribut secara bersamaan.';
-    const exp='Pola bentuk bergerak '+rightStep+' langkah ke kanan dan '+downStep+' langkah ke bawah pada siklus empat bentuk. Orientasi berubah '+(rightRotation*90)+'° ke kanan dan '+(downRotation*90)+'° ke bawah. Arsiran mengikuti aturan baris/kolom yang dinyatakan oleh toggle, dengan fase awal '+phase+'. Sel kanan bawah karena itu adalah '+answer+'.';
-    return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Hitung langkah perpindahan kanan dan bawah secara modular; jangan menganggap semua atribut mengikuti arah atau besar perubahan yang sama.','TIU-FIGURAL','Penalaran figural: transformasi beberapa atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,expectedCell:answer});
+    const exp='Pola bentuk bergerak '+rightStep+' langkah ke kanan dan '+downStep+' langkah ke bawah pada siklus tujuh bentuk. Orientasi berubah '+(rightRotation*90)+'° ke kanan dan '+(downRotation*90)+'° ke bawah pada siklus empat orientasi. Arsiran mengikuti aturan baris/kolom yang dinyatakan oleh toggle, dengan fase awal '+phase+'. Sel kanan bawah karena itu adalah '+answer+'.';
+    return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Hitung langkah perpindahan kanan dan bawah secara modular; jangan menganggap semua atribut mengikuti arah atau besar perubahan yang sama.','TIU-FIGURAL','Penalaran figural: transformasi beberapa atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:cells.slice(),expectedCell:answer});
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
     const people=['Alya','Bima','Citra','Damar','Eka'];
