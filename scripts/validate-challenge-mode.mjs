@@ -133,7 +133,7 @@ for(const q of hard){
   if(q.answerProof?.correctOption!==q.options[q.correctIndex])throw new Error(q.id+': bukti kunci tidak menunjuk opsi yang benar.');
   if(!q.explanation||q.explanation.length<100)throw new Error(q.id+': pembahasan kurang lengkap.');
   if(!q.quickMethod||q.quickMethod.length<45)throw new Error(q.id+': cara cepat tidak spesifik/cukup lengkap.');
-  const textToAudit=[q.question,...q.options,q.explanation,q.quickMethod,...(q.distractorAnalysis||[])].join(' ');
+  const textToAudit=[q.question,...q.options,q.explanation,q.quickMethod,...(q.distractorAnalysis||[]),...(q.optionScoringAnalysis||[]).map(item=>item.reason)].join(' ');
   const typoRules=[
     [/\baktifitas\b/iu,'aktivitas'],[/\bresiko\b/iu,'risiko'],[/\bpraktek\b/iu,'praktik'],
     [/\bsekedar\b/iu,'sekadar'],[/\bsilahkan\b/iu,'silakan'],[/\bijin\b/iu,'izin'],
@@ -144,7 +144,7 @@ for(const q of hard){
     [/\bmempengaruhi\b/iu,'memengaruhi'],[/\bdi\s+(?:atas|bawah|dalam|luar|samping|depan|belakang|antara|sekitar)\b/iu,'periksa pemisahan di- dan kata depan'],
     [/\b(?:di|ke)\s+(?:lakukan|gunakan|nyatakan|ukur|tetapkan|verifikasi|evaluasi|bandingkan|periksa|hitung|susun|tulis|pilih|ubah|catat|sampaikan)\b/iu,'gabungkan imbuhan di-/ke- dengan kata kerja'],
     [/\b([\p{L}]+)\s+\1\b/iu,'hapus pengulangan kata yang tidak disengaja'],
-    [/ {2,}/u,'hapus spasi ganda'],[/\s+[,.;:?!]/u,'hapus spasi sebelum tanda baca'],
+    [/ {2,}/u,'hapus spasi ganda'],[/(?<!\.)\s+[,.;:?!](?!\.)/u,'hapus spasi sebelum tanda baca'],
     [/[,;:](?=\p{L})/u,'tambahkan spasi sesudah tanda baca']
   ];
   for(const [pattern,correction] of typoRules){
