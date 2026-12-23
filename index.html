@@ -1187,7 +1187,7 @@ function renderResults(){
   const stats={TWK:{total:0,points:0,max:0,perfect:0},TIU:{total:0,points:0,max:0,perfect:0},TKP:{total:0,points:0,max:0,perfect:0}};
   const reviewed=session.map(q=>{
     const selected=answers.get(q.id),ok=selected!==undefined&&selected===q.correctDisplayIndex;
-    const score=selected===undefined?0:(q.section==='TKP'&&Array.isArray(q.optionScores)?q.optionScores[selected]:(ok?5:0));
+    const score=selected===undefined?0:(q.section==='TKP'&&Array.isArray(q.optionScores)?q.optionScores[q.displayOptions[selected].sourceIndex]:(ok?5:0));
     if(selected===undefined)unanswered++;if(ok)perfect++;
     totalPoints+=score;stats[q.section].total++;stats[q.section].max+=5;stats[q.section].points+=score;
     if(ok)stats[q.section].perfect++;
