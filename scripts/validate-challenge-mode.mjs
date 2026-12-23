@@ -37,7 +37,7 @@ const ENRICHMENT_BANK=extractLiteral('ENRICHMENT_BANK','[',']');
 const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
 const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
-const alfaizItems=(alfaiz.questions||[]).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
+const alfaizItems=(alfaiz.questions||[]).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),sourceOriginalCorrectIndex:q.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaizItems];
 
 const inventory={
@@ -136,7 +136,7 @@ for(const q of hard){
   if(!Array.isArray(q.distractorAnalysis)||q.distractorAnalysis.length!==4)throw new Error(q.id+': analisis pengecoh tidak lengkap.');
   const original=all.find(x=>x.id===q.id);
   if(q.sourceQuestion!==original.question)throw new Error(q.id+': arsip stem sumber tidak dipertahankan.');
-  if(!Array.isArray(q.sourceOptions)||q.sourceOptions.length!==5||q.sourceCorrectIndex!==original.correctIndex)throw new Error(q.id+': arsip kunci/opsi sumber tidak dipertahankan.');
+  if(!Array.isArray(q.sourceOptions)||q.sourceOptions.length!==5||q.sourceCorrectIndex!==(Number.isInteger(original.sourceOriginalCorrectIndex)?original.sourceOriginalCorrectIndex:original.correctIndex))throw new Error(q.id+': arsip kunci/opsi sumber tidak dipertahankan.');
   if(!q.sourceExplanation)throw new Error(q.id+': arsip pembahasan sumber tidak dipertahankan.');
   minStem=Math.min(minStem,q.question.length);
   minExplanation=Math.min(minExplanation,q.explanation.length);
