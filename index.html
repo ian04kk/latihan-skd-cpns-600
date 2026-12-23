@@ -1389,9 +1389,9 @@ function renderReview(){
       const list=document.createElement('ol');
       q.displayOptions.forEach((option,displayIndex)=>{
         if(option.sourceIndex===q.correctIndex)return;
-        const reasonIndex=option.sourceIndex<q.correctIndex
-          ? option.sourceIndex
-          : option.sourceIndex-1;
+        const reasonIndex=q.veryHardVersion
+          ? getVeryHardDistractorAnalysisIndex(q,option.sourceIndex)
+          : (option.sourceIndex<q.correctIndex?option.sourceIndex:option.sourceIndex-1);
         const item=document.createElement('li');
         const tkpScore=Array.isArray(q.optionScores)?' [skor '+q.optionScores[option.sourceIndex]+'/5]':'';const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. '+option.text+tkpScore+' — ';
         item.append(label,document.createTextNode(q.distractorAnalysis[reasonIndex]||''));
@@ -2452,6 +2452,10 @@ function createVeryHardVersion(q){
   return veryHardTkp(q,seed);
 }
 
+function getVeryHardDistractorAnalysisIndex(q,sourceIndex){
+  if(!q||!Number.isInteger(sourceIndex)||sourceIndex<0||sourceIndex>4||sourceIndex===q.correctIndex)return -1;
+  return sourceIndex<q.correctIndex?sourceIndex:sourceIndex-1;
+}
 function getChallengeQuestionBank(items=getActiveQuestionBank()){
   return items.filter(q=>q&&q.veryHardVersion===true&&q.level==='Sangat Sulit');
 }
