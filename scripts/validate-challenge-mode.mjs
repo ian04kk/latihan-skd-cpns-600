@@ -176,6 +176,7 @@ for(const q of hard){
   if(!q.question||q.question.trim()===q.sourceQuestion?.trim())throw new Error(q.id+': stem baru tidak dibuat atau kosong.');
   if(!Array.isArray(q.options)||q.options.length!==5||q.options.some(x=>typeof x!=='string'||!x.trim()))throw new Error(q.id+': lima opsi hasil tidak lengkap.');
   if(q.hasDuplicateOptions)throw new Error(q.id+': generator menghasilkan dua opsi dengan isi yang sama sebelum penanda diagnostik.');
+  if(q.hasDuplicateOptions===true)throw new Error(q.id+': generator menghasilkan opsi duplikat sebelum penanda koreksi; perbaiki sumber distraktornya.');
   if(new Set(q.options.map(x=>x.trim().toLowerCase())).size!==5)throw new Error(q.id+': ada opsi hasil yang duplikat.');
   if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)throw new Error(q.id+': indeks kunci hasil tidak valid.');
   if(q.answerProof?.correctOption!==q.options[q.correctIndex])throw new Error(q.id+': bukti kunci tidak menunjuk opsi yang benar.');
