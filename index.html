@@ -1671,7 +1671,22 @@ function veryHardTwk(q,seed){
       {p:'Pembangunan jalan baru memangkas waktu perjalanan rata-rata pada koridor utama. Pada saat yang sama, akses pejalan kaki di beberapa permukiman terputus dan biaya relokasi meningkat. Evaluasi proyek hanya memakai kecepatan kendaraan sebagai indikator manfaat.',c:'Penilaian proyek transportasi perlu memasukkan aksesibilitas seluruh pengguna, keselamatan, biaya sosial, dan manfaat waktu perjalanan.',w:['Kecepatan kendaraan merupakan indikator tunggal yang cukup karena proyek jalan ditujukan untuk mobilitas kendaraan.','Biaya relokasi tidak relevan apabila waktu perjalanan pada koridor utama berkurang.','Akses pejalan kaki dapat dinilai terpisah dan tidak perlu masuk ke evaluasi manfaat proyek yang sama.','Pengurangan waktu perjalanan membuktikan seluruh kelompok pengguna memperoleh manfaat yang setara.']}
     ];
     const x=passages[seed%passages.length];
-    return veryHardMake(q,'Bacalah paragraf berikut dengan cermat. '+x.p+'\\n\\nSimpulan yang paling kuat dan tetap berada dalam batas informasi teks adalah ...',x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
+    const prompts=[
+      'Bacalah paragraf berikut. Pernyataan yang paling mewakili keseluruhan isi tanpa memperluas klaim penulis adalah ...',
+      'Setelah menimbang setiap kalimat dan batasan yang dinyatakan, simpulan yang paling dapat dipertahankan adalah ...',
+      'Jika paragraf digunakan sebagai dasar evaluasi kebijakan, inferensi yang tetap didukung oleh bukti tekstual adalah ...',
+      'Pernyataan manakah yang merangkum argumen penulis sekaligus mempertahankan pengecualian yang disebutkan?',
+      'Berdasarkan hubungan antarkalimat, kesimpulan yang tidak menambahkan asumsi di luar teks adalah ...',
+      'Klaim yang paling konsisten dengan data dan batas informasi pada paragraf adalah ...',
+      'Pembaca kritis seharusnya menarik simpulan yang paling tepat berupa ...',
+      'Pernyataan yang paling kuat secara logis, tetapi tidak melampaui informasi eksplisit paragraf, adalah ...',
+      'Apabila satu ringkasan harus mewakili keseluruhan paragraf secara akurat, ringkasan yang tepat adalah ...',
+      'Pilihan yang mempertahankan hubungan antara klaim utama, bukti, dan batas inferensi adalah ...',
+      'Kesimpulan yang paling proporsional terhadap bukti yang tersedia dalam paragraf adalah ...',
+      'Dari keseluruhan informasi, pernyataan yang paling aman secara inferensial adalah ...'
+    ];
+    const lead=prompts[(seed>>>5)%prompts.length];
+    return veryHardMake(q,lead+'\\n\\n'+x.p,x.c,x.w,'Gagasan utama yang tepat harus merangkum semua kalimat, mempertahankan batas klaim, dan tidak mengubah korelasi menjadi kausalitas. '+x.c,'Baca kalimat pembatas seperti “namun”, “pada saat yang sama”, atau “belum cukup”. Gabungkan klaim utama dan batasannya; eliminasi opsi yang menggeneralisasi atau menambah sebab yang tidak dinyatakan.','TWK-BAHASA', 'Penalaran membaca: koherensi, cakupan, dan batas inferensi');
   }
   if(topic.includes('kalimat')||topic.includes('bahasa indonesia')||topic.includes('redaksi')){
     const cases=[
@@ -1680,7 +1695,18 @@ function veryHardTwk(q,seed){
       {stem:'Dalam notula tertulis: “Setelah memeriksa data produksi, keputusan penjadwalan mesin ditetapkan oleh kepala unit.” Masalah utama kalimat tersebut adalah ...',c:'Keterangan pembuka berpotensi memiliki pelaku yang tidak selaras dengan subjek klausa utama sehingga perlu ditata ulang.',w:['Kata “setelah” selalu salah digunakan pada awal kalimat formal.','Kata “data produksi” tidak dapat menjadi objek dari verba “memeriksa”.','Kalimat pasif tidak boleh digunakan dalam dokumen administrasi pemerintahan.','Frasa “kepala unit” harus selalu ditulis dengan huruf kapital pada setiap posisi.'],e:'Pelaku yang memeriksa data seharusnya menjadi subjek klausa utama. Revisi: “Setelah memeriksa data produksi, kepala unit menetapkan keputusan penjadwalan mesin.”'}
     ];
     const x=cases[seed%cases.length];
-    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
+    const introductions=[
+      'Dalam penyuntingan laporan pertanggungjawaban, ',
+      'Pada pemeriksaan mutu bahasa dokumen pengadaan, ',
+      'Seorang editor naskah kebijakan menemukan persoalan sintaktis berikut. ',
+      'Untuk memastikan instruksi operasional tidak ambigu, ',
+      'Dalam telaah notula rapat lintas unit, ',
+      'Saat memeriksa konsistensi redaksi surat keputusan, ',
+      'Dalam evaluasi kejelasan bahasa administrasi publik, ',
+      'Agar subjek, predikat, dan unsur pelengkap tidak tertukar, ',
+      'Dalam penyelarasan gaya bahasa laporan audit, '
+    ];
+    return veryHardMake(q,introductions[(seed>>>7)%introductions.length]+x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
   }
   const cases=[
     {stem:'Pemerintah harus menetapkan kebijakan yang menjaga persatuan tanpa meniadakan perbedaan yang dilindungi hukum. Dalam pelaksanaannya, satu kelompok meminta perlakuan istimewa, sementara kelompok lain memiliki hambatan akses yang terukur. Pendekatan paling sesuai dengan nasionalisme inklusif adalah ...',c:'Menerapkan kriteria yang setara secara substantif, mengoreksi hambatan akses yang terbukti, dan membuka dasar keputusan bagi seluruh kelompok.',w:['Memberi prioritas permanen kepada kelompok mayoritas karena stabilitas sosial identik dengan keseragaman.','Menyeragamkan semua bentuk layanan walaupun kondisi geografis dan hambatan akses antarkelompok berbeda nyata.','Menyerahkan keputusan kepada kelompok yang paling kuat secara politik agar hasilnya lebih mudah diterima.','Menghindari pengakuan terhadap perbedaan budaya agar identitas nasional tidak memiliki banyak penafsiran.'],e:'Nasionalisme inklusif menjaga kesatuan politik tanpa menuntut penyeragaman. Keadilan substantif membolehkan penyesuaian berdasarkan hambatan yang relevan, dengan kriteria terbuka.',ref:'Pancasila, Bhinneka Tunggal Ika, dan prinsip persamaan warga negara'},
