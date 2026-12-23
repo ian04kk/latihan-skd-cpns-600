@@ -22,6 +22,7 @@ on:
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
+      - "scripts/validate-challenge-mode.mjs"
       - "alfaiz_bank.json.gz"
       - "alfaiz_figural_atlas.webp"
       - "scripts/generate-questions.mjs"
