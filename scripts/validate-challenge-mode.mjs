@@ -69,6 +69,51 @@ vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHar
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
+function gcdBig(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a||1n;}
+function parseExactFraction(text){
+  const token=String(text).trim().split(/\s+/)[0];
+  const parts=token.split('/');
+  let n=BigInt(parts[0]),d=parts.length>1?BigInt(parts[1]):1n;
+  const g=gcdBig(n,d);n/=g;d/=g;
+  return {n,d};
+}
+function addFraction(a,b){return {n:a.n*b.d+b.n*a.d,d:a.d*b.d};}
+function subFraction(a,b){return {n:a.n*b.d-b.n*a.d,d:a.d*b.d};}
+function mulFraction(a,b){return {n:a.n*b.n,d:a.d*b.d};}
+function equalFraction(a,b){const x=mulFraction(a,{n:b.d,d:b.n});return x.n===x.d*a.n/a.n&&a.n*b.d===b.n*a.d;}
+function fractionString(a){
+  const g=gcdBig(a.n,a.d),n=a.n/g,d=a.d/g;
+  return d===1n?String(n):String(n)+'/'+String(d);
+}
+function verifyTiuProof(q){
+  const d=q.answerProof?.details;
+  if(!d)throw new Error(q.id+': jejak perhitungan independen TIU tidak tersedia.');
+  const correct=String(q.options[q.correctIndex]);
+  if(q.veryHardType==='TIU-FRACTION'){
+    const f1={n:BigInt(d.a),d:BigInt(d.b)},f2={n:BigInt(d.c),d:BigInt(d.d)};
+    const f3={n:BigInt(d.p),d:BigInt(d.r)},f4={n:1n,d:BigInt(d.s)};
+    const scaled=mulFraction(addFraction(f1,f2),{n:BigInt(d.m),d:1n});
+    const expected=subFraction(scaled,addFraction(f3,f4));
+    if(fractionString(expected)!==d.value||!correct.startsWith(d.value))throw new Error(q.id+': hasil pecahan tidak cocok dengan pembuktian ulang.');
+  }else if(q.veryHardType==='TIU-XY'){
+    const a=BigInt(d.a),b=BigInt(d.b),X=(a*a-b*b)/(a-b)+2n*b,Y=2n*a+b;
+    const relation=X>Y?'X > Y':X<Y?'X < Y':'X = Y';
+    if(X!==BigInt(d.X)||Y!==BigInt(d.Y)||relation!==d.relation||!correct.startsWith(relation))throw new Error(q.id+': pembuktian hubungan X-Y tidak konsisten.');
+  }else if(q.veryHardType==='TIU-SERIES'){
+    const a=d.oddSequence.map(Number),diff=[a[1]-a[0],a[2]-a[1],a[3]-a[2]];
+    if(diff[1]-diff[0]!==d.secondDifference||diff[2]-diff[1]!==d.secondDifference||Number(correct.split(' ')[0])!==d.nextOdd)throw new Error(q.id+': pola deret gagal dihitung ulang.');
+  }else if(q.veryHardType==='TIU-RATIO'){
+    const remaining=d.total-d.completed,capacity=d.hours*d.rate*d.days,need=Math.ceil(remaining/capacity);
+    if(remaining!==d.remaining||capacity!==d.capacity||need!==d.need||!correct.startsWith(String(need)+' pekerja'))throw new Error(q.id+': produktivitas/rasio pekerja tidak konsisten.');
+  }else if(q.veryHardType==='TIU-FIGURAL'){
+    if(!correct.startsWith(d.expectedCell))throw new Error(q.id+': sel figural tidak cocok dengan jawaban yang dibuktikan.');
+  }else if(q.veryHardType==='TIU-ANALYTIC'){
+    if(d.uniqueSolutionCount!==1||!correct.startsWith(d.solution.join(' – ')))throw new Error(q.id+': teka-teki analitis tidak memiliki tepat satu solusi.');
+  }else if(q.veryHardType==='TIU-TABLE'){
+    const rows=d.rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
+    if(rows[0].name!==d.winner||Math.abs(rows[0].rate-d.winnerRate)>1e-9||!correct.startsWith(d.winner+' ('))throw new Error(q.id+': produktivitas tabel tidak cocok dengan perhitungan ulang.');
+  }
+}
 const ids=new Set(),stems=new Set(),stemOwners=new Map(),sections={TWK:0,TIU:0,TKP:0};
 let duplicateStems=0,minStem=Infinity,minExplanation=Infinity,minQuick=Infinity;
 let maxOptionCv=0,optionCvOverLimit=0,tkpCount=0;
@@ -101,6 +146,7 @@ for(const q of hard){
   const cv=Math.sqrt(lens.reduce((sum,x)=>sum+(x-mean)**2,0)/5)/mean;
   maxOptionCv=Math.max(maxOptionCv,cv);if(cv>0.75)optionCvOverLimit++;
   typeCounts[q.veryHardType]=(typeCounts[q.veryHardType]||0)+1;
+  if(q.section==='TIU')verifyTiuProof(q);
   if(q.section==='TKP'){
     tkpCount++;
     if(!Array.isArray(q.optionScores)||q.optionScores.length!==5||new Set(q.optionScores).size!==5||!q.optionScores.every(x=>Number.isInteger(x)&&x>=1&&x<=5))throw new Error(q.id+': rubrik TKP lima tingkat tidak valid.');
