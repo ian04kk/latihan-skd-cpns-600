@@ -113,7 +113,8 @@ function verifyTiuProof(q){
     if(d.uniqueSolutionCount!==1||!correct.startsWith(d.solution.join(' – ')))throw new Error(q.id+': teka-teki analitis tidak memiliki tepat satu solusi.');
   }else if(q.veryHardType==='TIU-TABLE'){
     const rows=d.rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
-    if(rows[0].name!==d.winner||Math.abs(rows[0].rate-d.winnerRate)>1e-9||!correct.startsWith(d.winner+' ('))throw new Error(q.id+': produktivitas tabel tidak cocok dengan perhitungan ulang.');
+    if(new Set(rows.map(x=>x.rate.toFixed(10))).size!==rows.length)throw new Error(q.id+': produktivitas tabel memiliki nilai seri sehingga jawaban tidak tunggal.');
+    if(rows[0].name!==d.winner||Math.abs(rows[0].rate-d.winnerRate)>1e-9||Math.abs(rows[0].rate-rows[1].rate)<1e-10||!correct.startsWith(d.winner+' ('))throw new Error(q.id+': produktivitas tabel tidak cocok dengan perhitungan ulang atau pemenang tidak tunggal.');
   }else if(q.veryHardType==='TIU-CAPACITY'){
     const firstRate=d.crewM*d.rateM+d.crewN*d.rateN;
     const firstOutput=firstRate*d.firstHours;
