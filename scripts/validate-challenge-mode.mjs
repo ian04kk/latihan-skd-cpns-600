@@ -176,8 +176,8 @@ function verifyTiuProof(q){
   }else if(q.veryHardType==='TIU-FIGURAL-SERIAL'){
     const items=d.figureData?.items||[];
     if(d.figureData?.type!=='sequence'||items.length!==4||!Array.isArray(d.figureChoiceTokens)||d.figureChoiceTokens.length!==5||d.figureChoiceTokens[0]!==d.expected||q.figureChoices[q.correctIndex]!==d.expected)throw new Error(q.id+': serial figural tidak memiliki opsi lanjutan yang sesuai.');
-    const parts=items.map(x=>x.split('|')),shapes=['triangle','polygon-5','polygon-7','polygon-9','polygon-11','polygon-13','polygon-15','polygon-17','polygon-19','polygon-21','trapezoid-outline'];
-    if(!Number.isInteger(d.base)||d.base<0||d.base>=shapes.length||!Number.isInteger(d.shapeStep)||d.shapeStep<1||d.shapeStep>=shapes.length||![90,180,270].includes(d.rotationStep)||![-1,1].includes(d.rotationDirection)||parts.some((x,i)=>x.length!==3||x[1]!==shapes[(d.base+i*d.shapeStep)%shapes.length]||Number(x[2])!==(((i*d.rotationStep*d.rotationDirection)%360)+360)%360))throw new Error(q.id+': perubahan bentuk dan orientasi serial figural tidak konsisten.');
+    const parts=items.map(x=>x.split('|')),shapes=['triangle','polygon-5','polygon-7','polygon-9','polygon-11','polygon-13','polygon-15','polygon-17','polygon-19','polygon-21','trapezoid-outline','star-outline','star-fill'];
+    if(!Number.isInteger(d.base)||d.base<0||d.base>=shapes.length||!Number.isInteger(d.shapeStep)||d.shapeStep<1||d.shapeStep>=shapes.length||![45,90,135,180,225,270,315].includes(d.rotationStep)||![-1,1].includes(d.rotationDirection)||parts.some((x,i)=>x.length!==3||x[1]!==shapes[(d.base+i*d.shapeStep)%shapes.length]||Number(x[2])!==(((i*d.rotationStep*d.rotationDirection)%360)+360)%360))throw new Error(q.id+': perubahan bentuk dan orientasi serial figural tidak konsisten.');
     const expectedToken='rotate|'+shapes[(d.base+4*d.shapeStep)%shapes.length]+'|'+((((4*d.rotationStep*d.rotationDirection)%360)+360)%360);
     if(d.expected!==expectedToken||q.figureChoices[q.correctIndex]!==expectedToken)throw new Error(q.id+': bentuk/rotasi berikutnya tidak cocok dengan aturan serial.');
   }else if(q.veryHardType==='TIU-FIGURAL-ODD'){
