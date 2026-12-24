@@ -79,7 +79,7 @@ const sandbox={shuffle:items=>items.slice()};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
-if(hard.length!==1122)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah soal aktif setelah karantina tiga butir Al Faiz.');
+if(hard.length!==1032)throw new Error('Jumlah versi Advance harus sama dengan jumlah seluruh soal aktif setelah 93 butir Al Faiz dikarantina.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
 if(api.CAT_DURATION_MINUTES!==100||api.CAT_DURATION_NETRA_MINUTES!==130)throw new Error('Durasi CAT umum/netra tidak sesuai ketentuan 2026.');
 if(api.CAT_PASSING_THRESHOLDS.general.TWK!==65||api.CAT_PASSING_THRESHOLDS.general.TIU!==80||api.CAT_PASSING_THRESHOLDS.general.TKP!==166||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].total!==311||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].TIU!==85||api.CAT_PASSING_THRESHOLDS['disability-papua'].total!==286||api.CAT_PASSING_THRESHOLDS['disability-papua'].TIU!==60)throw new Error('Acuan ambang batas kebutuhan umum/khusus SKD 2026 tidak sesuai.');
