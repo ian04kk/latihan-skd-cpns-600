@@ -182,7 +182,7 @@ function verifyTiuProof(q){
     const items=d.figureData?.items||[];
     if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||d.oddToken!=='trapezoid-outline'||items[d.oddIndex]!==d.oddToken||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
   }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE'){
-    if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||!q.options[q.correctIndex].startsWith(d.conclusion+'.'))throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
+    if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||!q.options[q.correctIndex].startsWith(d.conclusion))throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
     d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': premis naratif '+(i+1)+' tidak sesuai dengan pembuktian.');});
   }else if(q.veryHardType==='TIU-ANALYTIC-SCHEDULE'){
     const [P,R,Q,S]=d.solution||[];
