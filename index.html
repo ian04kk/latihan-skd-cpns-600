@@ -1628,41 +1628,49 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
   }else if(kind==='TWK-UUD'){
     if(/mahkamah konstitusi|undang-undang terhadap uud/.test(text)){
       const petitioners=2+h('mk-petitioners')%14,provisions=1+h('mk-provisions')%6;
-      data='Permohonan diajukan oleh '+petitioners.toLocaleString('id-ID')+' pemohon dan mempersoalkan '+provisions.toLocaleString('id-ID')+' ketentuan dalam undang-undang yang telah diundangkan; batu uji yang digunakan adalah UUD NRI Tahun 1945';
-      evidence='naskah undang-undang yang berlaku, pasal UUD yang dijadikan batu uji, dan uraian kerugian konstitusional pemohon';
+      const right=pick('mk-right',['hak atas pendidikan','hak atas pekerjaan dan penghidupan yang layak','hak memperoleh pelayanan kesehatan','hak atas kepastian hukum yang adil','hak menyampaikan pendapat','hak atas perlindungan data pribadi']);
+      const harm=pick('mk-harm',['akses layanan ditolak berdasarkan kriteria yang tidak setara','beban kewajiban meningkat tanpa dasar yang proporsional','hak mengajukan keberatan tidak disediakan','perlakuan berbeda diterapkan pada kondisi yang sebanding']);
+      data='Permohonan diajukan oleh '+petitioners.toLocaleString('id-ID')+' pemohon dan mempersoalkan '+provisions.toLocaleString('id-ID')+' ketentuan undang-undang; pemohon mendalilkan kerugian atas '+right+' karena '+harm;
+      evidence='naskah undang-undang yang berlaku, pasal UUD sebagai batu uji, serta uraian kerugian konstitusional pemohon';
       rule='Pengujian undang-undang terhadap UUD merupakan kewenangan Mahkamah Konstitusi menurut Pasal 24C ayat (1)';
       method='Identifikasi tingkat norma dan batu uji; undang-undang terhadap UUD diuji di Mahkamah Konstitusi, bukan melalui pengujian peraturan pelaksana';
     }else if(/mahkamah agung|peraturan daerah|peraturan di bawah/.test(text)){
       const regulation=pick('ma-regulation',['peraturan daerah','peraturan menteri','peraturan gubernur','peraturan badan/lembaga']);
       const provisions=2+h('ma-provisions')%8;
-      data='Objek perkara berupa '+regulation+' dengan '+provisions.toLocaleString('id-ID')+' ketentuan yang didalilkan bertentangan dengan undang-undang sebagai batu uji';
-      evidence='naskah peraturan yang diuji, undang-undang sebagai batu uji, serta ketentuan mengenai hierarki peraturan';
+      const matter=pick('ma-matter',['persyaratan perizinan','standar pelayanan','tata cara pengadaan','pembatasan akses layanan','kriteria penerima manfaat','kewajiban pelaporan']);
+      data='Objek perkara berupa '+regulation+' dengan '+provisions.toLocaleString('id-ID')+' ketentuan tentang '+matter+' yang didalilkan bertentangan dengan undang-undang sebagai batu uji';
+      evidence='naskah peraturan yang diuji, pasal yang mengatur '+matter+', undang-undang sebagai batu uji, serta ketentuan hierarki peraturan';
       rule='Pengujian peraturan di bawah undang-undang terhadap undang-undang merupakan kewenangan Mahkamah Agung menurut Pasal 24A ayat (1)';
       method='Tentukan tingkat norma yang diuji; peraturan di bawah undang-undang diuji terhadap undang-undang di Mahkamah Agung';
     }else if(/badan pemeriksa keuangan|bpk|pemeriksaan.*keuangan/.test(text)){
       const entities=2+h('bpk-entities')%13;
       const auditType=pick('bpk-audit-type',['pemeriksaan keuangan','pemeriksaan kinerja','pemeriksaan dengan tujuan tertentu']);
-      data='Pemeriksaan mencakup '+entities.toLocaleString('id-ID')+' entitas dan menggunakan jenis '+auditType+' atas pengelolaan serta tanggung jawab keuangan negara';
-      evidence='program pemeriksaan, kertas kerja auditor, dan ketentuan Pasal 23E UUD NRI Tahun 1945';
+      const focus=pick('bpk-focus',['kepatuhan atas belanja modal','efektivitas program layanan publik','keandalan laporan keuangan','pengelolaan aset negara','tindak lanjut rekomendasi pemeriksaan']);
+      data='Pemeriksaan mencakup '+entities.toLocaleString('id-ID')+' entitas, menggunakan jenis '+auditType+', dan berfokus pada '+focus;
+      evidence='program pemeriksaan, kertas kerja auditor, bukti atas '+focus+', dan ketentuan Pasal 23E UUD NRI Tahun 1945';
       rule='BPK menjalankan pemeriksaan secara bebas dan mandiri; hasilnya diserahkan kepada lembaga perwakilan sesuai kewenangan';
       method='Bedakan jenis pemeriksaan BPK, lembaga pemeriksa, serta lembaga perwakilan yang menerima hasil pemeriksaan';
     }else if(/dewan perwakilan daerah|dpd|sumber daya alam/.test(text)){
       const subject=pick('dpd-subject',['otonomi daerah dan hubungan pusat-daerah','pembentukan, pemekaran, dan penggabungan daerah','pengelolaan sumber daya alam dan sumber daya ekonomi lainnya','perimbangan keuangan pusat dan daerah']);
-      data='Materi rancangan secara khusus membahas '+subject+' sehingga ruang fungsi DPD harus diuji terhadap batas kewenangan konstitusional';
-      evidence='rumusan materi muatan dan Pasal 22D UUD NRI Tahun 1945';
+      const regions=2+h('dpd-regions')%9,measure=pick('dpd-measure',['mekanisme konsultasi daerah','alokasi kewenangan antartingkat pemerintahan','dampak fiskal bagi daerah','pengawasan pelaksanaan urusan daerah','perlindungan kepentingan masyarakat lokal']);
+      data='Materi rancangan membahas '+subject+' pada '+regions.toLocaleString('id-ID')+' daerah dan mengatur '+measure+' sehingga ruang fungsi DPD harus diuji terhadap batas kewenangan konstitusional';
+      evidence='rumusan materi muatan, dampak terhadap '+regions.toLocaleString('id-ID')+' daerah, dan Pasal 22D UUD NRI Tahun 1945';
       rule='Kewenangan DPD terbatas pada bidang yang ditentukan UUD dan tidak sama dengan fungsi legislasi umum DPR';
       method='Cocokkan materi muatan dengan bidang Pasal 22D; jangan memperluas kewenangan DPD di luar rumusan konstitusi';
     }else{
       const articles=2+h('mpr-articles')%8,stage=pick('mpr-stage',['usul perubahan diajukan secara tertulis','agenda perubahan masuk dalam pembahasan MPR','syarat kehadiran dan persetujuan sedang diverifikasi','rumusan perubahan telah disampaikan kepada pimpinan MPR']);
-      data='Usul perubahan memuat '+articles.toLocaleString('id-ID')+' pasal dan berada pada tahap ketika '+stage;
-      evidence='dokumen usul perubahan, daftar dukungan anggota, catatan kehadiran sidang, dan ketentuan Pasal 37 UUD NRI Tahun 1945';
-      rule='Perubahan UUD mengikuti prosedur khusus yang menjadi kewenangan MPR dan harus memenuhi syarat pengajuan, kuorum, serta persetujuan';
-      method='Pisahkan perubahan UUD dari pembentukan undang-undang; periksa pengusul, kuorum, dan persetujuan menurut Pasal 37';
+      const total=600,support=200+h('mpr-support')%121,attendance=400+h('mpr-attendance')%181,approval=301+h('mpr-approval')%160;
+      data='Dalam ilustrasi '+total.toLocaleString('id-ID')+' anggota, usul '+articles.toLocaleString('id-ID')+' pasal didukung '+support.toLocaleString('id-ID')+' anggota, sidang dihadiri '+attendance.toLocaleString('id-ID')+' anggota, dan disetujui '+approval.toLocaleString('id-ID')+' anggota; tahap proses: '+stage;
+      evidence='dokumen usul perubahan, daftar dukungan, daftar kehadiran, hasil pemungutan suara, dan ketentuan Pasal 37 UUD NRI Tahun 1945';
+      rule='MPR berwenang mengubah dan menetapkan UUD; Pasal 37 mensyaratkan usul sekurang-kurangnya sepertiga anggota, kehadiran sekurang-kurangnya dua pertiga anggota, serta persetujuan lebih dari setengah jumlah seluruh anggota';
+      method='Hitung ambang secara berurutan: dukungan minimal 1/3, kehadiran minimal 2/3, dan persetujuan lebih dari 1/2 seluruh anggota. Jangan memakai jumlah yang hadir sebagai penyebut untuk syarat persetujuan';
     }
   }else if(kind==='TWK-INTEGRITAS'){
     if(/kerabat|tender|pengadaan|konflik kepentingan/.test(text)){
       const reviewers=3+h('tender-reviewers')%8,share=5+h('tender-share')%36;
-      data='Tim evaluasi terdiri atas '+reviewers.toLocaleString('id-ID')+' penilai; dokumen kepemilikan menunjukkan kerabat pegawai memiliki '+share+'% kepentingan pada salah satu peserta sebelum skor akhir ditetapkan';
+      const ownership=pick('tender-ownership',['kepemilikan langsung melalui saham','kepemilikan tidak langsung melalui perusahaan afiliasi','status pemilik manfaat akhir pada dokumen korporasi','hubungan keluarga dengan pengendali peserta tender']);
+      const stage=pick('tender-stage',['sebelum evaluasi teknis dimulai','setelah dokumen penawaran diterima tetapi sebelum penilaian','sebelum berita acara hasil evaluasi ditandatangani']);
+      data='Tim evaluasi terdiri atas '+reviewers.toLocaleString('id-ID')+' penilai; dokumen menunjukkan '+ownership+' sebesar '+share+'% yang diketahui '+stage;
       evidence=pick('tender-evidence',[
         'deklarasi konflik kepentingan, dokumen pemilik manfaat, dan matriks pembagian tugas',
         'riwayat kepemilikan, notula evaluasi, dan penetapan pengganti penilai',
