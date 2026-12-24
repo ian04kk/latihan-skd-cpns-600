@@ -2602,8 +2602,8 @@ function veryHardTkp(q,seed){
 function veryHardTiuExpanded(q,seed,topic){
   const pick=(name,count)=>veryHardHash(q.id+'|2024-2025-advance|'+name)%count;
   if(topic.includes('penalaran induktif')){
-    const pilotBefore=18+(seed%7),pilotAfter=7+(Math.floor(seed/7)%5);
-    const controlBefore=17+(Math.floor(seed/11)%6),controlAfter=16+(Math.floor(seed/13)%6);
+    const pilotBefore=30+(seed%61),pilotAfter=5+(Math.floor(seed/61)%25);
+    const controlBefore=30+(Math.floor(seed/1525)%61),controlAfter=5+(Math.floor(seed/93025)%25);
     const mode=pick('inductive-mode',2)===0?'memperkuat':'melemahkan';
     const correct=mode==='memperkuat'
       ?'Jumlah petugas, beban permohonan, jam layanan, dan prosedur lain relatif sama; hanya kelompok pilot yang memakai daftar periksa.'
@@ -2657,19 +2657,21 @@ function veryHardTiuExpanded(q,seed,topic){
     const mode=pick('figural-mode',3);
     if(mode===0){
       const shapes=['triangle','square-outline','polygon-5','polygon-6','diamond-outline','trapezoid-outline'];
-      const base=pick('figural-series-base',shapes.length),rotationStep=90*(1+pick('figural-series-rotation',2));
-      const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapes[(base+i)%shapes.length]+'|'+((i*rotationStep)%360));
-      const expected='rotate|'+shapes[(base+4)%shapes.length]+'|'+((4*rotationStep)%360);
-      const choices=[expected,'rotate|'+shapes[(base+3)%shapes.length]+'|'+((4*rotationStep)%360),'rotate|'+shapes[(base+4)%shapes.length]+'|'+((3*rotationStep)%360),'rotate|'+shapes[(base+5)%shapes.length]+'|'+((4*rotationStep)%360),'rotate|'+shapes[(base+4)%shapes.length]+'|'+((4*rotationStep+90)%360)];
-      const answer='Bentuk '+shapes[(base+4)%shapes.length].replace(/-/g,' ')+' dengan rotasi '+((4*rotationStep)%360)+'°.';
+      const base=pick('figural-series-base',shapes.length),shapeStep=1+pick('figural-series-step',5),rotationStep=90*(1+pick('figural-series-rotation',3));
+      const shapeAt=i=>shapes[(base+i*shapeStep)%shapes.length];
+      const angleAt=i=>(i*rotationStep)%360;
+      const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapeAt(i)+'|'+angleAt(i));
+      const expected='rotate|'+shapeAt(4)+'|'+angleAt(4);
+      const choices=[expected,'rotate|'+shapeAt(3)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+angleAt(3),'rotate|'+shapeAt(5)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+((angleAt(4)+90)%360)];
+      const answer='Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.';
       const wrong=[
-        'Bentuk '+shapes[(base+3)%shapes.length].replace(/-/g,' ')+' dengan rotasi '+((4*rotationStep)%360)+'°.',
-        'Bentuk '+shapes[(base+4)%shapes.length].replace(/-/g,' ')+' dengan rotasi '+((3*rotationStep)%360)+'°.',
-        'Bentuk '+shapes[(base+5)%shapes.length].replace(/-/g,' ')+' dengan rotasi '+((4*rotationStep)%360)+'°.',
-        'Bentuk '+shapes[(base+4)%shapes.length].replace(/-/g,' ')+' dengan rotasi '+((4*rotationStep+90)%360)+'°.'
+        'Bentuk '+shapeAt(3).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.',
+        'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+angleAt(3)+'°.',
+        'Bentuk '+shapeAt(5).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.',
+        'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+((angleAt(4)+90)%360)+'°.'
       ];
       const explanation='Urutan bentuk bergerak satu posisi pada siklus enam bentuk, sedangkan orientasi bertambah '+rotationStep+'° pada setiap tahap. Setelah empat perpindahan, bentuk dan orientasi berikutnya adalah '+answer;
-      return veryHardMake(q,'Empat ilustrasi membentuk serial figural. Tentukan ilustrasi berikutnya berdasarkan perubahan bentuk dan orientasi yang konsisten.',answer,wrong,explanation,'Pisahkan dua pola: urutan jenis bentuk dan besar rotasi. Lanjutkan keduanya secara independen, lalu cocokkan opsi yang memenuhi dua aturan sekaligus.','TIU-FIGURAL-SERIAL','Penalaran figural: serial bentuk dan orientasi',undefined,{base,rotationStep,expected,figureData:{type:'sequence',title:'Serial figural: bentuk dan orientasi',items:tokens},figureChoiceTokens:choices});
+      return veryHardMake(q,'Empat ilustrasi membentuk serial figural. Tentukan ilustrasi berikutnya berdasarkan perubahan bentuk dan orientasi yang konsisten.',answer,wrong,explanation,'Pisahkan dua pola: urutan jenis bentuk dan besar rotasi. Lanjutkan keduanya secara independen, lalu cocokkan opsi yang memenuhi dua aturan sekaligus.','TIU-FIGURAL-SERIAL','Penalaran figural: serial bentuk dan orientasi',undefined,{base,shapeStep,rotationStep,expected,figureData:{type:'sequence',title:'Serial figural: bentuk dan orientasi',items:tokens},figureChoiceTokens:choices});
     }
     if(mode===1){
       const regularPool=['triangle','square-outline','polygon-5','polygon-6','diamond-outline'];
@@ -2704,7 +2706,25 @@ function veryHardTiuExpanded(q,seed,topic){
         'Permohonan bantuan tersebut memiliki data identitas tidak konsisten'
       ],conclusion:'Permohonan bantuan tersebut harus diverifikasi sebelum ditetapkan'}
     ];
-    const c=cases[pick('syllogism-narrative-case',cases.length)];
+    const c={...cases[pick('syllogism-narrative-case',cases.length)]};
+    c.premises=c.premises.slice();
+    const caseCode=String(100+(seed%9900));
+    if(c.subject.includes('lini produksi')){
+      const lineName='lini produksi '+(1+(seed%24));
+      c.subject=c.subject.replace('lini produksi',lineName);
+      c.premises[1]=c.premises[1].replace('lini produksi',lineName);
+      c.conclusion=c.conclusion.replace('lini produksi',lineName);
+    }else if(c.subject.includes('Unit R')){
+      const unitName='Unit R-'+caseCode;
+      c.subject=c.subject.replace('Unit R',unitName);
+      c.premises=c.premises.map(value=>value.replace(/Unit R/g,unitName));
+      c.conclusion=c.conclusion.replace(/Unit R/g,unitName);
+    }else{
+      const fileName='permohonan bantuan berkas BNT-'+caseCode;
+      c.subject=c.subject.replace('permohonan bantuan',fileName);
+      c.premises[1]=c.premises[1].replace('Permohonan bantuan tersebut','Permohonan bantuan berkas BNT-'+caseCode);
+      c.conclusion=c.conclusion.replace('Permohonan bantuan tersebut','Permohonan bantuan berkas BNT-'+caseCode);
+    }
     const stem='Dalam pemeriksaan administrasi, diperoleh dua premis berikut.\nPremis 1: '+c.premises[0]+'.\nPremis 2: '+c.premises[1]+'.\nSimpulan yang secara logis mengikuti kedua premis adalah ...';
     const wrong=[
       'Semua '+c.classB+' pasti merupakan '+c.classA+'.',
@@ -2819,12 +2839,12 @@ function veryHardTiuExpanded(q,seed,topic){
     return veryHardMake(q,stem,answer,wrong,explanation,'Untuk sistem dengan aliran masuk dan keluar bersamaan, hitung debit bersih terlebih dahulu. Setelah itu bagi volume target dengan debit bersih.','TIU-RATIO-RATE','Perbandingan kuantitatif: debit, volume, dan waktu',undefined,{mode:'flow',inflow,outflow,net,volume,hours});
   }
   if(topic.includes('tabel')&&pick('table-variant',2)===0){
-    const offset=seed%37;
+    const offset=seed%37,outputShift=Math.floor(seed/37)%29;
     const plans=[
-      {name:'A',cost:44+offset,output:78+3*offset,defect:4},
-      {name:'B',cost:51+offset,output:91+4*offset,defect:6},
-      {name:'C',cost:59+offset,output:99+5*offset,defect:5},
-      {name:'D',cost:55+offset,output:84+2*offset,defect:3}
+      {name:'A',cost:44+offset,output:78+3*outputShift,defect:4},
+      {name:'B',cost:51+offset,output:91+4*outputShift,defect:6},
+      {name:'C',cost:59+offset,output:99+5*outputShift,defect:5},
+      {name:'D',cost:55+offset,output:84+2*outputShift,defect:3}
     ];
     const budget=110+2*offset;
     const pairs=[];
