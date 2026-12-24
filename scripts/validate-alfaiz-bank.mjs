@@ -20,13 +20,18 @@ try {
 }
 
 const questions = Array.isArray(payload.questions) ? payload.questions : [];
-const expected = { TWK: 147, TIU: 237, TKP: 56 };
-const counts = { TWK: 0, TIU: 0, TKP: 0 };
+const archiveExpected = { TWK: 147, TIU: 237, TKP: 56 };
+const activeExpected = { TWK: 147, TIU: 236, TKP: 56 };
+const archiveCounts = { TWK: 0, TIU: 0, TKP: 0 };
+const activeCounts = { TWK: 0, TIU: 0, TKP: 0 };
+const quarantinedIds = new Set(["ALF-TIU-06-001"]);
+const quarantineReason = "Opsi numerik sumber berulang dan stem/pembahasan ekstraksi tidak utuh; pertahankan di arsip sampai naskah asli diverifikasi.";
 const ids = new Set();
 let figureCount = 0;
 
 check(payload.schemaVersion === 1, "Unexpected Al Faiz schemaVersion.");
-check(questions.length === 440, `Expected 440 active questions; received ${questions.length}.`);
+check(questions.length === 440, `Expected 440 archived source questions; received ${questions.length}.`);
+check(quarantinedIds.size === 1, "The explicit source quarantine manifest must contain one item.");
 
 for (const [index, q] of questions.entries()) {
   const label = q?.id || `row ${index + 1}`;
@@ -36,21 +41,33 @@ for (const [index, q] of questions.entries()) {
     ids.add(q.id);
   }
   check(["TWK", "TIU", "TKP"].includes(q?.section), `${label}: invalid section.`);
-  if (counts[q?.section] !== undefined) counts[q.section]++;
+  if (archiveCounts[q?.section] !== undefined) archiveCounts[q.section]++;
   check(typeof q?.question === "string" && q.question.trim().length > 0, `${label}: empty question stem.`);
   check(Array.isArray(q?.options) && q.options.length === 5 && q.options.every(v => typeof v === "string" && v.trim()), `${label}: five complete options required.`);
   check(Number.isInteger(q?.correctIndex) && q.correctIndex >= 0 && q.correctIndex <= 4, `${label}: invalid correctIndex.`);
   check(typeof q?.explanation === "string" && q.explanation.trim().length > 0, `${label}: missing explanation.`);
+  if (quarantinedIds.has(q?.id)) {
+    check(q.id === "ALF-TIU-06-001" && JSON.stringify(q.options) === JSON.stringify(["—60","15","3","3","15"]),
+      `${label}: quarantined source content has changed without a new review.`);
+  } else {
+    const normalized = q.options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu," ").trim());
+    check(new Set(normalized).size === 5, `${label}: active options are not distinct after case/space normalization.`);
+    if (activeCounts[q.section] !== undefined) activeCounts[q.section]++;
+  }
   if (q?.figureImageIndex !== undefined && q.figureImageIndex !== null) {
     figureCount++;
     check(Number.isInteger(q.figureImageIndex) && q.figureImageIndex >= 0 && q.figureImageIndex < 40, `${label}: figureImageIndex outside 5x8 atlas.`);
   }
 }
 
-for (const section of Object.keys(expected)) {
-  check(counts[section] === expected[section], `${section}: expected ${expected[section]}, received ${counts[section]}.`);
+for (const section of Object.keys(archiveExpected)) {
+  check(archiveCounts[section] === archiveExpected[section], `${section}: archived source expected ${archiveExpected[section]}, received ${archiveCounts[section]}.`);
+  check(activeCounts[section] === activeExpected[section], `${section}: active bank expected ${activeExpected[section]}, received ${activeCounts[section]}.`);
 }
-check(figureCount === 38, `Expected 38 questions linked to the figural atlas; received ${figureCount}.`);
+check(quarantinedIds.size === 1 && questions.filter(q => quarantinedIds.has(q.id)).length === 1,
+  "Exactly one source item must be preserved in the quarantine archive.");
+check(questions.length - quarantinedIds.size === 439, "Expected 439 active Al Faiz questions after quarantine.");
+check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
 
 try {
   const atlas = fs.readFileSync(atlasPath);
@@ -62,6 +79,9 @@ try {
 
 const html = fs.readFileSync(htmlPath, "utf8");
 for (const token of [
+  "const ALFAIZ_QUARANTINE=Object.freeze({",
+  "ALF-TIU-06-001",
+  "ALFAIZ_QUARANTINE",
   "async function loadAlfaizBank",
   "databaseAlfaizCount",
   "figureImageIndex",
@@ -71,6 +91,8 @@ for (const token of [
   "value=\"simulation\"",
   "30,TIU:35,TKP:45",
   "100 menit",
+  "130 menit",
+  "ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted)",
   "function getQuickStudyGuide"
 ]) {
   check(html.includes(token), `index.html is missing practice/simulation integration token: ${token}.`);
@@ -86,6 +108,6 @@ if (errors.length) {
 }
 
 console.log("AL FAIZ VALIDATION PASSED");
-console.log(`Active questions: ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU}, TKP ${counts.TKP})`);
-console.log(`Questions linked to figural atlas: ${figureCount}`);
-console.log("Gzip payload, five-option structure, answer keys, explanations, atlas reference indices, WebP asset, and page integration checked.");
+console.log(`Archived source: ${questions.length}; active: ${questions.length-quarantinedIds.size} (TWK ${activeCounts.TWK}, TIU ${activeCounts.TIU}, TKP ${activeCounts.TKP}); quarantined: ${quarantinedIds.size}`);
+console.log(`Questions linked to source figural atlas: ${figureCount}`);
+console.log("Gzip payload, active option uniqueness, answer-key indices, explanations, quarantine manifest, atlas indices, WebP asset, and page integration checked.");
