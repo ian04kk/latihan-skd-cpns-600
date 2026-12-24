@@ -2001,7 +2001,8 @@ function veryHardTwk(q,seed){
       let out=String(value);
       const terms=[['tim',context.actor],['dokumen',context.document],['pimpinan',context.target],['unit',context.unit],['laporan',context.report],['data',context.data]];
       for(const [term,replacement] of terms){
-        out=out.replace(new RegExp('\\b'+term+'\\b','gi'),match=>match[0]===match[0].toLocaleUpperCase('id-ID')?replacement[0].toLocaleUpperCase('id-ID')+replacement.slice(1):replacement);
+        const pattern=term==='data'?new RegExp('\\bdata\\b(?!\\s+pendukung)','gi'):new RegExp('\\b'+term+'\\b','gi');
+        out=out.replace(pattern,match=>match[0]===match[0].toLocaleUpperCase('id-ID')?replacement[0].toLocaleUpperCase('id-ID')+replacement.slice(1):replacement);
       }
       return out;
     };
