@@ -54,8 +54,7 @@ for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Err
 const sourceIds=new Set();
 function normalizedOption(value){
   return String(value||'').normalize('NFKC').toLocaleLowerCase('id-ID')
-    .replace(/[.,!?;:…'"“”‘’()[\]{}]/gu,'')
-    .replace(/\\s+/gu,' ').trim();
+    .replace(/\s+/gu,' ').trim();
 }
 for(const q of all){
   if(!q||typeof q.id!=='string'||sourceIds.has(q.id))throw new Error('ID sumber kosong/duplikat: '+(q?.id||'(kosong)'));
