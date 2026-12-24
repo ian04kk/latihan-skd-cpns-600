@@ -324,7 +324,7 @@ const duplicateDetails=[...stemOwners.entries()]
   .map(([stem,owners])=>({stem:stem.slice(0,160),ids:owners.map(item=>item.id)}));
 if(duplicateStems!==0)throw new Error('Stem hasil tidak unik ('+duplicateStems+' duplikasi): '+JSON.stringify(duplicateDetails));
 if(!html.includes("visualToken:(q.figureChoices||[])[index]||(!q.veryHardVersion?((CHOICE_VISUALS[q.id]||[])[index]||null):null)"))throw new Error('Renderer belum membatasi visual atlas lama hanya untuk soal sumber dan memakai visual khusus pada soal hasil tulis ulang.');
-if(!html.includes("if(q&&q.veryHardVersion){host.classList.add('hidden');host.dataset.renderState='empty';return;}"))throw new Error('Renderer belum menyembunyikan panel visual kosong untuk soal hasil tulis ulang.');
+if(!html.includes("host.classList.toggle('hidden',!shown);")||!html.includes("host.dataset.renderState=shown?'rendered':'empty';"))throw new Error('Renderer belum menyembunyikan panel visual ketika soal hasil tulis ulang tidak memiliki ilustrasi.');
 if(!html.includes("version:3,session,answers:"))throw new Error('Penyimpanan progres belum memakai skema versi baru.');
 if(!html.includes("saved.version!==3"))throw new Error('Pemulihan progres belum menolak sesi dari skema lama.');
 const archivedFigureCount=hard.filter(q=>q.sourceFigureImageIndex!==null||q.sourceFigureChoices||q.sourceFigureData||q.sourceFigureAnalogy).length;
