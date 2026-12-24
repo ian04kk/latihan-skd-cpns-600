@@ -2623,8 +2623,8 @@ function veryHardTiuExpanded(q,seed,topic){
       ];
     const stem='Empat unit menerapkan daftar periksa sebelum penutupan layanan. Rata-rata berkas tertinggal per 100 transaksi turun dari '+pilotBefore+' menjadi '+pilotAfter+'. Pada empat unit pembanding yang tidak menerapkan daftar periksa, angka tersebut berubah dari '+controlBefore+' menjadi '+controlAfter+'. Peneliti ingin menguji apakah daftar periksa berkaitan dengan penurunan berkas tertinggal. Informasi tambahan yang paling tepat untuk '+mode+' argumen tersebut adalah ...';
     const explanation=mode==='memperkuat'
-      ?'Perbandingan menjadi lebih kuat ketika beban kerja, kapasitas petugas, jam layanan, definisi indikator, dan perubahan prosedur lain dikendalikan. Dengan demikian, perbedaan hasil lebih layak dikaitkan dengan penerapan daftar periksa, meskipun hubungan sebab-akibat tetap memerlukan pengujian.'
-      :'Argumen melemah apabila kelompok pilot menerima intervensi lain yang dapat menjelaskan penurunan, seperti tambahan petugas dan penurunan beban permohonan. Perubahan tersebut menjadi faktor perancu sehingga kontribusi daftar periksa tidak dapat dipisahkan.';
+      ?'Pada kelompok pilot, angka berkas tertinggal berubah dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi; kelompok pembanding berubah dari '+controlBefore+' menjadi '+controlAfter+'. Perbandingan lebih kuat bila jumlah petugas, beban permohonan, jam layanan, definisi indikator, dan prosedur lain relatif setara. Hubungan sebab-akibat tetap memerlukan pengujian.'
+      :'Pada kelompok pilot, angka berkas tertinggal berubah dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi; kelompok pembanding berubah dari '+controlBefore+' menjadi '+controlAfter+'. Tambahan petugas dan penurunan permohonan pada kelompok pilot merupakan faktor perancu yang juga dapat menjelaskan perubahan hasil, sehingga kontribusi daftar periksa tidak dapat dipisahkan.';
     return veryHardMake(q,stem,correct,wrong,explanation,'Bandingkan kelompok perlakuan dan pembanding. Untuk memperkuat argumen, cari kesetaraan kondisi selain variabel yang diuji; untuk melemahkan, cari faktor perancu atau perubahan lain yang dapat menjelaskan hasil.','TIU-INDUCTIVE','Penalaran induktif: evaluasi bukti, faktor perancu, dan kekuatan argumen',undefined,{mode,pilotBefore,pilotAfter,controlBefore,controlAfter});
   }
   if(topic.includes('analogi figural')){
@@ -2672,16 +2672,21 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,'Empat ilustrasi membentuk serial figural. Tentukan ilustrasi berikutnya berdasarkan perubahan bentuk dan orientasi yang konsisten.',answer,wrong,explanation,'Pisahkan dua pola: urutan jenis bentuk dan besar rotasi. Lanjutkan keduanya secara independen, lalu cocokkan opsi yang memenuhi dua aturan sekaligus.','TIU-FIGURAL-SERIAL','Penalaran figural: serial bentuk dan orientasi',undefined,{base,rotationStep,expected,figureData:{type:'sequence',title:'Serial figural: bentuk dan orientasi',items:tokens},figureChoiceTokens:choices});
     }
     if(mode===1){
+      const regularPool=['triangle','square-outline','polygon-5','polygon-6','diamond-outline'];
+      const regularShapes=veryHardShuffle(regularPool,seed^0x35a71).slice(0,4);
+      const oddToken=pick('figural-odd-shape',2)===0?'trapezoid-outline':'circle-outline';
       const oddIndex=pick('figural-odd-index',5);
-      const tokens=['triangle','square-outline','polygon-5','polygon-6','trapezoid-outline'];
-      const items=tokens.slice();
-      const stem='Lima bentuk pada ilustrasi dibandingkan berdasarkan sifat geometrisnya. Empat bentuk merupakan poligon beraturan, sedangkan satu bentuk tidak memenuhi karakteristik tersebut. Bentuk yang berbeda adalah ...';
+      const items=veryHardShuffle(regularShapes.concat(oddToken),seed^0x7193c);
+      const stem='Lima bentuk pada ilustrasi dibandingkan berdasarkan sifat geometrisnya. Empat bentuk merupakan poligon beraturan, sedangkan satu bentuk tidak termasuk kelompok tersebut. Bentuk yang berbeda adalah ...';
       const answer='Posisi ke-'+(oddIndex+1)+'.';
       const wrong=Array.from({length:5},(_,i)=>'Posisi ke-'+(i+1)+'.').filter(x=>x!==answer);
-      const explanation='Empat bentuk berupa poligon beraturan, sedangkan trapesium pada posisi '+(oddIndex+1)+' tidak memiliki seluruh sisi dan sudut yang sama. Karena itu, posisi tersebut menjadi pengecualian.';
+      const oddName=oddToken==='circle-outline'?'lingkaran':'trapesium';
+      const regularNames=regularShapes.map(x=>x.replace(/-/g,' ')).join(', ');
+      const explanation='Bentuk beraturan pada ilustrasi adalah '+regularNames+'. Bentuk pada posisi '+(oddIndex+1)+' adalah '+oddName+', sehingga tidak memenuhi sifat yang sama dengan empat poligon beraturan lainnya.';
       const reordered=items.slice();
-      reordered[oddIndex]=items[4];reordered[4]=items[oddIndex];
-      return veryHardMake(q,stem,answer,wrong,explanation,'Uji satu sifat yang sama pada semua gambar: jumlah sisi, keteraturan sisi dan sudut, simetri, serta orientasi. Jangan memilih berdasarkan ukuran atau posisi gambar.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi ketidaksamaan berdasarkan sifat geometri',undefined,{oddIndex,items:reordered,oddToken:'trapezoid-outline',correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Ketidaksamaan figural: klasifikasi bentuk',items:reordered}});
+      const baseOddIndex=reordered.indexOf(oddToken);
+      [reordered[baseOddIndex],reordered[oddIndex]]=[reordered[oddIndex],reordered[baseOddIndex]];
+      return veryHardMake(q,stem,answer,wrong,explanation,'Tentukan sifat yang menjadi dasar pengelompokan, lalu periksa setiap gambar satu per satu. Bedakan bentuk beraturan, bangun tak beraturan, dan objek yang bukan poligon; jangan memilih hanya berdasarkan orientasi.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi ketidaksamaan berdasarkan sifat geometri',undefined,{oddIndex,items:reordered,oddToken,correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Ketidaksamaan figural: klasifikasi bentuk',items:reordered}});
     }
   }
   if(topic.includes('silogisme')&&pick('syllogism-narrative',3)===0){
@@ -2745,7 +2750,7 @@ function veryHardTiuExpanded(q,seed,topic){
     }
   }
   if(topic.includes('pecahan')&&pick('arithmetic-variant',3)===0){
-    const base=1200000+(seed%8)*50000,discount=10+5*(Math.floor(seed/5)%3),tax=5+5*(Math.floor(seed/13)%3),shipping=15000+(Math.floor(seed/17)%4)*5000;
+    const base=1200000+(seed%31)*50000,discount=10+5*(Math.floor(seed/31)%4),tax=5+5*(Math.floor(seed/124)%4),shipping=15000+(Math.floor(seed/496)%7)*5000;
     const discounted=base*(100-discount)/100,taxAmount=discounted*tax/100,total=discounted+taxAmount+shipping;
     const fmt=n=>'Rp '+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
     const correct=fmt(total);
@@ -2764,7 +2769,7 @@ function veryHardTiuExpanded(q,seed,topic){
     return veryHardMake(q,stem,correct,wrong,explanation,'Jangan langsung menjumlahkan persentase. Terapkan diskon pada harga awal, hitung pajak dari basis yang dinyatakan soal, lalu tambahkan biaya tetap di akhir.','TIU-ARITHMETIC-SOCIAL','Aritmetika sosial: diskon, pajak, dan biaya tetap',undefined,{base,discount,tax,shipping,discounted,taxAmount,total});
   }
   if(topic.includes('hubungan x')&&pick('data-sufficiency',2)===0){
-    const x=24+(seed%20),y=8+(Math.floor(seed/7)%12),sum=x+y,difference=x-y;
+    const x=60+(seed%71),y=5+(Math.floor(seed/71)%37),sum=x+y,difference=x-y;
     const stem='Tentukan apakah nilai x dapat ditentukan secara tunggal.\n(1) x + y = '+sum+'.\n(2) x − y = '+difference+'.\nPernyataan (1) dan (2) dinilai secara terpisah, kemudian secara bersama-sama.';
     const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
     const wrong=[
@@ -2779,7 +2784,7 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('pola bilangan')){
     const mode=pick('number-series-variant',3);
     if(mode===0){
-      const a=2+(seed%6),b=3+(Math.floor(seed/7)%7);
+      const a=2+(seed%19),b=3+(Math.floor(seed/19)%17);
       const sequence=[a,b];while(sequence.length<7)sequence.push(sequence[sequence.length-1]+sequence[sequence.length-2]);
       const answer=sequence[6]+sequence[5];
       const wrong=[];for(const candidate of [answer+a+11,answer+b+17,answer*2+3,answer+29,answer+37,answer+43])if(candidate!==answer&&!wrong.includes(candidate)&&wrong.length<4)wrong.push(candidate);while(wrong.length<4){const candidate=answer+50+wrong.length;if(candidate!==answer&&!wrong.includes(candidate))wrong.push(candidate);}
@@ -2799,14 +2804,14 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('perbandingan')&&pick('ratio-rate-variant',3)!==2){
     const mode=pick('ratio-rate-mode',2);
     if(mode===0){
-      const v1=40+10*(seed%3),v2=60+10*(Math.floor(seed/7)%4),t1=2,t2=3;
+      const v1=30+(seed%41),delta=5*(1+(Math.floor(seed/41)%18)),v2=v1+delta,t1=2,t2=3;
       const d1=v1*t1,d2=v2*t2,totalDistance=d1+d2,totalTime=t1+t2,average=totalDistance/totalTime;
       const wrong=[];for(const candidate of [Math.round((v1+v2)/2),v1+7,v2+9,Math.round(average)+13,Math.round(average)+19,Math.round(average)+23])if(candidate!==average&&!wrong.includes(candidate)&&wrong.length<4)wrong.push(candidate);
       const stem='Sebuah kendaraan menempuh ruas pertama dengan kecepatan rata-rata '+v1+' km/jam selama '+t1+' jam, lalu ruas kedua dengan kecepatan '+v2+' km/jam selama '+t2+' jam. Kecepatan rata-rata untuk seluruh perjalanan adalah ...';
       const explanation='Jarak ruas pertama = '+v1+' × '+t1+' = '+d1+' km dan ruas kedua = '+v2+' × '+t2+' = '+d2+' km. Kecepatan rata-rata seluruh perjalanan = ('+d1+' + '+d2+') / ('+t1+' + '+t2+') = '+average+' km/jam.';
       return veryHardMake(q,stem,String(average)+' km/jam',wrong.map(value=>String(value)+' km/jam'),explanation,'Kecepatan rata-rata adalah total jarak dibagi total waktu. Jangan mengambil rata-rata sederhana dua kecepatan jika durasi setiap ruas berbeda.','TIU-RATIO-RATE','Perbandingan kuantitatif: jarak, kecepatan, dan waktu',undefined,{mode:'speed',v1,v2,t1,t2,d1,d2,totalDistance,totalTime,average});
     }
-    const net=24+(seed%9),hours=3+(Math.floor(seed/7)%5),inflow=net+5+(Math.floor(seed/11)%7),outflow=inflow-net,volume=net*hours;
+    const net=15+(seed%41),hours=3+(Math.floor(seed/41)%15),outflow=5+(Math.floor(seed/615)%31),inflow=net+outflow,volume=net*hours;
     const stem='Sebuah tangki kosong diisi melalui dua saluran masuk dengan debit gabungan '+inflow+' liter/menit. Pada saat yang sama, katup pembuangan mengalirkan '+outflow+' liter/menit. Jika kapasitas efektif yang harus terisi adalah '+volume+' liter dan laju dianggap konstan, waktu yang diperlukan adalah ...';
     const answer=String(hours)+' menit';
     const wrong=[];for(const candidate of [Math.ceil(volume/inflow),Math.ceil(volume/outflow),Math.ceil(volume/(inflow+outflow)),hours+2,hours+3,hours+4]){const value=String(candidate)+' menit';if(candidate!==hours&&!wrong.includes(value)&&wrong.length<4)wrong.push(value);}while(wrong.length<4){const value=String(hours+10+wrong.length)+' menit';if(!wrong.includes(value))wrong.push(value);}
@@ -2814,7 +2819,7 @@ function veryHardTiuExpanded(q,seed,topic){
     return veryHardMake(q,stem,answer,wrong,explanation,'Untuk sistem dengan aliran masuk dan keluar bersamaan, hitung debit bersih terlebih dahulu. Setelah itu bagi volume target dengan debit bersih.','TIU-RATIO-RATE','Perbandingan kuantitatif: debit, volume, dan waktu',undefined,{mode:'flow',inflow,outflow,net,volume,hours});
   }
   if(topic.includes('tabel')&&pick('table-variant',2)===0){
-    const offset=seed%7;
+    const offset=seed%37;
     const plans=[
       {name:'A',cost:44+offset,output:78+3*offset,defect:4},
       {name:'B',cost:51+offset,output:91+4*offset,defect:6},
