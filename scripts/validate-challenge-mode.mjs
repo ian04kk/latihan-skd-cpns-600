@@ -52,11 +52,17 @@ const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:440,
 for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Error('Inventaris '+k+' berubah: '+inventory[k]+' bukan '+expected[k]);
 
 const sourceIds=new Set();
+function normalizedOption(value){
+  return String(value||'').normalize('NFKC').toLocaleLowerCase('id-ID')
+    .replace(/[.,!?;:…'"“”‘’()[\]{}]/gu,'')
+    .replace(/\\s+/gu,' ').trim();
+}
 for(const q of all){
   if(!q||typeof q.id!=='string'||sourceIds.has(q.id))throw new Error('ID sumber kosong/duplikat: '+(q?.id||'(kosong)'));
   sourceIds.add(q.id);
   if(!['TWK','TIU','TKP'].includes(q.section))throw new Error(q.id+': subtes tidak valid.');
   if(!Array.isArray(q.options)||q.options.length!==5||q.options.some(x=>typeof x!=='string'||!x.trim()))throw new Error(q.id+': struktur opsi sumber tidak valid.');
+  if(new Set(q.options.map(normalizedOption)).size!==5)throw new Error(q.id+': lima opsi sumber harus berbeda setelah normalisasi ejaan/tanda baca.');
   if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)throw new Error(q.id+': indeks kunci sumber tidak valid.');
   if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())throw new Error(q.id+': stem/pembahasan sumber kosong.');
 }
@@ -65,12 +71,23 @@ const engineStart=html.indexOf('function veryHardHash');
 const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
 const sandbox={shuffle:items=>items.slice()};
-vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_PASSING_THRESHOLDS};',sandbox);
+vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
-if(api.CAT_PASSING_THRESHOLDS.TWK!==65||api.CAT_PASSING_THRESHOLDS.TIU!==80||api.CAT_PASSING_THRESHOLDS.TKP!==166)throw new Error('Acuan ambang batas kebutuhan umum SKD 2026 tidak sesuai.');
+if(api.CAT_DURATION_MINUTES!==100||api.CAT_DURATION_NETRA_MINUTES!==130)throw new Error('Durasi CAT umum/netra tidak sesuai ketentuan 2026.');
+if(api.CAT_PASSING_THRESHOLDS.general.TWK!==65||api.CAT_PASSING_THRESHOLDS.general.TIU!==80||api.CAT_PASSING_THRESHOLDS.general.TKP!==166||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].total!==311||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].TIU!==85||api.CAT_PASSING_THRESHOLDS['disability-papua'].total!==286||api.CAT_PASSING_THRESHOLDS['disability-papua'].TIU!==60)throw new Error('Acuan ambang batas kebutuhan umum/khusus SKD 2026 tidak sesuai.');
+const thresholdFixtures=[
+  {type:'general',scores:{TWK:65,TIU:80,TKP:166},expected:true},
+  {type:'general',scores:{TWK:64,TIU:175,TKP:225},expected:false},
+  {type:'cumlaude-diaspora',scores:{TWK:100,TIU:85,TKP:126},expected:true},
+  {type:'cumlaude-diaspora',scores:{TWK:150,TIU:84,TKP:225},expected:false},
+  {type:'disability-papua',scores:{TWK:100,TIU:60,TKP:126},expected:true},
+  {type:'disability-papua',scores:{TWK:150,TIU:59,TKP:225},expected:false}
+];
+for(const fixture of thresholdFixtures){const result=api.getCatPassingSummary(fixture.scores,fixture.type);if(result.passed!==fixture.expected)throw new Error('Evaluasi ambang batas '+fixture.type+' gagal untuk '+JSON.stringify(fixture.scores));}
+if(api.getCatPassingSummary({TWK:150,TIU:175,TKP:225},'athlete').passed!==null)throw new Error('Ambang olahragawan harus ditandai dinamis, bukan dibuat angka tetap.');
 for(const contract of ['Simpan dan Lanjutkan','Lewatkan soal ini','cat-navgroup-grid','id="totalQuestionStat"','function saveAndContinue()','function skipOrFlag()','deadline:lastConfig.mode===\'simulation\'?deadline:null'])if(!html.includes(contract))throw new Error('Kontrak antarmuka CAT tidak ditemukan: '+contract);
 const catFixture=[
   ...Array.from({length:33},(_,i)=>({id:'CAT-TWK-'+i,section:'TWK'})),
