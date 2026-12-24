@@ -32,7 +32,9 @@ Workflow memakai alur resmi GitHub Pages Actions: checkout, konfigurasi Pages, u
 - **Konteks pendukung** — 17 bacaan TWK dan satu tabel produksi untuk TIU-093 telah dilengkapi. Bacaan TWK dan visual pada TIU-068–072, TIU-074, serta TIU-076 merupakan rekonstruksi berdasarkan petunjuk, opsi, kunci, dan pembahasan yang tersisa pada bank sumber; bukan salinan naskah atau gambar aslinya.
 - **Koreksi terarah** — beberapa redaksi dan konstruksi soal TIU yang kehilangan informasi atau memiliki ketidaksesuaian opsi/kunci telah diperjelas. Identitas dan jumlah 600 soal inti tetap dipertahankan.
 
-Pemeriksaan otomatis mencakup jumlah soal, keunikan ID, lima pilihan per butir, indeks kunci, sintaks JavaScript, pemunculan 600 butir, pengacakan opsi, pemulihan progres, simulasi 110 butir, timer, dan tampilan hasil. Pemeriksaan tersebut **bukan** pengesahan akademik atas seluruh kunci atau pembahasan.
+Pemeriksaan otomatis mencakup jumlah soal, keunikan ID, lima pilihan berbeda, indeks kunci, sintaks JavaScript, pemunculan 600 butir, pengacakan opsi, pemulihan progres, simulasi 110 butir, timer, dan tampilan hasil. Jalur validasi TIU menghitung ulang bukti matematis/logis dan pola figural; `scripts/validate-academic-samples.mjs` menghitung ulang contoh aritmetika, deret, penjadwalan, analogi, dan matriks pada 21 butir pengayaan aktif. Pengujian CAT juga mencakup durasi 100/130 menit serta ambang batas kebutuhan umum dan khusus sesuai KepmenPANRB No. 674 Tahun 2026.
+
+Pemeriksaan tersebut **bukan** pengesahan akademik atas seluruh kunci atau pembahasan dan bukan kalibrasi psikometrik. Belum ada data uji coba peserta untuk menghitung tingkat kesukaran empiris, daya pembeda, fungsi pengecoh, atau reliabilitas tes.
 
 Untuk materi hasil rekonstruksi dan soal yang perlu pembacaan konteks, penelaah tetap disarankan membandingkannya dengan dokumen sumber asli. Aplikasi ini adalah sarana latihan, bukan naskah atau sistem CAT resmi.
  
