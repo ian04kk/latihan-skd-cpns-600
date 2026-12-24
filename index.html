@@ -1419,8 +1419,8 @@ function renderReview(){
     const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';appendReadableText(you,q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`);if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
     const right=document.createElement('p');right.innerHTML=q.section==='TKP'?'<b>Opsi dengan skor tertinggi (5/5):</b> ':'<b>Kunci jawaban:</b> ';appendReadableText(right,`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`);if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
     const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan analitis:</b> ';appendReadableText(exp,q.explanation);body.appendChild(exp);
-    if(q.quickMethod){const quick=document.createElement('p');quick.className='study-shortcut';quick.textContent='CARA CEPAT: '+q.quickMethod;body.appendChild(quick);}
-    if(q.sourceReference){const ref=document.createElement('p');ref.className='learning-muted';ref.textContent='RUJUKAN/PRINSIP: '+q.sourceReference;body.appendChild(ref);}
+    if(q.quickMethod){const quick=document.createElement('p');quick.className='study-shortcut';quick.appendChild(document.createTextNode('CARA CEPAT: '));appendReadableText(quick,q.quickMethod);body.appendChild(quick);}
+    if(q.sourceReference){const ref=document.createElement('p');ref.className='learning-muted';ref.appendChild(document.createTextNode('RUJUKAN/PRINSIP: '));appendReadableText(ref,q.sourceReference);body.appendChild(ref);}
     if(q.answerProof&&q.answerProof.details){const proof=document.createElement('p');proof.className='learning-muted';proof.textContent='JEJAK PEMBUKTIAN: '+JSON.stringify(q.answerProof.details);body.appendChild(proof);}
     if(q.sourceQuestion){const source=document.createElement('details');source.className='source-audit';const summary=document.createElement('summary');summary.textContent='Lihat arsip soal sumber';const sourceBody=document.createElement('div');sourceBody.className='reviewbody';const p0=document.createElement('p');p0.textContent=q.sourceQuestion;sourceBody.appendChild(p0);if(Array.isArray(q.sourceOptions)){q.sourceOptions.forEach((v,i)=>{const p=document.createElement('p');p.textContent=String.fromCharCode(65+i)+'. '+v;sourceBody.appendChild(p);});}
     const sourceKey=document.createElement('p');sourceKey.textContent='Kunci arsip lama: '+(Number.isInteger(q.sourceCorrectIndex)?String.fromCharCode(65+q.sourceCorrectIndex):'tidak tersedia');sourceBody.appendChild(sourceKey);
@@ -1437,8 +1437,8 @@ function renderReview(){
           ? getVeryHardDistractorAnalysisIndex(q,option.sourceIndex)
           : (option.sourceIndex<q.correctIndex?option.sourceIndex:option.sourceIndex-1);
         const item=document.createElement('li');
-        const tkpScore=Array.isArray(q.optionScores)?' [skor '+q.optionScores[option.sourceIndex]+'/5]':'';const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. '+option.text+tkpScore+' — ';
-        item.append(label,document.createTextNode(q.distractorAnalysis[reasonIndex]||''));
+        const tkpScore=Array.isArray(q.optionScores)?' [skor '+q.optionScores[option.sourceIndex]+'/5]':'';const label=document.createElement('b');label.textContent=LETTERS[displayIndex]+'. ';appendReadableText(label,option.text+tkpScore+' — ');
+        const reason=document.createElement('span');appendReadableText(reason,q.distractorAnalysis[reasonIndex]||'');item.append(label,reason);
         list.appendChild(item);
       });
       analysis.appendChild(list);body.appendChild(analysis);
@@ -1451,8 +1451,8 @@ function renderReview(){
         const item=document.createElement('li');
         const detail=q.optionScoringAnalysis[option.sourceIndex]||{};
         const label=document.createElement('b');
-        label.textContent=LETTERS[displayIndex]+'. '+option.text+' — '+String(detail.score||0)+'/5. ';
-        item.append(label,document.createTextNode(detail.reason||'Alasan skor belum tersedia.'));
+        label.textContent=LETTERS[displayIndex]+'. ';appendReadableText(label,option.text+' — '+String(detail.score||0)+'/5. ');
+        const reason=document.createElement('span');appendReadableText(reason,detail.reason||'Alasan skor belum tersedia.');item.append(label,reason);
         scoreList.appendChild(item);
       });
       scorePanel.appendChild(scoreList);body.appendChild(scorePanel);
@@ -1462,10 +1462,10 @@ function renderReview(){
     study.appendChild(makeLearningElement('div','study-kicker',guide.category));
     study.appendChild(makeLearningElement('h4','',guide.title));
     const steps=document.createElement('ol');steps.className='study-steps';
-    guide.steps.forEach(step=>steps.appendChild(makeLearningElement('li','',step)));
+    guide.steps.forEach(step=>{const item=makeLearningElement('li','','');appendReadableText(item,step);steps.appendChild(item);});
     study.appendChild(steps);
-    study.appendChild(makeLearningElement('p','study-shortcut','TRIK CEPAT — '+guide.shortcut));
-    study.appendChild(makeLearningElement('p','study-warning','WASPADA — '+guide.warning));
+    const shortcut=makeLearningElement('p','study-shortcut','TRIK CEPAT — ');appendReadableText(shortcut,guide.shortcut);study.appendChild(shortcut);
+    const warning=makeLearningElement('p','study-warning','WASPADA — ');appendReadableText(warning,guide.warning);study.appendChild(warning);
     body.appendChild(study);
     d.appendChild(body);frag.appendChild(d);
   });
