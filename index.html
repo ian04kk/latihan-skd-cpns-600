@@ -830,14 +830,14 @@ body[data-theme="dark"] .math-operator{color:#c0ceff}
 </section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Seluruh 1.125 butir disajikan dalam versi Sangat Sulit yang ditulis ulang dengan lima opsi pengecoh seimbang, pembahasan langkah demi langkah, dan cara cepat spesifik. Redaksi sumber tetap diarsipkan untuk audit; jumlah soal tidak dikurangi.</p>
+  <p class="muted small">Seluruh 1.125 butir disajikan dalam versi Advance yang ditulis ulang dengan lima opsi pengecoh seimbang, pembahasan langkah demi langkah, dan cara cepat spesifik. Redaksi sumber tetap diarsipkan untuk audit; jumlah soal tidak dikurangi.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan Sangat Sulit — seluruh bank aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan Advance — seluruh bank aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
     <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua subtes — memuat database aktif…</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
     <div class="field"><label for="questionCountSelect">Jumlah soal latihan</label><select id="questionCountSelect"><option value="20">20 soal</option><option value="40" selected>40 soal</option><option value="60">60 soal</option><option value="100">100 soal</option><option value="ALL">Semua soal tersedia</option></select></div>
-    <div class="field"><label for="difficultySelect">Tingkat kesulitan</label><select id="difficultySelect"><option value="challenge" selected>Seluruh database — Sangat Sulit</option></select><div class="checks" style="margin-top:8px"><span>Soal dan opsi diacak</span></div></div>
+    <div class="field"><label for="difficultySelect">Tingkat kesulitan</label><select id="difficultySelect"><option value="challenge" selected>Seluruh database — Advance</option></select><div class="checks" style="margin-top:8px"><span>Soal dan opsi diacak</span></div></div>
   </div>
   <div class="setup-preview" aria-live="polite">
     <div class="preview-main"><span class="preview-kicker">KONFIGURASI SESI</span><strong id="previewCount">40 soal</strong><span id="previewSub" class="preview-sub">Campuran tingkat kesulitan • Seluruh bank aktif</span></div>
@@ -1045,7 +1045,7 @@ function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
   let saved;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){clearProgress();return;}
   if(!saved||!Array.isArray(saved.session)||!saved.session.length)return;
-  if(saved.version!==3){clearProgress();toast('Progres sesi sebelumnya telah dibersihkan karena struktur soal dan kunci jawaban diperbarui. Mulai sesi baru untuk menggunakan bank Sangat Sulit.');return;}
+  if(saved.version!==3){clearProgress();toast('Progres sesi sebelumnya telah dibersihkan karena struktur soal dan kunci jawaban diperbarui. Mulai sesi baru untuk menggunakan bank Advance.');return;}
   const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK,...ALFAIZ_BANK].map(q=>q.id));
   const validSession=saved.session.every(q=>q&&q.veryHardVersion===true&&q.level==='Sangat Sulit'&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
@@ -1122,7 +1122,7 @@ function start(){
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
   $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CAT BKN 2026':'Latihan '+(section==='ALL'?'Semua Subtes':section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
-  $('examTag').textContent=mode==='simulation'?'110 SOAL • 100 MENIT':'SANGAT SULIT • '+session.length+' SOAL';$('qLevel').textContent='Campuran';
+  $('examTag').textContent=mode==='simulation'?'110 SOAL • 100 MENIT':'ADVANCE • '+session.length+' SOAL';$('qLevel').textContent='Campuran';
   if(deadline){$('timerWrap').classList.remove('hidden');$('timerText').textContent='100:00';}else{$('timerWrap').classList.add('hidden');}
   $('resumeBtn').classList.add('hidden');startTimer();renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1199,7 +1199,7 @@ function appendReadableText(node,value){
 
 function renderQuestion(){
   const q=session[current];if(!q)return;
-  $('qSection').textContent=q.section;$('qLevel').textContent='Sangat Sulit';$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
+  $('qSection').textContent=q.section;$('qLevel').textContent='Advance';$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
   $('qText').replaceChildren();appendReadableText($('qText'),q.question);$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
   const warning=getQuestionQualityWarning(q);
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
@@ -1400,6 +1400,10 @@ function renderLearningSummary(reviewed){
   host.appendChild(makeLearningElement('p','learning-foot','Evaluasi per soal memuat jawaban Anda, kunci, pembahasan bank, dan analisis pengecoh bila tersedia. Strategi di atas merupakan panduan belajar, bukan pengganti pembuktian pada pembahasan tiap butir.'));
 }
 
+function getDifficultyDisplayLabel(value){
+  return value==='Sangat Sulit'?'Advance':(value||'Advance');
+}
+
 function renderReview(){
   const mode=$('reviewFilter').value,sec=$('reviewSection').value;
   const items=(window._reviewed||[]).filter(q=>(mode==='all'||(mode==='correct'?q.ok:!q.ok))&&(sec==='ALL'||q.section===sec));
@@ -1411,7 +1415,7 @@ function renderReview(){
     const d=document.createElement('details');d.className='reviewitem';
     const s=document.createElement('summary');
     const isTkp=q.section==='TKP'&&q.selected!==undefined&&Array.isArray(q.optionScores);const status=document.createElement('span');status.className='mark '+(q.ok?'good':'bad');status.textContent=q.selected===undefined?'KOSONG':(isTkp?'SKOR '+q.score+'/5':(q.ok?'TEPAT':'CEK LAGI'));
-    const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${getQuestionQualityWarning(q)?' • Perlu verifikasi sumber':''}`;
+    const label=document.createElement('span');label.textContent=`${q.section} • ${getDifficultyDisplayLabel(q.difficultyLabel||q.level)} • No. ${q.num}${getQuestionQualityWarning(q)?' • Perlu verifikasi sumber':''}`;
     s.append(status,label);d.appendChild(s);
     const body=document.createElement('div');body.className='reviewbody';renderQuestionExtras(q,body);
     const p=document.createElement('p');p.style.fontWeight='700';appendReadableText(p,q.question);body.appendChild(p);
@@ -1425,7 +1429,7 @@ function renderReview(){
     if(q.sourceQuestion){const source=document.createElement('details');source.className='source-audit';const summary=document.createElement('summary');summary.textContent='Lihat arsip soal sumber';const sourceBody=document.createElement('div');sourceBody.className='reviewbody';const p0=document.createElement('p');p0.textContent=q.sourceQuestion;sourceBody.appendChild(p0);if(Array.isArray(q.sourceOptions)){q.sourceOptions.forEach((v,i)=>{const p=document.createElement('p');p.textContent=String.fromCharCode(65+i)+'. '+v;sourceBody.appendChild(p);});}
     const sourceKey=document.createElement('p');sourceKey.textContent='Kunci arsip lama: '+(Number.isInteger(q.sourceCorrectIndex)?String.fromCharCode(65+q.sourceCorrectIndex):'tidak tersedia');sourceBody.appendChild(sourceKey);
     if(q.sourceExplanation){const sourceExp=document.createElement('p');sourceExp.textContent='Pembahasan arsip lama: '+q.sourceExplanation;sourceBody.appendChild(sourceExp);}
-    if(QUALITY_FLAGS[q.id]){const sourceWarning=document.createElement('p');sourceWarning.className='qquality';sourceWarning.textContent='PERINGATAN ARSIP: '+QUALITY_FLAGS[q.id]+' Arsip ini tidak dipakai untuk menentukan kunci versi Sangat Sulit.';sourceBody.appendChild(sourceWarning);}
+    if(QUALITY_FLAGS[q.id]){const sourceWarning=document.createElement('p');sourceWarning.className='qquality';sourceWarning.textContent='PERINGATAN ARSIP: '+QUALITY_FLAGS[q.id]+' Arsip ini tidak dipakai untuk menentukan kunci versi Advance.';sourceBody.appendChild(sourceWarning);}
     source.append(summary,sourceBody);body.appendChild(source);}
     if(Array.isArray(q.distractorAnalysis)&&q.distractorAnalysis.length===4&&!Array.isArray(q.optionScoringAnalysis)){
       const analysis=document.createElement('section');analysis.className='distractor-review';
@@ -3202,7 +3206,7 @@ function updateSetupPreview(){
   const display=isSimulation?{TWK:30,TIU:35,TKP:45}:{TWK:section==='ALL'||section==='TWK'?counts.TWK:0,TIU:section==='ALL'||section==='TIU'?counts.TIU:0,TKP:section==='ALL'||section==='TKP'?counts.TKP:0};
   const raw=isSimulation?110:$('questionCountSelect').value,requested=raw==='ALL'?eligible.length:Number(raw),total=Math.min(requested,eligible.length);
   $('previewCount').textContent=total.toLocaleString('id-ID')+' soal';
-  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • 100 menit':('Seluruh bank • versi Sangat Sulit • '+(section==='ALL'?'Semua subtes':section)+' • urutan dan opsi diacak');
+  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • 100 menit':('Seluruh bank • versi Advance • '+(section==='ALL'?'Semua subtes':section)+' • urutan dan opsi diacak');
   $('previewDistributionLabel').textContent=isSimulation?'KOMPOSISI SIMULASI CAT':'SOAL AKTIF TERSEDIA';
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{const key=['TWK','TIU','TKP'][i],value=display[key],sum=display.TWK+display.TIU+display.TKP;$('preview'+name+'Count').textContent=value.toLocaleString('id-ID');$('preview'+name).style.width=(sum?value/sum*100:0)+'%';});
   $('sectionSelect').disabled=isSimulation;$('questionCountSelect').disabled=isSimulation;
