@@ -2066,87 +2066,175 @@ function veryHardTwk(q,seed){
 }
 function veryHardTkpAlternatives(topic,x,seed){
   const t=String(topic||'').toLocaleLowerCase('id-ID');
-  let options,reasons;
+  let tiers;
   if(t.includes('pelayanan')||t.includes('publik')){
-    options=[
-      'Menangani warga yang paling terdampak terlebih dahulu dan mencatat tindakan sementara, kemudian meminta evaluasi koordinator untuk menentukan perbaikan proses.',
-      'Mengikuti prosedur gangguan yang berlaku dan mengoordinasikan penanganan dengan petugas teknis, sambil mempertahankan alur layanan rutin.',
-      'Mengumpulkan seluruh data antrean dan bukti gangguan terlebih dahulu agar keputusan sementara tidak menimbulkan perbedaan perlakuan.',
-      'Mempertahankan kanal layanan yang tersedia dan menyampaikan pemberitahuan umum, lalu menunggu sistem pulih sebelum mengubah alur kerja.'
-    ];
-    reasons=[
-      'Skor 5: opsi ini menggabungkan respons segera, prioritas berdasarkan dampak, pencatatan, dan perbaikan yang dapat dievaluasi.',
-      'Skor 4: penanganan dan koordinasi sudah tepat, tetapi belum merinci prioritas warga rentan serta pengukuran keberhasilan pemulihan.',
-      'Skor 3: kehati-hatian dan pengumpulan bukti berguna, tetapi menunda perlindungan layanan ketika tindakan sementara sebenarnya dapat dilakukan.',
-      'Skor 2: komunikasi dilakukan, tetapi pendekatan ini membiarkan kelompok terdampak menanggung gangguan lebih lama dan tidak menyediakan mitigasi yang memadai.'
+    tiers=[
+      [
+        {text:'Mengaktifkan kanal layanan cadangan yang telah disahkan, memprioritaskan kasus mendesak menurut kriteria layanan, mencatat transaksi manual, dan merekonsiliasi seluruh data setelah sistem pulih.',reason:'Skor 4: layanan darurat tetap berjalan dan transaksi tercatat, tetapi ukuran pemulihan akses serta batas waktu pembaruan informasi belum ditetapkan.'},
+        {text:'Membagi antrean menurut tingkat urgensi yang ditetapkan, menunjuk petugas pencatat, dan mengoordinasikan pemulihan sistem dengan penanggung jawab teknis.',reason:'Skor 4: pembagian antrean dan koordinasi tepat, tetapi kanal alternatif bagi warga tanpa akses digital belum dirinci.'},
+        {text:'Mempertahankan layanan esensial melalui prosedur kontinuitas, memberi nomor kendali untuk setiap transaksi manual, lalu melakukan rekonsiliasi dan pelaporan insiden.',reason:'Skor 4: pengendalian transaksi kuat, tetapi penentuan prioritas warga dan pengukuran kesetaraan akses belum dijelaskan.'},
+        {text:'Membuka meja bantuan sementara dengan pencatatan berjenjang dan mengumumkan estimasi pemulihan yang telah dikonfirmasi tim teknis.',reason:'Skor 4: informasi dan kanal bantuan tersedia, tetapi prioritas kasus mendesak serta rekonsiliasi transaksi belum diatur.'}
+      ],
+      [
+        {text:'Mengumpulkan data antrean dan jenis kegagalan lebih dahulu, kemudian menyampaikan rekomendasi perubahan alur kepada koordinator pada akhir giliran kerja.',reason:'Skor 3: analisis data dilakukan, tetapi mitigasi bagi warga yang membutuhkan layanan segera tertunda.'},
+        {text:'Meminta petugas teknis menentukan kapan layanan dapat dibuka kembali, sambil menyampaikan pemberitahuan umum kepada warga yang menunggu.',reason:'Skor 3: koordinasi dan komunikasi berjalan, tetapi belum ada layanan alternatif atau prioritas kasus mendesak.'},
+        {text:'Mengalihkan warga ke kanal daring yang masih tersedia dan mencatat keluhan pengguna yang tidak berhasil mengaksesnya untuk evaluasi berikutnya.',reason:'Skor 3: kanal alternatif dan data keluhan dimanfaatkan, tetapi ketimpangan akses belum ditangani saat gangguan berlangsung.'},
+        {text:'Menambah petugas pada meja informasi dan memperbarui status gangguan secara berkala, sementara keputusan mengenai transaksi manual menunggu arahan lanjutan.',reason:'Skor 3: komunikasi membaik, tetapi prosedur sementara untuk menjaga pemenuhan kebutuhan mendesak belum tersedia.'}
+      ],
+      [
+        {text:'Mempertahankan urutan kedatangan untuk seluruh kasus dan meminta warga dengan kebutuhan mendesak mengajukan permohonan pengecualian setelah antrean selesai.',reason:'Skor 2: urutan layanan konsisten, tetapi tanggung jawab mengenali urgensi dialihkan kepada warga dan dapat menunda hak layanan.'},
+        {text:'Menutup sementara loket yang terganggu dan memusatkan seluruh petugas pada kanal yang masih berfungsi tanpa mengubah prioritas antrean.',reason:'Skor 2: sumber daya dialihkan, tetapi dampak pada kelompok yang hanya dapat menggunakan loket belum dipetakan.'},
+        {text:'Mengumumkan gangguan dan meminta warga memeriksa informasi secara mandiri sebelum datang kembali pada jam layanan berikutnya.',reason:'Skor 2: informasi awal disampaikan, tetapi mekanisme bantuan bagi warga yang tidak dapat menunda layanan belum tersedia.'},
+        {text:'Mengizinkan pencatatan pada lembar kerja sementara tanpa nomor kendali bersama, lalu menyerahkan penggabungan data kepada petugas berikutnya.',reason:'Skor 2: pencatatan dilakukan, tetapi konsistensi, penanggung jawab, dan rekonsiliasi tidak dikendalikan.'}
+      ],
+      [
+        {text:'Menggunakan akun pribadi petugas untuk memasukkan transaksi warga ke sistem tanpa otorisasi atau pencatatan terpisah.',reason:'Skor 1: tindakan melanggar kontrol akses dan menghilangkan jejak audit transaksi.'},
+        {text:'Menghapus antrean yang belum diproses dari daftar sistem agar indikator waktu layanan tetap memenuhi target unit.',reason:'Skor 1: pencatatan kinerja dimanipulasi dan kebutuhan warga yang belum terlayani menjadi tidak terlihat.'},
+        {text:'Menghentikan semua layanan tanpa memberi informasi, alternatif, atau mekanisme eskalasi bagi kasus yang tidak dapat ditunda.',reason:'Skor 1: gangguan diperluas menjadi penghentian layanan tanpa mitigasi atau komunikasi.'},
+        {text:'Meminta warga mengirimkan data pribadi melalui akun pesan pribadi petugas agar proses dapat dilanjutkan di luar sistem resmi.',reason:'Skor 1: data pribadi dipindahkan ke kanal tidak resmi tanpa pengendalian akses yang memadai.'}
+      ]
     ];
   }else if(t.includes('profesional')){
-    options=[
-      'Memvalidasi sumber, menghitung ulang kapasitas atau dampak tenggat, menyampaikan risiko secara tertulis, lalu menawarkan pilihan prioritas dan penyesuaian komitmen.',
-      'Memeriksa bagian data yang paling material dan menyampaikan keterbatasannya kepada pimpinan, kemudian melanjutkan pekerjaan sesuai tenggat awal.',
-      'Meminta unit pemilik data mengonfirmasi perbedaan sebelum mengambil keputusan, sambil menyiapkan draf yang belum dinyatakan final.',
-      'Mempertahankan target awal dan melakukan pemeriksaan tambahan setelah pekerjaan selesai agar jadwal yang telah diumumkan tidak berubah.'
-    ];
-    reasons=[
-      'Skor 5: keputusan didasarkan pada data tervalidasi, risiko terbuka, dan alternatif yang realistis; mutu serta komitmen dikelola bersama.',
-      'Skor 4: transparansi risiko sudah baik, tetapi opsi penyesuaian prioritas atau kapasitas belum dirumuskan sehingga pimpinan belum mendapat dasar keputusan lengkap.',
-      'Skor 3: konfirmasi sumber diperlukan, namun tanpa pengendalian sementara laporan atau pekerjaan tetap menghadapi risiko keterlambatan.',
-      'Skor 2: konsistensi jadwal dipertahankan, tetapi risiko mutu dan kapasitas baru ditangani setelah konsekuensi terjadi.'
+    tiers=[
+      [
+        {text:'Memverifikasi sumber yang material, menghitung kapasitas bersih setelah kewajiban rutin, menyampaikan risiko tertulis, dan menawarkan dua skenario tenggat yang realistis.',reason:'Skor 4: mutu dan kapasitas diperhitungkan, tetapi pemilik tindak lanjut serta batas waktu keputusan pimpinan belum ditetapkan.'},
+        {text:'Menyajikan data yang telah teruji, memisahkan asumsi dari fakta, dan meminta persetujuan pimpinan atas perubahan prioritas berdasarkan dampak layanan.',reason:'Skor 4: transparansi dan dasar prioritas kuat, tetapi rencana pemulihan bila sumber data tetap tidak cocok belum tersedia.'},
+        {text:'Menghitung ulang beban kerja, menunjukkan pekerjaan wajib yang belum masuk rencana, dan mengusulkan redistribusi resmi disertai pembaruan matriks tanggung jawab.',reason:'Skor 4: beban kerja diperbaiki secara akuntabel, tetapi konsekuensi mutu dari setiap alternatif distribusi belum dibandingkan.'},
+        {text:'Menahan pengesahan angka yang belum tervalidasi, mencatat ketidakpastian, dan meminta pemilik data memberikan konfirmasi dengan batas waktu yang disepakati.',reason:'Skor 4: integritas data dijaga, tetapi skenario pelaporan sementara yang aman untuk kebutuhan mendesak belum disediakan.'}
+      ],
+      [
+        {text:'Memeriksa bagian yang paling material dan menyampaikan keterbatasannya, kemudian melanjutkan pekerjaan sesuai target awal tanpa mengubah urutan prioritas.',reason:'Skor 3: risiko utama diungkap, tetapi prioritas belum disesuaikan dengan kapasitas atau ketergantungan pekerjaan.'},
+        {text:'Meminta konfirmasi unit pemilik data sebelum mengubah laporan, tetapi belum menetapkan batas waktu atau prosedur jika konfirmasi terlambat.',reason:'Skor 3: verifikasi diperlukan, namun ketidakpastian jadwal dan tanggung jawab penyelesaian masih terbuka.'},
+        {text:'Menyelesaikan bagian laporan yang sudah valid dan menandai bagian lain sebagai tertunda, tanpa mengajukan perubahan komitmen kepada pimpinan.',reason:'Skor 3: pemisahan data membantu, tetapi dampak terhadap keputusan dan jadwal belum dikelola menyeluruh.'},
+        {text:'Membagi pekerjaan kepada anggota tim berdasarkan ketersediaan saat ini dan meminta evaluasi beban kerja setelah tenggat terlewati.',reason:'Skor 3: redistribusi dilakukan, tetapi belum didasarkan pada kapasitas bersih dan berisiko menghasilkan beban tidak seimbang.'}
+      ],
+      [
+        {text:'Mempertahankan estimasi awal agar komitmen yang sudah diumumkan tidak berubah, lalu melakukan pemeriksaan tambahan setelah laporan diserahkan.',reason:'Skor 2: jadwal dipertahankan, tetapi risiko mutu dan kapasitas baru ditangani setelah konsekuensi terjadi.'},
+        {text:'Menunda seluruh pekerjaan sampai semua unit memberikan data lengkap, tanpa menyampaikan alternatif keluaran sementara yang dapat digunakan.',reason:'Skor 2: ketelitian dijaga, tetapi mitigasi kebutuhan pimpinan dan komunikasi progres tidak memadai.'},
+        {text:'Meminta rekan mengambil alih sebagian pekerjaan secara informal tanpa memperbarui penanggung jawab dan batas pemeriksaan.',reason:'Skor 2: beban berkurang, tetapi akuntabilitas hasil dan pemisahan tugas menjadi tidak jelas.'},
+        {text:'Mengurangi ruang lingkup pemeriksaan agar laporan selesai pada tanggal yang sama, tanpa menilai pengaruhnya terhadap tingkat keyakinan hasil.',reason:'Skor 2: tenggat dikejar, tetapi mutu dan risiko keputusan tidak dihitung secara transparan.'}
+      ],
+      [
+        {text:'Mengubah angka sumber agar sesuai dengan target yang telah dijanjikan tanpa mencatat dasar perubahan.',reason:'Skor 1: integritas data dilanggar dan jejak perubahan dihilangkan.'},
+        {text:'Meminta rekan menandatangani laporan yang belum diperiksa agar tanggung jawab atas ketidakpastian terbagi.',reason:'Skor 1: tanggung jawab profesional dialihkan tanpa verifikasi.'},
+        {text:'Menghapus temuan material dari laporan karena pimpinan tidak menginginkan penundaan keputusan.',reason:'Skor 1: informasi penting disembunyikan dan keputusan berisiko dibuat dengan dasar tidak lengkap.'},
+        {text:'Menyatakan pekerjaan telah selesai meskipun sebagian data belum diperiksa, lalu merencanakan koreksi setelah laporan digunakan.',reason:'Skor 1: status pekerjaan disampaikan tidak benar dan risiko dialihkan kepada pengguna laporan.'}
+      ]
     ];
   }else if(t.includes('jejaring')||t.includes('kerja')){
-    options=[
-      'Menyepakati definisi indikator dan pemilik data, memetakan padanan antarformat, menyimpan data asal, serta memvalidasi hasil bersama sebelum laporan diterbitkan.',
-      'Membuat tabel padanan untuk kolom yang paling penting dan meminta konfirmasi kedua unit atas angka agregat sebelum laporan digunakan.',
-      'Menggabungkan data yang sudah memiliki definisi sama, menandai kolom yang belum sebanding, dan menunda kesimpulan pada bagian yang belum tervalidasi.',
-      'Meminta satu unit menetapkan format sementara agar laporan dapat terbit tepat waktu, kemudian menyelaraskan definisi setelah laporan pertama selesai.'
+    tiers=[
+      [
+        {text:'Menyepakati definisi indikator, pemilik data, aturan transformasi, dan jadwal pemutakhiran; data asal disimpan dan hasil gabungan divalidasi kedua unit.',reason:'Skor 4: tata kelola lintas unit lengkap, tetapi prosedur penyelesaian bila pemilik data berbeda pendapat belum ditetapkan.'},
+        {text:'Membuat kamus data bersama, menandai kolom yang belum sebanding, dan menerbitkan hanya indikator yang telah lolos rekonsiliasi lintas unit.',reason:'Skor 4: makna data dijaga, tetapi pemutakhiran dan kepemilikan tindak lanjut periode berikutnya belum diatur.'},
+        {text:'Menunjuk pemilik untuk setiap indikator, menyimpan jejak transformasi, dan melakukan pemeriksaan silang terhadap sampel transaksi sebelum agregasi.',reason:'Skor 4: jejak dan validasi disiapkan, tetapi aturan representasi data yang belum sebanding belum dirinci.'},
+        {text:'Menyepakati satuan, periode, populasi, dan aturan deduplikasi sebelum menggabungkan data serta mendokumentasikan perbedaan definisi yang tidak dapat diselaraskan.',reason:'Skor 4: dasar perbandingan kuat, tetapi pemantauan mutu data setelah publikasi belum dijelaskan.'}
+      ],
+      [
+        {text:'Membuat tabel padanan untuk indikator yang paling penting dan meminta kedua unit mengonfirmasi angka agregat sebelum laporan digunakan.',reason:'Skor 3: angka utama diperiksa, tetapi definisi, transformasi, dan tanggung jawab pemutakhiran belum terdokumentasi menyeluruh.'},
+        {text:'Menggabungkan data dengan definisi sama dan menunda kesimpulan pada kolom yang belum sebanding, tanpa menetapkan pemilik penyelesaiannya.',reason:'Skor 3: kehati-hatian tepat, tetapi tindak lanjut data tertunda belum memiliki penanggung jawab.'},
+        {text:'Meminta kedua unit menyampaikan catatan metodologi secara terpisah dan menambahkan peringatan pada laporan gabungan.',reason:'Skor 3: keterbatasan dinyatakan, tetapi perbedaan belum direkonsiliasi sehingga pengguna harus menafsirkan sendiri hasilnya.'},
+        {text:'Menguji kesesuaian hasil pada sebagian sampel dan meminta klarifikasi ketika ditemukan selisih, tanpa menyepakati definisi untuk seluruh variabel.',reason:'Skor 3: pemeriksaan sampel berguna, tetapi belum menjamin konsistensi makna seluruh data gabungan.'}
+      ],
+      [
+        {text:'Memilih format dari unit yang lebih senior dan meminta unit lain menyesuaikan data mentahnya setelah laporan pertama diterbitkan.',reason:'Skor 2: publikasi dipercepat, tetapi hierarki organisasi digunakan sebagai pengganti kesepakatan metodologis.'},
+        {text:'Menggabungkan kolom dengan nama serupa dan meminta pembaca menafsirkan perbedaan definisi dari catatan kaki.',reason:'Skor 2: perbedaan dicatat, tetapi kesamaan nama kolom tidak menjamin kesamaan makna atau satuan.'},
+        {text:'Menyerahkan seluruh penggabungan kepada satu operator tanpa menyiapkan pemeriksaan silang dari pemilik data.',reason:'Skor 2: pekerjaan lebih cepat, tetapi akurasi dan tanggung jawab pemilik data tidak diuji.'},
+        {text:'Menunda seluruh laporan sampai aplikasi kedua unit dapat disatukan, meskipun sebagian indikator sudah dapat dibandingkan secara sah.',reason:'Skor 2: risiko ketidaksesuaian dihindari, tetapi keluaran yang valid ikut tertunda tanpa kebutuhan.'}
+      ],
+      [
+        {text:'Mengubah data asal agar sesuai dengan angka agregat yang telah disampaikan tanpa menyimpan versi sebelumnya.',reason:'Skor 1: data sumber dimanipulasi dan jejak audit dihilangkan.'},
+        {text:'Menghapus catatan perbedaan definisi agar laporan tampak konsisten di hadapan pimpinan.',reason:'Skor 1: keterbatasan metodologis disembunyikan sehingga kesimpulan menyesatkan.'},
+        {text:'Menggabungkan seluruh data pribadi tanpa pembatasan akses atau dasar pemrosesan yang sesuai.',reason:'Skor 1: kerahasiaan dan pelindungan data diabaikan.'},
+        {text:'Menerbitkan angka gabungan yang belum diverifikasi sebagai capaian final untuk memenuhi tenggat.',reason:'Skor 1: ketidakpastian disajikan sebagai fakta dan dapat memengaruhi keputusan.'}
+      ]
     ];
-    reasons=[
-      'Skor 5: definisi, kepemilikan, transformasi, jejak data, dan validasi dikelola sebagai satu tata kelola lintas unit.',
-      'Skor 4: pemeriksaan dan padanan data sudah dilakukan, tetapi belum menetapkan tata kelola pemutakhiran dan jejak transformasi secara lengkap.',
-      'Skor 3: kehati-hatian terhadap data yang belum sebanding tepat, tetapi hasil laporan menjadi parsial tanpa rencana rekonsiliasi dan pemilik tindak lanjut.',
-      'Skor 2: format sementara mempercepat publikasi, tetapi berisiko mengubah makna data dan membuat koreksi sulit ditelusuri.'
+  }else if(t.includes('teknologi')||t.includes('informasi')||t.includes('tik')){
+    tiers=[
+      [
+        {text:'Memeriksa kutipan dan angka pada dokumen primer, membatasi akses sesuai peran, mempertahankan log, dan menjalankan prosedur koreksi atau respons insiden.',reason:'Skor 4: verifikasi dan pengamanan dilakukan, tetapi penilaian dampak terhadap pengguna dan pihak terdampak belum dirinci.'},
+        {text:'Menahan publikasi yang memuat data belum terverifikasi, meminta pemeriksaan fungsi teknis dan hukum, serta mendokumentasikan sumber dan versi koreksi.',reason:'Skor 4: publikasi terkendali, tetapi pemulihan layanan atau komunikasi kepada pengguna belum ditetapkan.'},
+        {text:'Mengaktifkan prosedur respons insiden, membatasi akses yang berisiko, menjaga bukti digital, dan memberi pembaruan terverifikasi melalui kanal resmi.',reason:'Skor 4: pengamanan serta komunikasi terjaga, tetapi rekonsiliasi dampak dan evaluasi pencegahan berulang belum ditetapkan.'},
+        {text:'Membandingkan hasil AI dengan dokumen primer, menandai ketidakpastian, dan meminta pejabat pemilik substansi mengesahkan versi final.',reason:'Skor 4: verifikasi substantif dilakukan, tetapi pemeriksaan data sensitif dan jejak perubahan belum lengkap.'}
+      ],
+      [
+        {text:'Memeriksa kutipan yang paling material dan meminta klarifikasi unit pemilik, sambil menahan bagian yang belum pasti dari ringkasan publik.',reason:'Skor 3: ketelitian dijaga, tetapi pemetaan dampak dan tenggat penyelesaian seluruh bagian belum ada.'},
+        {text:'Memberi label draf pada keluaran sistem serta meminta peninjauan lanjutan, tetapi masih mengedarkan sebagian hasil sebelum verifikasi lengkap.',reason:'Skor 3: keterbatasan dinyatakan, namun risiko salah informasi masih diteruskan kepada pengguna.'},
+        {text:'Meminta administrator memeriksa log dan status akun, tetapi belum membatasi tindakan yang berpotensi memperbesar eksposur data.',reason:'Skor 3: eskalasi tepat, tetapi pengendalian sementara belum cukup untuk menahan risiko.'},
+        {text:'Memperbaiki bagian yang diketahui salah dan menyimpan catatan koreksi, tetapi belum memeriksa apakah kesalahan serupa terdapat pada data lain.',reason:'Skor 3: koreksi awal berjalan, namun pemeriksaan akar masalah belum melindungi keseluruhan proses.'}
+      ],
+      [
+        {text:'Mengandalkan hasil sistem selama belum ada keberatan formal dan baru melakukan verifikasi setelah muncul laporan pengguna.',reason:'Skor 2: respons bergantung pada deteksi pihak luar, bukan kontrol sebelum informasi digunakan.'},
+        {text:'Menggunakan akun bersama sementara agar pekerjaan tetap berjalan tanpa menunggu pemulihan akses masing-masing pegawai.',reason:'Skor 2: kontinuitas dikejar, tetapi kontrol identitas dan keterlacakan tindakan melemah.'},
+        {text:'Memindahkan data ke perangkat pribadi agar analisis dapat diselesaikan ketika sistem utama tidak tersedia.',reason:'Skor 2: pekerjaan berlanjut, tetapi keamanan dan pengendalian data tidak dijamin.'},
+        {text:'Menonaktifkan kanal digital yang terganggu tanpa menyediakan prosedur layanan alternatif atau informasi kepada pengguna.',reason:'Skor 2: risiko teknologi dihentikan, tetapi kesinambungan layanan tidak dipertahankan.'}
+      ],
+      [
+        {text:'Menghapus log yang dianggap mengganggu pemulihan sistem sebelum bukti insiden diamankan.',reason:'Skor 1: bukti forensik dan jejak audit dapat hilang.'},
+        {text:'Menerbitkan kutipan atau angka yang belum diperiksa karena ringkasan otomatis dianggap cukup andal.',reason:'Skor 1: informasi yang belum terverifikasi diperlakukan sebagai fakta.'},
+        {text:'Menyebarkan data insiden kepada grup umum untuk meminta anggota menilai sendiri apakah kebocoran terjadi.',reason:'Skor 1: informasi sensitif tersebar tanpa kendali dan jalur pelaporan resmi.'},
+        {text:'Mengubah catatan akses agar aktivitas akun yang tidak wajar tidak terlihat dalam laporan insiden.',reason:'Skor 1: bukti dihilangkan dan penanganan insiden dihambat.'}
+      ]
     ];
-  }else if(t.includes('teknologi')||t.includes('informasi')){
-    options=[
-      'Memverifikasi kutipan dan angka terhadap dokumen primer, membatasi akses atau tindakan sesuai kewenangan, mendokumentasikan temuan, lalu menjalankan prosedur koreksi atau respons insiden.',
-      'Memeriksa bagian yang paling material, meminta konfirmasi fungsi teknis atau hukum, dan menahan publikasi atau perubahan sampai titik kritis terverifikasi.',
-      'Memberi penanda bahwa informasi masih berupa draf, lalu meminta pemeriksaan lanjutan dari unit terkait setelah tenggat awal terpenuhi.',
-      'Mengandalkan hasil sistem atau ringkasan yang tersedia selama belum ada keberatan formal, kemudian melakukan koreksi apabila ditemukan ketidaksesuaian.'
-    ];
-    reasons=[
-      'Skor 5: verifikasi sumber, pembatasan sesuai kewenangan, dokumentasi, dan tindak lanjut berjalan dalam satu rangkaian pengendalian.',
-      'Skor 4: titik kritis diperiksa dan eskalasi dilakukan, tetapi pemetaan dampak serta catatan koreksi belum lengkap.',
-      'Skor 3: transparansi draf membantu, namun publikasi atau keputusan masih berisiko berjalan sebelum verifikasi selesai.',
-      'Skor 2: tindakan korektif bergantung pada keberatan atau temuan setelah kejadian, bukan pengendalian proaktif.'
-    ];
-  }else if(t.includes('sosial budaya')){
-    options=[
-      'Mengalokasikan titik dan jadwal layanan berdasarkan peta kebutuhan, menyiapkan pendampingan komunikasi, melibatkan mitra lokal, dan mengevaluasi pemerataan hasil.',
-      'Menambah sesi pada wilayah dengan pemanfaatan rendah dan meminta masukan tokoh setempat, kemudian mengevaluasi perubahan jumlah pengguna.',
-      'Menerapkan jadwal rotasi yang sama untuk setiap desa dan membuka kanal pengaduan agar warga dapat meminta penyesuaian.',
-      'Memusatkan layanan pada lokasi dengan pemanfaatan tertinggi terlebih dahulu, lalu menggunakan data transaksi untuk menentukan apakah wilayah lain perlu dikunjungi.'
-    ];
-    reasons=[
-      'Skor 5: alokasi berbasis kebutuhan disertai aksesibilitas, keterlibatan lokal, dan pengukuran pemerataan hasil.',
-      'Skor 4: penambahan sesi dan konsultasi sudah tepat, tetapi belum mengurai hambatan bahasa, usia, disabilitas, atau faktor akses secara sistematis.',
-      'Skor 3: rotasi dan pengaduan memberi perlakuan formal yang setara, tetapi belum tentu menjawab ketimpangan kebutuhan aktual.',
-      'Skor 2: efisiensi jumlah transaksi diprioritaskan, sehingga kelompok dengan hambatan akses paling besar justru berisiko terus tertinggal.'
+  }else if(t.includes('sosial budaya')||t.includes('sosial')){
+    tiers=[
+      [
+        {text:'Mengatur titik dan jadwal layanan berdasarkan peta kebutuhan, menyiapkan pendampingan bahasa atau aksesibilitas, melibatkan mitra lokal, dan mengukur pemerataan hasil.',reason:'Skor 4: desain berbasis kebutuhan kuat, tetapi mekanisme pengaduan dan koreksi bagi warga yang tetap belum terlayani belum dirinci.'},
+        {text:'Menambah sesi pada wilayah dengan pemanfaatan rendah, menguji hambatan transportasi dan bahasa, serta mengevaluasi perubahan akses setelah penyesuaian.',reason:'Skor 4: hambatan dipetakan, tetapi keterlibatan kelompok terdampak dalam evaluasi belum dirinci.'},
+        {text:'Menggunakan pemetaan kelompok rentan dan jam layanan untuk merancang kunjungan bergerak, kemudian memantau tingkat penyelesaian layanan per kelompok.',reason:'Skor 4: indikator pemerataan digunakan, tetapi koordinasi pendanaan dan mitra lokal belum dijelaskan.'},
+        {text:'Menyediakan pendamping komunitas dan kanal non-digital, lalu membandingkan waktu tunggu serta tingkat keberhasilan antarwilayah.',reason:'Skor 4: akses diperluas dan hasil terukur, tetapi penilaian kebutuhan awal belum sekomprehensif opsi terbaik.'}
+      ],
+      [
+        {text:'Menambah jadwal kunjungan dan meminta tokoh setempat menyampaikan kebutuhan, tetapi belum mengukur hambatan bahasa atau disabilitas.',reason:'Skor 3: konsultasi dilakukan, namun belum mencakup seluruh faktor yang menyebabkan ketimpangan akses.'},
+        {text:'Membuka kanal pengaduan dan menerapkan rotasi lokasi, tetapi belum mengubah alokasi waktu berdasarkan tingkat kebutuhan.',reason:'Skor 3: mekanisme koreksi tersedia, namun pembagian yang sama belum menjawab perbedaan kondisi.'},
+        {text:'Membentuk tim kecil untuk mengumpulkan masukan warga setelah program berjalan, tanpa menyediakan penyesuaian sementara.',reason:'Skor 3: evaluasi partisipatif penting, tetapi dampak yang sedang berlangsung belum dikurangi.'},
+        {text:'Meminta mitra lokal mendata warga yang belum menggunakan layanan, kemudian menunggu rekap pada periode pelaporan berikutnya.',reason:'Skor 3: data sasaran disiapkan, tetapi tindakan proaktif belum dilakukan sebelum laporan diterima.'}
+      ],
+      [
+        {text:'Membagi waktu layanan sama rata ke semua desa tanpa membedakan jarak, kerentanan, atau tingkat kebutuhan.',reason:'Skor 2: perlakuan tampak seragam, tetapi hambatan akses yang berbeda tidak diperhitungkan.'},
+        {text:'Memusatkan layanan pada lokasi dengan jumlah transaksi tertinggi dan menilai wilayah lain pada evaluasi tahunan.',reason:'Skor 2: efisiensi volume diutamakan, sehingga kelompok yang sulit dijangkau berisiko tertinggal.'},
+        {text:'Mengutamakan kanal digital untuk seluruh warga tanpa menyediakan bantuan bagi kelompok dengan hambatan konektivitas.',reason:'Skor 2: kanal praktis tersedia, tetapi akses aktual tidak setara.'},
+        {text:'Menyerahkan penentuan penerima layanan kepada tokoh lokal tanpa kriteria tertulis atau verifikasi petugas.',reason:'Skor 2: pengetahuan lokal dimanfaatkan, tetapi risiko bias dan perlakuan tidak konsisten meningkat.'}
+      ],
+      [
+        {text:'Menghapus pencatatan hambatan akses agar petugas tidak perlu membedakan kebutuhan antarwarga.',reason:'Skor 1: informasi yang diperlukan untuk mencegah eksklusi justru dihilangkan.'},
+        {text:'Menolak permohonan warga yang memerlukan pendampingan karena memperpanjang waktu pelayanan rata-rata.',reason:'Skor 1: efisiensi internal dipakai untuk mengecualikan warga yang membutuhkan penyesuaian.'},
+        {text:'Memberikan prioritas berdasarkan kedekatan pribadi dengan petugas, bukan kriteria kebutuhan yang diumumkan.',reason:'Skor 1: konflik kepentingan dan diskriminasi tidak dikendalikan.'},
+        {text:'Menghentikan layanan kelompok minoritas bahasa sampai mereka dapat menggunakan kanal utama tanpa pendamping.',reason:'Skor 1: hambatan bahasa dijadikan alasan meniadakan akses layanan.'}
+      ]
     ];
   }else{
-    options=[
-      'Memverifikasi fakta, menimbang dampak pada pihak terkait, bertindak sesuai kewenangan, mencatat keputusan, dan mengevaluasi hasilnya.',
-      'Mengambil langkah awal yang dapat dipulihkan, berkonsultasi dengan pihak terkait, dan menyampaikan perkembangan kepada koordinator.',
-      'Mengikuti prosedur baku dan meminta arahan atasan sebelum mengubah tindakan yang sedang berjalan.',
-      'Menunggu informasi tambahan agar keputusan akhir dibuat setelah seluruh pihak menyampaikan pandangan.'
-    ];
-    reasons=[
-      'Skor 5: opsi ini menyeimbangkan fakta, kepentingan publik, kewenangan, dokumentasi, dan evaluasi.',
-      'Skor 4: respons awal dan konsultasi sudah baik, tetapi pengendalian dampak serta ukuran keberhasilan belum cukup eksplisit.',
-      'Skor 3: kepatuhan prosedural dijaga, tetapi inisiatif untuk mengendalikan dampak belum terlihat.',
-      'Skor 2: pelibatan pihak terkait penting, tetapi penundaan tanpa mitigasi sementara berisiko memperpanjang dampak.'
+    tiers=[
+      [
+        {text:'Menjaga ruang dialog, memeriksa fakta, menggunakan kanal berwenang untuk risiko nyata, dan memastikan hak pihak yang berbeda pandangan tetap terlindungi.',reason:'Skor 4: kebebasan dan keamanan dijaga, tetapi mekanisme moderasi dan pemulihan hubungan sosial belum dirinci.'},
+        {text:'Memfasilitasi klarifikasi berbasis bukti, menetapkan aturan forum yang netral, dan melaporkan indikasi ancaman melalui jalur resmi.',reason:'Skor 4: respons seimbang, tetapi tindak lanjut terhadap pihak yang terdampak provokasi belum ditetapkan.'},
+        {text:'Membedakan kritik damai dari ajakan kekerasan, menyimpan bukti pelanggaran, dan meminta bantuan aparat hanya ketika indikator ancaman terpenuhi.',reason:'Skor 4: batas ancaman dan kewenangan jelas, tetapi strategi pencegahan konflik lanjutan belum diuraikan.'},
+        {text:'Menyampaikan informasi yang telah dikonfirmasi dan membuka ruang koreksi, sambil membatasi penyebaran materi yang dapat memicu kekerasan.',reason:'Skor 4: komunikasi bertanggung jawab, tetapi pemulihan dialog antarwarga belum direncanakan.'}
+      ],
+      [
+        {text:'Mengadakan dialog lanjutan dan meminta peserta menyampaikan bukti, tetapi belum mengatur penanganan pesan provokatif yang masih beredar.',reason:'Skor 3: dialog membuka ruang klarifikasi, namun sumber risiko komunikasi belum dikelola.'},
+        {text:'Menyampaikan imbauan umum untuk menjaga ketertiban dan meminta koordinator memantau perkembangan setelah forum berakhir.',reason:'Skor 3: pencegahan disampaikan, tetapi verifikasi dan penanganan dugaan ancaman belum jelas.'},
+        {text:'Meminta perwakilan kelompok menyepakati pernyataan bersama sebelum mengeluarkan klarifikasi publik.',reason:'Skor 3: koordinasi membantu, tetapi proses dapat menunda koreksi informasi yang sudah berdampak.'},
+        {text:'Membatasi topik diskusi sementara dan membuka kanal pengaduan, namun belum membedakan kritik yang sah dari ancaman kekerasan.',reason:'Skor 3: konflik ditekan, tetapi ruang partisipasi dan indikator ancaman belum dikelola secara proporsional.'}
+      ],
+      [
+        {text:'Menunda seluruh kegiatan sampai suasana mereda tanpa menetapkan cara verifikasi atau batas waktu evaluasi.',reason:'Skor 2: risiko langsung dikurangi, tetapi penundaan tanpa rencana dapat membatasi partisipasi secara tidak perlu.'},
+        {text:'Mengikuti pendapat kelompok yang lebih banyak didukung agar forum dapat segera ditutup.',reason:'Skor 2: keputusan cepat diambil, tetapi perlindungan hak dan validitas informasi tidak diuji.'},
+        {text:'Meminta semua pihak menghapus unggahan masing-masing tanpa menyimpan bukti yang relevan untuk klarifikasi.',reason:'Skor 2: penyebaran berkurang, tetapi bukti dan kesempatan koreksi ikut hilang.'},
+        {text:'Mengalihkan pembahasan ke kanal tertutup tanpa menyampaikan alasan atau aturan yang berlaku kepada peserta.',reason:'Skor 2: ketegangan mungkin mereda, tetapi transparansi dan kepercayaan tidak dipelihara.'}
+      ],
+      [
+        {text:'Menyebarkan ulang informasi yang belum terverifikasi dengan menyebutnya sebagai fakta agar warga segera bereaksi.',reason:'Skor 1: informasi yang belum sahih diperlakukan sebagai fakta dan dapat memicu kepanikan.'},
+        {text:'Menggeneralisasi kesalahan satu orang kepada seluruh kelompok berdasarkan identitasnya.',reason:'Skor 1: generalisasi identitas memperbesar diskriminasi dan konflik.'},
+        {text:'Menghentikan kritik damai dan melaporkan semua peserta yang berbeda pandangan sebagai ancaman.',reason:'Skor 1: hak berpendapat dibatasi tanpa dasar ancaman yang terukur.'},
+        {text:'Mengambil tindakan investigatif atau penyitaan perangkat tanpa kewenangan dan tanpa koordinasi aparat.',reason:'Skor 1: tindakan melampaui kewenangan serta berisiko merusak bukti.'}
+      ]
     ];
   }
-  return {options,reasons};
+  const picks=tiers.map((tier,index)=>{
+    const choice=veryHardHash(String(seed)+'|tkp-tier-'+String(index))%tier.length;
+    return tier[choice];
+  });
+  return {options:picks.map(x=>x.text),reasons:picks.map(x=>x.reason)};
 }
 function veryHardTkp(q,seed){
   const topic=String(q.topic||'').toLocaleLowerCase('id-ID');
