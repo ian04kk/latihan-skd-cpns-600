@@ -3778,7 +3778,7 @@ async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
-  // Arsip sumber tetap 440 butir; butir yang belum dapat diverifikasi dikeluarkan
+  // Arsip sumber tetap 440 butir; tiga butir yang belum dapat diverifikasi dikeluarkan
   // dari bank aktif tanpa dihapus dari arsip aslinya.
   const bankResponse=await fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'});
   if(!bankResponse.ok)throw new Error('Database HTTP '+bankResponse.status);
