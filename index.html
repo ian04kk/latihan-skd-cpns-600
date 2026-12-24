@@ -2662,13 +2662,14 @@ function veryHardTiuExpanded(q,seed,topic){
       const angleAt=i=>(i*rotationStep)%360;
       const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapeAt(i)+'|'+angleAt(i));
       const expected='rotate|'+shapeAt(4)+'|'+angleAt(4);
-      const choices=[expected,'rotate|'+shapeAt(3)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+angleAt(3),'rotate|'+shapeAt(5)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+((angleAt(4)+90)%360)];
+      const wrongRotation=(rotationStep===180?90:180);
+      const choices=[expected,'rotate|'+shapeAt(3)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+angleAt(3),'rotate|'+shapeAt(5)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+((angleAt(4)+wrongRotation)%360)];
       const answer='Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.';
       const wrong=[
         'Bentuk '+shapeAt(3).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.',
         'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+angleAt(3)+'°.',
         'Bentuk '+shapeAt(5).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.',
-        'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+((angleAt(4)+90)%360)+'°.'
+        'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+((angleAt(4)+wrongRotation)%360)+'°.'
       ];
       const explanation='Urutan bentuk bergerak satu posisi pada siklus enam bentuk, sedangkan orientasi bertambah '+rotationStep+'° pada setiap tahap. Setelah empat perpindahan, bentuk dan orientasi berikutnya adalah '+answer;
       return veryHardMake(q,'Empat ilustrasi membentuk serial figural. Tentukan ilustrasi berikutnya berdasarkan perubahan bentuk dan orientasi yang konsisten.',answer,wrong,explanation,'Pisahkan dua pola: urutan jenis bentuk dan besar rotasi. Lanjutkan keduanya secara independen, lalu cocokkan opsi yang memenuhi dua aturan sekaligus.','TIU-FIGURAL-SERIAL','Penalaran figural: serial bentuk dan orientasi',undefined,{base,shapeStep,rotationStep,expected,figureData:{type:'sequence',title:'Serial figural: bentuk dan orientasi',items:tokens},figureChoiceTokens:choices});
@@ -2713,7 +2714,7 @@ function veryHardTiuExpanded(q,seed,topic){
     c.premises=c.premises.slice();
     const caseCode=String(100+(seed%9900));
     if(c.subject.includes('lini produksi')){
-      const lineName='lini produksi '+(1+(seed%24));
+      const lineName='lini produksi nomor '+caseCode;
       c.subject=c.subject.replace('lini produksi',lineName);
       c.premises[1]=c.premises[1].replace('lini produksi',lineName);
       c.conclusion=c.conclusion.replace('lini produksi',lineName);
@@ -2842,12 +2843,12 @@ function veryHardTiuExpanded(q,seed,topic){
     return veryHardMake(q,stem,answer,wrong,explanation,'Untuk sistem dengan aliran masuk dan keluar bersamaan, hitung debit bersih terlebih dahulu. Setelah itu bagi volume target dengan debit bersih.','TIU-RATIO-RATE','Perbandingan kuantitatif: debit, volume, dan waktu',undefined,{mode:'flow',inflow,outflow,net,volume,hours});
   }
   if(topic.includes('tabel')&&pick('table-variant',2)===0){
-    const offset=seed%37,outputShift=Math.floor(seed/37)%29;
+    const offset=seed%37,outputShift=Math.floor(seed/37)%29,defectShift=Math.floor(seed/1073)%5;
     const plans=[
-      {name:'A',cost:44+offset,output:78+3*outputShift,defect:4},
-      {name:'B',cost:51+offset,output:91+4*outputShift,defect:6},
-      {name:'C',cost:59+offset,output:99+5*outputShift,defect:5},
-      {name:'D',cost:55+offset,output:84+2*outputShift,defect:3}
+      {name:'A',cost:44+offset,output:78+3*outputShift,defect:3+defectShift},
+      {name:'B',cost:51+offset,output:91+4*outputShift,defect:5+defectShift},
+      {name:'C',cost:59+offset,output:99+5*outputShift,defect:4+defectShift},
+      {name:'D',cost:55+offset,output:84+2*outputShift,defect:2+defectShift}
     ];
     const budget=110+2*offset;
     const pairs=[];
