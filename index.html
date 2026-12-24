@@ -2270,9 +2270,8 @@ function veryHardTkp(q,seed){
   const x=cases[veryHardHash(q.id+'|tkp-scenario')%cases.length];
   const scoring=veryHardTkpAlternatives(topic,x,seed);
   const scoreReasons=[
-    'Skor 5: tindakan paling utuh dan proporsional untuk seluruh batasan kasus.',
-    ...scoring.reasons.slice(1),
-    'Skor 1: opsi ini tidak mengendalikan risiko utama atau justru menambah risiko layanan, mutu, etika, atau akuntabilitas.'
+    'Skor 5: tindakan paling lengkap, proporsional, dan dapat dipertanggungjawabkan untuk seluruh batasan kasus.',
+    ...scoring.reasons
   ];
   return veryHardMake(q,x.stem,x.c,scoring.options,x.e,'Pisahkan tindakan segera dari perbaikan akar masalah. Nilai setiap opsi berdasarkan kepentingan publik, urgensi, dasar data, batas kewenangan, dokumentasi, dan indikator tindak lanjut. Opsi terbaik biasanya menjaga layanan sekarang sekaligus mencegah masalah berulang.','TKP-CASE','Prinsip pelayanan publik, profesionalisme, kolaborasi, etika digital, inklusi, dan akuntabilitas',[5,4,3,2,1],null,scoreReasons);
 }
