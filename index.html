@@ -3013,20 +3013,20 @@ function veryHardTiu(q,seed){
     return veryHardMake(q,stem,answer,wrong,exp,'Uji atribut secara terpisah: bentuk, orientasi, dan arsiran. Hitung langkah perpindahan kanan dan bawah secara modular; jangan menganggap semua atribut mengikuti arah atau besar perubahan yang sama.','TIU-FIGURAL','Penalaran figural: transformasi beberapa atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:cells.slice(),expectedCell:answer});
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
-    const people=['Alya','Bima','Citra','Damar','Eka'];
+    const people=['Alya','Bima','Citra','Damar','Eka','Faris'];
     const target=veryHardShuffle(people,seed^0x7654321);
     const perms=[];
     function gen(prefix,rest){if(!rest.length){perms.push(prefix);return;}for(let i=0;i<rest.length;i++)gen(prefix.concat(rest[i]),rest.slice(0,i).concat(rest.slice(i+1)));}
     gen([],people);
     const truth=[];
-    for(let pos=0;pos<5;pos++){const name=target[pos];truth.push({text:name+' menempati urutan ke-'+(pos+1)+'.',test:a=>a[pos]===name});}
-    for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+    for(let pos=0;pos<6;pos++){const name=target[pos];truth.push({text:name+' menempati urutan ke-'+(pos+1)+'.',test:a=>a[pos]===name});}
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
       const a=target[i],b=target[j];
       truth.push({text:a+' berada sebelum '+b+'.',test:x=>x.indexOf(a)<x.indexOf(b)});
       if(j===i+1)truth.push({text:a+' tepat mendahului '+b+'.',test:x=>x.indexOf(b)===x.indexOf(a)+1});
       if(j!==i+1)truth.push({text:a+' tidak bersebelahan dengan '+b+'.',test:x=>Math.abs(x.indexOf(a)-x.indexOf(b))!==1});
     }
-    for(let i=0;i<5;i++){const a=target[i];truth.push({text:a+' menempati posisi ganjil.',test:x=>((x.indexOf(a)+1)%2)===1});}
+    for(let i=0;i<6;i++){const a=target[i];truth.push({text:a+' menempati posisi ganjil.',test:x=>((x.indexOf(a)+1)%2)===1});}
     const clues=veryHardShuffle(truth,seed^0x12345);
     let selected=[],matches=perms;
     for(const clue of clues){
@@ -3037,15 +3037,15 @@ function veryHardTiu(q,seed){
     if(matches.length!==1){selected=truth.filter(x=>x.text.includes('urutan ke-'));matches=perms.filter(a=>selected.every(c=>c.test(a)));}
     const correct=matches[0]||target;
     const alternatives=[];
-    for(let i=0;i<5&&alternatives.length<4;i++){
-      const candidate=correct.slice();[candidate[i],candidate[(i+1)%5]]=[candidate[(i+1)%5],candidate[i]];
+    for(let i=0;i<6&&alternatives.length<4;i++){
+      const candidate=correct.slice();[candidate[i],candidate[i+1]]=[candidate[i+1],candidate[i]];
       const txt=candidate.join(' – ');
       if(txt!==correct.join(' – ')&&!alternatives.includes(txt))alternatives.push(txt);
     }
     while(alternatives.length<4){const candidate=correct.slice().reverse();const txt=candidate.join(' – ');if(!alternatives.includes(txt))alternatives.push(txt);else alternatives.push(people.join(' – '));}
-    const stem='Lima agenda harus dipresentasikan berurutan oleh lima petugas: '+people.join(', ')+'. Berlaku seluruh ketentuan berikut: '+selected.map(x=>x.text).join(' ')+' Urutan yang memenuhi semua ketentuan adalah ...';
-    const exp='Ubah setiap petunjuk menjadi batas posisi atau relasi urutan, lalu eliminasi permutasi yang melanggar satu saja petunjuk. Hanya urutan '+correct.join(' – ')+' yang memenuhi seluruh batasan.';
-    return veryHardMake(q,stem,correct.join(' – '),alternatives,exp,'Buat tabel posisi 1–5, tetapkan petunjuk posisi pasti terlebih dahulu, lalu terapkan relasi “sebelum”, “tepat sebelum”, dan “tidak bersebelahan”. Uji kandidat terhadap semua petunjuk, bukan hanya satu petunjuk terakhir.','TIU-ANALYTIC','Permutasi terbatas: eliminasi seluruh kendala',undefined,{constraints:selected.map(x=>x.text),solution:correct,uniqueSolutionCount:matches.length});
+    const stem='Enam agenda harus dipresentasikan berurutan oleh enam petugas: '+people.join(', ')+'. Berlaku seluruh ketentuan berikut: '+selected.map(x=>x.text).join(' ')+' Urutan yang memenuhi semua ketentuan adalah ...';
+    const exp='Ubah setiap petunjuk menjadi batas posisi atau relasi urutan. Mulai dari posisi pasti, lalu terapkan relasi “sebelum”, “tepat sebelum”, dan “tidak bersebelahan”. Enumerasi kandidat hanya diperlukan pada bagian yang belum terkunci; seluruh enam posisi harus memenuhi semua batasan.';
+    return veryHardMake(q,stem,correct.join(' – '),alternatives,exp,'Buat tabel enam posisi. Tempatkan petunjuk posisi pasti lebih dahulu, lalu terapkan relasi urutan dan larangan bersebelahan. Uji setiap kandidat terhadap seluruh petunjuk, bukan hanya petunjuk terakhir.','TIU-ANALYTIC','Permutasi terbatas: eliminasi enam posisi dan seluruh kendala',undefined,{constraints:selected.map(x=>x.text),solution:correct,uniqueSolutionCount:matches.length});
   }
   if(topic.includes('tabel')||topic.includes('data')||topic.includes('statistik')){
     const rows=[];
