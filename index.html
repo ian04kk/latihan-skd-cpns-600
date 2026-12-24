@@ -1676,9 +1676,8 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
     stem:String(stem)+data,
     correct,
     wrong,
-    explanation:String(explanation)+' Bukti yang perlu diperiksa: '+evidence+'. '+rule,
-    quickMethod:undefined,
-    quick:String(quick)+' Cara cek khusus: '+method
+    explanation:String(explanation)+' Data kasus: '+data.trim()+'. Bukti yang perlu diperiksa: '+evidence+'. '+rule,
+    quick:String(quick)+' Cara cek khusus: '+method+' Periksa kembali fakta kasus: '+data.trim()+'.'
   };
 }
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
