@@ -3634,7 +3634,8 @@ function updateDatabaseStats(){
   set('databaseCoreCount',totals.core);set('databaseEnrichmentCount',totals.enrichment);set('databaseOnlineCount',totals.online);set('databaseAlfaizCount',totals.alfaiz);
   const footer=$('footerQuestionCount');if(footer)footer.textContent=totals.all.toLocaleString('id-ID')+' soal aktif';
   updateSectionOptions({TWK:totals.TWK,TIU:totals.TIU,TKP:totals.TKP});
-  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.';
+  const quarantinedCount=typeof ALFAIZ_QUARANTINE!=='undefined'?Object.keys(ALFAIZ_QUARANTINE).length:0;
+  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.'+(quarantinedCount?' '+quarantinedCount+' butir Al Faiz ditahan untuk verifikasi; seluruh arsip sumber tetap dipertahankan.':'');
 }
 function updateSetupPreview(){
   updateDatabaseStats();
@@ -3768,19 +3769,23 @@ async function loadOnlineUpdates(){
   }
 }
 
+const ALFAIZ_QUARANTINE=Object.freeze({
+ 'ALF-TIU-06-001':'Ditahan: ekstraksi sumber memuat opsi numerik berulang (15 dan 3), serta stem/pembahasan hasil ekstraksi tidak utuh. Tidak diaktifkan sampai naskah asli dapat diverifikasi.'
+});
 async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
-  // Bank soal dan atlas adalah aset terpisah. Kegagalan pemeriksaan atlas
-  // tidak boleh menggagalkan pemuatan 440 butir teks yang valid.
+  // Arsip sumber tetap 440 butir; butir yang belum dapat diverifikasi dikeluarkan
+  // dari bank aktif tanpa dihapus dari arsip aslinya.
   const bankResponse=await fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'});
   if(!bankResponse.ok)throw new Error('Database HTTP '+bankResponse.status);
   if(!bankResponse.body)throw new Error('Respons database tidak memiliki stream data.');
   const decompressed=bankResponse.body.pipeThrough(new DecompressionStream('gzip'));
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
-  const expected={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0},ids=new Set(),accepted=[];
+  const expected={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0},ids=new Set(),accepted=[],quarantined=[];
+  const quarantineIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   for(const item of payload.questions){
    if(!item||typeof item.id!=='string'||!/^ALF-[A-Z0-9-]+$/.test(item.id)||ids.has(item.id))throw new Error('ID soal kosong, tidak valid, atau duplikat.');
    if(!['TWK','TIU','TKP'].includes(item.section))throw new Error('Subtes tidak dikenal pada '+item.id+'.');
@@ -3790,15 +3795,17 @@ async function loadAlfaizBank(){
    if(typeof item.explanation!=='string'||!item.explanation.trim())throw new Error('Pembahasan kosong pada '+item.id+'.');
    if(item.figureImageIndex!==undefined&&item.figureImageIndex!==null&&(!Number.isInteger(item.figureImageIndex)||item.figureImageIndex<0||item.figureImageIndex>=ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows))throw new Error('Indeks gambar di luar atlas pada '+item.id+'.');
    ids.add(item.id);observed[item.section]++;
+   if(quarantineIds.has(item.id)){quarantined.push(item.id);continue;}
+   const normalizedOptions=item.options.map(v=>String(v).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\\s+/gu,' ').trim());
+   if(new Set(normalizedOptions).size!==5)throw new Error('Opsi duplikat di luar daftar karantina pada '+item.id+'.');
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
    accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
-  if(accepted.length!==440||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah soal/subtes tidak sesuai manifest 440 soal.');
-  // Commit atomik: bank aktif diganti hanya setelah seluruh 440 butir lolos validasi.
+  if(payload.questions.length!==440||accepted.length!==439||quarantined.length!==1||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/439/1.');
+  // Commit atomik: bank aktif diganti hanya setelah semua 439 butir lolos validasi.
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
-  status.textContent='Bank Al Faiz aktif: 440 soal (TWK 147, TIU 237, TKP 56); 38 butir memiliki ilustrasi atlas.';
+  status.textContent='Bank Al Faiz aktif: 439 soal (TWK 147, TIU 236, TKP 56); 1 soal ditahan untuk verifikasi. Arsip sumber 440 butir tetap dipertahankan; 38 soal aktif terhubung ke atlas.';
  }catch(error){
-  // Jangan pernah mengosongkan bank yang sudah termuat akibat kegagalan aset tambahan.
   status.textContent='Bank Al Faiz gagal dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Data sumber tidak dihapus; bank lain tetap tersedia.';
   const state=$('databaseSyncState');
   if(state)state.textContent=status.textContent;
