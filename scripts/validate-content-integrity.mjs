@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import { gunzipSync } from "node:zlib";
 
-const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const errors = [];
 function check(condition, message) {
@@ -18,7 +17,7 @@ function extractLiteral(source, name, opening, closing) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -42,7 +41,7 @@ for (let index = quarantineOpening; index < html.length; index++) {
   const char = html[index];
   if (objectQuote) {
     if (objectEscape) objectEscape = false;
-    else if (char === "\\\\") objectEscape = true;
+    else if (char === "\\") objectEscape = true;
     else if (char === objectQuote) objectQuote = null;
     continue;
   }
@@ -55,7 +54,7 @@ const quarantine = JSON.parse(html.slice(quarantineOpening, quarantineEnd));
 const activeCore = [...BANK, ...ENRICHMENT_BANK, ...TWK_ENRICHMENT_BANK];
 const sourceIds = new Set();
 function normalize(value) {
-  return String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\\s+/gu, " ").trim();
+  return String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim();
 }
 for (const q of activeCore) {
   check(q && typeof q.id === "string" && !sourceIds.has(q.id), `Missing/duplicate ID: ${q?.id || "(empty)"}`);
@@ -78,22 +77,22 @@ for (const id of requiredParagraphIds) {
   const q = activeCore.find(item => item.id === id);
   check(Boolean(q), `${id}: repaired paragraph question is missing.`);
   if (!q) continue;
-  const parts = q.question.split(/\\n\\s*\\n/);
+  const parts = q.question.split(/\n\s*\n/);
   const passage = parts[0] || "";
   const prompt = parts.slice(1).join(" ").trim();
-  const sentenceCount = (passage.match(/[.!?](?=\\s|$)/g) || []).length;
+  const sentenceCount = (passage.match(/[.!?](?=\s|$)/g) || []).length;
   check(passage.trim().length >= 150 && sentenceCount >= 2 && prompt.length >= 20,
     `${id}: context paragraph is incomplete or not separated from the question prompt.`);
 }
 const paragraphReferences = activeCore.filter(q => /paragraf tersebut|paragraf di atas|bacaan tersebut|teks tersebut/i.test(q.question));
 for (const q of paragraphReferences) {
-  const passage = q.question.split(/\\n\\s*\\n/)[0] || "";
+  const passage = q.question.split(/\n\s*\n/)[0] || "";
   check(passage.trim().length >= 150,
     `${q.id}: context-dependent paragraph reference has no self-contained passage.`);
 }
 const stems = new Map();
 for (const q of activeCore) {
-  const canonical = normalize(q.question).replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+  const canonical = normalize(q.question).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (stems.has(canonical)) errors.push(`Duplicate active stem: ${stems.get(canonical)} / ${q.id}`);
   else stems.set(canonical, q.id);
 }
@@ -115,7 +114,7 @@ for (const q of activeAlfaiz) sectionCounts[q.section]++;
 check(activeAlfaiz.length === 347, `Expected 347 active Al Faiz records, got ${activeAlfaiz.length}.`);
 check(sectionCounts.TWK === 118 && sectionCounts.TIU === 187 && sectionCounts.TKP === 42,
   `Al Faiz active section distribution mismatch: ${JSON.stringify(sectionCounts)}`);
-const optionArtifact = /(?:\\b\\d{2,3}\\s*\\|\\s*(?:[A-Z][a-z]+|TWK|TIU|TKP)|\\bTEMA\\s+\\d+\\b|\\bHalaman\\s+\\d+\\b)/i;
+const optionArtifact = /(?:\b\d{2,3}\s*\|\s*(?:[A-Z][a-z]+|TWK|TIU|TKP)|\bTEMA\s+\d+\b|\bHalaman\s+\d+\b)/i;
 for (const q of activeAlfaiz) {
   for (let index = 0; index < (q.options || []).length; index++) {
     check(!optionArtifact.test(q.options[index]), `${q.id}: page/footer artifact remains in option ${index + 1}.`);
