@@ -886,9 +886,9 @@ body[data-theme="dark"] .math-operator{color:#c0ceff}
 
 <section id="results" class="hidden">
   <div class="card">
-    <div class="result-topbar"><span class="tag">HASIL LATIHAN</span><button id="homeResultsBtn" class="btn outline home-btn" type="button">⌂ Beranda</button></div>
-    <h2 style="margin-top:10px">Sesi latihan selesai</h2>
-    <p class="muted small">Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.</p>
+    <div class="result-topbar"><span id="resultsTag" class="tag">HASIL LATIHAN</span><button id="homeResultsBtn" class="btn outline home-btn" type="button">⌂ Beranda</button></div>
+    <h2 id="resultsTitle" style="margin-top:10px">Sesi latihan selesai</h2>
+    <p id="resultsIntro" class="muted small">Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.</p>
     <div id="scoreHero" class="resultscore"></div>
     <div id="metrics" class="metricgrid"></div>
     <h3 style="margin:24px 0 8px">Rekap per bagian</h3><div id="sectionBars" class="sectionbars"></div>
@@ -1031,7 +1031,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2500);}
 function saveProgress(){
   if(!session.length||submitted)return;
-  // Persist a paused snapshot; wall-clock time while the page is closed is never counted.
+  // Practice stores paused time; CAT keeps its absolute deadline running while the page is closed.
   const elapsedSnapshot=elapsedMilliseconds();
   const remainingSnapshot=deadline?Math.max(0,deadline-Date.now()):pausedRemainingMs;
   try{
@@ -1057,7 +1057,7 @@ function restoreProgress(){
   answers=new Map((Array.isArray(saved.answers)?saved.answers:[]).filter(x=>Array.isArray(x)&&x.length===2&&sessionIds.has(x[0])&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<5));
   flagged=new Set((Array.isArray(saved.flagged)?saved.flagged:[]).filter(id=>sessionIds.has(id)));
   current=Math.max(0,Math.min(session.length-1,Number(saved.current)||0));
-  // Restored sessions are deliberately paused until the user presses "Lanjutkan sesi aktif".
+  // The interface is restored on demand; a CAT deadline remains absolute while the page is closed.
   deadline=saved.lastConfig?.mode==='simulation'&&Number.isFinite(saved.deadline)?saved.deadline:null;
   elapsedStartedAt=null;
   elapsedMsBase=Number.isFinite(saved.elapsedMsBase)?Math.max(0,saved.elapsedMsBase):0;
@@ -1320,8 +1320,11 @@ function renderResults(){
   });
   const pct=maxPoints?totalPoints/maxPoints*100:0;
   const isSim=lastConfig.mode==='simulation';
+  $('resultsTag').textContent=isSim?'HASIL SIMULASI CAT':'HASIL LATIHAN';
+  $('resultsTitle').textContent=isSim?'Simulasi CAT selesai':'Sesi latihan selesai';
+  $('resultsIntro').textContent=isSim?'Simulasi telah berakhir. Tinjau skor per subtes dan evaluasi setiap jawaban untuk melihat materi yang perlu ditingkatkan.':'Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.';
   $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${totalPoints} dari ${maxPoints} poin ${isSim?'simulasi':'latihan'}</b><div class="muted small">${perfect} opsi paling optimal • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Komposisi dan rentang bobot disesuaikan dengan SKD 2026. Skor ini tetap merupakan hasil simulasi pembelajaran, bukan hasil resmi CAT BKN.</div>':''}</div>`;
-  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${totalPoints}</strong><span>Poin latihan</span></div><div class="metric"><strong>${maxPoints}</strong><span>Poin maksimum</span></div><div class="metric"><strong>${perfect}</strong><span>Opsi paling optimal</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
+  $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${totalPoints}</strong><span>${isSim?'Poin simulasi':'Poin latihan'}</span></div><div class="metric"><strong>${maxPoints}</strong><span>Poin maksimum</span></div><div class="metric"><strong>${perfect}</strong><span>Opsi paling optimal</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
   const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.max?x.points/x.max*100:0;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.points}/${x.max}</b></div>`;}).join('');
   $('sectionBars').innerHTML=shown;
   if(isSim){
