@@ -393,10 +393,7 @@ for(const q of hard){
     ['cara cepat',q.quickMethod],
     ...(q.distractorAnalysis||[]).map((value,i)=>['analisis pengecoh '+String(i+1),value]),
     ...(q.optionScoringAnalysis||[]).map((value,i)=>['alasan penilaian opsi '+String(i+1),value.reason]),
-    ['rujukan',q.sourceReference||''],
-    ['arsip sumber',q.sourceQuestion||''],
-    ...(q.sourceOptions||[]).map((value,i)=>['opsi arsip '+String(i+1),value]),
-    ['pembahasan arsip',q.sourceExplanation||'']
+    ['rujukan',q.sourceReference||'']
   ];
   for(const [field,value] of fields){
     const t=String(value||'');
@@ -422,10 +419,7 @@ const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
   ...(q.optionScoringAnalysis||[]).map(x=>x.reason),
-  q.sourceReference||'',
-  q.sourceQuestion||'',
-  ...(q.sourceOptions||[]),
-  q.sourceExplanation||''
+  q.sourceReference||''
 ]).join(String.fromCharCode(10));
 const spellPath=path.join(root,'skd-active-questions-spellcheck.txt');
 fs.writeFileSync(spellPath,spellText,'utf8');
