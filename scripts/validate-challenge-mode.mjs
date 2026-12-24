@@ -248,7 +248,7 @@ for(const q of hard){
   const correctRatio=correctLength/Math.max(1,distractorMean);
   maxOptionCv=Math.max(maxOptionCv,cv);if(cv>0.75)optionCvOverLimit++;
   if(cv>0.75)throw new Error(q.id+': opsi terlalu timpang menurut koefisien variasi panjang.');
-  if(correctRatio>1.6)throw new Error(q.id+': panjang kunci terlalu menonjol dibandingkan distraktor.');
+  if(correctRatio>1.6)throw new Error(q.id+': panjang kunci terlalu menonjol (rasio '+correctRatio.toFixed(2)+'); kunci='+correctLength+' karakter, rerata pengecoh='+distractorMean.toFixed(1)+'. Stem='+q.question.slice(0,220)+'; opsi='+JSON.stringify(q.options));
   if(!optionStatsByType[q.veryHardType])optionStatsByType[q.veryHardType]={count:0,maxCv:0,cvOver075:0,maxCorrectRatio:0,keyLongerThan16:0,examples:[]};
   const os=optionStatsByType[q.veryHardType];os.count++;os.maxCv=Math.max(os.maxCv,cv);if(cv>0.75)os.cvOver075++;os.maxCorrectRatio=Math.max(os.maxCorrectRatio,correctRatio);if(correctRatio>1.6){os.keyLongerThan16++;if(os.examples.length<20)os.examples.push({id:q.id,keyLength:correctLength,distractorMean:Number(distractorMean.toFixed(1)),ratio:Number(correctRatio.toFixed(2)),options:q.options});}
   typeCounts[q.veryHardType]=(typeCounts[q.veryHardType]||0)+1;
