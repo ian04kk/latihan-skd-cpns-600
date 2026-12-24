@@ -105,6 +105,9 @@ for (const token of [
 ]) {
   check(html.includes(token), `index.html is missing practice/simulation integration token: ${token}.`);
 }
+for (const id of quarantinedIds) {
+  check(html.includes(`"${id}": "Ditahan:`), `${id}: specific quarantine reason missing from index.html.`);
+}
 check(!html.includes("id=\"levelSelect\""), "Difficulty selector should be removed; sessions mix levels automatically.");
 check(!html.includes("id=\"durationSelect\""), "Simulation duration should be fixed at 100 minutes.");
 check(!html.includes("class=\"quality-standards\""), "Structural audit panel should not be visible in the setup UI.");
