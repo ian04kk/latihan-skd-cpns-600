@@ -16,7 +16,6 @@ function question(id) {
 }
 function normalize(value) {
   return String(value || "").normalize("NFKC").toLocaleLowerCase("id-ID")
-    .replace(/[.,!?;:…'"“”‘’()[\]{}]/gu, "")
     .replace(/\s+/gu, " ").trim();
 }
 function correctText(q) {
@@ -230,7 +229,7 @@ const tkpRequirements = {
 };
 for (const [id,phrases] of Object.entries(tkpRequirements)) {
   const q=question(id), key=correctText(q).toLocaleLowerCase("id-ID");
-  for (const phrase of phrases) check(key.includes(phrase), id + ": selected response misses essential safeguard "" + phrase + "".");
+  for (const phrase of phrases) check(key.includes(phrase), id + ': selected response misses essential safeguard "' + phrase + '".');
 }
 
 // The source-derived 600-item bank includes one legacy grammar item whose answer
