@@ -736,6 +736,24 @@ body[data-theme="dark"] .study-warning{background:#43351f;color:#f4d79c;border-c
 [data-theme="dark"] .database-source{color:#a7b4cb}
 [data-theme="dark"] .database-source strong{color:#e2e9f7}
 
+
+/* Readability layer: preserve intended line breaks and distinguish mathematical operators. */
+.qtext,.opttext,.reviewbody p,.reviewbody li,.source-passage p{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.math-operator{
+  display:inline-block;
+  min-width:.72em;
+  padding:0 .045em;
+  text-align:center;
+  font-family:"Cambria Math","STIX Two Math","Noto Sans Math",serif;
+  font-weight:850;
+  letter-spacing:0;
+  color:#294b88;
+}
+body[data-theme="dark"] .math-operator{color:#c0ceff}
 </style>
 </head>
 <body>
@@ -969,7 +987,7 @@ const passage=!q.veryHardVersion&&typeof QUESTION_PASSAGES!=='undefined'?QUESTIO
 if(passage){
  const card=document.createElement('section');card.className='source-passage';
  const k=document.createElement('div');k.className='supplement-kicker';k.textContent='BACAAN PENDUKUNG';
- const p=document.createElement('p');p.textContent=passage;
+ const p=document.createElement('p');appendReadableText(p,passage);
  card.append(k,p);host.appendChild(card);shown=true;
 }
 const tbl=!q.veryHardVersion&&typeof QUESTION_TABLES!=='undefined'?QUESTION_TABLES[q.id]:null;
@@ -1159,10 +1177,30 @@ function renderGrid(){
   const grid=$('numberGrid');grid.innerHTML='';
   session.forEach((q,i)=>{const b=document.createElement('button');b.className='num'+(answers.has(q.id)?' answered':'')+(flagged.has(q.id)?' flagged':'')+(i===current?' current':'');b.textContent=i+1;b.title=`${q.section} ${q.num} — ${q.topic}`;b.addEventListener('click',()=>{current=i;renderQuestion();saveProgress();});grid.appendChild(b);});
 }
+function appendReadableText(node,value){
+  if(!node)return;
+  const labels={'×':'dikali','÷':'dibagi','−':'dikurangi','+':'ditambah','=':'sama dengan','≤':'kurang dari atau sama dengan','≥':'lebih dari atau sama dengan','≠':'tidak sama dengan','±':'plus atau minus'};
+  const fragment=document.createDocumentFragment();
+  const parts=String(value??'').split(/([×÷−+=≤≥≠±])/g);
+  for(const part of parts){
+    if(!part)continue;
+    if(Object.prototype.hasOwnProperty.call(labels,part)){
+      const operator=document.createElement('span');
+      operator.className='math-operator';
+      operator.textContent=part;
+      operator.setAttribute('aria-label',labels[part]);
+      fragment.appendChild(operator);
+    }else{
+      fragment.appendChild(document.createTextNode(part));
+    }
+  }
+  node.appendChild(fragment);
+}
+
 function renderQuestion(){
   const q=session[current];if(!q)return;
   $('qSection').textContent=q.section;$('qLevel').textContent='Sangat Sulit';$('qNumber').textContent=`Soal ${current+1} dari ${session.length}`;
-  $('qText').textContent=q.question;$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
+  $('qText').replaceChildren();appendReadableText($('qText'),q.question);$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
   const warning=getQuestionQualityWarning(q);
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
   const options=$('options');options.innerHTML='';
@@ -1171,7 +1209,7 @@ function renderQuestion(){
     const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=j;radio.checked=answers.get(q.id)===j;radio.setAttribute('aria-label',`${LETTERS[j]}. ${o.text}`);radio.style.cssText='position:absolute;opacity:0;width:1px;height:1px';
     const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[j];
     const visualToken=o.visualToken||(!q.veryHardVersion?(CHOICE_VISUALS[q.id]||[])[o.sourceIndex]:null);if(visualToken){const vh=document.createElement('span');vh.className='opt-visual-holder';vh.appendChild(tokenSVG(visualToken));label.appendChild(vh);}
-    const text=document.createElement('span');text.className='opttext';text.textContent=o.text;
+    const text=document.createElement('span');text.className='opttext';appendReadableText(text,o.text);
     label.append(radio,letter,text);label.addEventListener('click',()=>choose(j));options.appendChild(label);
   });
   $('prevBtn').disabled=current===0;$('nextBtn').textContent=current===session.length-1?'Ke soal pertama ↺':'Berikutnya →';
@@ -1376,11 +1414,11 @@ function renderReview(){
     const label=document.createElement('span');label.textContent=`${q.section} • ${q.difficultyLabel||q.level} • No. ${q.num}${getQuestionQualityWarning(q)?' • Perlu verifikasi sumber':''}`;
     s.append(status,label);d.appendChild(s);
     const body=document.createElement('div');body.className='reviewbody';renderQuestionExtras(q,body);
-    const p=document.createElement('p');p.style.fontWeight='700';p.textContent=q.question;body.appendChild(p);
+    const p=document.createElement('p');p.style.fontWeight='700';appendReadableText(p,q.question);body.appendChild(p);
     if(getQuestionQualityWarning(q)){const warn=document.createElement('p');warn.className='qquality';warn.textContent=getQuestionQualityWarning(q);body.appendChild(warn);}
-    const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';you.appendChild(document.createTextNode(q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`));if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
-    const right=document.createElement('p');right.innerHTML=q.section==='TKP'?'<b>Opsi dengan skor tertinggi (5/5):</b> ':'<b>Kunci jawaban:</b> ';right.appendChild(document.createTextNode(`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`));if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
-    const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan analitis:</b> ';exp.appendChild(document.createTextNode(q.explanation));body.appendChild(exp);
+    const you=document.createElement('p');you.innerHTML='<b>Jawaban Anda:</b> ';appendReadableText(you,q.selected===undefined?'Belum dijawab':`${LETTERS[q.selected]}. ${q.displayOptions[q.selected].text}`);if(q.selected!==undefined&&q.displayOptions[q.selected].visualToken)you.appendChild(tokenSVG(q.displayOptions[q.selected].visualToken));body.appendChild(you);
+    const right=document.createElement('p');right.innerHTML=q.section==='TKP'?'<b>Opsi dengan skor tertinggi (5/5):</b> ':'<b>Kunci jawaban:</b> ';appendReadableText(right,`${LETTERS[q.correctDisplayIndex]}. ${q.displayOptions[q.correctDisplayIndex].text}`);if(q.displayOptions[q.correctDisplayIndex].visualToken)right.appendChild(tokenSVG(q.displayOptions[q.correctDisplayIndex].visualToken));body.appendChild(right);
+    const exp=document.createElement('p');exp.innerHTML='<b>Pembahasan analitis:</b> ';appendReadableText(exp,q.explanation);body.appendChild(exp);
     if(q.quickMethod){const quick=document.createElement('p');quick.className='study-shortcut';quick.textContent='CARA CEPAT: '+q.quickMethod;body.appendChild(quick);}
     if(q.sourceReference){const ref=document.createElement('p');ref.className='learning-muted';ref.textContent='RUJUKAN/PRINSIP: '+q.sourceReference;body.appendChild(ref);}
     if(q.answerProof&&q.answerProof.details){const proof=document.createElement('p');proof.className='learning-muted';proof.textContent='JEJAK PEMBUKTIAN: '+JSON.stringify(q.answerProof.details);body.appendChild(proof);}
@@ -1958,7 +1996,7 @@ function veryHardTwk(q,seed){
       quick='Pisahkan efisiensi perjalanan dari aksesibilitas. Baca rata-rata bersama distribusi antarkelompok dan indikator keselamatan.';
       proof={travelA,travelB,minutesSaved:travelA-travelB,accessA,accessB,accessGap:Math.abs(accessA-accessB)};
     }
-    return veryHardMake(q,'Bacalah paragraf berikut dengan cermat. '+passage+'\\n\\nSimpulan yang paling kuat dan tetap berada dalam batas informasi teks adalah ...',correct,wrong,explanation,quick,'TWK-BAHASA','Penalaran membaca: batas inferensi, kualitas bukti, dan hubungan keluaran-hasil',undefined,proof);
+    return veryHardMake(q,'Bacalah paragraf berikut dengan cermat. '+passage+'\n\nSimpulan yang paling kuat dan tetap berada dalam batas informasi teks adalah ...',correct,wrong,explanation,quick,'TWK-BAHASA','Penalaran membaca: batas inferensi, kualitas bukti, dan hubungan keluaran-hasil',undefined,proof);
   }
   if(topic.includes('kalimat')||topic.includes('bahasa indonesia')||topic.includes('redaksi')){
     const cases=[
@@ -2980,7 +3018,7 @@ function veryHardTiu(q,seed){
       cell(1,2).count+' titik '+arrows[answerCell.direction],
       answerCell.count+' titik '+arrows[cell(1,2).direction]
     ];
-    const stem='Perhatikan matriks 3 × 3. Setiap sel memuat jumlah titik dan arah panah. Perubahan ke kanan dan ke bawah mengikuti aturan berbeda; keduanya harus diterapkan secara bersamaan.\\n'+cells.slice(0,3).join(' | ')+'\\n'+cells.slice(3,6).join(' | ')+'\\n'+cells.slice(6,9).join(' | ')+'\\nKombinasi yang tepat untuk sel kanan bawah adalah ...';
+    const stem='Perhatikan matriks 3 × 3. Setiap sel memuat jumlah titik dan arah panah. Perubahan ke kanan dan ke bawah mengikuti aturan berbeda; keduanya harus diterapkan secara bersamaan.\n'+cells.slice(0,3).join(' | ')+'\n'+cells.slice(3,6).join(' | ')+'\n'+cells.slice(6,9).join(' | ')+'\nKombinasi yang tepat untuk sel kanan bawah adalah ...';
     const exp='Pola jumlah titik bertambah '+rightIncrement+' setiap satu sel ke kanan dan '+downIncrement+' setiap satu sel ke bawah. Arah panah berputar searah jarum jam sebanyak '+(rightRotation*90)+'° untuk perpindahan ke kanan dan '+(downRotation*90)+'° untuk perpindahan ke bawah. Dari sel kiri atas yang berisi '+baseCount+' titik dan panah '+arrows[baseDirection]+', perpindahan dua kolom dan dua baris menghasilkan '+answer+'.';
     return veryHardMake(q,stem,answer,wrong,exp,'Hitung atribut secara terpisah. Untuk jumlah titik, tambahkan dua kali perubahan horizontal dan dua kali perubahan vertikal. Untuk panah, jumlahkan rotasi horizontal dan vertikal secara modular 360°, lalu cocokkan keduanya pada sel yang hilang.','TIU-MATRIX','Penalaran figural: transformasi matriks dua sumbu',undefined,{baseCount,rightIncrement,downIncrement,baseDirection,rightRotation,downRotation,expectedCount:answerCell.count,expectedDirection:answerCell.direction,answer});
   }
@@ -3089,12 +3127,12 @@ function veryHardTiu(q,seed){
     const rates=rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
     if(new Set(rates.map(x=>x.rate.toFixed(10))).size!==rows.length)throw new Error('Nilai produktivitas tabel tidak dapat dibedakan untuk '+q.id);
     const best=rates[0];
-    const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+veryHardFormatDecimal(x.good/x.hours,2)+' unit baik/jam)');
-    options.push(best.name+' ('+veryHardFormatDecimal(best.gross/best.hours,2)+' unit bruto/jam; cacat diabaikan)');
-    const table=rows.map(x=>x.name+': produksi bruto '+x.gross+' unit; cacat '+x.defect+'%; jam kerja '+x.hours).join('\\n');
-    const stem='Empat unit memiliki data berikut.\\n'+table+'\\nProduktivitas efektif didefinisikan sebagai jumlah unit baik per jam kerja, dengan unit baik = produksi bruto × (1 − tingkat cacat). Unit dengan produktivitas efektif tertinggi adalah ...';
-    const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% / '+x.hours+' = '+veryHardFormatDecimal(x.good/x.hours,3)+' unit baik/jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
-    return veryHardMake(q,stem,best.name+' ('+veryHardFormatDecimal(best.rate,2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung unit baik setelah mengurangi cacat, lalu bagi dengan jam kerja untuk memperoleh produktivitas yang sebanding.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat',undefined,{rows:rows.map(x=>({name:x.name,gross:x.gross,defect:x.defect,hours:x.hours,good:x.good,rate:x.good/x.hours})),winner:best.name,winnerRate:best.good/best.hours});
+    const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+veryHardFormatDecimal(x.good/x.hours,2)+' unit baik per jam)');
+    options.push(best.name+' ('+veryHardFormatDecimal(best.gross/best.hours,2)+' unit bruto per jam; tingkat cacat diabaikan)');
+    const table=rows.map(x=>x.name+': produksi bruto '+x.gross+' unit; tingkat cacat '+x.defect+'%; jam kerja '+x.hours+' jam').join('\n');
+    const stem='Empat unit memiliki data berikut:\n'+table+'\nProduktivitas efektif dihitung sebagai jumlah unit baik per jam kerja. Jumlah unit baik = produksi bruto × (1 − tingkat cacat). Unit dengan produktivitas efektif tertinggi adalah ...';
+    const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% ÷ '+x.hours+' jam = '+veryHardFormatDecimal(x.good/x.hours,3)+' unit baik per jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
+    return veryHardMake(q,stem,best.name+' ('+veryHardFormatDecimal(best.rate,2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung jumlah unit baik dengan mengurangi tingkat cacat, lalu bagi hasilnya dengan jam kerja untuk memperoleh produktivitas per jam.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat',undefined,{rows:rows.map(x=>({name:x.name,gross:x.gross,defect:x.defect,hours:x.hours,good:x.good,rate:x.good/x.hours})),winner:best.name,winnerRate:best.good/best.hours});
   }
   return veryHardMake(q,'Dalam evaluasi empat alternatif, setiap kesimpulan harus mengikuti seluruh premis yang diberikan dan tidak boleh menambahkan asumsi. '+String(q.topic||'Penalaran umum')+': pilih simpulan yang paling kuat berdasarkan informasi terukur dan batasan yang disebutkan.', 'Kesimpulan yang mempertahankan seluruh premis dan tidak melampaui cakupan data.',[
     'Kesimpulan yang menggeneralisasi hasil satu kasus ke seluruh populasi tanpa pembanding.',
