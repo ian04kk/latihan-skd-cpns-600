@@ -1996,7 +1996,7 @@ function veryHardTwk(q,seed){
       {actor:'petugas pengujian',document:'lembar uji',target:'kepala teknis',unit:'pengujian',report:'rekap hasil uji',data:'hasil pengukuran',rule:'Tentukan pelaku pengujian, hasil pengukuran, dan penerima laporan secara terpisah.'},
       {actor:'petugas administrasi',document:'surat keputusan',target:'sekretaris unit',unit:'administrasi',report:'register keputusan',data:'nomor keputusan',rule:'Pastikan nomor keputusan menjadi objek pencatatan dan bukan subjek pelaku.'}
     ];
-    const context=contexts[veryHardHash(q.id+'|twk-sentence-context')%contexts.length];
+    const context=contexts[veryHardQuestionOrdinal(q)%contexts.length];
     const applyContext=value=>{
       let out=String(value);
       const terms=[['tim',context.actor],['dokumen',context.document],['pimpinan',context.target],['unit',context.unit],['laporan',context.report],['data',context.data]];
