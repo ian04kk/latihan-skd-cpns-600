@@ -182,7 +182,7 @@ function verifyTiuProof(q){
     const items=d.figureData?.items||[];
     if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||d.oddToken!=='trapezoid-outline'||items[d.oddIndex]!==d.oddToken||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
   }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE'){
-    if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||q.options[q.correctIndex]!==d.conclusion+'.')throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
+    if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||!q.options[q.correctIndex].startsWith(d.conclusion+'.'))throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
     d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': premis naratif '+(i+1)+' tidak sesuai dengan pembuktian.');});
   }else if(q.veryHardType==='TIU-ANALYTIC-SCHEDULE'){
     const [P,R,Q,S]=d.solution||[];
@@ -207,7 +207,7 @@ function verifyTiuProof(q){
     if(discounted!==d.discounted||tax!==d.taxAmount||total!==d.total||!correct.startsWith(formatted))throw new Error(q.id+': harga akhir setelah diskon, pajak, dan pengiriman tidak konsisten.');
   }else if(q.veryHardType==='TIU-DATA-SUFFICIENCY'){
     const x=(d.sum+d.difference)/2,y=(d.sum-d.difference)/2;
-    if(x!==d.x||y!==d.y||correct!=='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.')throw new Error(q.id+': kecukupan data tidak terverifikasi secara aljabar.');
+    if(x!==d.x||y!==d.y||!correct.startsWith('Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.'))throw new Error(q.id+': kecukupan data tidak terverifikasi secara aljabar.');
   }else if(q.veryHardType==='TIU-SERIES-FIBONACCI'){
     const a=d.sequence;
     if(!Array.isArray(a)||a.length!==7)throw new Error(q.id+': deret Fibonacci tidak memiliki tujuh suku awal.');
@@ -226,6 +226,7 @@ function verifyTiuProof(q){
     }else throw new Error(q.id+': mode perbandingan laju tidak dikenal.');
   }else if(q.veryHardType==='TIU-TABLE-OPTIMAL'){
     const best=d.pairs.filter(x=>x.feasible).sort((a,b)=>b.good-a.good)[0];
+    for(const pair of d.pairs){const [leftName,rightName]=pair.name.split(' + '),left=d.plans.find(x=>x.name===leftName),right=d.plans.find(x=>x.name===rightName);if(!left||!right)throw new Error(q.id+': nama paket pada tabel tidak ditemukan.');const cost=left.cost+right.cost,good=left.output*(100-left.defect)/100+right.output*(100-right.defect)/100;if(cost!==pair.cost||Math.abs(good-pair.good)>1e-9||pair.feasible!==(cost<=d.budget))throw new Error(q.id+': biaya, output baik, atau kelayakan kombinasi tabel tidak konsisten.');}
     if(!best||best.name!==d.best||best.cost!==d.bestCost||Math.abs(best.good-d.bestGood)>1e-9||d.pairs.some(x=>x.feasible&&x.name!==best.name&&Math.abs(x.good-best.good)<1e-9)||!correct.startsWith(best.name+' ('))throw new Error(q.id+': pasangan tabel tidak menghasilkan solusi optimal tunggal.');
     d.plans.forEach(plan=>{const pair=d.pairs.find(x=>x.name.split(' + ').includes(plan.name));if(!pair)throw new Error(q.id+': pasangan tabel tidak terarsip lengkap.');});
   }
