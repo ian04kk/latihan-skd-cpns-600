@@ -2493,7 +2493,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const sla=60+(veryHardHash(String(seed)+'|tkp-sla')%4)*30;
     return {
       stem:' Data tambahan: '+queue+' permohonan masih mengantre, '+priority+' di antaranya masuk kategori prioritas, sedangkan standar waktu layanan adalah '+sla+' menit.',
-      correct:' Prioritas harus mengikuti urgensi dan standar waktu layanan, disertai pencatatan yang dapat direkonsiliasi.',
+      correct:' sesuai SLA dan urgensi.',
       suffix:[
         '; pemantauan ketercapaian SLA belum ditetapkan.',
         '; evaluasi antrean baru dilakukan setelah layanan berakhir.',
@@ -2510,7 +2510,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const critical=2+(veryHardHash(String(seed)+'|tkp-critical')%5);
     return {
       stem:' Data tambahan: tenggat tersisa '+days+' hari kerja, '+mismatch+'% data belum cocok antar-sumber, dan '+critical+' indikator bersifat material bagi keputusan.',
-      correct:' Risiko data material perlu diselesaikan atau dinyatakan terbuka sebelum laporan disahkan.',
+      correct:' sebelum disahkan.',
       suffix:[
         '; batas penyelesaian dan pemilik verifikasi belum dipastikan.',
         '; pekerjaan berisiko tinggi belum dipisahkan dari pekerjaan rutin.',
@@ -2527,7 +2527,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const periods=2+(veryHardHash(String(seed)+'|tkp-periods')%4);
     return {
       stem:' Data tambahan: '+units+' unit memakai '+fields+' indikator dengan definisi berbeda dan periode pelaporan '+periods+' bulan yang belum seluruhnya selaras.',
-      correct:' Definisi, satuan, periode, dan pemilik data harus disepakati sebelum agregasi lintas unit.',
+      correct:' sebelum agregasi.',
       suffix:[
         '; pemilik definisi dan jadwal pemutakhiran belum ditetapkan.',
         '; sebagian indikator masih digabung sebelum rekonsiliasi.',
@@ -2544,7 +2544,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const sensitive=2+(veryHardHash(String(seed)+'|tkp-sensitive')%8);
     return {
       stem:' Data tambahan: sistem mencatat '+events+' kejadian akses tidak lazim dari '+accounts+' akun, dengan '+sensitive+' kelompok data yang diklasifikasikan sensitif.',
-      correct:' Akses berisiko perlu dibatasi sesuai kewenangan, log dipertahankan, dan dampak insiden dilaporkan melalui prosedur resmi.',
+      correct:' melalui prosedur insiden.',
       suffix:[
         '; pemeriksaan dampak pada seluruh data sensitif belum dilakukan.',
         '; pemilik akun belum dikonfirmasi melalui kanal resmi.',
@@ -2561,7 +2561,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const groups=2+(veryHardHash(String(seed)+'|tkp-groups')%5);
     return {
       stem:' Data tambahan: kelompok sasaran tersebar pada '+groups+' wilayah, jarak layanan terjauh '+distance+' km, dan akses kanal digital hanya '+access+'% pada wilayah terpencil.',
-      correct:' Alokasi layanan perlu mengikuti hambatan akses dan kebutuhan kelompok, bukan hanya jumlah transaksi.',
+      correct:' menurut kebutuhan.',
       suffix:[
         '; pemerataan hasil antarwilayah belum diukur.',
         '; pendampingan bagi kelompok yang sulit dijangkau belum tersedia.',
@@ -2576,7 +2576,7 @@ function veryHardTkpScenarioVariation(topic,seed){
   const reports=3+(veryHardHash(String(seed)+'|tkp-reports')%11);
   return {
     stem:' Data tambahan: terdapat '+versions+' versi informasi yang beredar dan '+reports+' laporan warga yang belum semuanya diverifikasi.',
-    correct:' Verifikasi sumber dan konteks terlebih dahulu, lindungi hak pihak terdampak, dan gunakan jalur eskalasi sesuai kewenangan.',
+    correct:' sesuai kewenangan.' ,
     suffix:[
       '; batas kepastian informasi belum disampaikan.',
       '; laporan yang belum diverifikasi masih diperlakukan sebagai fakta.',
