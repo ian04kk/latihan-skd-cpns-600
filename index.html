@@ -1599,8 +1599,329 @@ function veryHardDistractorReason(kind,index){
   const reasons=groups[kind]||['mengabaikan satu batasan penting pada soal','menggunakan relasi yang benar pada variabel yang keliru','menarik kesimpulan yang melampaui informasi','memakai prosedur relevan tetapi tidak memenuhi seluruh syarat'];
   return reasons[index]||'tidak konsisten dengan seluruh premis dan data';
 }
+function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,quick){
+  const pools={
+    'TWK-PANCASILA-NASIONALISME':{
+      factor:[
+        'indeks kerentanan bencana dan proporsi penduduk terdampak',
+        'waktu tempuh warga menuju fasilitas layanan dasar',
+        'cakupan layanan bagi kelompok penyandang disabilitas',
+        'angka putus sekolah dan keberlanjutan hasil belajar',
+        'proporsi rumah tangga tanpa akses air minum aman',
+        'selisih tingkat kemiskinan antarkecamatan',
+        'risiko abrasi dan kehilangan mata pencaharian pesisir',
+        'kesenjangan konektivitas digital antardaerah',
+        'tingkat keterjangkauan transportasi umum bagi pekerja',
+        'proporsi warga yang belum menerima informasi dalam bahasa yang dipahami',
+        'jumlah kasus layanan yang tidak selesai pada kontak pertama',
+        'tingkat paparan polusi pada kelompok rentan',
+        'ketersediaan tenaga kesehatan dibandingkan kebutuhan penduduk',
+        'perbedaan biaya akses layanan antara wilayah daratan dan kepulauan',
+        'tingkat partisipasi kelompok terdampak dalam konsultasi publik',
+        'jumlah rumah tangga yang berada pada zona risiko tinggi',
+        'perbedaan capaian hasil layanan menurut kelompok usia',
+        'proporsi penerima manfaat yang memenuhi kriteria tetapi belum terjangkau',
+        'waktu pemulihan layanan dasar setelah gangguan',
+        'tingkat keberhasilan pengaduan dan penyelesaian keberatan warga'
+      ],
+      evidence:[
+        'peta risiko yang diperbarui dan dapat ditelusuri sumber datanya',
+        'baseline antarwilayah dengan periode pengukuran yang sama',
+        'hasil survei akses yang mencakup kelompok sulit dijangkau',
+        'data administrasi yang sudah melalui rekonsiliasi',
+        'hasil konsultasi dengan kelompok terdampak dan catatan keberatannya',
+        'audit mutu layanan pada sampel yang representatif',
+        'data spasial fasilitas dan waktu tempuh aktual',
+        'hasil pengukuran outcome setelah program berjalan',
+        'laporan pengawasan independen atas pelaksanaan kebijakan',
+        'catatan biaya siklus hidup dari setiap alternatif kebijakan',
+        'data penerima manfaat yang sudah diverifikasi dan dideduplikasi',
+        'indikator keselamatan dan aksesibilitas fasilitas',
+        'hasil evaluasi sebelum dan sesudah intervensi',
+        'rekam jejak alokasi anggaran dan realisasi per wilayah',
+        'data ketidakpastian dan keterbatasan metode pengukuran',
+        'hasil pemantauan lapangan pada musim dan periode berbeda',
+        'catatan layanan yang gagal serta alasan kegagalannya',
+        'dokumen dasar hukum dan kriteria kelayakan penerima',
+        'data keluhan yang dikelompokkan menurut jenis hambatan',
+        'hasil evaluasi pemerataan manfaat antarkelompok'
+      ],
+      constraint:[
+        'alokasi tidak boleh hanya mengikuti jumlah penduduk tanpa mempertimbangkan kebutuhan',
+        'standar hasil nasional harus dijaga meskipun metode lokal dapat berbeda',
+        'kelompok yang paling sulit dijangkau tidak boleh hilang dari denominator evaluasi',
+        'keputusan harus dapat diajukan keberatan melalui mekanisme yang terbuka',
+        'anggaran terbatas sehingga prioritas harus memiliki dasar yang dapat diuji',
+        'kriteria harus diterapkan setara pada pihak dengan kondisi yang sebanding',
+        'perbedaan budaya tidak boleh mengurangi hak dasar warga',
+        'kepentingan mayoritas tidak menghapus perlindungan konstitusional kelompok kecil',
+        'perubahan metode harus tetap menjaga keselamatan dan mutu layanan',
+        'manfaat dan beban kebijakan harus dihitung untuk wilayah terdampak',
+        'data pribadi hanya digunakan sesuai tujuan pemrosesan yang sah',
+        'hasil program harus diukur, bukan hanya jumlah kegiatan yang dilaksanakan',
+        'penyesuaian akses harus didasarkan pada hambatan yang terukur',
+        'keputusan tidak boleh memberi keistimewaan tanpa alasan objektif',
+        'tindak lanjut harus memiliki penanggung jawab serta batas waktu',
+        'kebijakan perlu mempertahankan akses warga selama masa transisi',
+        'perbedaan kondisi awal harus diperhitungkan saat membandingkan capaian',
+        'setiap pengecualian harus dicatat dan dapat ditinjau kembali',
+        'hasil evaluasi harus memisahkan keluaran, hasil, dan dampak',
+        'informasi yang belum terverifikasi tidak boleh menjadi dasar tunggal keputusan'
+      ]
+    },
+    'TWK-UUD':{
+      factor:[
+        'jenis norma yang dimohonkan untuk diuji',
+        'ketentuan konstitusi yang digunakan sebagai batu uji',
+        'status norma apakah sudah diundangkan atau masih berupa rancangan',
+        'batas kewenangan lembaga yang dinyatakan langsung dalam UUD',
+        'kedudukan hukum pihak yang mengajukan permohonan',
+        'jenis sengketa apakah menyangkut norma atau kewenangan lembaga',
+        'tingkat peraturan dalam hierarki perundang-undangan',
+        'materi muatan yang menjadi ruang kewenangan lembaga perwakilan daerah',
+        'syarat pengajuan dan kuorum dalam perubahan UUD',
+        'pemisahan fungsi audit, legislasi, dan pengujian yudisial',
+        'akibat hukum yang diminta pemohon',
+        'lembaga yang menetapkan keputusan akhir menurut konstitusi',
+        'pihak yang menerima hasil pemeriksaan keuangan negara',
+        'perbedaan pengujian undang-undang dan pengujian peraturan di bawah undang-undang',
+        'batas tindakan administratif yang dapat diperiksa melalui peradilan',
+        'keterkaitan objek perkara dengan pasal kewenangan yang dirujuk',
+        'fungsi pertimbangan dan fungsi pengajuan rancangan undang-undang',
+        'syarat persetujuan dalam proses perubahan konstitusi',
+        'batas antara pengawasan politik dan kewenangan mengadili',
+        'hubungan antara Pembukaan UUD dan pasal-pasal Batang Tubuh'
+      ],
+      evidence:[
+        'naskah norma yang dimohonkan dan versi yang berlaku',
+        'pasal UUD yang menjadi dasar kewenangan',
+        'dokumen pembentukan peraturan serta hierarki normanya',
+        'permohonan yang menjelaskan kerugian konstitusional',
+        'risalah pembahasan dan ketentuan prosedural yang relevan',
+        'putusan pengadilan yang menguraikan batas kewenangan',
+        'laporan pemeriksaan yang diserahkan kepada lembaga perwakilan',
+        'rumusan materi muatan yang secara limitatif ditetapkan UUD',
+        'dokumen resmi pengajuan perubahan UUD',
+        'ketentuan tentang objek dan batu uji dalam perkara',
+        'berkas perkara yang membedakan sengketa norma dan sengketa kewenangan',
+        'pasal yang mengatur prosedur serta akibat putusan',
+        'catatan pengundangan dan tanggal mulai berlaku',
+        'ketentuan konstitusional tentang susunan dan fungsi lembaga',
+        'peraturan pelaksana yang menjadi objek pengujian'
+      ],
+      constraint:[
+        'kewenangan tidak dapat diperluas hanya karena kemiripan fungsi',
+        'objek dan batu uji harus cocok dengan forum pengujian yang dipilih',
+        'fungsi legislasi tidak sama dengan fungsi pengujian norma',
+        'hasil pemeriksaan keuangan tidak identik dengan putusan yudisial',
+        'kewenangan daerah harus dibaca dalam batas yang ditetapkan UUD',
+        'perubahan konstitusi mengikuti prosedur khusus dan syarat kuorum',
+        'putusan harus berada dalam lingkup permohonan dan kewenangan lembaga',
+        'peraturan di bawah undang-undang tidak diuji dengan mekanisme yang sama seperti undang-undang',
+        'lembaga perwakilan tidak otomatis berwenang membatalkan norma melalui fungsi anggaran',
+        'syarat prosedural tidak dapat diganti dengan kesepakatan informal',
+        'setiap kewenangan harus memiliki dasar konstitusional yang jelas',
+        'objek perkara harus dibedakan dari akibat kebijakan yang dipersoalkan',
+        'batu uji tidak boleh dipilih hanya karena tingkat normanya lebih tinggi',
+        'fungsi memberi pertimbangan tidak sama dengan kewenangan menetapkan undang-undang',
+        'mekanisme pengujian harus mengikuti jenis peraturan yang disengketakan'
+      ]
+    },
+    'TWK-INTEGRITAS':{
+      factor:[
+        'waktu pengungkapan hubungan pribadi sebelum penilaian dimulai',
+        'pemisahan tugas antara pemilik data, pemeriksa, dan pengesah',
+        'asal-usul angka yang digunakan dalam laporan kinerja',
+        'rekam versi sebelum dan sesudah koreksi data',
+        'hubungan pihak pemberi dengan keputusan yang dapat dipengaruhi',
+        'bukti penerimaan hadiah dan status pelaporannya',
+        'tingkat materialitas temuan yang diminta untuk dihapus',
+        'jalur eskalasi ketika arahan atasan bertentangan dengan bukti',
+        'akses terhadap dokumen rahasia berdasarkan kebutuhan tugas',
+        'kriteria objektif untuk memilih penerima manfaat',
+        'potensi konflik yang timbul meskipun belum ada kerugian aktual',
+        'penanggung jawab validasi dan persetujuan perubahan',
+        'waktu pelaporan gratifikasi sesuai ketentuan',
+        'bukti pendukung sebelum rekomendasi diterapkan',
+        'jejak persetujuan pada perubahan ruang lingkup pemeriksaan',
+        'perlindungan terhadap pelapor yang menyampaikan temuan beritikad baik',
+        'pemisahan kepentingan pribadi dari kewajiban jabatan',
+        'kecukupan dokumentasi atas pengecualian prosedur',
+        'konsistensi angka antara laporan sumber dan laporan agregat',
+        'batas kerahasiaan ketika temuan harus dieskalasikan'
+      ],
+      evidence:[
+        'deklarasi konflik kepentingan sebelum rapat evaluasi',
+        'log perubahan data beserta waktu dan pengguna',
+        'dokumen penerimaan dan pelaporan hadiah',
+        'kertas kerja pemeriksaan serta bukti pendukung',
+        'persetujuan tertulis pejabat yang berwenang',
+        'riwayat akses pada sistem informasi',
+        'notula rapat dan catatan keberatan anggota tim',
+        'hasil rekonsiliasi terhadap sumber data primer',
+        'daftar pembagian tugas dan kewenangan',
+        'laporan pengendalian intern dan tindak lanjutnya',
+        'bukti komunikasi resmi yang dapat ditelusuri',
+        'dokumen penetapan penanganan konflik',
+        'hasil pemeriksaan pihak independen',
+        'catatan pemulihan dan tindakan korektif',
+        'dasar hukum serta prosedur pelaporan yang berlaku'
+      ],
+      constraint:[
+        'konflik perlu diungkap sebelum memengaruhi keputusan',
+        'koreksi tidak boleh menghapus jejak nilai awal',
+        'hadiah tidak otomatis bebas risiko hanya karena proses telah selesai',
+        'temuan material tidak boleh dihilangkan dari laporan',
+        'kerahasiaan tetap dijaga saat eskalasi dilakukan',
+        'pemisahan tugas harus nyata dan bukan sekadar formalitas',
+        'atasan tidak dapat mengubah fakta tanpa dasar bukti',
+        'pelaporan dilakukan melalui saluran resmi yang ditetapkan',
+        'penilaian harus bebas dari hubungan keluarga atau kepentingan ekonomi',
+        'setiap perubahan harus dapat ditelusuri dan dipertanggungjawabkan',
+        'keterlambatan pelaporan tidak boleh disamarkan sebagai koreksi biasa',
+        'informasi yang belum terverifikasi harus dibedakan dari temuan final',
+        'keputusan harus menjaga perlakuan yang sama pada pihak sebanding',
+        'tindak lanjut tidak boleh menghilangkan hak pihak yang diperiksa',
+        'bukti yang relevan harus dipertahankan selama proses pemeriksaan'
+      ]
+    },
+    'TWK-BELA-NEGARA':{
+      factor:[
+        'asal pesan dan identitas kanal yang pertama kali menyebarkannya',
+        'waktu pengambilan gambar dan waktu pengunggahan konten',
+        'kecocokan geolokasi dengan tempat yang disebut dalam pesan',
+        'tingkat ancaman langsung terhadap keselamatan warga',
+        'status konfirmasi dari pusat komando atau instansi berwenang',
+        'ketersediaan jalur evakuasi yang telah dinyatakan aman',
+        'kelengkapan log dan bukti digital sebelum pemulihan sistem',
+        'pemetaan kelompok warga yang belum terjangkau informasi',
+        'pembagian tugas antara petugas lapangan dan aparat berwenang',
+        'ketidakpastian data yang digunakan untuk alokasi bantuan',
+        'risiko penyebaran ulang materi yang memicu kekerasan',
+        'dampak gangguan terhadap layanan esensial',
+        'validitas instruksi pada kanal komunikasi resmi',
+        'kebutuhan warga rentan selama keadaan darurat',
+        'keutuhan bukti sebelum dilakukan tindakan pemulihan'
+      ],
+      evidence:[
+        'konfirmasi tertulis dari pusat komando',
+        'metadata berkas serta jejak unggahan',
+        'laporan lapangan dari petugas yang terverifikasi',
+        'peta jalur aman dan pembaruan kondisi lokasi',
+        'log akses sistem yang disimpan secara forensik',
+        'catatan koordinasi lintas instansi',
+        'laporan kebutuhan warga dan status bantuan',
+        'rekaman waktu, lokasi, dan sumber informasi',
+        'notifikasi resmi dan riwayat pembaruan',
+        'data layanan sebelum dan selama gangguan',
+        'hasil pemeriksaan silang dari sumber independen',
+        'catatan pengaduan masyarakat terdampak',
+        'daftar prosedur tanggap darurat yang berlaku',
+        'rekap penerima informasi dan wilayah yang belum terjangkau',
+        'bukti komunikasi yang tidak mengungkap data sensitif'
+      ],
+      constraint:[
+        'dugaan ancaman tidak boleh disampaikan sebagai fakta yang telah terkonfirmasi',
+        'warga tidak mengambil alih kewenangan penyelidikan aparat',
+        'kesinambungan layanan harus berjalan bersama pengendalian keamanan',
+        'bukti digital harus dipertahankan sebelum tindakan pemulihan',
+        'kritik damai harus dibedakan dari ajakan kekerasan',
+        'informasi publik harus menyebut tingkat kepastian dan waktu pembaruan',
+        'bantuan diprioritaskan menurut urgensi dan kerentanan yang terukur',
+        'tindakan lapangan harus mengikuti jalur komando yang sah',
+        'keselamatan warga tidak boleh menunggu data yang sempurna',
+        'identitas kelompok tidak dapat dijadikan dasar generalisasi kesalahan',
+        'penggunaan perangkat pribadi tidak boleh membuka data layanan',
+        'pesan yang berbeda harus diverifikasi sumber dan konteksnya',
+        'penggunaan kewenangan harus proporsional terhadap ancaman',
+        'akses warga pada layanan dasar tetap diperhatikan selama pemulihan',
+        'komunikasi tidak boleh memperluas kepanikan atau provokasi'
+      ]
+    },
+    'TWK-EMPAT-KONSENSUS':{
+      factor:[
+        'hak kelompok minoritas dalam keputusan yang didukung mayoritas',
+        'hierarki norma yang menjadi dasar tindakan pemerintah',
+        'kriteria akses terhadap fasilitas yang dikelola publik',
+        'bukti baru yang memengaruhi hasil musyawarah',
+        'pengakuan praktik budaya dalam batas konstitusi',
+        'kesetaraan akses bagi warga dengan hambatan geografis',
+        'mekanisme keberatan bagi pihak yang terdampak',
+        'pemisahan standar hasil dan metode pelaksanaan daerah',
+        'dampak keputusan terhadap kelompok yang tidak hadir dalam forum',
+        'dasar hukum untuk pembatasan hak warga',
+        'proporsionalitas kebijakan terhadap tujuan yang sah',
+        'konsistensi penerapan aturan pada pihak yang sebanding',
+        'partisipasi bermakna dari kelompok terdampak',
+        'keselarasan peraturan daerah dengan undang-undang',
+        'perlindungan identitas budaya tanpa menghapus kewajiban hukum'
+      ],
+      evidence:[
+        'naskah peraturan dan ketentuan yang menjadi dasar kewenangan',
+        'catatan musyawarah serta keberatan warga',
+        'analisis dampak terhadap kelompok minoritas',
+        'data akses fasilitas dan kriteria penerima',
+        'hasil konsultasi yang melibatkan pihak terdampak',
+        'peta ketimpangan layanan antarwilayah',
+        'dokumen harmonisasi peraturan',
+        'kajian teknis mengenai alternatif keputusan',
+        'hasil penilaian risiko hak dasar',
+        'catatan penerapan aturan pada kasus sebelumnya',
+        'bukti pemenuhan persyaratan administrasi dan keselamatan',
+        'hasil evaluasi standar layanan',
+        'putusan atau pedoman hukum yang relevan',
+        'indikator akses dan tingkat penyelesaian pengaduan',
+        'dokumen alasan serta batas waktu pengecualian'
+      ],
+      constraint:[
+        'suara terbanyak tidak otomatis membenarkan pembatasan hak',
+        'pengakuan budaya tetap berada dalam kerangka konstitusi',
+        'peraturan yang lebih rendah harus selaras dengan norma yang lebih tinggi',
+        'akses publik harus menggunakan kriteria yang netral dan diumumkan',
+        'bukti baru yang material perlu dipertimbangkan sebelum keputusan akhir',
+        'kesetaraan tidak selalu berarti pembagian nominal yang identik',
+        'pembatasan hak harus memiliki dasar hukum dan tujuan yang sah',
+        'mekanisme keberatan harus dapat digunakan pihak terdampak',
+        'otonomi daerah tidak menghapus standar hasil nasional',
+        'mayoritas tidak dapat menentukan hak dasar kelompok lain secara sewenang-wenang',
+        'perlakuan berbeda harus didasarkan pada alasan objektif dan proporsional',
+        'keputusan musyawarah tetap tunduk pada hukum yang berlaku',
+        'konsensus tidak boleh dibangun dengan menghilangkan suara kelompok kecil',
+        'penyesuaian akses harus didasarkan pada hambatan yang terukur',
+        'tindak lanjut harus dapat diperiksa dan dievaluasi'
+      ]
+    }
+  };
+  const pool=pools[kind];
+  if(!pool)return {stem,correct,wrong,explanation,quick};
+  const factor=pool.factor[veryHardHash(q.id+'|twk-factor')%pool.factor.length];
+  const evidence=pool.evidence[veryHardHash(q.id+'|twk-evidence')%pool.evidence.length];
+  const constraint=pool.constraint[veryHardHash(q.id+'|twk-constraint')%pool.constraint.length];
+  const errorModes=[
+    'menggunakan satu ukuran saja dan mengabaikan '+factor,
+    'menarik kesimpulan tanpa memeriksa '+evidence,
+    'mengabaikan batas bahwa '+constraint,
+    'menerapkan prosedur tanpa memastikan '+factor
+  ];
+  const optionSuffix=[
+    ' Dasar pembandingnya harus mencakup '+factor+'.',
+    ' Penetapannya perlu didukung '+evidence+'.',
+    ' Kelemahan utamanya: '+errorModes[2]+'.',
+    ' Risiko tambahannya: '+errorModes[3]+'.'
+  ];
+  const variedWrong=wrong.map((option,i)=>String(option).replace(/[.]\s*$/,'')+optionSuffix[i]);
+  const variedCorrect=String(correct).replace(/[.]\s*$/,'')+' dengan menguji '+factor+' berdasarkan '+evidence+' serta memastikan '+constraint+'.';
+  const variedStem=String(stem)+' Data pengujian tambahan: '+factor+'. Bukti yang tersedia: '+evidence+'. Batas keputusan: '+constraint+'.';
+  const variedExplanation=String(explanation)+' Pada kasus ini, '+factor+' menjadi variabel pembeda. Pemeriksaan dilakukan terhadap '+evidence+' dan keputusan tetap dibatasi oleh ketentuan bahwa '+constraint+'.';
+  const variedQuick=String(quick)+' Cara cek khusus: pastikan '+factor+' dapat dibuktikan melalui '+evidence+' dan tidak bertentangan dengan batas bahwa '+constraint+'.';
+  return {stem:variedStem,correct:variedCorrect,wrong:variedWrong,explanation:variedExplanation,quick:variedQuick};
+}
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
   const seed=veryHardHash(q.id);
+  if(q.section==='TWK'){
+    const layered=veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,quick);
+    stem=layered.stem;correct=layered.correct;wrong=layered.wrong;explanation=layered.explanation;quick=layered.quick;
+  }
   stem=veryHardContextClause(q,kind,seed)+String(stem);
   if(kind==='TIU-ANALOGI')stem=stem.replace(/\s+:/g,':');
   const tail=veryHardOptionTail(kind);
