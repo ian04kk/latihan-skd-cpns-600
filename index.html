@@ -1894,9 +1894,79 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
   };
   const pool=pools[kind];
   if(!pool)return {stem,correct,wrong,explanation,quick};
-  const factor=pool.factor[veryHardHash(q.id+'|twk-factor')%pool.factor.length];
-  const evidence=pool.evidence[veryHardHash(q.id+'|twk-evidence')%pool.evidence.length];
-  const constraint=pool.constraint[veryHardHash(q.id+'|twk-constraint')%pool.constraint.length];
+  const caseText=String(stem).toLocaleLowerCase('id-ID');
+  let factorPool=pool.factor,evidencePool=pool.evidence,constraintPool=pool.constraint;
+  if(kind==='TWK-PANCASILA-NASIONALISME'){
+    if(/bahasa|komunikasi|komunitas|minoritas|budaya/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/bahasa|informasi|partisipasi|akses|kelompok|pengaduan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/survei|konsultasi|keluhan|akses|kelompok|partisipasi/.test(x));
+      constraintPool=pool.constraint.filter(x=>/budaya|hak|minoritas|kelompok|akses|perlakuan|mayoritas/.test(x));
+    }else if(/pendidikan|sekolah|belajar|guru/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/belajar|pendidikan|akses|konektivitas|kelompok/.test(x));
+      evidencePool=pool.evidence.filter(x=>/baseline|survei|outcome|pemantauan|akses|wilayah/.test(x));
+      constraintPool=pool.constraint.filter(x=>/standar hasil|kondisi awal|akses|kebutuhan|layanan/.test(x));
+    }else if(/anggaran|pesisir|iklim|air|wilayah|transportasi|jalan|risiko/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/risiko|waktu tempuh|kerentanan|air|transportasi|paparan|biaya akses|zona risiko|kebutuhan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/peta|baseline|spasial|biaya|risiko|hasil pengukuran|anggaran|lapangan/.test(x));
+      constraintPool=pool.constraint.filter(x=>/anggaran|kondisi awal|risiko|kebutuhan|wilayah|akses|manfaat|pemerataan/.test(x));
+    }
+  }else if(kind==='TWK-UUD'){
+    if(/badan pemeriksa keuangan|pemeriksaan keuangan|laporan pemeriksaan/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/audit|pemeriksaan|lembaga|hasil pemeriksaan|pengelolaan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/laporan pemeriksaan|lembaga perwakilan|dokumen resmi|pasal|putusan/.test(x));
+      constraintPool=pool.constraint.filter(x=>/audit|pemeriksaan keuangan|kewenangan|hasil pemeriksaan/.test(x));
+    }else if(/dewan perwakilan daerah|daerah|sumber daya alam/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/materi muatan|fungsi pertimbangan|kewenangan|lembaga perwakilan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/materi muatan|pasal|fungsi|dokumen resmi|ketentuan konstitusional/.test(x));
+      constraintPool=pool.constraint.filter(x=>/daerah|pertimbangan|legislasi|kewenangan/.test(x));
+    }else if(/perubahan.*uud|mengubah dan menetapkan|kuorum/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/kuorum|perubahan|persetujuan|prosedur/.test(x));
+      evidencePool=pool.evidence.filter(x=>/dokumen resmi|syarat|prosedur|pasal|risalah/.test(x));
+      constraintPool=pool.constraint.filter(x=>/perubahan konstitusi|kuorum|prosedural|persetujuan/.test(x));
+    }else if(/peraturan daerah|peraturan di bawah|peraturan pemerintah daerah/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/hierarki|jenis norma|perbedaan pengujian|tingkat peraturan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/hierarki|naskah norma|peraturan pelaksana|ketentuan tentang objek/.test(x));
+      constraintPool=pool.constraint.filter(x=>/peraturan di bawah|objek dan batu uji|hierarki|jenis peraturan/.test(x));
+    }else{
+      factorPool=pool.factor.filter(x=>/jenis norma|batu uji|kewenangan|objek perkara|kedudukan hukum/.test(x));
+      evidencePool=pool.evidence.filter(x=>/naskah norma|pasal UUD|permohonan|dokumen pembentukan|ketentuan tentang objek/.test(x));
+      constraintPool=pool.constraint.filter(x=>/objek dan batu uji|dasar konstitusional|lingkup permohonan|kewenangan/.test(x));
+    }
+  }else if(kind==='TWK-INTEGRITAS'){
+    if(/hadiah|gratifikasi/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/hadiah|pemberi|pelaporan gratifikasi|waktu pelaporan|kepentingan jabatan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/penerimaan|pelaporan hadiah|komunikasi resmi|prosedur pelaporan/.test(x));
+      constraintPool=pool.constraint.filter(x=>/hadiah|pemberian|pelaporan|kepentingan/.test(x));
+    }else if(/tender|pengadaan|kerabat|hubungan pribadi/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/hubungan pribadi|konflik|pemisahan tugas|penanggung jawab|kepentingan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/deklarasi konflik|pembagian tugas|persetujuan tertulis|catatan keberatan/.test(x));
+      constraintPool=pool.constraint.filter(x=>/konflik|hubungan keluarga|pemisahan tugas|keputusan/.test(x));
+    }else if(/laporan|angka|agregasi|temuan|data/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/asal-usul angka|rekam versi|materialitas|validasi|koreksi|konsistensi angka/.test(x));
+      evidencePool=pool.evidence.filter(x=>/log perubahan|kertas kerja|rekonsiliasi|hasil pemeriksaan|catatan pemulihan/.test(x));
+      constraintPool=pool.constraint.filter(x=>/jejak nilai|temuan material|fakta|perubahan|terverifikasi/.test(x));
+    }
+  }else if(kind==='TWK-BELA-NEGARA'){
+    if(/bencana|evakuasi|bantuan|wilayah.*terjangkau/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/ancaman|evakuasi|keselamatan|kelompok warga|ketidakpastian data|layanan esensial|warga rentan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/laporan lapangan|peta jalur|kebutuhan warga|sumber independen|data layanan|wilayah/.test(x));
+      constraintPool=pool.constraint.filter(x=>/keselamatan|bantuan|warga|layanan|ketidakpastian|tanggap darurat/.test(x));
+    }else if(/video|pesan|unggahan|informasi|berantai/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/asal pesan|waktu pengambilan|geolokasi|penyebaran ulang|validitas instruksi|sumber/.test(x));
+      evidencePool=pool.evidence.filter(x=>/metadata|waktu|konfirmasi|sumber|jejak unggahan|pemeriksaan silang/.test(x));
+      constraintPool=pool.constraint.filter(x=>/belum terkonfirmasi|fakta|provokasi|identitas kelompok|kepastian/.test(x));
+    }else if(/siber|sistem|akun|log|data/.test(caseText)){
+      factorPool=pool.factor.filter(x=>/log|akses|bukti digital|gangguan|layanan esensial|kewenangan/.test(x));
+      evidencePool=pool.evidence.filter(x=>/log akses|bukti digital|prosedur|catatan koordinasi|data layanan/.test(x));
+      constraintPool=pool.constraint.filter(x=>/bukti digital|kontrol keamanan|akses|perangkat pribadi|kewenangan/.test(x));
+    }
+  }
+  if(!factorPool.length)factorPool=pool.factor;
+  if(!evidencePool.length)evidencePool=pool.evidence;
+  if(!constraintPool.length)constraintPool=pool.constraint;
+  const factor=factorPool[veryHardHash(q.id+'|twk-factor')%factorPool.length];
+  const evidence=evidencePool[veryHardHash(q.id+'|twk-evidence')%evidencePool.length];
+  const constraint=constraintPool[veryHardHash(q.id+'|twk-constraint')%constraintPool.length];
   const errorModes=[
     'menggunakan satu ukuran saja dan mengabaikan '+factor,
     'menarik kesimpulan tanpa memeriksa '+evidence,
