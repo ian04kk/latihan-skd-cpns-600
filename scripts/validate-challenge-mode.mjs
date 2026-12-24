@@ -337,10 +337,10 @@ for(const q of hard){
   for(const [field,value] of fields){
     const t=String(value||'');
     const findings=[];
-    if(/\\.\\./.test(t))findings.push('tanda titik ganda');
+    if(/\.\./.test(t))findings.push('tanda titik ganda');
     if(/[!?]{2,}/.test(t))findings.push('tanda tanya/seru berulang');
-    if(/[ \\t]+[,.!?;:]/.test(t))findings.push('spasi sebelum tanda baca');
-    if(/\\b\\d+\\.\\d{1,2}\\b/.test(t))findings.push('desimal memakai titik, bukan koma');
+    if(/[ \t]+[,.!?;:]/.test(t))findings.push('spasi sebelum tanda baca');
+    if(/\b\d+\.\d{1,2}\b/.test(t))findings.push('desimal memakai titik, bukan koma');
     if(/ {2,}/.test(t))findings.push('spasi ganda');
     if(findings.length)textQualityErrors.push({id:q.id,field,findings,text:t.slice(0,320)});
   }
