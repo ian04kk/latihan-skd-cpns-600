@@ -3847,7 +3847,22 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TKP-05-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-05-007": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
-  "ALF-TKP-06-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin."
+  "ALF-TKP-06-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TWK-05-014": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
+  "ALF-TWK-06-013": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
+  "ALF-TWK-06-017": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
+  "ALF-TWK-06-020": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
+  "ALF-TWK-07-010": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
+  "ALF-TWK-07-017": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
+  "ALF-TIU-02-008": "Ditahan: opsi mengandung footer halaman/tema atau materi pertanyaan lain yang tidak boleh menjadi bagian dari pilihan jawaban.",
+  "ALF-TIU-02-017": "Ditahan: opsi mengandung footer halaman/tema atau materi pertanyaan lain yang tidak boleh menjadi bagian dari pilihan jawaban.",
+  "ALF-TIU-03-018": "Ditahan: opsi terakhir tercampur footer halaman, nomor halaman, dan tema berikutnya.",
+  "ALF-TIU-04-010": "Ditahan: opsi atau pembahasan tercampur materi dari soal lain/halaman berikutnya sehingga paket opsi tidak dapat dipastikan utuh.",
+  "ALF-TIU-04-014": "Ditahan: opsi atau pembahasan tercampur materi dari soal lain/halaman berikutnya sehingga paket opsi tidak dapat dipastikan utuh.",
+  "ALF-TIU-05-022": "Ditahan: opsi jawaban terakhir tercampur footer halaman; pilihan tidak tampil sebagai lima jawaban bersih.",
+  "ALF-TIU-07-005": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya.",
+  "ALF-TIU-07-012": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya.",
+  "ALF-TIU-07-022": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya."
 });
 async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
@@ -3878,10 +3893,10 @@ async function loadAlfaizBank(){
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
    accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
-  if(payload.questions.length!==440||accepted.length!==362||quarantined.length!==78||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/362/78.');
-  // Commit atomik: bank aktif diganti hanya setelah semua 362 butir lolos validasi.
+  if(payload.questions.length!==440||accepted.length!==347||quarantined.length!==93||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/347/93.');
+  // Commit atomik: bank aktif diganti hanya setelah semua 347 butir lolos validasi.
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
-  status.textContent='Bank Al Faiz aktif: 362 soal (TWK 124, TIU 196, TKP 42); 78 soal ditahan untuk verifikasi isi. Arsip sumber 440 butir tetap dipertahankan; 38 soal sumber memiliki tautan atlas.';
+  status.textContent='Bank Al Faiz aktif: 347 soal (TWK 118, TIU 187, TKP 42); 93 soal ditahan untuk verifikasi isi. Arsip sumber 440 butir tetap dipertahankan; 38 soal sumber memiliki tautan atlas.';
  }catch(error){
   status.textContent='Bank Al Faiz gagal dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Data sumber tidak dihapus; bank lain tetap tersedia.';
   const state=$('databaseSyncState');
