@@ -338,8 +338,66 @@ for(const q of figuralItems){
   if(!q.answerProof?.details?.figureData||!Array.isArray(q.answerProof.details.figureChoiceTokens))throw new Error(q.id+': bukti figural tidak mengarsipkan matriks dan pilihan visual.');
 }
 const textQualityErrors=[];
+const nonstandardForms=[
+  [/\baktifitas\b/iu,'aktivitas'],
+  [/\banalisa\b/iu,'analisis'],
+  [/\bdiagnosa\b/iu,'diagnosis'],
+  [/\befektifitas\b/iu,'efektivitas'],
+  [/\bkreatifitas\b/iu,'kreativitas'],
+  [/\bproduktifitas\b/iu,'produktivitas'],
+  [/\bhipotesa\b/iu,'hipotesis'],
+  [/\bijin\b/iu,'izin'],
+  [/\bperijinan\b/iu,'perizinan'],
+  [/\bjadual\b/iu,'jadwal'],
+  [/\bkwalitas\b/iu,'kualitas'],
+  [/\bkwantitas\b/iu,'kuantitas'],
+  [/\bkwitansi\b/iu,'kuitansi'],
+  [/\bpraktek\b/iu,'praktik'],
+  [/\bmempraktekkan\b/iu,'mempraktikkan'],
+  [/\bresiko\b/iu,'risiko'],
+  [/\bsekedar\b/iu,'sekadar'],
+  [/\bsilahkan\b/iu,'silakan'],
+  [/\bhakekat\b/iu,'hakikat'],
+  [/\bobyek\b/iu,'objek'],
+  [/\bsubyek\b/iu,'subjek'],
+  [/\bsistim\b/iu,'sistem'],
+  [/\bnafas\b/iu,'napas'],
+  [/\bnasehat\b/iu,'nasihat'],
+  [/\btehnik\b/iu,'teknik'],
+  [/\bapotik\b/iu,'apotek'],
+  [/\bantri\b/iu,'antre'],
+  [/\bmengantri\b/iu,'mengantre'],
+  [/\bkarir\b/iu,'karier'],
+  [/\bprosentase\b/iu,'persentase'],
+  [/\bmerubah\b/iu,'mengubah'],
+  [/\bdiijinkan\b/iu,'diizinkan'],
+  [/\bdianalisa\b/iu,'dianalisis'],
+  [/\bmenganalisa\b/iu,'menganalisis'],
+  [/\bmempraktekkan\b/iu,'mempraktikkan'],
+  [/\bdimana\b/iu,'di mana'],
+  [/\bterimakasih\b/iu,'terima kasih'],
+  [/\bdetil\b/iu,'detail'],
+  [/\bhutang\b/iu,'utang'],
+  [/\bfikir\b/iu,'pikir'],
+  [/\bfaham\b/iu,'paham'],
+  [/\bhimbau\b/iu,'imbau'],
+  [/\btehnologi\b/iu,'teknologi'],
+  [/\bmilyar\b/iu,'miliar'],
+  [/\btrilyun\b/iu,'triliun']
+];
 for(const q of hard){
-  const fields=[['stem',q.question],...q.options.map((value,i)=>['opsi '+String(i+1),value]),['pembahasan',q.explanation],['cara cepat',q.quickMethod]];
+  const fields=[
+    ['stem',q.question],
+    ...q.options.map((value,i)=>['opsi '+String(i+1),value]),
+    ['pembahasan',q.explanation],
+    ['cara cepat',q.quickMethod],
+    ...(q.distractorAnalysis||[]).map((value,i)=>['analisis pengecoh '+String(i+1),value]),
+    ...(q.optionScoringAnalysis||[]).map((value,i)=>['alasan penilaian opsi '+String(i+1),value.reason]),
+    ['rujukan',q.sourceReference||''],
+    ['arsip sumber',q.sourceQuestion||''],
+    ...(q.sourceOptions||[]).map((value,i)=>['opsi arsip '+String(i+1),value]),
+    ['pembahasan arsip',q.sourceExplanation||'']
+  ];
   for(const [field,value] of fields){
     const t=String(value||'');
     const findings=[];
@@ -349,16 +407,25 @@ for(const q of hard){
     if(/[ \t]+[,.!?;:](?!\.)/.test(punctuationAudit))findings.push('spasi sebelum tanda baca tunggal');
     if(/\b\d+\.\d{1,2}\b/.test(t))findings.push('desimal memakai titik, bukan koma');
     if(/ {2,}/.test(t))findings.push('spasi ganda');
+    if(/\\n/.test(t))findings.push('karakter escape baris literal; gunakan baris baru nyata');
+    if(/(?<=\d)[×÷−+=≤≥≠](?=\d)/u.test(t))findings.push('operator matematika di antara angka belum diberi spasi');
+    if(/\d\s+%/u.test(t))findings.push('tidak boleh ada spasi sebelum simbol persen');
+    for(const [pattern,replacement] of nonstandardForms){
+      if(pattern.test(t))findings.push('bentuk tidak baku; gunakan “'+replacement+'”');
+    }
     if(findings.length)textQualityErrors.push({id:q.id,field,findings,text:t.slice(0,320)});
   }
 }
-if(textQualityErrors.length)throw new Error('Pemeriksaan ejaan numerik/tanda baca menemukan '+textQualityErrors.length+' temuan: '+JSON.stringify(textQualityErrors.slice(0,60)));
+if(textQualityErrors.length)throw new Error('Pemeriksaan ejaan KBBI, numerik, dan tanda baca menemukan '+textQualityErrors.length+' temuan: '+JSON.stringify(textQualityErrors.slice(0,60)));
 
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
   ...(q.optionScoringAnalysis||[]).map(x=>x.reason),
-  q.sourceReference||''
+  q.sourceReference||'',
+  q.sourceQuestion||'',
+  ...(q.sourceOptions||[]),
+  q.sourceExplanation||''
 ]).join(String.fromCharCode(10));
 const spellPath=path.join(root,'skd-active-questions-spellcheck.txt');
 fs.writeFileSync(spellPath,spellText,'utf8');
