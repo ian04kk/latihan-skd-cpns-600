@@ -2606,20 +2606,20 @@ function veryHardTiuExpanded(q,seed,topic){
     const controlBefore=17+(Math.floor(seed/11)%6),controlAfter=16+(Math.floor(seed/13)%6);
     const mode=pick('inductive-mode',2)===0?'memperkuat':'melemahkan';
     const correct=mode==='memperkuat'
-      ?'Beban permohonan, jumlah petugas, jam layanan, dan prosedur lain pada kelompok pilot serta pembanding relatif sama; perbedaan utamanya hanya penggunaan daftar periksa.'
-      :'Pada periode yang sama, kelompok pilot memperoleh tambahan petugas dan penurunan permohonan, sedangkan kelompok pembanding tidak mengalami perubahan kapasitas maupun beban.';
+      ?'Jumlah petugas, beban permohonan, jam layanan, dan prosedur lain relatif sama; hanya kelompok pilot yang memakai daftar periksa.'
+      :'Kelompok pilot memperoleh petugas tambahan dan beban permohonan turun pada periode yang sama, sedangkan pembanding tidak.';
     const wrong=mode==='memperkuat'
       ?[
-        'Kelompok pilot juga menerima tambahan petugas dan penurunan beban permohonan, sementara kelompok pembanding tidak.',
-        'Pimpinan kelompok pilot telah lebih dahulu menetapkan target penurunan berkas tertinggal sebelum program dimulai.',
-        'Data hanya diambil setelah penerapan daftar periksa dan tidak memiliki catatan kondisi awal.',
-        'Kelompok pembanding menggunakan prosedur dan definisi berkas tertinggal yang berbeda.'
+        'Kelompok pilot juga memperoleh petugas tambahan dan beban permohonan lebih rendah daripada kelompok pembanding.',
+        'Data hanya dikumpulkan setelah program berjalan sehingga kondisi awal kedua kelompok tidak dapat dibandingkan.',
+        'Kelompok pembanding memakai definisi berkas tertinggal dan periode pencatatan yang berbeda.',
+        'Penurunan terjadi pula pada kelompok pilot saat daftar periksa tidak digunakan, sehingga kontribusinya belum terisolasi.'
       ]
       :[
-        'Beban permohonan, jumlah petugas, jam layanan, dan prosedur lain pada kedua kelompok relatif sama.',
-        'Penurunan berkas tertinggal tetap terjadi pada kelompok pilot ketika daftar periksa tidak digunakan.',
-        'Kelompok pembanding menerapkan daftar periksa yang sama dengan kelompok pilot sejak awal pengamatan.',
-        'Definisi berkas tertinggal dan periode pencatatan telah disamakan pada kedua kelompok.'
+        'Jumlah petugas, beban permohonan, jam layanan, dan prosedur lain relatif sama pada kedua kelompok.',
+        'Kelompok pembanding memakai daftar periksa yang sama sejak awal pengamatan pada seluruh unit.',
+        'Definisi berkas tertinggal dan periode pencatatan disamakan sebelum perbandingan kedua kelompok.',
+        'Data mencakup kondisi sebelum dan sesudah program pada kedua kelompok sehingga perubahan dapat ditelusuri.'
       ];
     const stem='Empat unit menerapkan daftar periksa sebelum penutupan layanan. Rata-rata berkas tertinggal per 100 transaksi turun dari '+pilotBefore+' menjadi '+pilotAfter+'. Pada empat unit pembanding yang tidak menerapkan daftar periksa, angka tersebut berubah dari '+controlBefore+' menjadi '+controlAfter+'. Peneliti ingin menguji apakah daftar periksa berkaitan dengan penurunan berkas tertinggal. Informasi tambahan yang paling tepat untuk '+mode+' argumen tersebut adalah ...';
     const explanation=mode==='memperkuat'
