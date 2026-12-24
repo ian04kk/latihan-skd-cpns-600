@@ -88,7 +88,7 @@ const thresholdFixtures=[
 ];
 for(const fixture of thresholdFixtures){const result=api.getCatPassingSummary(fixture.scores,fixture.type);if(result.passed!==fixture.expected)throw new Error('Evaluasi ambang batas '+fixture.type+' gagal untuk '+JSON.stringify(fixture.scores));}
 if(api.getCatPassingSummary({TWK:150,TIU:175,TKP:225},'athlete').passed!==null)throw new Error('Ambang olahragawan harus ditandai dinamis, bukan dibuat angka tetap.');
-for(const contract of ['Simpan dan Lanjutkan','Lewatkan soal ini','cat-navgroup-grid','id="totalQuestionStat"','function saveAndContinue()','function skipOrFlag()','deadline:lastConfig.mode===\'simulation\'?deadline:null'])if(!html.includes(contract))throw new Error('Kontrak antarmuka CAT tidak ditemukan: '+contract);
+for(const contract of ['Simpan dan Lanjutkan','Lewatkan soal ini','cat-navgroup-grid','id="totalQuestionStat"','function saveAndContinue()','function skipOrFlag()','id="needTypeSelect"','id="timeAccommodationSelect"','CAT_DURATION_NETRA_MINUTES','getCatPassingSummary','deadline:lastConfig.mode===\'simulation\'?deadline:null'])if(!html.includes(contract))throw new Error('Kontrak antarmuka CAT tidak ditemukan: '+contract);
 const catFixture=[
   ...Array.from({length:33},(_,i)=>({id:'CAT-TWK-'+i,section:'TWK'})),
   ...Array.from({length:37},(_,i)=>({id:'CAT-TIU-'+i,section:'TIU'})),
