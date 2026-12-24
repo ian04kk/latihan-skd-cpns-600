@@ -1505,38 +1505,8 @@ function veryHardMul(a,b){return veryHardFraction(a.n*b.n,a.d*b.d);}
 function veryHardDiv(a,b){return veryHardFraction(a.n*b.d,a.d*b.n);}
 function veryHardFractionText(a){return a.d===1?String(a.n):String(a.n)+'/'+String(a.d);}
 function veryHardContextClause(q,kind,seed){
-  if(kind!=='TWK-PANCASILA-NASIONALISME'&&kind!=='TKP-CASE')return '';
-  const places=['kabupaten kepulauan dengan konektivitas terbatas','kawasan industri lintas provinsi','pusat layanan di wilayah perbatasan','wilayah rawan bencana dengan akses terputus','kota padat dengan antrean layanan tinggi','kecamatan dengan jaringan digital tidak stabil','unit layanan terpadu tingkat provinsi','desa dengan jarak layanan dasar yang jauh','kawasan konservasi dan permukiman penyangga','lingkungan kerja dengan pengawasan berlapis','pelabuhan utama dengan arus logistik musiman','kawasan pertanian yang terdampak perubahan iklim','rumah sakit rujukan dengan kapasitas terbatas','pusat data daerah dengan interoperabilitas rendah','wilayah pesisir yang menghadapi abrasi','unit pengadaan dengan kontrak multiyear','sekolah terpencil dengan keterbatasan tenaga pendidik','pasar tradisional dengan risiko kebakaran tinggi','kawasan wisata dengan tekanan air bersih','koridor transportasi antarkabupaten'];
-  const actors=['warga rentan, pemerintah daerah, dan pengawas internal','kelompok mayoritas dan minoritas serta aparat layanan','dua instansi yang berbagi kewenangan operasional','pemerintah pusat, provinsi, dan kabupaten','pemohon layanan, penyedia barang, dan tim verifikasi','kelompok nelayan, petani, dan pelaku usaha lokal','unit audit, unit pelaksana, dan penerima manfaat','masyarakat adat, generasi muda, dan pemangku kebijakan','petugas layanan, pengguna, dan perwakilan masyarakat','instansi, mitra nonpemerintah, dan penerima layanan','operator sistem, pengelola data, dan auditor keamanan','tenaga kesehatan, pasien, dan administrator fasilitas','komunitas lokal, pengelola kawasan, dan investor','guru, orang tua, dan pengawas penyelenggaraan pendidikan','pelaku usaha kecil, koperasi, dan distributor','pejabat pembuat komitmen, penyedia, dan tim teknis','relawan, petugas tanggap darurat, dan koordinator lapangan','pengguna transportasi, operator, dan regulator','warga lanjut usia, penyandang disabilitas, dan petugas akses','lembaga pengawasan, unit hukum, dan pelaksana program'];
-  const constraints=['keputusan memiliki indikator hasil terukur dan jadwal evaluasi triwulan','data awal berasal dari tiga sumber dengan jadwal pembaruan berbeda','anggaran tidak dapat ditambah dan keputusan harus selesai dalam 14 hari kerja','setiap pengecualian memiliki dasar tertulis dan dapat ditinjau independen','kelompok dengan hambatan akses tidak boleh dikeluarkan dari konsultasi','pelaksanaan menjaga privasi dan hak keberatan pihak terdampak','dampak lintas wilayah diperhitungkan sebelum keputusan ditetapkan','hasil diukur berdasarkan outcome, bukan hanya jumlah keluaran','perubahan memiliki jejak audit dari rancangan hingga pelaksanaan','keputusan transparan dan tidak memberi keistimewaan tanpa dasar relevan','target harus dibedakan antara keluaran, hasil, dan dampak jangka panjang','seluruh asumsi disertai sumber data dan tingkat ketidakpastian','kepatuhan prosedural tidak boleh mengesampingkan keselamatan publik','alternatif kebijakan dibandingkan dengan biaya siklus hidup','data pribadi hanya dibuka sesuai dasar dan tujuan pemrosesan','penyelesaian harus menjaga kesinambungan layanan esensial','indikator tidak boleh mendorong manipulasi atau pemilihan kasus mudah','pembagian risiko dan manfaat antarwilayah harus dapat ditelusuri','keputusan memuat mitigasi dampak yang tidak dapat dipulihkan','mekanisme pengaduan dan koreksi harus dapat diakses pihak terdampak'];
-  const decisionTests=[
-    'keputusan harus dapat dilacak sampai dokumen primer dan penanggung jawabnya',
-    'pihak terdampak harus memperoleh penjelasan serta saluran keberatan yang dapat digunakan',
-    'informasi sementara wajib dibedakan dari fakta yang telah terverifikasi',
-    'setiap perubahan data harus menyimpan nilai awal, waktu, pelaku, dan alasannya',
-    'kriteria penerima manfaat harus diterapkan konsisten pada kelompok dengan kondisi setara',
-    'tindakan darurat harus dicatat dan direkonsiliasi setelah keadaan kembali normal',
-    'alternatif yang dipilih harus dibandingkan dengan sekurang-kurangnya satu opsi layak lainnya',
-    'risiko yang tersisa setelah mitigasi harus dinyatakan secara eksplisit',
-    'keputusan tidak boleh melampaui kewenangan pejabat atau unit yang menetapkannya',
-    'hasil harus dipantau setelah penerapan, bukan hanya saat keputusan disahkan',
-    'akses terhadap informasi pribadi dibatasi menurut tugas dan tujuan pemrosesan',
-    'pembagian sumber daya harus mempertimbangkan kerentanan dan kebutuhan riil',
-    'pelaksanaan harus menjaga kesinambungan layanan dasar bagi masyarakat',
-    'bukti yang digunakan harus memiliki asal-usul dan waktu pencatatan yang jelas',
-    'penilaian harus membedakan kepatuhan proses dari tercapainya manfaat publik',
-    'potensi konflik kepentingan harus diungkap sebelum keputusan dibuat',
-    'setiap pengecualian harus memuat dasar hukum, alasan, dan masa berlakunya',
-    'komunikasi publik tidak boleh menyimpulkan sebab-akibat tanpa dukungan bukti',
-    'perubahan yang berdampak pada keselamatan memerlukan pemeriksaan berlapis',
-    'tindak lanjut harus memiliki pemilik tindakan dan batas waktu penyelesaian',
-    'dampak yang sulit dipulihkan harus dinilai sebelum kegiatan dimulai',
-    'perbedaan kondisi awal antarkelompok harus dipertimbangkan dalam evaluasi',
-    'koordinasi lintas instansi harus menetapkan pembagian peran secara tertulis',
-    'indikator kinerja harus mencegah pengabaian kasus yang sulit atau tidak populer'
-  ];
-  const p=places[veryHardHash(q.id+'|scenario-location')%places.length],a=actors[veryHardHash(q.id+'|scenario-actors')%actors.length],c=constraints[veryHardHash(q.id+'|scenario-constraint')%constraints.length],d=decisionTests[veryHardHash(q.id+'|scenario-decision-test')%decisionTests.length];
-  return 'Konteks kasus: '+p+'; pemangku kepentingan utama meliputi '+a+'. Batas keputusan: '+c+'. Kriteria penilaian tambahan: '+d+'. ';
+  // Context is written by the domain-specific question generator; never append a random cross-domain setting.
+  return '';
 }
 function veryHardOptionTail(){
   return '';
@@ -1897,10 +1867,25 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
   const caseText=String(stem).toLocaleLowerCase('id-ID');
   let factorPool=pool.factor,evidencePool=pool.evidence,constraintPool=pool.constraint;
   if(kind==='TWK-PANCASILA-NASIONALISME'){
-    if(/bahasa|komunikasi|komunitas|minoritas|budaya/.test(caseText)){
-      factorPool=pool.factor.filter(x=>/bahasa|informasi|partisipasi|akses|kelompok|pengaduan/.test(x));
-      evidencePool=pool.evidence.filter(x=>/survei|konsultasi|keluhan|akses|kelompok|partisipasi/.test(x));
-      constraintPool=pool.constraint.filter(x=>/budaya|hak|minoritas|kelompok|akses|perlakuan|mayoritas/.test(x));
+    if(/bahasa daerah|bahasa yang dipahami|bahasa indonesia|bahasa negara|komunikasi|komunitas budaya/.test(caseText)){
+      factorPool=[
+        'proporsi warga yang belum menerima informasi layanan dalam bahasa yang dipahami',
+        'tingkat pemahaman warga terhadap instruksi layanan berbahasa resmi',
+        'jumlah pengaduan akibat perbedaan pemahaman bahasa layanan',
+        'tingkat partisipasi kelompok bahasa minoritas dalam konsultasi publik'
+      ];
+      evidencePool=[
+        'hasil uji pemahaman informasi layanan pada kelompok pengguna',
+        'hasil konsultasi kelompok bahasa minoritas dan catatan keberatannya',
+        'rekap pengaduan yang diklasifikasikan menurut hambatan bahasa',
+        'hasil survei akses informasi yang mencakup kelompok pengguna sulit dijangkau'
+      ];
+      constraintPool=[
+        'Bahasa Indonesia tetap digunakan dalam komunikasi resmi negara',
+        'bahasa daerah dapat digunakan sebagai sarana pendamping tanpa mengurangi akses warga lain',
+        'perbedaan bahasa tidak boleh menjadi dasar penolakan layanan',
+        'hak kelompok minoritas tetap dilindungi dalam aturan penggunaan ruang publik'
+      ];
     }else if(/pendidikan|sekolah|belajar|guru/.test(caseText)){
       factorPool=pool.factor.filter(x=>/belajar|pendidikan|akses|konektivitas|kelompok/.test(x));
       evidencePool=pool.evidence.filter(x=>/baseline|survei|outcome|pemantauan|akses|wilayah/.test(x));
