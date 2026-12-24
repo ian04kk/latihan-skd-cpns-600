@@ -2783,7 +2783,7 @@ function veryHardTiuExpanded(q,seed,topic){
     if(mode===1){
       const base=12+(seed%15),right=2+(Math.floor(seed/7)%4),down=3+(Math.floor(seed/11)%4);
       const rows=Array.from({length:3},(_,r)=>Array.from({length:3},(_,c)=>base+r*down+c*right));
-      const answer=rows[2][2],wrong=[answer+right,answer-down,answer+down,base+right+down];
+      const answer=rows[2][2],wrong=[];for(const candidate of [answer+right,answer-down,answer+down,base+right+down,answer+right+down+1,answer+right+down+2])if(candidate!==answer&&!wrong.includes(candidate)&&wrong.length<4)wrong.push(candidate);while(wrong.length<4){const candidate=answer+100+wrong.length;if(candidate!==answer&&!wrong.includes(candidate))wrong.push(candidate);}
       const stem='Perhatikan tabel pola bilangan berikut.\n'+rows.map((row,r)=>'Baris '+(r+1)+': '+row.map((value,c)=>r===2&&c===2?'?':String(value)).join(' | ')).join('\n')+'\nNilai yang mengisi sel terakhir adalah ...';
       const explanation='Pola horizontal bertambah '+right+' pada setiap kolom, sedangkan pola vertikal bertambah '+down+' pada setiap baris. Nilai kanan bawah = '+base+' + 2('+right+') + 2('+down+') = '+answer+'.';
       return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Baca perubahan secara terpisah: selisih antarkolom dan selisih antarbaris. Terapkan kedua perubahan dua kali dari sel kiri atas.','TIU-SERIES-MATRIX','Deret numerik: pola bilangan dalam matriks tabel',undefined,{base,right,down,rows,answer});
