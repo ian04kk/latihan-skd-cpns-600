@@ -1482,13 +1482,13 @@ function scoreLegacyChallengeQuestion(q){
   return score;
 }
 
-function veryHardFormatDecimal(value,digits=2){
-  return Number(value).toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
-}
 function veryHardHash(value){
   let h=2166136261;
   for(const ch of String(value||'')){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}
   return h>>>0;
+}
+function veryHardFormatDecimal(value,digits=2){
+  return Number(value).toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
 }
 function veryHardShuffle(items,seed){
   const out=items.slice();let state=(seed>>>0)||1;
