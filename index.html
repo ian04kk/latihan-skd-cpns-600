@@ -2668,7 +2668,7 @@ function veryHardTiuExpanded(q,seed,topic){
       if(choices.length!==5)throw new Error('Pilihan serial figural tidak unik untuk '+q.id);
       const describeToken=token=>{const [,shape,angle]=token.split('|');return 'Bentuk '+shape.replace(/-/g,' ')+' dengan rotasi '+angle+'°.';};
       const answer=describeToken(expected),wrong=choices.slice(1).map(describeToken);
-      const stimulus=tokens.map((token,index)=>'tahap '+(index+1)+' '+describeToken(token)).join('; ');
+      const stimulus=tokens.map((token,index)=>'tahap '+(index+1)+' '+describeToken(token).replace(/[.!?]+$/,'')).join('; ');
       const directionText=rotationDirection>0?'searah jarum jam':'berlawanan arah jarum jam';
       const explanation='Urutan stimulus yang tampak ialah '+stimulus+'. Jenis bentuk bergeser '+shapeStep+' posisi pada siklus '+shapes.length+' bentuk, sedangkan orientasi berputar '+rotationStep+'° '+directionText+' pada setiap perpindahan. Setelah empat perpindahan dengan kedua aturan diterapkan secara terpisah, bentuk dan orientasi berikutnya adalah '+answer;
       return veryHardMake(q,'Empat ilustrasi membentuk serial figural. Tentukan ilustrasi berikutnya berdasarkan perubahan bentuk dan orientasi yang konsisten.',answer,wrong,explanation,'Pisahkan dua pola: urutan jenis bentuk dan besar rotasi. Lanjutkan keduanya secara independen, lalu cocokkan opsi yang memenuhi dua aturan sekaligus.','TIU-FIGURAL-SERIAL','Penalaran figural: serial bentuk dan orientasi',undefined,{base,shapeStep,rotationStep,rotationDirection,expected,figureData:{type:'sequence',title:'Serial figural: bentuk dan orientasi',items:tokens},figureChoiceTokens:choices});
