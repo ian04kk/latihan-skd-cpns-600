@@ -2656,8 +2656,8 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('figural')&&!topic.includes('9 kotak')){
     const mode=pick('figural-mode',3);
     if(mode===0){
-      const shapes=['triangle','polygon-5','polygon-7','polygon-9','polygon-11','polygon-13','polygon-15','polygon-17','polygon-19','polygon-21','trapezoid-outline'];
-      const base=pick('figural-series-base',shapes.length),shapeStep=1+pick('figural-series-step',shapes.length-1),rotationStep=90*(1+pick('figural-series-rotation',3)),rotationDirection=pick('figural-series-direction',2)===0?1:-1;
+      const shapes=['triangle','polygon-5','polygon-7','polygon-9','polygon-11','polygon-13','polygon-15','polygon-17','polygon-19','polygon-21','trapezoid-outline','star-outline','star-fill'];
+      const base=pick('figural-series-base',shapes.length),shapeStep=1+pick('figural-series-step',shapes.length-1),rotationStep=45*(1+pick('figural-series-rotation',7)),rotationDirection=pick('figural-series-direction',2)===0?1:-1;
       const shapeAt=i=>shapes[(base+i*shapeStep)%shapes.length];
       const angleAt=i=>((i*rotationStep*rotationDirection)%360+360)%360;
       const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapeAt(i)+'|'+angleAt(i));
