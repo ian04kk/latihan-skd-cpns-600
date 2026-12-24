@@ -2871,11 +2871,14 @@ function veryHardTiu(q,seed){
       explanation='Subjek adalah “'+actor+'”, predikat “menetapkan”, dan objek “'+record+'”. Frasa “sebagai '+output+'” melengkapi makna predikat dengan menyatakan status hasil penetapan.';
       quick='Temukan S, P, dan O terlebih dahulu. Unsur setelah objek yang menyempurnakan makna predikat dapat berfungsi sebagai pelengkap, bukan otomatis sebagai keterangan.';
     }else if(form===5){
-      stem='Kalimat “'+actor+' meminta agar '+record+' '+context+'.” Klausa “agar '+record+' '+context+'” berfungsi sebagai ...';
+      const subordinate=pick('subordinate',actors);
+      const subordinateAction=pick('subordinate-action',['memverifikasi','menyelesaikan','memperbarui','menyusun','merekonsiliasi','menguji','mengonfirmasi','menyerahkan']);
+      const clause='agar '+subordinate+' '+subordinateAction+' '+record+' '+context;
+      stem='Kalimat “'+actor+' meminta '+clause+'.” Klausa “'+clause+'” berfungsi sebagai ...';
       correct='Klausa komplemen yang menyatakan isi atau maksud permintaan.';
       wrong=['Keterangan waktu yang menerangkan kapan permintaan dilakukan.','Subjek yang melakukan tindakan meminta.','Klausa relatif yang membatasi nomina “'+actor+'”.','Keterangan sebab yang menjelaskan alasan permintaan.'];
-      explanation='Verba “meminta” diikuti klausa yang mengisi isi permintaan. Konjungsi “agar” memperkenalkan klausa komplemen bermakna harapan atau tujuan yang diminta.';
-      quick='Lihat verba utama. Jika klausa setelah “meminta agar” menjelaskan isi permintaan, fungsinya melengkapi predikat, bukan menjadi subjek atau keterangan waktu.';
+      explanation='Verba “meminta” diikuti klausa yang mengisi isi permintaan. Konjungsi “agar” memperkenalkan klausa komplemen; anak kalimat memiliki subjek “'+subordinate+'" dan predikat “'+subordinateAction+'”.';
+      quick='Lihat verba utama dan struktur setelah “agar”. Pastikan anak kalimat memiliki subjek serta predikat; jika mengisi isi permintaan, fungsinya melengkapi predikat utama.';
     }else if(form===6){
       const recipient=pick('recipient',['auditor','sekretariat','koordinator','kepala unit','pejabat pengesah','tim teknis','pengelola arsip','komite evaluasi']);
       stem='Perhatikan kalimat pasif: “'+record+' telah diverifikasi oleh '+actor+' sebelum '+output+' diserahkan kepada '+recipient+'.“ Bentuk aktif yang mempertahankan pelaku dan urutan peristiwa adalah ...';
@@ -2892,14 +2895,15 @@ function veryHardTiu(q,seed){
       quick='Ingat pasangan tetap “antara–dan”. Uji apakah kedua unsur yang dibandingkan muncul pada posisi yang sejajar.';
     }else if(form===8){
       const referent=pick('referent',['dokumen','data','laporan','hasil pengujian','daftar penerima','berita acara','rekap transaksi','rencana kerja']);
+      const corrector=actors[(actors.indexOf(actor)+1)%actors.length];
       stem='Dalam kalimat “'+actor+' menyerahkan '+referent+' kepada '+output+' setelah mereka memperbaikinya”, pronomina “mereka” mempunyai rujukan yang tidak tegas. Perbaikan paling jelas adalah ...';
-      correct=actor+' menyerahkan '+referent+' yang telah diperbaiki oleh '+actor+' kepada '+output+'.';
+      correct=actor+' menyerahkan '+referent+' yang telah diperbaiki oleh '+corrector+' kepada '+output+'.';
       wrong=[''+actor+' menyerahkan '+referent+' kepada '+output+' setelah pihak tersebut memperbaikinya.','Setelah diperbaiki, '+actor+' menyerahkan '+referent+' kepada '+output+' yang memperbaikinya.',''+referent+' diserahkan kepada '+output+' setelah mereka memperbaiki '+actor+'.',''+actor+' menyerahkan kepada '+output+' '+referent+' yang telah diperbaiki setelahnya.'];
-      explanation='Pronomina “mereka” dapat merujuk kepada lebih dari satu unsur. Pengulangan nomina pelaku secara tepat membuat rujukan eksplisit dan mencegah salah tafsir.';
+      explanation='Pronomina “mereka” dapat merujuk kepada lebih dari satu unsur. Penyebutan kembali pelaku secara eksplisit, yaitu “'+corrector+'”, membuat rujukan tindakan perbaikan tidak ambigu.';
       quick='Tandai setiap pronomina dan cari lebih dari satu calon rujukan. Ganti pronomina dengan nomina spesifik bila pelaku atau penerima belum jelas.';
     }else if(form===9){
-      stem='Kalimat “Bukan hanya '+record+' meningkat, tetapi juga '+output+' menjadi lebih baik” hendak diperbaiki agar unsur korelatifnya sejajar. Redaksi terbaik adalah ...';
-      correct='Bukan hanya '+record+' yang meningkat, melainkan juga '+output+' yang membaik.';
+      stem='Kalimat “Bukan hanya jumlah '+record+' meningkat, tetapi juga mutu '+output+' menjadi lebih baik” hendak diperbaiki agar unsur korelatifnya sejajar. Redaksi terbaik adalah ...';
+      correct='Bukan hanya jumlah '+record+' yang meningkat, melainkan juga mutu '+output+' yang membaik.';
       wrong=['Bukan hanya peningkatan '+record+', tetapi juga '+output+' menjadi lebih baik sekali.',''+record+' bukan hanya meningkat, tetapi '+output+' yang juga menjadi lebih baik.','Bukan hanya '+record+' meningkat, melainkan juga perbaikan pada '+output+' yang semakin baik.',''+record+' meningkat bukan hanya, tetapi juga '+output+' menjadi lebih baik.'];
       explanation='Konstruksi korelatif “bukan hanya ..., melainkan juga ...” perlu menghubungkan unsur yang setara. Bentuk paralel membantu pembaca membandingkan dua hasil tanpa mengubah makna.';
       quick='Cocokkan jenis unsur pada kedua sisi konjungsi korelatif. Jika bagian pertama berupa klausa, bagian kedua juga harus membentuk klausa yang sepadan.';
