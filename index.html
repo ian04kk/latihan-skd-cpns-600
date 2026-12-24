@@ -2631,20 +2631,18 @@ function veryHardTiuExpanded(q,seed,topic){
     const mappedToken='rotate|'+source+'|'+rotation;
     const targetToken='rotate|'+target+'|0';
     const expectedToken='rotate|'+target+'|'+rotation;
-    const choiceTokens=[
-      expectedToken,
-      'rotate|'+target+'|'+((rotation+90)%360),
+    const candidateTokens=[
+      'rotate|'+target+'|'+(rotation===270?180:rotation+90),
       'rotate|'+source+'|'+rotation,
       'rotate|'+target+'|0',
-      'rotate|'+shapes[(shapes.indexOf(target)+2)%shapes.length]+'|'+rotation
+      ...shapes.map(shape=>'rotate|'+shape+'|'+rotation),
+      ...shapes.map(shape=>'rotate|'+shape+'|'+((rotation+90)%360)),
+      ...shapes.map(shape=>'rotate|'+shape+'|'+((rotation+180)%360))
     ];
-    const descriptions=[
-      'Bentuk kedua diputar '+rotation+'°; bentuk keempat harus menerapkan rotasi yang sama pada bentuk ketiga.',
-      'Bentuk kedua diputar '+((rotation+90)%360)+'°; bentuk keempat harus menerapkan rotasi yang sama pada bentuk ketiga.',
-      'Bentuk ketiga dikembalikan menjadi bentuk pertama tanpa mempertahankan perubahan orientasi.',
-      'Bentuk ketiga dipertahankan tanpa perubahan orientasi.',
-      'Bentuk ketiga diganti dengan jenis bentuk lain dan diputar '+rotation+'°.'
-    ];
+    const choiceTokens=[expectedToken];
+    for(const token of candidateTokens){if(!choiceTokens.includes(token))choiceTokens.push(token);if(choiceTokens.length===5)break;}
+    if(choiceTokens.length!==5)throw new Error('Pilihan analogi figural tidak unik: '+q.id);
+    const descriptions=choiceTokens.map(token=>{const [,shape,angle]=token.split('|');return 'Bentuk '+shape.replace(/-/g,' ')+' dengan orientasi '+angle+'°.';});
     const stem='Perhatikan analogi figural A → B sebagaimana ditampilkan pada ilustrasi. Hubungan transformasi yang sama harus diterapkan dari C menuju D. Pilihan yang tepat untuk melengkapi D adalah ...';
     const explanation='Transformasi dari A ke B mempertahankan jenis bentuk dan mengubah orientasi sebesar '+rotation+'°. Karena hubungan harus konsisten, bentuk C diputar dengan besar dan arah yang sama. Bentuk serta orientasi merupakan dua atribut yang harus diperiksa secara terpisah.';
     return veryHardMake(q,stem,descriptions[0],descriptions.slice(1),explanation,'Identifikasi atribut yang berubah dari A ke B terlebih dahulu. Terapkan jenis perubahan, besar rotasi, dan arah rotasi yang sama pada C; jangan mengubah bentuk jika pola hanya menunjukkan perubahan orientasi.','TIU-FIGURAL-ANALOGY','Penalaran figural: analogi transformasi bentuk dan rotasi',undefined,{source,target,rotation,expectedToken,figureData:{type:'analogy',title:'Analogi figural: transformasi orientasi',tokens:[sourceToken,mappedToken,targetToken,'?']},figureChoiceTokens:choiceTokens});
@@ -2653,7 +2651,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const mode=pick('figural-mode',3);
     if(mode===0){
       const shapes=['triangle','square-outline','polygon-5','polygon-6','diamond-outline','trapezoid-outline'];
-      const base=pick('figural-series-base',shapes.length),rotationStep=90*(1+pick('figural-series-rotation',3));
+      const base=pick('figural-series-base',shapes.length),rotationStep=90*(1+pick('figural-series-rotation',2));
       const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapes[(base+i)%shapes.length]+'|'+((i*rotationStep)%360));
       const expected='rotate|'+shapes[(base+4)%shapes.length]+'|'+((4*rotationStep)%360);
       const choices=[expected,'rotate|'+shapes[(base+3)%shapes.length]+'|'+((4*rotationStep)%360),'rotate|'+shapes[(base+4)%shapes.length]+'|'+((3*rotationStep)%360),'rotate|'+shapes[(base+5)%shapes.length]+'|'+((4*rotationStep)%360),'rotate|'+shapes[(base+4)%shapes.length]+'|'+((4*rotationStep+90)%360)];
@@ -2677,7 +2675,7 @@ function veryHardTiuExpanded(q,seed,topic){
       const explanation='Empat bentuk berupa poligon beraturan, sedangkan trapesium pada posisi '+(oddIndex+1)+' tidak memiliki seluruh sisi dan sudut yang sama. Karena itu, posisi tersebut menjadi pengecualian.';
       const reordered=items.slice();
       reordered[oddIndex]=items[4];reordered[4]=items[oddIndex];
-      return veryHardMake(q,stem,answer,wrong,explanation,'Uji satu sifat yang sama pada semua gambar: jumlah sisi, keteraturan sisi dan sudut, simetri, serta orientasi. Jangan memilih berdasarkan ukuran atau posisi gambar.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi ketidaksamaan berdasarkan sifat geometri',undefined,{oddIndex,items:reordered,oddToken:'trapezoid-outline',figureData:{type:'sequence',title:'Ketidaksamaan figural: klasifikasi bentuk',items:reordered}});
+      return veryHardMake(q,stem,answer,wrong,explanation,'Uji satu sifat yang sama pada semua gambar: jumlah sisi, keteraturan sisi dan sudut, simetri, serta orientasi. Jangan memilih berdasarkan ukuran atau posisi gambar.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi ketidaksamaan berdasarkan sifat geometri',undefined,{oddIndex,items:reordered,oddToken:'trapezoid-outline',correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Ketidaksamaan figural: klasifikasi bentuk',items:reordered}});
     }
   }
   if(topic.includes('silogisme')&&pick('syllogism-narrative',3)===0){
@@ -2723,21 +2721,24 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,answer,alternatives,explanation,'Kunci relasi “tepat sebelum” terlebih dahulu. Tempatkan kegiatan yang harus berada setelah Q di bagian akhir, kemudian gunakan syarat P sebelum Q untuk menentukan slot yang tersisa.','TIU-ANALYTIC-SCHEDULE','Penalaran analitis: penjadwalan dan relasi posisi',undefined,{solution:[P,R,Q,S],uniqueSolutionCount:1,constraints:[R+' tepat sebelum '+Q,P+' sebelum '+Q,S+' setelah '+Q]});
     }
     if(mode===1){
-      const p=64+(seed%12),after=18+(Math.floor(seed/7)%9),q=58+(Math.floor(seed/11)%12),r=14+(Math.floor(seed/13)%8);
-      const paths=[
-        {name:'A–B–E',time:p+after},
-        {name:'A–C–E',time:q+r},
-        {name:'A–B–D–E',time:p+after+6},
-        {name:'A–C–D–E',time:q+r+5}
+      const ab=18+(seed%13),be=45+(Math.floor(seed/7)%16),ac=32+(Math.floor(seed/11)%17),ce=38+(Math.floor(seed/13)%20),bd=9+(Math.floor(seed/17)%12),cd=11+(Math.floor(seed/23)%12),bc=13+(Math.floor(seed/29)%15);
+      let de=15+(Math.floor(seed/19)%13),paths=[];
+      const buildPaths=()=>[
+        {name:'A–B–E',edges:['A–B','B–E'],time:ab+be},
+        {name:'A–C–E',edges:['A–C','C–E'],time:ac+ce},
+        {name:'A–B–D–E',edges:['A–B','B–D','D–E'],time:ab+bd+de},
+        {name:'A–C–D–E',edges:['A–C','C–D','D–E'],time:ac+cd+de},
+        {name:'A–B–C–E',edges:['A–B','B–C','C–E'],time:ab+bc+ce}
       ];
-      let best=paths[0];
-      for(const path of paths)if(path.time<best.time)best=path;
-      const wrong=paths.filter(x=>x.name!==best.name).sort((a,b)=>a.time-b.time).slice(0,3).map(x=>x.name+' ('+x.time+' menit)');
-      while(wrong.length<4)wrong.push('A–D–E ('+(best.time+wrong.length+3)+' menit)');
+      paths=buildPaths();
+      for(let attempt=0;new Set(paths.map(x=>x.time)).size!==paths.length&&attempt<20;attempt++){de++;paths=buildPaths();}
+      if(new Set(paths.map(x=>x.time)).size!==paths.length)throw new Error('Waktu rute tidak unik untuk '+q.id);
+      const best=paths.slice().sort((a,b)=>a.time-b.time)[0];
+      const wrong=paths.filter(x=>x.name!==best.name).map(x=>x.name+' ('+x.time+' menit)');
       const opts=[best.name+' ('+best.time+' menit)',...wrong];
-      const stem='Sebuah tim harus bergerak dari lokasi A ke E. Waktu tempuh antarruas adalah: A–B '+p+' menit; B–E '+after+' menit; A–C '+q+' menit; C–E '+r+' menit; ruas B–D '+6+' menit; dan D–E '+5+' menit. Jalur dengan waktu tempuh paling singkat adalah ...';
-      const explanation='Total waktu setiap jalur dihitung dengan menjumlahkan seluruh ruas yang dilalui. Jalur '+best.name+' memerlukan '+best.time+' menit dan merupakan nilai minimum dari alternatif yang tersedia.';
-      return veryHardMake(q,stem,opts[0],opts.slice(1),explanation,'Buat daftar seluruh jalur yang benar-benar tersedia. Jumlahkan waktu setiap ruas, jangan membandingkan satu ruas saja, kemudian pilih total terkecil.','TIU-ANALYTIC-ROUTE','Penalaran analitis: distribusi rute dan optimasi jalur',undefined,{paths,best:best.name,bestTime:best.time});
+      const stem='Sebuah tim harus bergerak dari lokasi A ke E. Waktu tempuh setiap ruas yang tersedia adalah: A–B '+ab+' menit; B–E '+be+' menit; A–C '+ac+' menit; C–E '+ce+' menit; B–D '+bd+' menit; C–D '+cd+' menit; B–C '+bc+' menit; dan D–E '+de+' menit. Jalur dengan waktu tempuh paling singkat adalah ...';
+      const explanation='Hitung total waktu setiap jalur yang tersedia, bukan hanya satu ruas. Jalur '+best.name+' memerlukan '+best.time+' menit, paling rendah dibandingkan empat jalur alternatif lain.';
+      return veryHardMake(q,stem,opts[0],opts.slice(1),explanation,'Tuliskan lima kombinasi jalur yang tersedia. Jumlahkan waktu setiap ruas untuk masing-masing jalur, lalu pilih total terkecil. Pastikan tidak ada ruas yang dihitung dua kali atau terlewat.','TIU-ANALYTIC-ROUTE','Penalaran analitis: distribusi rute dan optimasi jalur',undefined,{edges:{ab,be,ac,ce,bd,cd,bc,de},paths,best:best.name,bestTime:best.time});
     }
   }
   if(topic.includes('pecahan')&&pick('arithmetic-variant',3)===0){
@@ -2774,7 +2775,7 @@ function veryHardTiuExpanded(q,seed,topic){
       const a=2+(seed%6),b=3+(Math.floor(seed/7)%7);
       const sequence=[a,b];while(sequence.length<7)sequence.push(sequence[sequence.length-1]+sequence[sequence.length-2]);
       const answer=sequence[6]+sequence[5];
-      const wrong=[answer+a,answer+b,sequence[6]*2,answer+3];
+      const wrong=[];for(const candidate of [answer+a+11,answer+b+17,answer*2+3,answer+29,answer+37,answer+43])if(candidate!==answer&&!wrong.includes(candidate)&&wrong.length<4)wrong.push(candidate);while(wrong.length<4){const candidate=answer+50+wrong.length;if(candidate!==answer&&!wrong.includes(candidate))wrong.push(candidate);}
       const stem='Sebuah deret mengikuti relasi rekurens: setiap suku setelah dua suku pertama merupakan jumlah dua suku tepat sebelumnya. Deretnya adalah '+sequence.join(', ')+', ... Suku berikutnya adalah ...';
       const explanation='Dua suku awal adalah '+a+' dan '+b+'. Setiap suku selanjutnya dijumlahkan dari dua suku sebelumnya: '+sequence[5]+' + '+sequence[6]+' = '+answer+'.';
       return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Tuliskan dua suku terakhir, lalu jumlahkan. Periksa kembali apakah seluruh pasangan berurutan sebelumnya mengikuti aturan yang sama.','TIU-SERIES-FIBONACCI','Deret bilangan: pola rekurens Fibonacci',undefined,{sequence,next:answer,initial:[a,b]});
@@ -2793,7 +2794,7 @@ function veryHardTiuExpanded(q,seed,topic){
     if(mode===0){
       const v1=40+10*(seed%3),v2=60+10*(Math.floor(seed/7)%4),t1=2,t2=3;
       const d1=v1*t1,d2=v2*t2,totalDistance=d1+d2,totalTime=t1+t2,average=totalDistance/totalTime;
-      const wrong=[(v1+v2)/2,v1,v2,Math.round((d1+d2)/t1)];
+      const wrong=[];for(const candidate of [Math.round((v1+v2)/2),v1+7,v2+9,Math.round(average)+13,Math.round(average)+19,Math.round(average)+23])if(candidate!==average&&!wrong.includes(candidate)&&wrong.length<4)wrong.push(candidate);
       const stem='Sebuah kendaraan menempuh ruas pertama dengan kecepatan rata-rata '+v1+' km/jam selama '+t1+' jam, lalu ruas kedua dengan kecepatan '+v2+' km/jam selama '+t2+' jam. Kecepatan rata-rata untuk seluruh perjalanan adalah ...';
       const explanation='Jarak ruas pertama = '+v1+' × '+t1+' = '+d1+' km dan ruas kedua = '+v2+' × '+t2+' = '+d2+' km. Kecepatan rata-rata seluruh perjalanan = ('+d1+' + '+d2+') / ('+t1+' + '+t2+') = '+average+' km/jam.';
       return veryHardMake(q,stem,String(average)+' km/jam',wrong.filter((x,i,a)=>x!==average&&a.indexOf(x)===i).slice(0,4).concat([average+7]).slice(0,4).map(String),explanation,'Kecepatan rata-rata adalah total jarak dibagi total waktu. Jangan mengambil rata-rata sederhana dua kecepatan jika durasi setiap ruas berbeda.','TIU-RATIO-RATE','Perbandingan kuantitatif: jarak, kecepatan, dan waktu',undefined,{mode:'speed',v1,v2,t1,t2,d1,d2,totalDistance,totalTime,average});
@@ -2801,7 +2802,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const net=24+(seed%9),hours=3+(Math.floor(seed/7)%5),inflow=net+5+(Math.floor(seed/11)%7),outflow=inflow-net,volume=net*hours;
     const stem='Sebuah tangki kosong diisi melalui dua saluran masuk dengan debit gabungan '+inflow+' liter/menit. Pada saat yang sama, katup pembuangan mengalirkan '+outflow+' liter/menit. Jika kapasitas efektif yang harus terisi adalah '+volume+' liter dan laju dianggap konstan, waktu yang diperlukan adalah ...';
     const answer=String(hours)+' menit';
-    const wrong=[String(Math.ceil(volume/inflow))+' menit',String(Math.ceil(volume/outflow))+' menit',String(Math.ceil(volume/(inflow+outflow)))+' menit',String(hours+2)+' menit'];
+    const wrong=[];for(const candidate of [Math.ceil(volume/inflow),Math.ceil(volume/outflow),Math.ceil(volume/(inflow+outflow)),hours+2,hours+3,hours+4]){const value=String(candidate)+' menit';if(candidate!==hours&&!wrong.includes(value)&&wrong.length<4)wrong.push(value);}while(wrong.length<4){const value=String(hours+10+wrong.length)+' menit';if(!wrong.includes(value))wrong.push(value);}
     const explanation='Debit bersih = debit masuk − debit keluar = '+inflow+' − '+outflow+' = '+net+' liter/menit. Waktu pengisian = '+volume+' / '+net+' = '+hours+' menit.';
     return veryHardMake(q,stem,answer,wrong,explanation,'Untuk sistem dengan aliran masuk dan keluar bersamaan, hitung debit bersih terlebih dahulu. Setelah itu bagi volume target dengan debit bersih.','TIU-RATIO-RATE','Perbandingan kuantitatif: debit, volume, dan waktu',undefined,{mode:'flow',inflow,outflow,net,volume,hours});
   }
