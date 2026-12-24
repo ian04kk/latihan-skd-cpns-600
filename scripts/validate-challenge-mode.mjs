@@ -288,7 +288,16 @@ for(const kind of Object.keys(typeCounts)){
 }
 const duplicateContent=[...contentOwners.entries()].filter(([,owners])=>owners.length>1);
 const duplicateContentCount=duplicateContent.reduce((sum,[,owners])=>sum+owners.length-1,0);
-if(duplicateContentCount>0)throw new Error('Isi opsi, pembahasan, dan cara cepat masih berulang pada '+duplicateContentCount+' butir: '+JSON.stringify(duplicateContent.slice(0,25).map(([fingerprint,ids])=>({ids,fingerprint:JSON.parse(fingerprint).slice(0,2)}))));
+const duplicateContentByType={};
+for(const [fingerprint,owners] of duplicateContent){
+  const owner=hard.find(q=>q.id===owners[0]);
+  const type=owner?.veryHardType||'UNKNOWN';
+  if(!duplicateContentByType[type])duplicateContentByType[type]={groups:0,excess:0,samples:[]};
+  duplicateContentByType[type].groups++;
+  duplicateContentByType[type].excess+=owners.length-1;
+  if(duplicateContentByType[type].samples.length<8)duplicateContentByType[type].samples.push(owners.slice(0,10));
+}
+if(duplicateContentCount>0)throw new Error('Isi opsi, pembahasan, dan cara cepat masih berulang pada '+duplicateContentCount+' butir. Rincian per jenis: '+JSON.stringify(duplicateContentByType));
 const duplicateByType={};
 for(const [stem,owners] of stemOwners.entries()){
   if(owners.length<=1)continue;
