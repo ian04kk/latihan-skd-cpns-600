@@ -1904,13 +1904,13 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
     'menerapkan prosedur tanpa memastikan '+factor
   ];
   const optionSuffix=[
-    ' Dasar pembandingnya harus mencakup '+factor+'.',
-    ' Penetapannya perlu didukung '+evidence+'.',
-    ' Kelemahan utamanya: '+errorModes[2]+'.',
-    ' Risiko tambahannya: '+errorModes[3]+'.'
+    '; namun penilaian '+factor+' tetap diabaikan.',
+    '; meskipun '+evidence+' belum diperiksa.',
+    '; sehingga batas bahwa '+constraint+' tidak terpenuhi.',
+    '; tanpa memastikan '+factor+' melalui '+evidence+'.'
   ];
   const variedWrong=wrong.map((option,i)=>String(option).replace(/[.]\s*$/,'')+optionSuffix[i]);
-  const variedCorrect=String(correct).replace(/[.]\s*$/,'')+' dengan menguji '+factor+' berdasarkan '+evidence+' serta memastikan '+constraint+'.';
+  const variedCorrect=String(correct).replace(/[.]\s*$/,'')+'; penetapan tindakan harus tetap memastikan bahwa '+constraint+'.';
   const variedStem=String(stem)+' Data pengujian tambahan: '+factor+'. Bukti yang tersedia: '+evidence+'. Batas keputusan: '+constraint+'.';
   const variedExplanation=String(explanation)+' Pada kasus ini, '+factor+' menjadi variabel pembeda. Pemeriksaan dilakukan terhadap '+evidence+' dan keputusan tetap dibatasi oleh ketentuan bahwa '+constraint+'.';
   const variedQuick=String(quick)+' Cara cek khusus: pastikan '+factor+' dapat dibuktikan melalui '+evidence+' dan tidak bertentangan dengan batas bahwa '+constraint+'.';
@@ -2697,7 +2697,7 @@ function veryHardTiu(q,seed){
       {a:'dekomposisi : penguraian menjadi komponen',c:'agregasi : penggabungan menjadi ringkasan',w:['normalisasi : penambahan redundansi','stratifikasi : penyatuan seluruh kelompok','randomisasi : pemisahan data historis','deduplikasi : penggabungan entitas berbeda'],why:'Operasi data dipasangkan dengan arah transformasi, yaitu memecah atau menggabungkan.'},
       {a:'dashboard : pemantauan indikator',c:'logbook : pencatatan kejadian berurutan',w:['arsip : alarm otomatis','notifikasi : analisis akar masalah','API : audit legal','server : validasi kebijakan'],why:'Artefak informasi dipasangkan dengan fungsi penggunaannya dalam operasi.'}
     ];
-    const x=pairs[veryHardHash(q.id+'|analogy-pair')%pairs.length];
+    const x=pairs[veryHardQuestionOrdinal(q,seed)%pairs.length];
     const wrong=veryHardShuffle(x.w,seed^0xabcdef);
     const analogyFrames=[
       'Tentukan pasangan yang mempertahankan arah hubungan konseptual, bukan sekadar kesamaan bidang.',
