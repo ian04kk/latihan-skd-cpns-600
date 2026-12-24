@@ -295,7 +295,13 @@ for(const [fingerprint,owners] of duplicateContent){
   if(!duplicateContentByType[type])duplicateContentByType[type]={groups:0,excess:0,samples:[]};
   duplicateContentByType[type].groups++;
   duplicateContentByType[type].excess+=owners.length-1;
-  if(duplicateContentByType[type].samples.length<8)duplicateContentByType[type].samples.push(owners.slice(0,10));
+  if(duplicateContentByType[type].samples.length<4)duplicateContentByType[type].samples.push({
+    ids:owners,
+    items:owners.slice(0,2).map(id=>{
+      const q=hard.find(item=>item.id===id);
+      return {id:q.id,stem:q.question.slice(0,500),options:q.options,correctIndex:q.correctIndex,explanation:q.explanation,quickMethod:q.quickMethod};
+    })
+  });
 }
 if(duplicateContentCount>0)throw new Error('Isi opsi, pembahasan, dan cara cepat masih berulang pada '+duplicateContentCount+' butir. Rincian per jenis: '+JSON.stringify(duplicateContentByType));
 const duplicateByType={};
