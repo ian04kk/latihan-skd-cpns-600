@@ -345,7 +345,7 @@ for(const q of hard){
     const findings=[];
     if(/(?<!\.)\.{2}(?!\.)|\.{4,}/.test(t))findings.push('titik ganda atau elipsis tidak valid');
     if(/[!?]{2,}/.test(t))findings.push('tanda tanya/seru berulang');
-    const punctuationAudit=t.replace(/(\|\s*)\?(?=\s*(?:\r?\n|\\\\n|$))/g,'$1__BLANK__');
+    const punctuationAudit=t.replace(/(\|\s*)\?(?=\s*(?:\r?\n|\\n|$))/g,'$1__BLANK__');
     if(/[ \t]+[,.!?;:](?!\.)/.test(punctuationAudit))findings.push('spasi sebelum tanda baca tunggal');
     if(/\b\d+\.\d{1,2}\b/.test(t))findings.push('desimal memakai titik, bukan koma');
     if(/ {2,}/.test(t))findings.push('spasi ganda');
