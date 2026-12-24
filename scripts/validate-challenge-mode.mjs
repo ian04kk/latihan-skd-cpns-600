@@ -323,6 +323,30 @@ if(!html.includes("version:3,session,answers:"))throw new Error('Penyimpanan pro
 if(!html.includes("saved.version!==3"))throw new Error('Pemulihan progres belum menolak sesi dari skema lama.');
 const archivedFigureCount=hard.filter(q=>q.sourceFigureImageIndex!==null||q.sourceFigureChoices||q.sourceFigureData||q.sourceFigureAnalogy).length;
 if(archivedFigureCount<38)throw new Error('Arsip visual sumber tidak mencakup seluruh butir bergambar.');
+const figuralItems=hard.filter(q=>q.veryHardType==='TIU-FIGURAL');
+for(const q of figuralItems){
+  if(!q.figureData||q.figureData.type!=='matrix'||!Array.isArray(q.figureData.rows)||q.figureData.rows.length!==3||q.figureData.rows.some(row=>!Array.isArray(row)||row.length!==3))throw new Error(q.id+': matriks figural harus memiliki struktur 3 × 3 yang dapat dirender.');
+  if(q.figureData.rows[2][2]!=='?')throw new Error(q.id+': sel matriks figural yang hilang tidak berada pada posisi kanan bawah.');
+  if(!Array.isArray(q.figureChoices)||q.figureChoices.length!==5||q.figureChoices.some(token=>typeof token!=='string'||!token.startsWith('rotate|')))throw new Error(q.id+': lima pilihan figural belum memiliki token visual rotasi yang valid.');
+  if(new Set(q.figureChoices).size!==5)throw new Error(q.id+': pilihan visual figural mengandung duplikasi.');
+  if(!q.answerProof?.details?.figureData||!Array.isArray(q.answerProof.details.figureChoiceTokens))throw new Error(q.id+': bukti figural tidak mengarsipkan matriks dan pilihan visual.');
+}
+const textQualityErrors=[];
+for(const q of hard){
+  const fields=[['stem',q.question],...q.options.map((value,i)=>['opsi '+String(i+1),value]),['pembahasan',q.explanation],['cara cepat',q.quickMethod]];
+  for(const [field,value] of fields){
+    const t=String(value||'');
+    const findings=[];
+    if(/\\.\\./.test(t))findings.push('tanda titik ganda');
+    if(/[!?]{2,}/.test(t))findings.push('tanda tanya/seru berulang');
+    if(/[ \\t]+[,.!?;:]/.test(t))findings.push('spasi sebelum tanda baca');
+    if(/\\b\\d+\\.\\d{1,2}\\b/.test(t))findings.push('desimal memakai titik, bukan koma');
+    if(/ {2,}/.test(t))findings.push('spasi ganda');
+    if(findings.length)textQualityErrors.push({id:q.id,field,findings,text:t.slice(0,320)});
+  }
+}
+if(textQualityErrors.length)throw new Error('Pemeriksaan ejaan numerik/tanda baca menemukan '+textQualityErrors.length+' temuan: '+JSON.stringify(textQualityErrors.slice(0,60)));
+
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
