@@ -1577,7 +1577,7 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
   const text=(String(q.topic||'')+' '+String(stem||'')).toLocaleLowerCase('id-ID');
   const h=key=>Math.abs(veryHardHash(String(q.id)+'|twk-case-'+key));
   const pick=(key,items)=>items[h(key)%items.length];
-  const end=value=>String(value||'').trim().replace(/[.!?;:]+$/,'');
+  const end=value=>String(value||'').trim().replace(/[.!?;:]+$/,'').trim();
   let data='',evidence='',rule='',method='';
   if(kind==='TWK-PANCASILA-NASIONALISME'){
     if(/bahasa daerah|bahasa yang dipahami|bahasa indonesia|bahasa negara|komunitas budaya/.test(text)){
