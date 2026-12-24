@@ -2436,34 +2436,6 @@ function veryHardTiu(q,seed){
       {a:'dekomposisi : penguraian menjadi komponen',c:'agregasi : penggabungan menjadi ringkasan',w:['normalisasi : penambahan redundansi','stratifikasi : penyatuan seluruh kelompok','randomisasi : pemisahan data historis','deduplikasi : penggabungan entitas berbeda'],why:'Operasi data dipasangkan dengan arah transformasi, yaitu memecah atau menggabungkan.'},
       {a:'dashboard : pemantauan indikator',c:'logbook : pencatatan kejadian berurutan',w:['arsip : alarm otomatis','notifikasi : analisis akar masalah','API : audit legal','server : validasi kebijakan'],why:'Artefak informasi dipasangkan dengan fungsi penggunaannya dalam operasi.'}
     ];
-    const x=pairs[veryHardQuestionOrdinal(q,seed)%pairs.length];
-    const wrong=veryHardShuffle(x.w,seed^0xabcdef);
-    const analogyFrames=[
-      'Tentukan pasangan yang mempertahankan arah hubungan konseptual, bukan sekadar kesamaan bidang.',
-      'Pilih analogi yang isomorfik pada fungsi dan objek relasinya; kedekatan istilah tidak cukup.',
-      'Identifikasi pasangan dengan jenis relasi yang sama serta arah pemetaan yang tetap.',
-      'Bandingkan struktur hubungan antarkonsep, bukan cakupan konsep atau kemiripan kata.',
-      'Pilih pasangan yang dapat dijelaskan dengan pola relasi yang identik secara semantik.',
-      'Uji apakah hubungan pada pasangan jawaban mempertahankan peran kedua unsur, bukan hanya asosiasi.',
-      'Pasangan jawaban harus memiliki relasi fungsional yang sama, bukan sekadar berada pada domain serupa.',
-      'Gunakan definisi operasional kedua unsur untuk menentukan pasangan yang paling sepadan.',
-      'Kesetaraan yang dicari berada pada struktur hubungan, bukan pada bentuk atau kategori katanya.',
-      'Tentukan jawaban dengan menguji peran unsur pertama terhadap unsur kedua secara konsisten.',
-      'Pilih pasangan yang menjaga hubungan sebab-fungsi, alat-besaran, atau konsep-objek sesuai pasangan awal.',
-      'Analisis relasi dua arah secara hati-hati; jangan membalik pelaku, objek, atau hasil hubungan.',
-      'Nyatakan relasi acuan dengan satu predikat yang spesifik, lalu uji setiap pasangan terhadap predikat tersebut.',
-      'Pasangan yang benar harus mempertahankan fungsi unsur pertama terhadap unsur kedua, bukan hanya kedekatan makna.',
-      'Perhatikan apakah unsur kedua merupakan objek, hasil, ukuran, atau fungsi dari unsur pertama.',
-      'Pilih pasangan yang tetap sepadan ketika kedua istilah dijelaskan tanpa menggunakan kata-kata pada pasangan acuan.',
-      'Uji relasi melalui contoh konkret dan pastikan arah hubungan tidak berubah.',
-      'Jangan memilih pasangan yang hanya berbagi bidang ilmu; yang diuji adalah struktur hubungan konseptual.',
-      'Identifikasi apakah pasangan menunjukkan alat-pengukuran, proses-hasil, atau konsep-objek, lalu terapkan jenis yang sama.',
-      'Periksa apakah hubungan pada opsi bertumpu pada definisi, fungsi, sebab-akibat, atau perwakilan konsep.',
-      'Pasangan yang paling tepat mempertahankan kedua peran semantik tanpa menambahkan hubungan baru.',
-      'Pilih opsi yang memiliki relasi paling spesifik dan dapat dirumuskan dengan kalimat definisi yang sama.',
-      'Bandingkan peran gramatikal dan konseptual kedua unsur untuk menghindari asosiasi yang terlalu umum.',
-      'Hubungan yang benar harus tetap berlaku pada seluruh konteks penggunaan istilah, bukan hanya satu contoh.'
-    ];
     pairs.push(
       {a:'altimeter : ketinggian',c:'barometer : tekanan',w:['higrometer : suhu','odometer : kelembapan','amperemeter : kecepatan','manometer : intensitas cahaya'],why:'Instrumen dipasangkan dengan besaran fisik yang diukurnya.'},
       {a:'higrometer : kelembapan',c:'termometer : suhu',w:['barometer : kecepatan','lux meter : tekanan','voltmeter : massa','anemometer : intensitas cahaya'],why:'Alat ukur dipasangkan dengan besaran lingkungan atau fisik yang diukur.'},
@@ -2527,6 +2499,35 @@ function veryHardTiu(q,seed){
       {a:'standardisasi : penetapan persyaratan yang seragam',c:'sertifikasi : penilaian kesesuaian terhadap standar',w:['akreditasi : penghapusan persyaratan teknis','kalibrasi : penetapan kewenangan organisasi','inspeksi : penerbitan standar baru','validasi : pemberian izin usaha'],why:'Kegiatan penjaminan mutu dipasangkan dengan hasil atau fungsi penetapan standar dan penilaian kesesuaian.'},
       {a:'pengendalian preventif : tindakan sebelum penyimpangan terjadi',c:'pengendalian detektif : tindakan untuk menemukan penyimpangan',w:['korektif : identifikasi risiko sebelum proses','kompensasi : penghilangan seluruh risiko','monitoring : penetapan kebijakan awal','audit : pelaksanaan proses produksi'],why:'Jenis pengendalian dipasangkan dengan waktu dan fungsi intervensinya.'}
     );
+    const x=pairs[veryHardQuestionOrdinal(q,seed)%pairs.length];
+    const wrong=veryHardShuffle(x.w,seed^0xabcdef);
+    const analogyFrames=[
+      'Tentukan pasangan yang mempertahankan arah hubungan konseptual, bukan sekadar kesamaan bidang.',
+      'Pilih analogi yang isomorfik pada fungsi dan objek relasinya; kedekatan istilah tidak cukup.',
+      'Identifikasi pasangan dengan jenis relasi yang sama serta arah pemetaan yang tetap.',
+      'Bandingkan struktur hubungan antarkonsep, bukan cakupan konsep atau kemiripan kata.',
+      'Pilih pasangan yang dapat dijelaskan dengan pola relasi yang identik secara semantik.',
+      'Uji apakah hubungan pada pasangan jawaban mempertahankan peran kedua unsur, bukan hanya asosiasi.',
+      'Pasangan jawaban harus memiliki relasi fungsional yang sama, bukan sekadar berada pada domain serupa.',
+      'Gunakan definisi operasional kedua unsur untuk menentukan pasangan yang paling sepadan.',
+      'Kesetaraan yang dicari berada pada struktur hubungan, bukan pada bentuk atau kategori katanya.',
+      'Tentukan jawaban dengan menguji peran unsur pertama terhadap unsur kedua secara konsisten.',
+      'Pilih pasangan yang menjaga hubungan sebab-fungsi, alat-besaran, atau konsep-objek sesuai pasangan awal.',
+      'Analisis relasi dua arah secara hati-hati; jangan membalik pelaku, objek, atau hasil hubungan.',
+      'Nyatakan relasi acuan dengan satu predikat yang spesifik, lalu uji setiap pasangan terhadap predikat tersebut.',
+      'Pasangan yang benar harus mempertahankan fungsi unsur pertama terhadap unsur kedua, bukan hanya kedekatan makna.',
+      'Perhatikan apakah unsur kedua merupakan objek, hasil, ukuran, atau fungsi dari unsur pertama.',
+      'Pilih pasangan yang tetap sepadan ketika kedua istilah dijelaskan tanpa menggunakan kata-kata pada pasangan acuan.',
+      'Uji relasi melalui contoh konkret dan pastikan arah hubungan tidak berubah.',
+      'Jangan memilih pasangan yang hanya berbagi bidang ilmu; yang diuji adalah struktur hubungan konseptual.',
+      'Identifikasi apakah pasangan menunjukkan alat-pengukuran, proses-hasil, atau konsep-objek, lalu terapkan jenis yang sama.',
+      'Periksa apakah hubungan pada opsi bertumpu pada definisi, fungsi, sebab-akibat, atau perwakilan konsep.',
+      'Pasangan yang paling tepat mempertahankan kedua peran semantik tanpa menambahkan hubungan baru.',
+      'Pilih opsi yang memiliki relasi paling spesifik dan dapat dirumuskan dengan kalimat definisi yang sama.',
+      'Bandingkan peran gramatikal dan konseptual kedua unsur untuk menghindari asosiasi yang terlalu umum.',
+      'Hubungan yang benar harus tetap berlaku pada seluruh konteks penggunaan istilah, bukan hanya satu contoh.'
+    ];
+    
     const analogyOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
     const frame=analogyFrames[analogyOrdinal%analogyFrames.length];
     return veryHardMake(q,'Pasangan acuan: “'+x.a+'”. '+frame,x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
