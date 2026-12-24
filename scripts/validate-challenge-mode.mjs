@@ -176,11 +176,16 @@ function verifyTiuProof(q){
   }else if(q.veryHardType==='TIU-FIGURAL-SERIAL'){
     const items=d.figureData?.items||[];
     if(d.figureData?.type!=='sequence'||items.length!==4||!Array.isArray(d.figureChoiceTokens)||d.figureChoiceTokens.length!==5||d.figureChoiceTokens[0]!==d.expected||q.figureChoices[q.correctIndex]!==d.expected)throw new Error(q.id+': serial figural tidak memiliki opsi lanjutan yang sesuai.');
-    const parts=items.map(x=>x.split('|'));
-    if(parts.some(x=>x.length!==3)||parts.some((x,i)=>i>0&&x[2]!==String((i*Number(parts[1][2]))%360)))throw new Error(q.id+': perubahan orientasi serial figural tidak konsisten.');
+    const parts=items.map(x=>x.split('|')),shapes=['triangle','square-outline','polygon-5','polygon-6','diamond-outline','trapezoid-outline'];
+    if(!Number.isInteger(d.base)||!Number.isInteger(d.shapeStep)||d.shapeStep<1||d.shapeStep>5||![90,180,270].includes(d.rotationStep)||parts.some((x,i)=>x.length!==3||x[1]!==shapes[(d.base+i*d.shapeStep)%shapes.length]||Number(x[2])!==(i*d.rotationStep)%360))throw new Error(q.id+': perubahan bentuk dan orientasi serial figural tidak konsisten.');
+    const expectedToken='rotate|'+shapes[(d.base+4*d.shapeStep)%shapes.length]+'|'+((4*d.rotationStep)%360);
+    if(d.expected!==expectedToken||q.figureChoices[q.correctIndex]!==expectedToken)throw new Error(q.id+': bentuk/rotasi berikutnya tidak cocok dengan aturan serial.');
   }else if(q.veryHardType==='TIU-FIGURAL-ODD'){
     const items=d.figureData?.items||[];
-    if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||d.oddToken!=='trapezoid-outline'||items[d.oddIndex]!==d.oddToken||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
+    const oddShape=String(d.oddToken||'').split('|')[1]||d.oddToken;
+    if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||!['trapezoid-outline','circle-outline'].includes(oddShape)||items[d.oddIndex]!==d.oddToken||!/^rotate\\|[^|]+\\|(?:0|90|180|270)$/.test(d.oddToken)||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
+    const regularTokens=items.filter((x,i)=>i!==d.oddIndex);
+    if(regularTokens.some(token=>!/^rotate\\|(?:triangle|square-outline|polygon-5|polygon-6|diamond-outline)\\|(?:0|90|180|270)$/.test(token)))throw new Error(q.id+': empat bentuk pembanding ketidaksamaan bukan poligon beraturan yang didukung.');
   }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE'){
     if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||!q.options[q.correctIndex].startsWith(d.conclusion))throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
     d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': premis naratif '+(i+1)+' tidak sesuai dengan pembuktian.');});
