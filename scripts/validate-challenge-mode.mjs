@@ -61,7 +61,7 @@ for(const q of all){
   sourceIds.add(q.id);
   if(!['TWK','TIU','TKP'].includes(q.section))throw new Error(q.id+': subtes tidak valid.');
   if(!Array.isArray(q.options)||q.options.length!==5||q.options.some(x=>typeof x!=='string'||!x.trim()))throw new Error(q.id+': struktur opsi sumber tidak valid.');
-  if(new Set(q.options.map(normalizedOption)).size!==5)throw new Error(q.id+': opsi sumber duplikat setelah normalisasi: '+JSON.stringify(q.options.map((value,index)=>({index,value,normalized:normalizedOption(value)}))));
+  if(new Set(q.options.map(normalizedOption)).size!==5)throw new Error(q.id+': opsi sumber duplikat setelah normalisasi: '+JSON.stringify({question:q.question,options:q.options,correctIndex:q.correctIndex,explanation:q.explanation}));
   if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)throw new Error(q.id+': indeks kunci sumber tidak valid.');
   if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())throw new Error(q.id+': stem/pembahasan sumber kosong.');
 }
