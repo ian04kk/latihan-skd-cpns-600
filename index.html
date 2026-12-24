@@ -2749,12 +2749,16 @@ function veryHardTiuExpanded(q,seed,topic){
     const discounted=base*(100-discount)/100,taxAmount=discounted*tax/100,total=discounted+taxAmount+shipping;
     const fmt=n=>'Rp '+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
     const correct=fmt(total);
-    const wrong=[
+    const candidates=[
       fmt(base*(100-discount+tax)/100+shipping),
       fmt(discounted+base*tax/100+shipping),
       fmt(discounted+shipping),
       fmt(base+shipping-base*discount/100)
     ];
+    const wrong=[];
+    for(const candidate of candidates)if(candidate!==correct&&!wrong.includes(candidate)&&wrong.length<4)wrong.push(candidate);
+    let offset=1;
+    while(wrong.length<4){const candidate=fmt(total+offset*25000);if(candidate!==correct&&!wrong.includes(candidate))wrong.push(candidate);offset++;}
     const stem='Sebuah perangkat memiliki harga awal '+fmt(base)+'. Toko memberi diskon '+discount+'%, kemudian mengenakan pajak '+tax+'% atas harga setelah diskon dan biaya pengiriman '+fmt(shipping)+'. Jumlah yang harus dibayar pembeli adalah ...';
     const explanation='Diskon dihitung terlebih dahulu: '+fmt(base)+' × '+(100-discount)+'% = '+fmt(discounted)+'. Pajak dihitung atas harga setelah diskon, yaitu '+fmt(taxAmount)+'. Setelah ditambah biaya pengiriman '+fmt(shipping)+', total pembayaran menjadi '+fmt(total)+'.';
     return veryHardMake(q,stem,correct,wrong,explanation,'Jangan langsung menjumlahkan persentase. Terapkan diskon pada harga awal, hitung pajak dari basis yang dinyatakan soal, lalu tambahkan biaya tetap di akhir.','TIU-ARITHMETIC-SOCIAL','Aritmetika sosial: diskon, pajak, dan biaya tetap',undefined,{base,discount,tax,shipping,discounted,taxAmount,total});
