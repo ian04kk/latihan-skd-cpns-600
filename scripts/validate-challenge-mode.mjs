@@ -241,9 +241,12 @@ for(const q of hard){
   minStem=Math.min(minStem,q.question.length);
   minExplanation=Math.min(minExplanation,q.explanation.length);
   minQuick=Math.min(minQuick,q.quickMethod.length);
-  if(stems.has(q.question))duplicateStems++;stems.add(q.question);
-  if(!stemOwners.has(q.question))stemOwners.set(q.question,[]);
-  stemOwners.get(q.question).push({id:q.id,section:q.section,kind:q.veryHardType,sourceTopic:q.topic});
+  const stemIdentity=q.veryHardType==='TIU-FIGURAL'
+    ?q.question+'\\n'+JSON.stringify(q.figureData)+'\\n'+JSON.stringify(q.figureChoices)
+    :q.question;
+  if(stems.has(stemIdentity))duplicateStems++;stems.add(stemIdentity);
+  if(!stemOwners.has(stemIdentity))stemOwners.set(stemIdentity,[]);
+  stemOwners.get(stemIdentity).push({id:q.id,section:q.section,kind:q.veryHardType,sourceTopic:q.topic});
   const lens=q.options.map(x=>x.length),mean=lens.reduce((a,b)=>a+b,0)/5;
   const cv=Math.sqrt(lens.reduce((sum,x)=>sum+(x-mean)**2,0)/5)/mean;
   const correctLength=lens[q.correctIndex]||0;
