@@ -64,11 +64,24 @@ for(const q of all){
 const engineStart=html.indexOf('function veryHardHash');
 const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
-const sandbox={};
-vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex};',sandbox);
+const sandbox={shuffle:items=>items.slice()};
+vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_PASSING_THRESHOLDS};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
+if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
+if(api.CAT_PASSING_THRESHOLDS.TWK!==65||api.CAT_PASSING_THRESHOLDS.TIU!==80||api.CAT_PASSING_THRESHOLDS.TKP!==166)throw new Error('Acuan ambang batas kebutuhan umum SKD 2026 tidak sesuai.');
+for(const contract of ['Simpan dan Lanjutkan','Lewatkan soal ini','cat-navgroup-grid','id="totalQuestionStat"','function saveAndContinue()','function skipOrFlag()','deadline:lastConfig.mode===\'simulation\'?deadline:null'])if(!html.includes(contract))throw new Error('Kontrak antarmuka CAT tidak ditemukan: '+contract);
+const catFixture=[
+  ...Array.from({length:33},(_,i)=>({id:'CAT-TWK-'+i,section:'TWK'})),
+  ...Array.from({length:37},(_,i)=>({id:'CAT-TIU-'+i,section:'TIU'})),
+  ...Array.from({length:47},(_,i)=>({id:'CAT-TKP-'+i,section:'TKP'}))
+];
+const catBuild=api.buildCatSimulationSession(catFixture);
+if(catBuild.shortages.length||catBuild.questions.length!==110||!api.isValidCatSimulationSequence(catBuild.questions))throw new Error('Pembentukan sesi CAT tidak menghasilkan 30 TWK, 35 TIU, 45 TKP dalam urutan berkelompok.');
+if(new Set(catBuild.questions.map(q=>q.id)).size!==110)throw new Error('Sesi CAT mengandung soal duplikat.');
+const shortageBuild=api.buildCatSimulationSession(catFixture.filter(q=>q.id!=='CAT-TWK-0'&&q.id!=='CAT-TWK-1'&&q.id!=='CAT-TWK-2'&&q.id!=='CAT-TWK-3'&&q.id!=='CAT-TWK-4'));
+if(!shortageBuild.shortages.some(x=>x.section==='TWK'&&x.required===30&&x.available===28))throw new Error('Validasi kapasitas minimum CAT tidak mendeteksi kekurangan soal TWK.');
 function gcdBig(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a||1n;}
 function parseExactFraction(text){
   const token=String(text).trim().split(/\s+/)[0];
@@ -325,8 +338,8 @@ const duplicateDetails=[...stemOwners.entries()]
 if(duplicateStems!==0)throw new Error('Stem hasil tidak unik ('+duplicateStems+' duplikasi): '+JSON.stringify(duplicateDetails));
 if(!html.includes("visualToken:(q.figureChoices||[])[index]||(!q.veryHardVersion?((CHOICE_VISUALS[q.id]||[])[index]||null):null)"))throw new Error('Renderer belum membatasi visual atlas lama hanya untuk soal sumber dan memakai visual khusus pada soal hasil tulis ulang.');
 if(!html.includes("host.classList.toggle('hidden',!shown);")||!html.includes("host.dataset.renderState=shown?'rendered':'empty';"))throw new Error('Renderer belum menyembunyikan panel visual ketika soal hasil tulis ulang tidak memiliki ilustrasi.');
-if(!html.includes("version:3,session,answers:"))throw new Error('Penyimpanan progres belum memakai skema versi baru.');
-if(!html.includes("saved.version!==3"))throw new Error('Pemulihan progres belum menolak sesi dari skema lama.');
+if(!html.includes("version:4,session,answers:"))throw new Error('Penyimpanan progres belum memakai skema versi 4.');
+if(!html.includes("saved.version!==4")||!html.includes("saved.version===3&&saved.lastConfig?.mode!=='simulation'"))throw new Error('Pemulihan progres belum membedakan sesi CAT campuran lama dari sesi latihan yang masih kompatibel.');
 const archivedFigureCount=hard.filter(q=>q.sourceFigureImageIndex!==null||q.sourceFigureChoices||q.sourceFigureData||q.sourceFigureAnalogy).length;
 if(archivedFigureCount<38)throw new Error('Arsip visual sumber tidak mencakup seluruh butir bergambar.');
 const figuralItems=hard.filter(q=>q.veryHardType==='TIU-FIGURAL');
@@ -430,6 +443,7 @@ console.log(JSON.stringify({
   duplicateByType,
   unmappedTopicSamples:hard.filter(q=>String(q.veryHardType).endsWith('GENERAL')).map(q=>({id:q.id,section:q.section,topic:q.topic,sourceQuestion:q.sourceQuestion})),
   simulationCapacity:'PASS',
+  catSimulationFlow:'PASS — 30 TWK, 35 TIU, 45 TKP; urutan berkelompok; jumlah dan kekurangan bank teruji',
   answerAndArchiveIntegrity:'PASS',
   sampleByType
 },null,2));
