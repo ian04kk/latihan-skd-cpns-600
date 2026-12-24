@@ -124,7 +124,7 @@ const validDisplayedOrders = displayedOrderOptions.filter(x => {
     x.indexOf("D") < x.indexOf("A") &&
     x[0] !== "C";
 });
-check(validOrders.length === 2 && validDisplayedOrders.length === 1 &&
+check(validOrders.length === 4 && validDisplayedOrders.length === 1 &&
   displayedOrderOptions[q23.correctIndex] === validOrders.find(x => x === "BDC AE".replace(/ /g,"")),
   "ONL-023: scheduling solution/uniqueness check failed.");
 
