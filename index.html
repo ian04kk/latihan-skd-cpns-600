@@ -1482,6 +1482,9 @@ function scoreLegacyChallengeQuestion(q){
   return score;
 }
 
+function veryHardFormatDecimal(value,digits=2){
+  return Number(value).toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
 function veryHardHash(value){
   let h=2166136261;
   for(const ch of String(value||'')){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}
@@ -2916,7 +2919,7 @@ function veryHardTiu(q,seed){
     const wrong=[answer+oC,answer-oC,even(4),answer+oB];
     const opts=[];for(const x of wrong)if(!opts.includes(x)&&x!==answer)opts.push(x);
     while(opts.length<4)opts.push(answer+opts.length+11);
-    const stem='Deret disusun dari dua pola yang saling berselang-seling. Posisi ganjil dan posisi genap masing-masing membentuk subderet kuadratik dengan selisih tingkat kedua tetap: '+seq.join(', ')+', ... . Suku ke-9 adalah ...';
+    const stem='Deret disusun dari dua pola yang saling berselang-seling. Posisi ganjil dan posisi genap masing-masing membentuk subderet kuadratik dengan selisih tingkat kedua tetap: '+seq.join(', ')+', ... Suku ke-9 adalah ...';
     const exp='Pisahkan posisi ganjil dan genap. Posisi ganjil: '+[odd(0),odd(1),odd(2),odd(3)].join(', ')+'; selisihnya bertambah tetap '+(2*oC)+', sehingga suku ganjil berikutnya '+answer+'. Posisi genap mengikuti pola kuadrat tersendiri dan tidak boleh dicampur dengan posisi ganjil.';
     return veryHardMake(q,stem,String(answer),opts.map(String),exp,'Pisahkan suku ganjil dan genap terlebih dahulu. Hitung selisih tingkat kedua pada masing-masing subderet; jangan menerapkan satu operasi ke seluruh deret jika pola berselang-seling.','TIU-SERIES','Pola bilangan: dua subderet kuadratik',undefined,{oddSequence:[odd(0),odd(1),odd(2),odd(3)],evenSequence:[even(0),even(1),even(2),even(3)],nextOdd:answer,secondDifference:2*oC});
   }
@@ -2927,7 +2930,7 @@ function veryHardTiu(q,seed){
     const need=Math.ceil(remaining/(hours*rate*days));
     const wrong=[];for(const candidate of [Math.max(1,need-1),need+1,need+2,Math.max(1,Math.round(remaining/(hours*rate))),need+3,need+4]){if(candidate!==need&&!wrong.includes(candidate))wrong.push(candidate);if(wrong.length===4)break;}
     const stem='Suatu paket pekerjaan terdiri atas '+total+' unit. Sampai akhir hari ke-2 telah selesai '+(100*completed/total)+'% dari total. Sisa pekerjaan harus selesai dalam '+days+' hari kerja. Setiap pekerja efektif bekerja '+hours+' jam per hari dan menghasilkan '+rate+' unit per jam. Jumlah minimum pekerja yang dibutuhkan untuk menyelesaikan sisa pekerjaan tepat waktu adalah ...';
-    const exp='Pekerjaan tersisa = '+total+' − '+completed+' = '+remaining+' unit. Kapasitas satu pekerja selama '+days+' hari = '+hours+' × '+rate+' × '+days+' = '+(hours*rate*days)+' unit. Kebutuhan pekerja = '+remaining+' / '+(hours*rate*days)+' = '+(remaining/(hours*rate*days))+'; karena orang harus bilangan bulat dan target minimal, dibulatkan ke atas menjadi '+need+' pekerja.';
+    const exp='Pekerjaan tersisa = '+total+' − '+completed+' = '+remaining+' unit. Kapasitas satu pekerja selama '+days+' hari = '+hours+' × '+rate+' × '+days+' = '+(hours*rate*days)+' unit. Kebutuhan pekerja = '+remaining+' / '+(hours*rate*days)+' = '+veryHardFormatDecimal(remaining/(hours*rate*days),2)+'; karena orang harus bilangan bulat dan target minimal, dibulatkan ke atas menjadi '+need+' pekerja.';
     return veryHardMake(q,stem,String(need)+' pekerja',wrong.map(x=>String(x)+' pekerja'),exp,'Ubah target menjadi sisa pekerjaan terlebih dahulu. Hitung kapasitas satu pekerja selama waktu tersisa, lalu gunakan pembulatan ke atas karena jumlah pekerja harus bilangan bulat.','TIU-RATIO','Perbandingan berbalik nilai dan produktivitas kerja',undefined,{total,completed,remaining,hours,rate,days,capacity:hours*rate*days,exactWorkers:remaining/(hours*rate*days),need});
   }
   if(topic.includes('kapasitas efektif')||topic.includes('kapasitas kerja')){
@@ -3086,12 +3089,12 @@ function veryHardTiu(q,seed){
     const rates=rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
     if(new Set(rates.map(x=>x.rate.toFixed(10))).size!==rows.length)throw new Error('Nilai produktivitas tabel tidak dapat dibedakan untuk '+q.id);
     const best=rates[0];
-    const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+(x.good/x.hours).toFixed(2)+' unit baik/jam)');
-    options.push(best.name+' ('+(best.gross/best.hours).toFixed(2)+' unit bruto/jam; cacat diabaikan)');
+    const options=rows.filter(x=>x.name!==best.name).map(x=>x.name+' ('+veryHardFormatDecimal(x.good/x.hours,2)+' unit baik/jam)');
+    options.push(best.name+' ('+veryHardFormatDecimal(best.gross/best.hours,2)+' unit bruto/jam; cacat diabaikan)');
     const table=rows.map(x=>x.name+': produksi bruto '+x.gross+' unit; cacat '+x.defect+'%; jam kerja '+x.hours).join('\\n');
     const stem='Empat unit memiliki data berikut.\\n'+table+'\\nProduktivitas efektif didefinisikan sebagai jumlah unit baik per jam kerja, dengan unit baik = produksi bruto × (1 − tingkat cacat). Unit dengan produktivitas efektif tertinggi adalah ...';
-    const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% / '+x.hours+' = '+(x.good/x.hours).toFixed(3)+' unit baik/jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
-    return veryHardMake(q,stem,best.name+' ('+best.rate.toFixed(2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung unit baik setelah mengurangi cacat, lalu bagi dengan jam kerja untuk memperoleh produktivitas yang sebanding.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat',undefined,{rows:rows.map(x=>({name:x.name,gross:x.gross,defect:x.defect,hours:x.hours,good:x.good,rate:x.good/x.hours})),winner:best.name,winnerRate:best.good/best.hours});
+    const exp=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% / '+x.hours+' = '+veryHardFormatDecimal(x.good/x.hours,3)+' unit baik/jam').join('; ')+'. Nilai tertinggi adalah unit '+best.name+'.';
+    return veryHardMake(q,stem,best.name+' ('+veryHardFormatDecimal(best.rate,2)+' unit baik/jam)',options,exp,'Jangan membandingkan produksi bruto saja. Hitung unit baik setelah mengurangi cacat, lalu bagi dengan jam kerja untuk memperoleh produktivitas yang sebanding.','TIU-TABLE','Analisis data: produktivitas terkoreksi tingkat cacat',undefined,{rows:rows.map(x=>({name:x.name,gross:x.gross,defect:x.defect,hours:x.hours,good:x.good,rate:x.good/x.hours})),winner:best.name,winnerRate:best.good/best.hours});
   }
   return veryHardMake(q,'Dalam evaluasi empat alternatif, setiap kesimpulan harus mengikuti seluruh premis yang diberikan dan tidak boleh menambahkan asumsi. '+String(q.topic||'Penalaran umum')+': pilih simpulan yang paling kuat berdasarkan informasi terukur dan batasan yang disebutkan.', 'Kesimpulan yang mempertahankan seluruh premis dan tidak melampaui cakupan data.',[
     'Kesimpulan yang menggeneralisasi hasil satu kasus ke seluruh populasi tanpa pembanding.',
