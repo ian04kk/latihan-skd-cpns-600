@@ -1908,8 +1908,8 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
     sourceFigureData:q.figureData||null,
     sourceFigureAnalogy:q.figureAnalogy||null,
     figureImageIndex:null,
-    figureChoices:kind==='TIU-FIGURAL'&&Array.isArray(proofData?.figureChoiceTokens)?order.map(i=>proofData.figureChoiceTokens[i]):[],
-    figureData:kind==='TIU-FIGURAL'&&proofData?.figureData?proofData.figureData:null,
+    figureChoices:String(kind).startsWith('TIU-FIGURAL')&&Array.isArray(proofData?.figureChoiceTokens)?order.map(i=>proofData.figureChoiceTokens[i]):[],
+    figureData:String(kind).startsWith('TIU-FIGURAL')&&proofData?.figureData?proofData.figureData:null,
     figureAnalogy:null,
     question:stem,
     options,
@@ -2717,7 +2717,7 @@ function veryHardTiuExpanded(q,seed,topic){
         [S,R,Q,P].join(' → ')
       ];
       const stem='Empat kegiatan harus dijadwalkan satu kali dalam empat slot berurutan. Ketentuannya: '+R+' harus tepat sebelum '+Q+'; '+P+' harus berlangsung sebelum '+Q+'; dan '+S+' harus berlangsung setelah '+Q+'. Urutan yang memenuhi seluruh ketentuan adalah ...';
-      const explanation=R harus tepat mendahului Q. Karena P juga harus sebelum Q, P harus ditempatkan sebelum R. S harus setelah Q. Dengan empat slot, urutan tunggalnya adalah '+answer+'.';
+      const explanation=R+' harus tepat mendahului '+Q+'. Karena '+P+' juga harus sebelum '+Q+', '+P+' harus ditempatkan sebelum '+R+'. '+S+' harus setelah '+Q+'. Dengan empat slot, urutan tunggalnya adalah '+answer+'.';
       return veryHardMake(q,stem,answer,alternatives,explanation,'Kunci relasi “tepat sebelum” terlebih dahulu. Tempatkan kegiatan yang harus berada setelah Q di bagian akhir, kemudian gunakan syarat P sebelum Q untuk menentukan slot yang tersisa.','TIU-ANALYTIC-SCHEDULE','Penalaran analitis: penjadwalan dan relasi posisi',undefined,{solution:[P,R,Q,S],uniqueSolutionCount:1,constraints:[R+' tepat sebelum '+Q,P+' sebelum '+Q,S+' setelah '+Q]});
     }
     if(mode===1){
@@ -2749,7 +2749,7 @@ function veryHardTiuExpanded(q,seed,topic){
       fmt(discounted+shipping),
       fmt(base+shipping-base*discount/100)
     ];
-    const stem='Sebuah perangkat memiliki harga awal '+fmt(base)+'. Toko memberi diskon '+discount+'%, kemudian mengenakan pajak '+tax%+' atas harga setelah diskon dan biaya pengiriman '+fmt(shipping)+'. Jumlah yang harus dibayar pembeli adalah ...';
+    const stem='Sebuah perangkat memiliki harga awal '+fmt(base)+'. Toko memberi diskon '+discount+'%, kemudian mengenakan pajak '+tax+'% atas harga setelah diskon dan biaya pengiriman '+fmt(shipping)+'. Jumlah yang harus dibayar pembeli adalah ...';
     const explanation='Diskon dihitung terlebih dahulu: '+fmt(base)+' × '+(100-discount)+'% = '+fmt(discounted)+'. Pajak dihitung atas harga setelah diskon, yaitu '+fmt(taxAmount)+'. Setelah ditambah biaya pengiriman '+fmt(shipping)+', total pembayaran menjadi '+fmt(total)+'.';
     return veryHardMake(q,stem,correct,wrong,explanation,'Jangan langsung menjumlahkan persentase. Terapkan diskon pada harga awal, hitung pajak dari basis yang dinyatakan soal, lalu tambahkan biaya tetap di akhir.','TIU-ARITHMETIC-SOCIAL','Aritmetika sosial: diskon, pajak, dan biaya tetap',undefined,{base,discount,tax,shipping,discounted,taxAmount,total});
   }
