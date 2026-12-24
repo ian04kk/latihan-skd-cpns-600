@@ -2418,10 +2418,46 @@ function veryHardTwk(q,seed){
       {stem:'Kalimat laporan berbunyi: “Pemeriksaan dilakukan untuk mengetahui apakah seluruh transaksi sudah dicatat dengan benar secara akurat.” Perbaikan yang paling tepat untuk menghindari pemborosan makna adalah ...',c:'Pemeriksaan dilakukan untuk memastikan seluruh transaksi telah dicatat dengan benar.',w:['Pemeriksaan dilakukan untuk mengetahui apakah seluruh transaksi telah dicatat dengan benar secara akurat dan tepat.','Pemeriksaan dilakukan agar dapat mengetahui seluruh transaksi yang benar telah dicatat secara akurat.','Pemeriksaan dilakukan untuk mengetahui kebenaran pencatatan seluruh transaksi secara benar dan akurat.','Pemeriksaan dilakukan guna memastikan apakah seluruh transaksi telah benar-benar dicatat secara akurat dan benar.'],e:'Frasa “dengan benar” dan “secara akurat” saling tumpang tindih pada konteks ini. Bentuk ringkas mempertahankan tujuan pemeriksaan tanpa mengulang gagasan ketepatan.'},
       {stem:'Perhatikan kalimat: “Keputusan ditunda hingga verifikasi selesai karena dokumen belum lengkap.” Jika informasi yang belum lengkap adalah dokumen, susunan yang paling jelas untuk menonjolkan sebab tersebut adalah ...',c:'Karena dokumen belum lengkap, keputusan ditunda hingga verifikasi selesai.',w:['Verifikasi ditunda hingga keputusan selesai karena dokumen belum lengkap.','Keputusan ditunda karena verifikasi selesai hingga dokumen belum lengkap.','Dokumen belum lengkap hingga keputusan ditunda karena verifikasi selesai.','Karena keputusan ditunda, dokumen belum lengkap hingga verifikasi selesai.'],e:'Keterangan sebab diletakkan di awal untuk menegaskan bahwa ketidaklengkapan dokumen menjadi alasan penundaan. Hubungan waktu pada klausa “hingga verifikasi selesai” tetap terjaga.'}
     ];
-    const localOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
-    const sourceOffset=String(q.id).startsWith('ALF-')?1000:(String(q.id).startsWith('ONL-')?2000:0);
-    const twkSentenceOrdinal=localOrdinal+sourceOffset;
+    const twkSentenceOrdinal=veryHardHash(q.id+'|twk-sentence-case');
     const x=cases[twkSentenceOrdinal%cases.length];
+    const contexts=[
+      {actor:'tim audit internal',document:'rekap pemeriksaan',target:'kepala bagian',unit:'divisi kepatuhan',report:'laporan hasil audit',data:'catatan transaksi',rule:'Uji apakah keterangan atau klausa pewatas memiliki rujukan yang tepat terhadap catatan transaksi.'},
+      {actor:'analis mutu',document:'lembar inspeksi',target:'manajer produksi',unit:'lini produksi',report:'laporan mutu',data:'parameter proses',rule:'Periksa apakah parameter proses menjadi objek yang jelas dan tidak tertukar dengan keterangan cara atau waktu.'},
+      {actor:'petugas verifikasi',document:'berkas penerima',target:'koordinator layanan',unit:'loket layanan',report:'rekap pelayanan',data:'identitas pemohon',rule:'Pastikan identitas pemohon menjadi unsur yang diterangkan, bukan pelaku yang tidak disebutkan.'},
+      {actor:'teknisi laboratorium',document:'sertifikat kalibrasi',target:'kepala laboratorium',unit:'laboratorium',report:'hasil pengujian',data:'hasil ukur',rule:'Bedakan subjek pelaksana pengujian dari hasil ukur yang menjadi objek tindakan.'},
+      {actor:'tim pengadaan',document:'berkas kontrak',target:'pejabat pengesah',unit:'pengadaan',report:'evaluasi penyedia',data:'spesifikasi teknis',rule:'Periksa kesejajaran pelaku, verba, dan objek ketika spesifikasi teknis menjadi dasar keputusan.'},
+      {actor:'inspektur lapangan',document:'berita acara',target:'kepala unit',unit:'unit inspeksi',report:'catatan inspeksi',data:'temuan lapangan',rule:'Tempatkan temuan lapangan sebagai objek pemeriksaan dan jelaskan pelaku setiap tindakan.'},
+      {actor:'staf rekonsiliasi',document:'bukti pembayaran',target:'pengelola keuangan',unit:'keuangan',report:'rekap transaksi',data:'nilai transaksi',rule:'Uji apakah nilai transaksi diterangkan oleh klausa yang benar dan bukan oleh penerima dokumen.'},
+      {actor:'analis kebijakan',document:'hasil survei',target:'ketua komite',unit:'tim evaluasi',report:'ringkasan evaluasi',data:'jawaban responden',rule:'Jaga agar jawaban responden menjadi objek analisis dan tidak menjadi pelaku kalimat.'},
+      {actor:'pengelola arsip',document:'daftar retensi',target:'sekretaris instansi',unit:'kearsipan',report:'register arsip',data:'metadata dokumen',rule:'Pastikan metadata dokumen berfungsi sebagai informasi yang diperiksa, bukan pelaku tindakan.'},
+      {actor:'koordinator proyek',document:'rencana kerja',target:'manajer proyek',unit:'tim proyek',report:'laporan kemajuan',data:'realisasi pekerjaan',rule:'Bedakan realisasi pekerjaan dari keterangan waktu dan susun predikat secara sejajar.'},
+      {actor:'pengawas proses',document:'instruksi kerja',target:'kepala departemen',unit:'pengendalian proses',report:'catatan proses',data:'parameter operasi',rule:'Pastikan parameter operasi tidak menjadi subjek semu akibat penggunaan frasa preposisional.'},
+      {actor:'admin layanan',document:'formulir pengaduan',target:'kepala layanan',unit:'layanan pelanggan',report:'register pengaduan',data:'identitas pelapor',rule:'Jelaskan identitas pelapor dan pihak yang memproses pengaduan dengan rujukan yang tegas.'},
+      {actor:'staf logistik',document:'kartu stok',target:'supervisor gudang',unit:'logistik',report:'rekap persediaan',data:'jumlah stok',rule:'Bedakan jumlah stok sebagai objek penghitungan dari pelaku dan lokasi penyimpanan.'},
+      {actor:'auditor eksternal',document:'kertas kerja',target:'ketua tim audit',unit:'fungsi audit',report:'laporan kepatuhan',data:'bukti pendukung',rule:'Pastikan bukti pendukung menjadi objek pemeriksaan dan tidak tertukar dengan pihak yang diperiksa.'},
+      {actor:'pengelola lingkungan',document:'dokumen pemantauan',target:'kepala bidang',unit:'unit lingkungan',report:'laporan pemantauan',data:'hasil pengukuran lingkungan',rule:'Perjelas hasil pengukuran lingkungan sebagai objek dan hindari klausa pewatas yang salah rujuk.'},
+      {actor:'petugas keselamatan',document:'izin kerja',target:'manajer operasional',unit:'keselamatan kerja',report:'catatan keselamatan',data:'identifikasi bahaya',rule:'Bedakan identifikasi bahaya dari tindakan mitigasi dan subjek pelaksana.'},
+      {actor:'staf kepegawaian',document:'berkas kepegawaian',target:'kepala biro',unit:'kepegawaian',report:'rekap kehadiran',data:'riwayat pegawai',rule:'Pastikan riwayat pegawai menjadi unsur yang diverifikasi dan bukan objek yang melakukan tindakan.'},
+      {actor:'analis anggaran',document:'dokumen anggaran',target:'pejabat anggaran',unit:'perencanaan',report:'laporan realisasi',data:'nilai anggaran',rule:'Jaga agar nilai anggaran menjadi objek analisis serta keterangan sumber dana tidak menjadi subjek semu.'},
+      {actor:'petugas pengujian',document:'lembar uji',target:'kepala teknis',unit:'pengujian',report:'rekap hasil uji',data:'hasil pengukuran',rule:'Tentukan pelaku pengujian, hasil pengukuran, dan penerima laporan secara terpisah.'},
+      {actor:'petugas administrasi',document:'surat keputusan',target:'sekretaris unit',unit:'administrasi',report:'register keputusan',data:'nomor keputusan',rule:'Pastikan nomor keputusan menjadi objek pencatatan dan bukan subjek pelaku.'}
+    ];
+    const context=contexts[veryHardHash(q.id+'|twk-sentence-context')%contexts.length];
+    const applyContext=value=>{
+      let out=String(value);
+      const terms=[['tim',context.actor],['dokumen',context.document],['pimpinan',context.target],['unit',context.unit],['laporan',context.report],['data',context.data]];
+      for(const [term,replacement] of terms){
+        out=out.replace(new RegExp('\\b'+term+'\\b','gi'),match=>match[0]===match[0].toLocaleUpperCase('id-ID')?replacement[0].toLocaleUpperCase('id-ID')+replacement.slice(1):replacement);
+      }
+      return out;
+    };
+    const contextualX={
+      stem:applyContext(x.stem),
+      c:applyContext(x.c),
+      w:x.w.map(applyContext),
+      e:applyContext(x.e)+' Dalam konteks '+context.report+', '+context.rule,
+      quick:context.rule+' Telusuri fungsi setiap unsur kalimat sebelum memutuskan perbaikannya.'
+    };
     const introductions=[
       'Dalam penyuntingan laporan pertanggungjawaban, editor menemukan rumusan yang perlu diperiksa.',
       'Pada pemeriksaan mutu bahasa dokumen pengadaan, tim menemukan konstruksi yang berpotensi ambigu.',
@@ -2460,7 +2496,7 @@ function veryHardTwk(q,seed){
       'Dalam penyuntingan surat dinas, editor menilai ketepatan rujukan frasa dan klausa.',
       'Pada pemeriksaan kualitas komunikasi organisasi, kalimat perlu efektif tanpa mengubah maksud penulis.'
     ];
-    return veryHardMake(q,introductions[twkSentenceOrdinal%introductions.length]+' '+x.stem,x.c,x.w,x.e,'Periksa subjek-predikat terlebih dahulu, lalu uji kesejajaran unsur yang sederajat dan hubungan logis antarklausa. Jangan memilih perbaikan yang hanya terdengar formal tetapi masih menyisakan subjek kabur.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat dan kesejajaran');
+    return veryHardMake(q,introductions[veryHardHash(q.id+'|twk-sentence-intro')%introductions.length]+' '+contextualX.stem,contextualX.c,contextualX.w,contextualX.e,contextualX.quick+' Periksa subjek-predikat, kesejajaran, dan rujukan klausa; jangan mengubah makna dasar kalimat.','TWK-KALIMAT','Kaidah sintaksis Bahasa Indonesia: kejelasan subjek-predikat, kesejajaran, dan rujukan klausa');
   }
   if(topic.includes('empat konsensus')||topic.includes('bhinneka tunggal ika')||topic.includes('musyawarah dan hak minoritas')||topic.includes('tertib hukum')||topic.includes('persatuan dan identitas')){
     const cases=[
