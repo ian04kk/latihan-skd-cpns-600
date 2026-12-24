@@ -228,6 +228,13 @@ for(const q of hard){
   if(q.sourceQuestion!==original.question)throw new Error(q.id+': arsip stem sumber tidak dipertahankan.');
   if(!Array.isArray(q.sourceOptions)||q.sourceOptions.length!==5||q.sourceCorrectIndex!==(Number.isInteger(original.sourceOriginalCorrectIndex)?original.sourceOriginalCorrectIndex:original.correctIndex))throw new Error(q.id+': arsip kunci/opsi sumber tidak dipertahankan.');
   if(!q.sourceExplanation)throw new Error(q.id+': arsip pembahasan sumber tidak dipertahankan.');
+  const originalFigureIndex=Number.isInteger(original.figureImageIndex)?original.figureImageIndex:null;
+  if(q.sourceFigureImageIndex!==originalFigureIndex)throw new Error(q.id+': arsip indeks gambar sumber tidak dipertahankan.');
+  const originalFigureChoices=Array.isArray(original.figureChoices)?original.figureChoices:null;
+  if(JSON.stringify(q.sourceFigureChoices)!==JSON.stringify(originalFigureChoices))throw new Error(q.id+': arsip pilihan visual sumber tidak dipertahankan.');
+  if(JSON.stringify(q.sourceFigureData||null)!==JSON.stringify(original.figureData||null))throw new Error(q.id+': arsip data diagram sumber tidak dipertahankan.');
+  if(JSON.stringify(q.sourceFigureAnalogy||null)!==JSON.stringify(original.figureAnalogy||null))throw new Error(q.id+': arsip analogi visual sumber tidak dipertahankan.');
+  if(q.figureImageIndex!==null||!Array.isArray(q.figureChoices)||q.figureChoices.length!==0||q.figureData!==null||q.figureAnalogy!==null)throw new Error(q.id+': visual sumber masih menempel pada soal hasil tulis ulang.');
   minStem=Math.min(minStem,q.question.length);
   minExplanation=Math.min(minExplanation,q.explanation.length);
   minQuick=Math.min(minQuick,q.quickMethod.length);
@@ -284,6 +291,12 @@ const duplicateDetails=[...stemOwners.entries()]
   .filter(([,owners])=>owners.length>1)
   .map(([stem,owners])=>({stem:stem.slice(0,160),ids:owners.map(item=>item.id)}));
 if(duplicateStems!==0)throw new Error('Stem hasil tidak unik ('+duplicateStems+' duplikasi): '+JSON.stringify(duplicateDetails));
+if(!html.includes("visualToken:q.veryHardVersion?null:"))throw new Error('Renderer masih dapat menampilkan ikon visual lama pada soal hasil tulis ulang.');
+if(!html.includes("if(q&&q.veryHardVersion){host.classList.add('hidden');host.dataset.renderState='empty';return;}"))throw new Error('Renderer belum menyembunyikan panel visual kosong untuk soal hasil tulis ulang.');
+if(!html.includes("version:3,session,answers:"))throw new Error('Penyimpanan progres belum memakai skema versi baru.');
+if(!html.includes("saved.version!==3"))throw new Error('Pemulihan progres belum menolak sesi dari skema lama.');
+const archivedFigureCount=hard.filter(q=>q.sourceFigureImageIndex!==null||q.sourceFigureChoices||q.sourceFigureData||q.sourceFigureAnalogy).length;
+if(archivedFigureCount<38)throw new Error('Arsip visual sumber tidak mencakup seluruh butir bergambar.');
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
@@ -294,7 +307,7 @@ const spellPath=path.join(root,'skd-active-questions-spellcheck.txt');
 fs.writeFileSync(spellPath,spellText,'utf8');
 console.log(JSON.stringify({
   inventory,
-  remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,types:typeCounts},
+  remodeled:{total:hard.length,bySection:sections,distinctStems:stems.size,duplicateStems,minStem,minExplanation,minQuick,maxOptionCoefficientOfVariation:Number(maxOptionCv.toFixed(3)),optionsOverCv075:optionCvOverLimit,tkpWeighted:tkpCount,archivedFigureCount,types:typeCounts},
   optionStatsByType,
   duplicateByType,
   unmappedTopicSamples:hard.filter(q=>String(q.veryHardType).endsWith('GENERAL')).map(q=>({id:q.id,section:q.section,topic:q.topic,sourceQuestion:q.sourceQuestion})),
