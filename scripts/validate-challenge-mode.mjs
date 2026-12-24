@@ -182,10 +182,11 @@ function verifyTiuProof(q){
     if(d.expected!==expectedToken||q.figureChoices[q.correctIndex]!==expectedToken)throw new Error(q.id+': bentuk/rotasi berikutnya tidak cocok dengan aturan serial.');
   }else if(q.veryHardType==='TIU-FIGURAL-ODD'){
     const items=d.figureData?.items||[];
-    const oddShape=String(d.oddToken||'').split('|')[1]||d.oddToken;
-    if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||!['trapezoid-outline','circle-outline'].includes(oddShape)||items[d.oddIndex]!==d.oddToken||!/^rotate\\|[^|]+\\|(?:0|90|180|270)$/.test(d.oddToken)||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
+    const oddParts=String(d.oddToken||'').split('|'),oddShape=oddParts[1]||d.oddToken;
+    const validShapeToken=(token,allowed)=>{const parts=String(token||'').split('|');return parts.length===3&&parts[0]==='rotate'&&allowed.includes(parts[1])&&['0','90','180','270'].includes(parts[2]);};
     const regularTokens=items.filter((x,i)=>i!==d.oddIndex);
-    if(regularTokens.some(token=>!/^rotate\\|(?:triangle|square-outline|polygon-5|polygon-6|diamond-outline)\\|(?:0|90|180|270)$/.test(token)))throw new Error(q.id+': empat bentuk pembanding ketidaksamaan bukan poligon beraturan yang didukung.');
+    if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||!['trapezoid-outline','circle-outline'].includes(oddShape)||items[d.oddIndex]!==d.oddToken||!validShapeToken(d.oddToken,['trapezoid-outline','circle-outline'])||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
+    if(regularTokens.some(token=>!validShapeToken(token,['triangle','square-outline','polygon-5','polygon-6','diamond-outline'])))throw new Error(q.id+': empat bentuk pembanding ketidaksamaan bukan poligon beraturan yang didukung.');
   }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE'){
     if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||!q.options[q.correctIndex].startsWith(d.conclusion))throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
     d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': premis naratif '+(i+1)+' tidak sesuai dengan pembuktian.');});
