@@ -35,7 +35,7 @@ let figureCount = 0;
 
 check(payload.schemaVersion === 1, "Unexpected Al Faiz schemaVersion.");
 check(questions.length === 440, `Expected 440 archived source questions; received ${questions.length}.`);
-check(quarantinedIds.size === 93 && Object.keys(quarantineReasons).length === 93, "The explicit source quarantine manifest must contain 78 documented items.");
+check(quarantinedIds.size === 93 && Object.keys(quarantineReasons).length === 93, "The explicit source quarantine manifest must contain 93 documented items.");
 
 for (const [index, q] of questions.entries()) {
   const label = q?.id || `row ${index + 1}`;
@@ -68,7 +68,7 @@ for (const section of Object.keys(archiveExpected)) {
   check(archiveCounts[section] === archiveExpected[section], `${section}: archived source expected ${archiveExpected[section]}, received ${archiveCounts[section]}.`);
   check(activeCounts[section] === activeExpected[section], `${section}: active bank expected ${activeExpected[section]}, received ${activeCounts[section]}.`);
 }
-check(quarantinedIds.size === 78 && questions.filter(q => quarantinedIds.has(q.id)).length === 93,
+check(quarantinedIds.size === 93 && questions.filter(q => quarantinedIds.has(q.id)).length === 93,
   "Exactly 78 reviewed source items must be preserved in the quarantine archive.");
 check(questions.length - quarantinedIds.size === 347, "Expected 347 active Al Faiz questions after quarantine.");
 check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
