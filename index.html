@@ -1569,115 +1569,159 @@ function veryHardDistractorReason(kind,index){
   return reasons[index]||'tidak konsisten dengan seluruh premis dan data';
 }
 function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,quick){
-  const text=String(stem||'').toLocaleLowerCase('id-ID');
-  const h=suffix=>veryHardHash(String(q.id)+'|twk-'+suffix);
+  const text=(String(q.topic||'')+' '+String(stem||'')).toLocaleLowerCase('id-ID');
+  const h=key=>Math.abs(veryHardHash(String(q.id)+'|twk-case-'+key));
+  const pick=(key,items)=>items[h(key)%items.length];
+  const end=value=>String(value||'').trim().replace(/[.!?;:]+$/,'');
   let data='',evidence='',rule='',method='';
   if(kind==='TWK-PANCASILA-NASIONALISME'){
     if(/bahasa daerah|bahasa yang dipahami|bahasa indonesia|bahasa negara|komunitas budaya/.test(text)){
-      const pct=12+h('lang-pct')%31;
-      data=' Survei pemahaman menunjukkan '+pct+'% pengguna belum memahami sebagian istilah layanan berbahasa resmi.';
-      evidence='hasil uji pemahaman informasi pada kelompok pengguna dan rekap pengaduan hambatan bahasa';
-      rule='Bahasa daerah dapat menjadi sarana pendamping, sedangkan Bahasa Indonesia tetap menjadi bahasa resmi negara dan akses layanan harus setara.';
-      method='Uji pemahaman tiap kelompok; bedakan bahasa negara dari bahasa pendamping dan jangan jadikan perbedaan bahasa sebagai alasan menolak layanan.';
+      const n=140+h('language-n')%861,rate=18+h('language-rate')%53,notUnderstand=Math.round(n*rate/100);
+      data='Uji keterbacaan terhadap '+n.toLocaleString('id-ID')+' pengguna menemukan '+notUnderstand.toLocaleString('id-ID')+' orang ('+rate+'%) belum memahami istilah layanan berbahasa resmi';
+      evidence=pick('language-evidence',[
+        'hasil uji pemahaman informasi pada kelompok pengguna yang berbeda',
+        'rekap pengaduan yang diklasifikasikan menurut jenis hambatan bahasa',
+        'notula konsultasi kelompok bahasa dan catatan keberatannya',
+        'hasil uji keterbacaan istilah administrasi pada pengguna layanan'
+      ]);
+      rule='Bahasa daerah dapat menjadi sarana pendamping, sedangkan Bahasa Indonesia tetap menjadi bahasa negara dan akses layanan harus setara';
+      method='Pisahkan kedudukan Bahasa Indonesia sebagai bahasa negara dari penggunaan bahasa daerah sebagai pendamping; uji pemahaman tiap kelompok dan jangan menolak layanan karena perbedaan bahasa';
     }else if(/pendidikan|sekolah|belajar|guru/.test(text)){
-      const gap=5+h('learn-gap')%22;
-      data=' Evaluasi awal menemukan kesenjangan capaian belajar antardaerah sebesar '+gap+' poin persentase.';
-      evidence='baseline hasil belajar dengan periode yang sama serta data akses sekolah';
-      rule='Metode pelaksanaan dapat menyesuaikan kondisi daerah, tetapi standar hasil minimum dan hak pendidikan tetap dijaga.';
-      method='Bandingkan capaian dengan baseline dan kondisi akses; bedakan standar hasil dari metode lokal yang dapat disesuaikan.';
+      const schools=8+h('education-schools')%53,gap=4+h('education-gap')%24,attendance=68+h('education-attendance')%25;
+      data='Evaluasi '+schools.toLocaleString('id-ID')+' sekolah menemukan kesenjangan hasil belajar antardaerah sebesar '+gap+' poin persentase, dengan kehadiran rata-rata '+attendance+'%';
+      evidence=pick('education-evidence',[
+        'baseline hasil belajar dengan periode pengukuran yang sama',
+        'peta waktu tempuh sekolah dan catatan kehadiran peserta didik',
+        'hasil asesmen kompetensi sebelum dan sesudah intervensi',
+        'data akses pendidikan yang dipisahkan menurut wilayah dan kelompok'
+      ]);
+      rule='Metode pelaksanaan dapat menyesuaikan kondisi daerah, tetapi standar hasil minimum dan hak pendidikan tetap dijaga';
+      method='Bandingkan hasil belajar dengan baseline dan kondisi akses; bedakan standar hasil nasional dari metode pelaksanaan lokal yang dapat disesuaikan';
     }else if(/anggaran|pesisir|iklim|air|wilayah|transportasi|jalan|risiko|bencana|lingkungan/.test(text)){
-      const risk=(12+h('risk-index')%30)/10;
-      data=' Indeks risiko wilayah terdampak tercatat '+risk.toFixed(1)+' kali indeks wilayah pembanding.';
-      evidence='peta risiko, data rumah tangga terdampak, dan catatan biaya pemulihan';
-      rule='Alokasi dan evaluasi harus memperhitungkan kerentanan serta kebutuhan riil, bukan hanya jumlah penduduk atau keluaran kegiatan.';
-      method='Bandingkan risiko, akses, dan warga terdampak; pembagian nominal yang sama belum tentu adil.';
+      const households=85+h('regional-households')%916,risk=(12+h('regional-risk')%31)/10,access=24+h('regional-access')%67;
+      data='Pemetaan mencakup '+households.toLocaleString('id-ID')+' rumah tangga terdampak; indeks risiko wilayah tercatat '+risk.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+' kali wilayah pembanding dan akses layanan dasar sebesar '+access+'%';
+      evidence=pick('regional-evidence',[
+        'peta risiko serta data rumah tangga terdampak yang telah diperbarui',
+        'data spasial fasilitas dan waktu tempuh aktual antarwilayah',
+        'catatan biaya siklus hidup dan hasil pemantauan lingkungan',
+        'data penerima manfaat yang diverifikasi dan dideduplikasi per wilayah'
+      ]);
+      rule='Alokasi dan evaluasi harus memperhitungkan kerentanan serta kebutuhan riil, bukan hanya jumlah penduduk atau keluaran kegiatan';
+      method='Bandingkan risiko, akses, serta jumlah warga terdampak; pembagian nominal yang sama belum tentu menghasilkan keadilan substantif';
     }else{
-      const objections=1+h('objections')%9;
-      data=' Terdapat '+objections+' keberatan tertulis dari kelompok yang terdampak langsung oleh rancangan keputusan.';
-      evidence='catatan musyawarah, aturan penggunaan ruang, dan analisis dampak pada kelompok terdampak';
-      rule='Suara mayoritas tidak otomatis membenarkan pembatasan hak kelompok kecil; keputusan harus sah dan proporsional.';
-      method='Periksa dasar pembatasan, konsistensi aturan, dan hak pihak terdampak sebelum menerima hasil musyawarah.';
+      const objections=1+h('consensus-objections')%19,representation=35+h('consensus-representation')%61,groups=2+h('consensus-groups')%5;
+      data='Rancangan keputusan menerima '+objections.toLocaleString('id-ID')+' keberatan tertulis dari '+groups.toLocaleString('id-ID')+' kelompok terdampak, sedangkan keterwakilan kelompok dalam konsultasi awal sebesar '+representation+'%';
+      evidence=pick('consensus-evidence',[
+        'catatan musyawarah, daftar pihak yang hadir, dan keberatan tertulis warga',
+        'analisis dampak terhadap kelompok minoritas dan kelompok yang tidak hadir',
+        'data akses fasilitas serta kriteria penerima manfaat',
+        'naskah aturan dan hasil konsultasi pihak yang terdampak langsung'
+      ]);
+      rule='Suara mayoritas tidak otomatis membenarkan pembatasan hak kelompok kecil; keputusan harus sah, proporsional, dan dapat diajukan keberatan';
+      method='Periksa keterwakilan pihak terdampak, dasar hukum pembatasan, dan proporsionalitas keputusan; jangan menyamakan jumlah suara dengan keadilan substantif';
     }
   }else if(kind==='TWK-UUD'){
     if(/mahkamah konstitusi|undang-undang terhadap uud/.test(text)){
-      data=' Objek uji yang dinyatakan adalah undang-undang, dengan UUD NRI Tahun 1945 sebagai batu uji.';
-      evidence='naskah undang-undang yang berlaku dan pasal UUD yang dijadikan batu uji';
-      rule='Pengujian undang-undang terhadap UUD merupakan kewenangan Mahkamah Konstitusi menurut Pasal 24C ayat (1).';
-      method='Identifikasi objek dan batu uji; jangan tertukar dengan pengujian peraturan di bawah undang-undang.';
+      const petitioners=2+h('mk-petitioners')%14,provisions=1+h('mk-provisions')%6;
+      data='Permohonan diajukan oleh '+petitioners.toLocaleString('id-ID')+' pemohon dan mempersoalkan '+provisions.toLocaleString('id-ID')+' ketentuan dalam undang-undang yang telah diundangkan; batu uji yang digunakan adalah UUD NRI Tahun 1945';
+      evidence='naskah undang-undang yang berlaku, pasal UUD yang dijadikan batu uji, dan uraian kerugian konstitusional pemohon';
+      rule='Pengujian undang-undang terhadap UUD merupakan kewenangan Mahkamah Konstitusi menurut Pasal 24C ayat (1)';
+      method='Identifikasi tingkat norma dan batu uji; undang-undang terhadap UUD diuji di Mahkamah Konstitusi, bukan melalui pengujian peraturan pelaksana';
     }else if(/mahkamah agung|peraturan daerah|peraturan di bawah/.test(text)){
-      data=' Objek uji berada di bawah undang-undang dan batu ujinya adalah undang-undang terkait.';
-      evidence='naskah peraturan dan ketentuan undang-undang yang menjadi batu uji';
-      rule='Pengujian peraturan di bawah undang-undang terhadap undang-undang merupakan kewenangan Mahkamah Agung menurut Pasal 24A ayat (1).';
-      method='Periksa tingkat norma yang diuji; jangan gunakan mekanisme pengujian undang-undang untuk peraturan pelaksana.';
+      const regulation=pick('ma-regulation',['peraturan daerah','peraturan menteri','peraturan gubernur','peraturan badan/lembaga']);
+      const provisions=2+h('ma-provisions')%8;
+      data='Objek perkara berupa '+regulation+' dengan '+provisions.toLocaleString('id-ID')+' ketentuan yang didalilkan bertentangan dengan undang-undang sebagai batu uji';
+      evidence='naskah peraturan yang diuji, undang-undang sebagai batu uji, serta ketentuan mengenai hierarki peraturan';
+      rule='Pengujian peraturan di bawah undang-undang terhadap undang-undang merupakan kewenangan Mahkamah Agung menurut Pasal 24A ayat (1)';
+      method='Tentukan tingkat norma yang diuji; peraturan di bawah undang-undang diuji terhadap undang-undang di Mahkamah Agung';
     }else if(/badan pemeriksa keuangan|bpk|pemeriksaan.*keuangan/.test(text)){
-      data=' Ruang lingkup pemeriksaan mencakup pengelolaan dan tanggung jawab keuangan negara.';
-      evidence='hasil pemeriksaan dan ketentuan Pasal 23E UUD NRI Tahun 1945';
-      rule='BPK menjalankan pemeriksaan secara bebas dan mandiri; hasilnya diserahkan kepada lembaga perwakilan sesuai kewenangan.';
-      method='Bedakan lembaga pemeriksa keuangan, penerima hasil pemeriksaan, dan lembaga penguji norma.';
+      const entities=2+h('bpk-entities')%13;
+      const auditType=pick('bpk-audit-type',['pemeriksaan keuangan','pemeriksaan kinerja','pemeriksaan dengan tujuan tertentu']);
+      data='Pemeriksaan mencakup '+entities.toLocaleString('id-ID')+' entitas dan menggunakan jenis '+auditType+' atas pengelolaan serta tanggung jawab keuangan negara';
+      evidence='program pemeriksaan, kertas kerja auditor, dan ketentuan Pasal 23E UUD NRI Tahun 1945';
+      rule='BPK menjalankan pemeriksaan secara bebas dan mandiri; hasilnya diserahkan kepada lembaga perwakilan sesuai kewenangan';
+      method='Bedakan jenis pemeriksaan BPK, lembaga pemeriksa, serta lembaga perwakilan yang menerima hasil pemeriksaan';
     }else if(/dewan perwakilan daerah|dpd|sumber daya alam/.test(text)){
-      data=' Materi yang dibahas berkaitan dengan otonomi daerah, hubungan pusat-daerah, atau pengelolaan sumber daya alam.';
+      const subject=pick('dpd-subject',['otonomi daerah dan hubungan pusat-daerah','pembentukan, pemekaran, dan penggabungan daerah','pengelolaan sumber daya alam dan sumber daya ekonomi lainnya','perimbangan keuangan pusat dan daerah']);
+      data='Materi rancangan secara khusus membahas '+subject+' sehingga ruang fungsi DPD harus diuji terhadap batas kewenangan konstitusional';
       evidence='rumusan materi muatan dan Pasal 22D UUD NRI Tahun 1945';
-      rule='Kewenangan DPD terbatas pada bidang yang ditentukan UUD dan tidak sama dengan fungsi legislasi umum DPR.';
-      method='Cocokkan materi muatan dengan bidang Pasal 22D; jangan memperluas kewenangan DPD.';
+      rule='Kewenangan DPD terbatas pada bidang yang ditentukan UUD dan tidak sama dengan fungsi legislasi umum DPR';
+      method='Cocokkan materi muatan dengan bidang Pasal 22D; jangan memperluas kewenangan DPD di luar rumusan konstitusi';
     }else{
-      data=' Prosedur yang dipersoalkan menyangkut syarat pengajuan, kuorum, atau persetujuan perubahan UUD.';
-      evidence='dokumen usul perubahan dan ketentuan Pasal 37 UUD NRI Tahun 1945';
-      rule='Perubahan UUD mengikuti prosedur khusus yang menjadi kewenangan MPR.';
-      method='Pisahkan perubahan UUD dari pembentukan undang-undang; periksa pengusul, kuorum, dan persetujuan.';
+      const articles=2+h('mpr-articles')%8,stage=pick('mpr-stage',['usul perubahan diajukan secara tertulis','agenda perubahan masuk dalam pembahasan MPR','syarat kehadiran dan persetujuan sedang diverifikasi','rumusan perubahan telah disampaikan kepada pimpinan MPR']);
+      data='Usul perubahan memuat '+articles.toLocaleString('id-ID')+' pasal dan berada pada tahap ketika '+stage';
+      evidence='dokumen usul perubahan, daftar dukungan anggota, catatan kehadiran sidang, dan ketentuan Pasal 37 UUD NRI Tahun 1945';
+      rule='Perubahan UUD mengikuti prosedur khusus yang menjadi kewenangan MPR dan harus memenuhi syarat pengajuan, kuorum, serta persetujuan';
+      method='Pisahkan perubahan UUD dari pembentukan undang-undang; periksa pengusul, kuorum, dan persetujuan menurut Pasal 37';
     }
   }else if(kind==='TWK-INTEGRITAS'){
     if(/kerabat|tender|pengadaan|konflik kepentingan/.test(text)){
-      const reviewers=3+h('reviewers')%5;
-      data=' Tim evaluasi terdiri atas '+reviewers+' penilai dan hubungan keluarga diketahui sebelum skor akhir ditetapkan.';
-      evidence='deklarasi konflik kepentingan, matriks tugas, dan penetapan pengganti penilai';
-      rule='Konflik harus diungkap sebelum keputusan dan penanganannya ditetapkan oleh pejabat berwenang.';
-      method='Ungkapkan hubungan, minta penetapan penanganan, dan dokumentasikan pengunduran diri dari bagian yang terpengaruh.';
+      const reviewers=3+h('tender-reviewers')%8,share=5+h('tender-share')%36;
+      data='Tim evaluasi terdiri atas '+reviewers.toLocaleString('id-ID')+' penilai; dokumen kepemilikan menunjukkan kerabat pegawai memiliki '+share+'% kepentingan pada salah satu peserta sebelum skor akhir ditetapkan';
+      evidence=pick('tender-evidence',[
+        'deklarasi konflik kepentingan, dokumen pemilik manfaat, dan matriks pembagian tugas',
+        'riwayat kepemilikan, notula evaluasi, dan penetapan pengganti penilai',
+        'dokumen pengadaan, pernyataan benturan kepentingan, dan persetujuan pejabat berwenang'
+      ]);
+      rule='Konflik harus diungkap sebelum memengaruhi keputusan dan penanganannya ditetapkan oleh pejabat berwenang';
+      method='Ungkapkan hubungan sebelum penilaian, minta penetapan penanganan, dan dokumentasikan pengunduran diri dari bagian keputusan yang berpotensi dipengaruhi';
     }else if(/hadiah|gratifikasi|pemberian/.test(text)){
-      const days=1+h('gift-days')%21;
-      data=' Pemberian diterima '+days+' hari setelah layanan selesai, sementara penerima masih berwenang atas layanan berikutnya.';
-      evidence='dokumen penerimaan, komunikasi dengan pemberi, dan prosedur pelaporan gratifikasi';
-      rule='Selesainya layanan tidak otomatis menghilangkan risiko gratifikasi atau persepsi konflik kepentingan.';
-      method='Nilai hubungan pemberi dengan kewenangan jabatan, dokumentasikan penerimaan, dan gunakan saluran pelaporan resmi.';
+      const days=1+h('gift-days')%30,amount=250000+h('gift-amount')%4750000;
+      data='Pemberian senilai Rp'+amount.toLocaleString('id-ID')+' diterima '+days.toLocaleString('id-ID')+' hari setelah layanan selesai, sementara penerima masih berwenang atas layanan berikutnya';
+      evidence=pick('gift-evidence',[
+        'dokumen penerimaan, komunikasi dengan pemberi, dan prosedur pelaporan gratifikasi',
+        'catatan hubungan pemberi dengan unit layanan serta bukti penerimaan hadiah',
+        'register gratifikasi dan dokumentasi penanganan oleh unit pengendali'
+      ]);
+      rule='Selesainya layanan tidak otomatis menghilangkan risiko gratifikasi atau persepsi konflik kepentingan';
+      method='Nilai hubungan pemberi dengan kewenangan jabatan, dokumentasikan bentuk dan waktu pemberian, lalu gunakan mekanisme pelaporan resmi';
     }else{
-      const versions=2+h('versions')%4;
-      data=' Laporan menggunakan '+versions+' versi data yang harus ditelusuri ke sumber primer.';
-      evidence='log perubahan, kertas kerja pemeriksaan, dan hasil rekonsiliasi sumber data';
-      rule='Koreksi tidak boleh menghapus nilai awal atau menyembunyikan temuan material yang telah diverifikasi.';
-      method='Validasi sumber, hitung ulang, simpan jejak perubahan, dan ungkapkan dampak koreksi kepada pengguna laporan.';
+      const versions=2+h('data-versions')%6,mismatch=3+h('data-mismatch')%28,material=1+h('data-material')%5;
+      data='Rekonsiliasi menemukan '+mismatch+'% selisih pada '+versions.toLocaleString('id-ID')+' versi data, dengan '+material.toLocaleString('id-ID')+' indikator material yang memengaruhi alokasi sumber daya';
+      evidence=pick('data-evidence',[
+        'log perubahan, kertas kerja pemeriksaan, dan hasil rekonsiliasi sumber data',
+        'dokumen sumber, formula agregasi, serta riwayat versi laporan',
+        'catatan validasi, pemilik data, dan notula keputusan yang menggunakan angka tersebut'
+      ]);
+      rule='Koreksi tidak boleh menghapus nilai awal atau menyembunyikan temuan material yang telah diverifikasi';
+      method='Validasi sumber, hitung ulang, simpan jejak perubahan, dan ungkapkan dampak koreksi kepada pengguna laporan';
     }
   }else if(kind==='TWK-BELA-NEGARA'){
     if(/video|pesan|unggahan|berantai|informasi/.test(text)){
-      const channels=2+h('channels')%4;
-      data=' Konten beredar melalui '+channels+' kanal dan waktu pengambilan materi berbeda dari waktu unggah.';
-      evidence='metadata berkas, jejak unggahan, dan konfirmasi lokasi dari kanal berwenang';
-      rule='Informasi yang belum terverifikasi tidak boleh disebarkan sebagai fakta atau digunakan untuk menggeneralisasi kelompok.';
-      method='Periksa asal, waktu, lokasi, dan konteks sebelum memberi klarifikasi; laporkan ancaman melalui kanal resmi.';
+      const channels=2+h('message-channels')%7,minutes=5+h('message-delay')%180;
+      const source=pick('message-source',['akun anonim','kanal tidak resmi','unggahan ulang tanpa metadata','pesan berantai tanpa tautan sumber']);
+      data='Informasi beredar melalui '+channels.toLocaleString('id-ID')+' kanal; sumber awal berupa '+source+' dan selisih waktu unggah yang teridentifikasi mencapai '+minutes.toLocaleString('id-ID')+' menit';
+      evidence='metadata berkas, jejak unggahan, waktu pengambilan, dan konfirmasi dari kanal berwenang';
+      rule='Informasi yang belum terverifikasi tidak boleh disebarkan sebagai fakta atau digunakan untuk menggeneralisasi kelompok';
+      method='Periksa sumber awal, waktu, lokasi, dan konteks sebelum memberi klarifikasi; laporkan ancaman melalui kanal resmi';
     }else if(/bencana|evakuasi|bantuan|wilayah/.test(text)){
-      const communities=2+h('communities')%5;
-      data=' Asesmen awal mencakup '+communities+' komunitas, sementara satu wilayah masih memerlukan verifikasi lapangan.';
+      const villages=2+h('affected-villages')%7,priority=8+h('priority-share')%43,stock=1+h('food-stock')%5;
+      data='Asesmen awal mencakup '+villages.toLocaleString('id-ID')+' desa; '+priority+'% warga masuk kelompok prioritas dan persediaan pangan di wilayah terisolasi diperkirakan cukup untuk '+stock+' hari';
       evidence='laporan lapangan, peta akses, dan daftar kebutuhan warga rentan';
-      rule='Bantuan diprioritaskan menurut urgensi dan kerentanan; ketidakpastian data harus dinyatakan dan diperbarui.';
-      method='Gunakan data sementara berlabel, prioritaskan asesmen wilayah terisolasi, lalu perbarui alokasi setelah verifikasi.';
+      rule='Bantuan diprioritaskan menurut urgensi dan kerentanan; ketidakpastian data harus dinyatakan dan diperbarui';
+      method='Gunakan data sementara berlabel, prioritaskan asesmen wilayah terisolasi, dan alokasikan bantuan menurut urgensi serta kerentanan';
     }else{
-      const events=5+h('events')%36;
-      data=' Sistem mencatat '+events+' kejadian akses tidak lazim sebelum gangguan layanan dilaporkan.';
-      evidence='log akses, daftar akun, dan catatan respons insiden';
-      rule='Bukti digital harus dipertahankan dan tindakan dilakukan sesuai kewenangan serta prosedur keamanan.';
-      method='Batasi akses sesuai peran, amankan log, laporkan insiden, dan jangan menghapus bukti sebelum pemeriksaan selesai.';
+      const events=5+h('security-events')%46,accounts=1+h('security-accounts')%9,systems=1+h('security-systems')%6;
+      data='Log sistem mencatat '+events.toLocaleString('id-ID')+' kejadian akses tidak lazim yang melibatkan '+accounts.toLocaleString('id-ID')+' akun pada '+systems.toLocaleString('id-ID')+' layanan sebelum gangguan dilaporkan';
+      evidence='log akses, daftar akun, inventaris sistem, dan catatan respons insiden';
+      rule='Bukti digital harus dipertahankan dan tindakan dilakukan sesuai kewenangan serta prosedur keamanan';
+      method='Batasi akses sesuai peran, amankan log, petakan sistem terdampak, laporkan insiden, dan jangan menghapus bukti sebelum pemeriksaan selesai';
     }
   }else if(kind==='TWK-EMPAT-KONSENSUS'){
-    const objections=1+h('consensus-objections')%9;
-    data=' Terdapat '+objections+' keberatan tertulis dari kelompok yang terdampak langsung oleh rancangan keputusan.';
-    evidence='naskah peraturan, catatan musyawarah, dan analisis dampak pada pihak yang mengajukan keberatan';
-    rule='Musyawarah harus menghormati hak konstitusional, hierarki norma, dan kesempatan partisipasi yang bermakna.';
-    method='Periksa dasar hukum, pihak terdampak, dan alasan keberatan; keputusan mayoritas tetap tunduk pada konstitusi.';
+    const objections=1+h('consensus-objections')%27,groups=2+h('consensus-groups')%6,representation=30+h('consensus-representation')%66;
+    const category=pick('consensus-category',['akses fasilitas publik','penggunaan ruang bersama','pembatasan kegiatan budaya','kriteria penerima manfaat','harmonisasi peraturan daerah','perlindungan hak kelompok minoritas']);
+    data='Rancangan mengenai '+category+' menerima '+objections.toLocaleString('id-ID')+' keberatan tertulis dari '+groups.toLocaleString('id-ID')+' kelompok; keterwakilan kelompok terdampak dalam konsultasi awal hanya '+representation+'%';
+    evidence='naskah peraturan, catatan musyawarah, daftar pihak yang hadir, dan analisis dampak pada pihak yang mengajukan keberatan';
+    rule='Musyawarah harus menghormati hak konstitusional, hierarki norma, dan kesempatan partisipasi yang bermakna';
+    method='Periksa dasar hukum, keterwakilan pihak terdampak, dan alasan keberatan; keputusan mayoritas tetap tunduk pada konstitusi';
   }else return {stem,correct,wrong,explanation,quick};
+  const fact=end(data);
   return {
-    stem:String(stem)+data,
+    stem:end(stem)+' '+fact+'.',
     correct,
     wrong,
-    explanation:String(explanation)+' Data kasus: '+data.trim()+'. Bukti yang perlu diperiksa: '+evidence+'. '+rule,
-    quick:String(quick)+' Cara cek khusus: '+method+' Periksa kembali fakta kasus: '+data.trim()+'.'
+    explanation:end(explanation)+'. Data kasus: '+fact+'. Bukti yang perlu diperiksa: '+evidence+'. '+rule+'.',
+    quick:end(quick)+'. Cara cek khusus: '+method+'. Data pembeda: '+fact+'.'
   };
 }
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
