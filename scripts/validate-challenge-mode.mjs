@@ -64,11 +64,22 @@ for(const q of all){
 const engineStart=html.indexOf('function veryHardHash');
 const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
-const sandbox={};
-vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex};',sandbox);
+const sandbox={shuffle:items=>items.slice()};
+vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
+if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
+const catFixture=[
+  ...Array.from({length:33},(_,i)=>({id:'CAT-TWK-'+i,section:'TWK'})),
+  ...Array.from({length:37},(_,i)=>({id:'CAT-TIU-'+i,section:'TIU'})),
+  ...Array.from({length:47},(_,i)=>({id:'CAT-TKP-'+i,section:'TKP'}))
+];
+const catBuild=api.buildCatSimulationSession(catFixture);
+if(catBuild.shortages.length||catBuild.questions.length!==110||!api.isValidCatSimulationSequence(catBuild.questions))throw new Error('Pembentukan sesi CAT tidak menghasilkan 30 TWK, 35 TIU, 45 TKP dalam urutan berkelompok.');
+if(new Set(catBuild.questions.map(q=>q.id)).size!==110)throw new Error('Sesi CAT mengandung soal duplikat.');
+const shortageBuild=api.buildCatSimulationSession(catFixture.filter(q=>q.id!=='CAT-TWK-0'&&q.id!=='CAT-TWK-1'&&q.id!=='CAT-TWK-2'&&q.id!=='CAT-TWK-3'&&q.id!=='CAT-TWK-4'));
+if(!shortageBuild.shortages.some(x=>x.section==='TWK'&&x.required===30&&x.available===28))throw new Error('Validasi kapasitas minimum CAT tidak mendeteksi kekurangan soal TWK.');
 function gcdBig(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a||1n;}
 function parseExactFraction(text){
   const token=String(text).trim().split(/\s+/)[0];
@@ -430,6 +441,7 @@ console.log(JSON.stringify({
   duplicateByType,
   unmappedTopicSamples:hard.filter(q=>String(q.veryHardType).endsWith('GENERAL')).map(q=>({id:q.id,section:q.section,topic:q.topic,sourceQuestion:q.sourceQuestion})),
   simulationCapacity:'PASS',
+  catSimulationFlow:'PASS — 30 TWK, 35 TIU, 45 TKP; urutan berkelompok; jumlah dan kekurangan bank teruji',
   answerAndArchiveIntegrity:'PASS',
   sampleByType
 },null,2));
