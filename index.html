@@ -2040,12 +2040,39 @@ function veryHardTwk(q,seed){
       {analysis:'Uji struktur paralel pada bentuk pasif; pelaku dan objek tidak boleh berpindah secara tidak sengaja antarklausa.',quick:'Jika memilih bentuk pasif, pertahankan objek yang dikenai tindakan dan jelaskan pelaku bila penting bagi makna.'}
     ];
     const syntaxProof=syntaxProofs[veryHardHash(q.id+'|twk-syntax-proof')%syntaxProofs.length];
+    const syntaxReviews=[
+      'Uji substitusi: ganti frasa rujukan dengan nomina tunggal, lalu pastikan makna dan pelaku kalimat tetap konsisten.',
+      'Uji penghilangan: hapus satu keterangan sementara; subjek dan predikat inti harus tetap dapat dikenali.',
+      'Uji pemindahan: pindahkan keterangan ke awal atau akhir; hubungan pelaku dan objek tidak boleh berubah.',
+      'Uji bentuk aktif: ubah kalimat pasif ke aktif untuk memastikan siapa yang melakukan tindakan.',
+      'Uji bentuk pasif: pastikan objek yang dikenai tindakan tetap menjadi fokus dan pelaku tidak tertukar.',
+      'Uji konjungsi: hilangkan konjungsi satu per satu dan lihat apakah hubungan logis antarklausa masih tepat.',
+      'Uji rujukan “yang”: baca nomina tepat sebelum klausa relatif dan pastikan tidak ada calon rujukan lain.',
+      'Uji penggantian pronomina: tulis nama peran secara eksplisit apabila “ia”, “mereka”, atau “-nya” berpotensi ambigu.',
+      'Uji deret: ubah semua unsur yang dikoordinasikan ke bentuk verba aktif dan periksa kesetaraannya.',
+      'Uji predikat: pastikan setiap klausa memiliki verba inti yang sesuai dengan maksud kalimat.',
+      'Uji objek: tanyakan “apa yang diperiksa/dikirim/ditetapkan?” dan pastikan jawabannya melekat pada verba yang benar.',
+      'Uji pelaku: tanyakan “siapa yang melakukan tindakan?” pada setiap klausa, bukan hanya pada kalimat secara keseluruhan.',
+      'Uji fungsi keterangan: bedakan informasi waktu, tempat, cara, sebab, dan tujuan dari unsur inti kalimat.',
+      'Uji kehematan: hapus kata yang mengulang makna, lalu periksa apakah batasan informasi masih terjaga.',
+      'Uji paralelisme: bandingkan bentuk gramatikal sebelum dan sesudah setiap konjungsi koordinatif.',
+      'Uji konsesi: pastikan hubungan “walaupun/meskipun” tidak ditumpuk dengan penanda pertentangan yang tidak diperlukan.',
+      'Uji sebab: bedakan penyebab faktual dari urutan waktu; jangan menguatkan klaim kausal tanpa dasar.',
+      'Uji syarat: pastikan anak kalimat syarat dan klausa utama terhubung tanpa konjungsi tambahan yang berlebihan.',
+      'Uji fokus: pastikan informasi yang ingin ditekankan ditempatkan dekat predikat atau nomina yang diterangkannya.',
+      'Uji kata depan: tentukan apakah relasinya menunjukkan sumber, tujuan, tempat, perbandingan, atau pelaku.',
+      'Uji nominalisasi: pulihkan verba aktif bila bentuk nomina membuat pelaku atau tindakan hilang.',
+      'Uji elipsis: pulihkan unsur yang dihilangkan dan pastikan hanya ada satu pemulihan yang masuk akal.',
+      'Uji koherensi: cocokkan kalimat dengan kalimat sebelum dan sesudahnya agar rujukan topik tidak meloncat.',
+      'Uji tanda baca: tentukan batas klausa terlebih dahulu, baru tempatkan koma atau titik sesuai fungsi sintaktis.'
+    ];
+    const syntaxReview=syntaxReviews[veryHardHash(q.id+'|twk-syntax-review')%syntaxReviews.length];
     const contextualX={
       stem:applyContext(x.stem),
       c:applyContext(x.c),
       w:x.w.map(applyContext),
-      e:applyContext(x.e)+' Dalam konteks '+context.report+' pada '+context.document+' di '+context.unit+', pelaku yang ditelaah adalah '+context.actor+' dan pihak penerima dokumen adalah '+context.target+'. Objek informasi yang harus dijaga rujukannya ialah '+context.data+'. '+context.rule+' Pemeriksaan sintaksis tambahan: '+syntaxProof.analysis,
-      quick:context.rule+' Periksa '+context.document+', pelaku '+context.actor+', objek '+context.data+', dan penerima '+context.target+'; kemudian telusuri fungsi setiap unsur kalimat sebelum memutuskan perbaikannya. '+syntaxProof.quick
+      e:applyContext(x.e)+' Dalam konteks '+context.report+' pada '+context.document+' di '+context.unit+', pelaku yang ditelaah adalah '+context.actor+' dan pihak penerima dokumen adalah '+context.target+'. Objek informasi yang harus dijaga rujukannya ialah '+context.data+'. '+context.rule+' Pemeriksaan sintaksis tambahan: '+syntaxProof.analysis+' Pemeriksaan silang: '+syntaxReview,
+      quick:context.rule+' Periksa '+context.document+', pelaku '+context.actor+', objek '+context.data+', dan penerima '+context.target+'; kemudian telusuri fungsi setiap unsur kalimat sebelum memutuskan perbaikannya. '+syntaxProof.quick+' Pemeriksaan akhir: '+syntaxReview
     };
     const introductions=[
       'Dalam penyuntingan laporan pertanggungjawaban, editor menemukan rumusan yang perlu diperiksa.',
