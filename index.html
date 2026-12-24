@@ -2656,8 +2656,8 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('figural')&&!topic.includes('9 kotak')){
     const mode=pick('figural-mode',3);
     if(mode===0){
-      const shapes=['triangle','square-outline','polygon-5','polygon-6','diamond-outline','trapezoid-outline'];
-      const base=pick('figural-series-base',shapes.length),shapeStep=1+pick('figural-series-step',5),rotationStep=90*(1+pick('figural-series-rotation',3));
+      const shapes=['triangle','polygon-5','polygon-7','polygon-9','polygon-11','polygon-13','trapezoid-outline'];
+      const base=pick('figural-series-base',shapes.length),shapeStep=1+pick('figural-series-step',shapes.length-1),rotationStep=90*(1+pick('figural-series-rotation',3));
       const shapeAt=i=>shapes[(base+i*shapeStep)%shapes.length];
       const angleAt=i=>(i*rotationStep)%360;
       const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapeAt(i)+'|'+angleAt(i));
@@ -2739,7 +2739,8 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('penalaran analitis')){
     const mode=pick('analytic-variant',3);
     if(mode===0){
-      const labels=veryHardShuffle(['Pemeriksaan awal','Audit dokumen','Inspeksi lapangan','Finalisasi laporan'],seed).slice(0,4);
+      const labelPool=['Pemeriksaan awal','Audit dokumen','Inspeksi lapangan','Finalisasi laporan','Uji mutu produk','Kalibrasi alat ukur','Validasi data','Persetujuan anggaran','Pengiriman bahan','Penyusunan kontrak','Verifikasi pemasok','Penerbitan izin','Uji kelayakan','Rekonsiliasi biaya','Evaluasi risiko','Serah terima pekerjaan'];
+      const labels=veryHardShuffle(labelPool,seed).slice(0,4);
       const [P,R,Q,S]=labels;
       const answer=[P,R,Q,S].join(' → ');
       const alternatives=[
