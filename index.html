@@ -2662,15 +2662,12 @@ function veryHardTiuExpanded(q,seed,topic){
       const angleAt=i=>(i*rotationStep)%360;
       const tokens=Array.from({length:4},(_,i)=>'rotate|'+shapeAt(i)+'|'+angleAt(i));
       const expected='rotate|'+shapeAt(4)+'|'+angleAt(4);
-      const wrongRotation=(rotationStep===180?90:180);
-      const choices=[expected,'rotate|'+shapeAt(3)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+angleAt(3),'rotate|'+shapeAt(5)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+((angleAt(4)+wrongRotation)%360)];
-      const answer='Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.';
-      const wrong=[
-        'Bentuk '+shapeAt(3).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.',
-        'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+angleAt(3)+'°.',
-        'Bentuk '+shapeAt(5).replace(/-/g,' ')+' dengan rotasi '+angleAt(4)+'°.',
-        'Bentuk '+shapeAt(4).replace(/-/g,' ')+' dengan rotasi '+((angleAt(4)+wrongRotation)%360)+'°.'
-      ];
+      const candidates=['rotate|'+shapeAt(3)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+angleAt(3),'rotate|'+shapeAt(5)+'|'+angleAt(4),'rotate|'+shapeAt(4)+'|'+((angleAt(4)+90)%360),...shapes.flatMap(shape=>[0,90,180,270].map(angle=>'rotate|'+shape+'|'+angle))];
+      const choices=[expected];
+      for(const token of candidates){if(!choices.includes(token))choices.push(token);if(choices.length===5)break;}
+      if(choices.length!==5)throw new Error('Pilihan serial figural tidak unik untuk '+q.id);
+      const describeToken=token=>{const [,shape,angle]=token.split('|');return 'Bentuk '+shape.replace(/-/g,' ')+' dengan rotasi '+angle+'°.';};
+      const answer=describeToken(expected),wrong=choices.slice(1).map(describeToken);
       const explanation='Urutan bentuk bergerak satu posisi pada siklus enam bentuk, sedangkan orientasi bertambah '+rotationStep+'° pada setiap tahap. Setelah empat perpindahan, bentuk dan orientasi berikutnya adalah '+answer;
       return veryHardMake(q,'Empat ilustrasi membentuk serial figural. Tentukan ilustrasi berikutnya berdasarkan perubahan bentuk dan orientasi yang konsisten.',answer,wrong,explanation,'Pisahkan dua pola: urutan jenis bentuk dan besar rotasi. Lanjutkan keduanya secara independen, lalu cocokkan opsi yang memenuhi dua aturan sekaligus.','TIU-FIGURAL-SERIAL','Penalaran figural: serial bentuk dan orientasi',undefined,{base,shapeStep,rotationStep,expected,figureData:{type:'sequence',title:'Serial figural: bentuk dan orientasi',items:tokens},figureChoiceTokens:choices});
     }
