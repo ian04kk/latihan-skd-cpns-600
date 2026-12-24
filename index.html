@@ -2676,19 +2676,22 @@ function veryHardTiuExpanded(q,seed,topic){
     if(mode===1){
       const regularPool=['triangle','square-outline','polygon-5','polygon-6','diamond-outline'];
       const regularShapes=veryHardShuffle(regularPool,seed^0x35a71).slice(0,4);
-      const oddToken=pick('figural-odd-shape',2)===0?'trapezoid-outline':'circle-outline';
+      const oddShape=pick('figural-odd-shape',2)===0?'trapezoid-outline':'circle-outline';
+      const oddAngle=90*pick('figural-odd-angle',4);
+      const regularTokens=regularShapes.map((shape,i)=>'rotate|'+shape+'|'+(90*pick('figural-regular-angle-'+i,4)));
+      const oddToken='rotate|'+oddShape+'|'+oddAngle;
       const oddIndex=pick('figural-odd-index',5);
-      const items=veryHardShuffle(regularShapes.concat(oddToken),seed^0x7193c);
+      const items=veryHardShuffle(regularTokens.concat(oddToken),seed^0x7193c);
       const stem='Lima bentuk pada ilustrasi dibandingkan berdasarkan sifat geometrisnya. Empat bentuk merupakan poligon beraturan, sedangkan satu bentuk tidak termasuk kelompok tersebut. Bentuk yang berbeda adalah ...';
       const answer='Posisi ke-'+(oddIndex+1)+'.';
       const wrong=Array.from({length:5},(_,i)=>'Posisi ke-'+(i+1)+'.').filter(x=>x!==answer);
-      const oddName=oddToken==='circle-outline'?'lingkaran':'trapesium';
-      const regularNames=regularShapes.map(x=>x.replace(/-/g,' ')).join(', ');
-      const explanation='Bentuk beraturan pada ilustrasi adalah '+regularNames+'. Bentuk pada posisi '+(oddIndex+1)+' adalah '+oddName+', sehingga tidak memenuhi sifat yang sama dengan empat poligon beraturan lainnya.';
+      const oddName=oddShape==='circle-outline'?'lingkaran':'trapesium';
+      const regularNames=regularTokens.map(token=>{const [,shape,angle]=token.split('|');return shape.replace(/-/g,' ')+' (rotasi '+angle+'°)';}).join(', ');
+      const explanation='Empat poligon beraturan pada ilustrasi adalah '+regularNames+'. Bentuk pada posisi '+(oddIndex+1)+' adalah '+oddName+' dengan orientasi '+oddAngle+'°, sehingga tidak memenuhi sifat geometris yang sama.';
       const reordered=items.slice();
       const baseOddIndex=reordered.indexOf(oddToken);
       [reordered[baseOddIndex],reordered[oddIndex]]=[reordered[oddIndex],reordered[baseOddIndex]];
-      return veryHardMake(q,stem,answer,wrong,explanation,'Tentukan sifat yang menjadi dasar pengelompokan, lalu periksa setiap gambar satu per satu. Bedakan bentuk beraturan, bangun tak beraturan, dan objek yang bukan poligon; jangan memilih hanya berdasarkan orientasi.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi ketidaksamaan berdasarkan sifat geometri',undefined,{oddIndex,items:reordered,oddToken,correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Ketidaksamaan figural: klasifikasi bentuk',items:reordered}});
+      return veryHardMake(q,stem,answer,wrong,explanation,'Tentukan sifat geometris yang menjadi dasar pengelompokan, lalu periksa setiap gambar satu per satu. Abaikan perubahan orientasi jika sifat bentuknya tetap sama; bedakan poligon beraturan dari objek yang bukan poligon atau poligon tak beraturan.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi ketidaksamaan berdasarkan sifat geometri',undefined,{oddIndex,items:reordered,oddToken,oddShape,oddAngle,correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Ketidaksamaan figural: klasifikasi bentuk dan orientasi',items:reordered}});
     }
   }
   if(topic.includes('silogisme')&&pick('syllogism-narrative',3)===0){
