@@ -65,11 +65,13 @@ const engineStart=html.indexOf('function veryHardHash');
 const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
 const sandbox={shuffle:items=>items.slice()};
-vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS};',sandbox);
+vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_PASSING_THRESHOLDS};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
 if(hard.length!==1125)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah sumber.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
+if(api.CAT_PASSING_THRESHOLDS.TWK!==65||api.CAT_PASSING_THRESHOLDS.TIU!==80||api.CAT_PASSING_THRESHOLDS.TKP!==166)throw new Error('Acuan ambang batas kebutuhan umum SKD 2026 tidak sesuai.');
+for(const contract of ['Simpan dan Lanjutkan','Lewatkan soal ini','cat-navgroup-grid','id="totalQuestionStat"','function saveAndContinue()','function skipOrFlag()','deadline:lastConfig.mode===\'simulation\'?deadline:null'])if(!html.includes(contract))throw new Error('Kontrak antarmuka CAT tidak ditemukan: '+contract);
 const catFixture=[
   ...Array.from({length:33},(_,i)=>({id:'CAT-TWK-'+i,section:'TWK'})),
   ...Array.from({length:37},(_,i)=>({id:'CAT-TIU-'+i,section:'TIU'})),
