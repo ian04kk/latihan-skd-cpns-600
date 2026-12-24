@@ -234,7 +234,10 @@ for(const q of hard){
   if(JSON.stringify(q.sourceFigureChoices)!==JSON.stringify(originalFigureChoices))throw new Error(q.id+': arsip pilihan visual sumber tidak dipertahankan.');
   if(JSON.stringify(q.sourceFigureData||null)!==JSON.stringify(original.figureData||null))throw new Error(q.id+': arsip data diagram sumber tidak dipertahankan.');
   if(JSON.stringify(q.sourceFigureAnalogy||null)!==JSON.stringify(original.figureAnalogy||null))throw new Error(q.id+': arsip analogi visual sumber tidak dipertahankan.');
-  if(q.figureImageIndex!==null||!Array.isArray(q.figureChoices)||q.figureChoices.length!==0||q.figureData!==null||q.figureAnalogy!==null)throw new Error(q.id+': visual sumber masih menempel pada soal hasil tulis ulang.');
+  if(q.figureImageIndex!==null||q.figureAnalogy!==null)throw new Error(q.id+': indeks gambar atau analogi sumber masih menempel pada stem hasil tulis ulang.');
+  if(q.veryHardType==='TIU-FIGURAL'){
+    if(!q.figureData||q.figureData.type!=='matrix'||!Array.isArray(q.figureChoices)||q.figureChoices.length!==5)throw new Error(q.id+': visual figural baru belum lengkap.');
+  }else if(!Array.isArray(q.figureChoices)||q.figureChoices.length!==0||q.figureData!==null)throw new Error(q.id+': visual sumber masih menempel pada soal hasil tulis ulang.');
   minStem=Math.min(minStem,q.question.length);
   minExplanation=Math.min(minExplanation,q.explanation.length);
   minQuick=Math.min(minQuick,q.quickMethod.length);
