@@ -1630,7 +1630,8 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
       const petitioners=2+h('mk-petitioners')%14,provisions=1+h('mk-provisions')%6;
       const right=pick('mk-right',['hak atas pendidikan','hak atas pekerjaan dan penghidupan yang layak','hak memperoleh pelayanan kesehatan','hak atas kepastian hukum yang adil','hak menyampaikan pendapat','hak atas perlindungan data pribadi']);
       const harm=pick('mk-harm',['akses layanan ditolak berdasarkan kriteria yang tidak setara','beban kewajiban meningkat tanpa dasar yang proporsional','hak mengajukan keberatan tidak disediakan','perlakuan berbeda diterapkan pada kondisi yang sebanding']);
-      data='Permohonan diajukan oleh '+petitioners.toLocaleString('id-ID')+' pemohon dan mempersoalkan '+provisions.toLocaleString('id-ID')+' ketentuan undang-undang; pemohon mendalilkan kerugian atas '+right+' karena '+harm;
+      const impacts=1+h('mk-impacts')%9,period=3+h('mk-period')%48,remedy=pick('mk-remedy',['pemulihan hak melalui putusan pengadilan','perubahan norma yang menimbulkan kerugian','pembukaan mekanisme keberatan yang setara','penghentian penerapan ketentuan yang dipersoalkan']);
+      data='Permohonan diajukan oleh '+petitioners.toLocaleString('id-ID')+' pemohon dan mempersoalkan '+provisions.toLocaleString('id-ID')+' ketentuan undang-undang; pemohon mendalilkan kerugian atas '+right+' karena '+harm+'. Dampak yang diuraikan mencakup '+impacts.toLocaleString('id-ID')+' bentuk kerugian selama '+period.toLocaleString('id-ID')+' hari dan meminta '+remedy;
       evidence='naskah undang-undang yang berlaku, pasal UUD sebagai batu uji, serta uraian kerugian konstitusional pemohon';
       rule='Pengujian undang-undang terhadap UUD merupakan kewenangan Mahkamah Konstitusi menurut Pasal 24C ayat (1)';
       method='Identifikasi tingkat norma dan batu uji; undang-undang terhadap UUD diuji di Mahkamah Konstitusi, bukan melalui pengujian peraturan pelaksana';
@@ -1670,7 +1671,8 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
       const reviewers=3+h('tender-reviewers')%8,share=5+h('tender-share')%36;
       const ownership=pick('tender-ownership',['kepemilikan langsung melalui saham','kepemilikan tidak langsung melalui perusahaan afiliasi','status pemilik manfaat akhir pada dokumen korporasi','hubungan keluarga dengan pengendali peserta tender']);
       const stage=pick('tender-stage',['sebelum evaluasi teknis dimulai','setelah dokumen penawaran diterima tetapi sebelum penilaian','sebelum berita acara hasil evaluasi ditandatangani']);
-      data='Tim evaluasi terdiri atas '+reviewers.toLocaleString('id-ID')+' penilai; dokumen menunjukkan '+ownership+' sebesar '+share+'% yang diketahui '+stage;
+      const applicants=4+h('tender-applicants')%27,lot=1+h('tender-lot')%12,scope=pick('tender-scope',['penilaian teknis dan pembuktian kualifikasi','evaluasi harga dan kewajaran penawaran','klarifikasi pemilik manfaat dan hubungan afiliasi','penetapan hasil evaluasi dan rekomendasi pemenang']);
+      data='Tim evaluasi terdiri atas '+reviewers.toLocaleString('id-ID')+' penilai dan menangani '+applicants.toLocaleString('id-ID')+' peserta pada paket ke-'+lot.toLocaleString('id-ID')+'; dokumen menunjukkan '+ownership+' sebesar '+share+'% yang diketahui '+stage+'. Hubungan tersebut berpotensi memengaruhi '+scope;
       evidence=pick('tender-evidence',[
         'deklarasi konflik kepentingan, dokumen pemilik manfaat, dan matriks pembagian tugas',
         'riwayat kepemilikan, notula evaluasi, dan penetapan pengganti penilai',
@@ -1730,7 +1732,7 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
   }else return {stem,correct,wrong,explanation,quick};
   const fact=end(data);
   return {
-    stem:end(stem)+' '+fact+'.',
+    stem:'Fakta perkara: '+fact+'. '+String(stem||'').trim(),
     correct,
     wrong,
     explanation:end(explanation)+'. Data kasus: '+fact+'. Bukti yang perlu diperiksa: '+evidence+'. '+rule+'.',
