@@ -1972,7 +1972,8 @@ function veryHardTwk(q,seed){
       {stem:'Perhatikan kalimat: “Keputusan ditunda hingga verifikasi selesai karena dokumen belum lengkap.” Jika informasi yang belum lengkap adalah dokumen, susunan yang paling jelas untuk menonjolkan sebab tersebut adalah ...',c:'Karena dokumen belum lengkap, keputusan ditunda hingga verifikasi selesai.',w:['Verifikasi ditunda hingga keputusan selesai karena dokumen belum lengkap.','Keputusan ditunda karena verifikasi selesai hingga dokumen belum lengkap.','Dokumen belum lengkap hingga keputusan ditunda karena verifikasi selesai.','Karena keputusan ditunda, dokumen belum lengkap hingga verifikasi selesai.'],e:'Keterangan sebab diletakkan di awal untuk menegaskan bahwa ketidaklengkapan dokumen menjadi alasan penundaan. Hubungan waktu pada klausa “hingga verifikasi selesai” tetap terjaga.'}
     ];
     const twkSentenceOrdinal=veryHardHash(q.id+'|twk-sentence-case');
-    const x=cases[twkSentenceOrdinal%cases.length];
+    const caseIndex=twkSentenceOrdinal%cases.length;
+    const x=cases[caseIndex];
     const contexts=[
       {actor:'tim audit internal',document:'rekap pemeriksaan',target:'kepala bagian',unit:'divisi kepatuhan',report:'laporan hasil audit',data:'catatan transaksi',rule:'Uji apakah keterangan atau klausa pewatas memiliki rujukan yang tepat terhadap catatan transaksi.'},
       {actor:'analis mutu',document:'lembar inspeksi',target:'manajer produksi',unit:'lini produksi',report:'laporan mutu',data:'parameter proses',rule:'Periksa apakah parameter proses menjadi objek yang jelas dan tidak tertukar dengan keterangan cara atau waktu.'},
@@ -2008,8 +2009,8 @@ function veryHardTwk(q,seed){
       stem:applyContext(x.stem),
       c:applyContext(x.c),
       w:x.w.map(applyContext),
-      e:applyContext(x.e)+' Dalam konteks '+context.report+', '+context.rule,
-      quick:context.rule+' Telusuri fungsi setiap unsur kalimat sebelum memutuskan perbaikannya.'
+      e:applyContext(x.e)+' Dalam konteks '+context.report+' pada '+context.document+' di '+context.unit+', pelaku yang ditelaah adalah '+context.actor+' dan pihak penerima dokumen adalah '+context.target+'. Objek informasi yang harus dijaga rujukannya ialah '+context.data+'. '+context.rule,
+      quick:context.rule+' Periksa dokumen '+context.document+', pelaku '+context.actor+', objek '+context.data+', dan penerima '+context.target+'; kemudian telusuri fungsi setiap unsur kalimat sebelum memutuskan perbaikannya.'
     };
     const introductions=[
       'Dalam penyuntingan laporan pertanggungjawaban, editor menemukan rumusan yang perlu diperiksa.',
@@ -2557,7 +2558,8 @@ function veryHardTiu(q,seed){
       {a:'standardisasi : penetapan persyaratan yang seragam',c:'sertifikasi : penilaian kesesuaian terhadap standar',w:['akreditasi : penghapusan persyaratan teknis','kalibrasi : penetapan kewenangan organisasi','inspeksi : penerbitan standar baru','validasi : pemberian izin usaha'],why:'Kegiatan penjaminan mutu dipasangkan dengan hasil atau fungsi penetapan standar dan penilaian kesesuaian.'},
       {a:'pengendalian preventif : tindakan sebelum penyimpangan terjadi',c:'pengendalian detektif : tindakan untuk menemukan penyimpangan',w:['korektif : identifikasi risiko sebelum proses','kompensasi : penghilangan seluruh risiko','monitoring : penetapan kebijakan awal','audit : pelaksanaan proses produksi'],why:'Jenis pengendalian dipasangkan dengan waktu dan fungsi intervensinya.'}
     );
-    const x=pairs[veryHardQuestionOrdinal(q,seed)%pairs.length];
+    const analogyIndex=veryHardHash(q.id+'|analogy-pair')%pairs.length;
+    const x=pairs[analogyIndex];
     const wrong=veryHardShuffle(x.w,seed^0xabcdef);
     const analogyFrames=[
       'Tentukan pasangan yang mempertahankan arah hubungan konseptual, bukan sekadar kesamaan bidang.',
@@ -2586,9 +2588,18 @@ function veryHardTiu(q,seed){
       'Hubungan yang benar harus tetap berlaku pada seluruh konteks penggunaan istilah, bukan hanya satu contoh.'
     ];
     
-    const analogyOrdinal=Number(String(q.id).match(/(\d+)$/)?.[1]||seed);
-    const frame=analogyFrames[analogyOrdinal%analogyFrames.length];
-    return veryHardMake(q,'Pasangan acuan: “'+x.a+'”. '+frame,x.c,wrong,'Relasi yang dipakai adalah '+x.why+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap, tentukan arah relasinya, lalu uji apakah pasangan jawaban mempertahankan arah dan jenis hubungan yang sama. Jangan hanya mengandalkan kedekatan topik.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
+    const frame=analogyFrames[veryHardHash(q.id+'|analogy-frame')%analogyFrames.length];
+    const relationCheck=[
+      'Uji relasi dengan menyusun kalimat “unsur pertama berfungsi sebagai ... bagi unsur kedua”; jangan membalik arah pasangan.',
+      'Bandingkan objek hubungan, bukan sekadar kesamaan kategori; pastikan definisi kedua pasangan dapat dipertukarkan secara struktural.',
+      'Periksa apakah unsur kedua merupakan hasil, alat ukur, objek, atau fungsi dari unsur pertama sesuai pasangan acuan.',
+      'Tolak opsi yang hanya berada pada bidang yang sama tetapi tidak memiliki predikat hubungan yang identik.',
+      'Buktikan relasi dengan satu kalimat definisi yang berlaku pada kedua pasangan tanpa mengubah arti istilah.',
+      'Periksa hubungan sebab, fungsi, ukuran, atau representasi; jangan menyamakan kedekatan istilah dengan kesetaraan relasi.',
+      'Uji pasangan jawaban pada arah sebaliknya; relasi yang tepat harus mempertahankan peran unsur pertama dan kedua.',
+      'Gunakan definisi operasional tiap istilah untuk menilai apakah hubungan pada opsi benar-benar sepadan.'
+    ][veryHardHash(q.id+'|analogy-proof')%8];
+    return veryHardMake(q,'Pasangan acuan: “'+x.a+'”. '+frame,x.c,wrong,'Relasi yang dipakai adalah '+x.why+' '+frame+' '+relationCheck+' Pilihan lain mengandung relasi fungsi, objek, atau besaran yang berbeda sehingga kemiripan temanya tidak cukup.','Nyatakan hubungan pasangan pertama sebagai kalimat lengkap. '+relationCheck+' Kemudian uji apakah pasangan jawaban mempertahankan arah serta jenis hubungan yang sama.','TIU-ANALOGI','Penalaran verbal: kesetaraan relasi semantik');
   }
   if(topic.includes('pola kalimat')||topic.includes('sintaksis')){
     const pick=(name,list)=>list[veryHardHash(q.id+'|sentence-'+name)%list.length];
@@ -2682,6 +2693,9 @@ function veryHardTiu(q,seed){
       explanation='Ketiga tindakan harus memiliki pelaku yang jelas dan bentuk predikat yang sejajar. Bentuk aktif mempertahankan '+actor+' sebagai subjek pada seluruh rangkaian.';
       quick='Periksa apakah subjek tetap sama pada seluruh deret. Sejajarkan bentuk predikat dan pastikan objek setiap verba tidak bergeser.';
     }
+    const contextAudit='Konteks kerja: '+actor+' memeriksa '+record+' '+context+' untuk menghasilkan '+output+' '+location+'.';
+    explanation+=' '+contextAudit+' Gunakan konteks ini untuk memastikan pelaku, objek, tujuan, dan keterangan tidak bergeser ketika kalimat disunting.';
+    quick+=' Uji pada konteks aktual: siapa '+actor+', apa '+record+' yang diperiksa, kapan '+context+', dan keluaran apa yang harus disusun, yaitu '+output+'.';
     return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-SENTENCE','Tata Bahasa Baku Bahasa Indonesia; EYD V untuk ejaan dan tanda baca');
   }
   if(topic.includes('silogisme')||topic.includes('logika deduktif')){
@@ -2806,14 +2820,25 @@ function veryHardTiu(q,seed){
       'Gunakan diagram himpunan untuk menelusuri irisan yang dijamin ada dan bagian yang belum diketahui.'
     ];
     const frame=frameOptions[veryHardHash(q.id+'|syllogism-frame')%frameOptions.length];
+    const proofModes=[
+      'Model uji: bentuk diagram Venn dan isi hanya irisan yang dijamin oleh premis; bagian yang tidak disebut tetap tidak diketahui.',
+      'Model uji: pilih satu anggota saksi untuk premis “sebagian”, lalu telusuri semua kelas yang wajib memuat anggota tersebut.',
+      'Model uji: buat satu kemungkinan anggota berada di luar kelas yang tidak dibatasi; ini mencegah generalisasi “sebagian” menjadi “semua”.',
+      'Model uji: ubah pernyataan universal menjadi inklusi kelas dan pernyataan negatif menjadi larangan irisan.',
+      'Model uji: telusuri rantai inklusi dari kelas paling khusus ke kelas paling umum; jangan membalik arah inklusi.',
+      'Model uji: cari apakah premis eksistensial menyediakan saksi yang sama untuk menghubungkan dua kelas.',
+      'Model uji: bedakan “tidak satu pun A adalah B” dari “semua B bukan A”; bentuk pertama menyatakan kelas tidak beririsan.',
+      'Model uji: periksa simpulan terhadap satu diagram tandingan; satu model yang memenuhi premis tetapi menolak simpulan berarti simpulan tidak niscaya.'
+    ];
+    const proofMode=proofModes[veryHardHash(q.id+'|syllogism-proof-mode')%proofModes.length];
     const [x,y,w,z]=domain;
     const premises=schema.premises(x,y,w,z);
     const stem=frame+' '+premises.map((p,i)=>'Premis '+(i+1)+': '+p+'.').join(' ')+' Simpulan yang pasti benar adalah ...';
     const correct=schema.conclusion(x,y,w,z);
     const wrong=schema.wrong(x,y,w,z);
-    const explanation=schema.explanation(x,y,w,z);
-    const quick='Ubah setiap premis menjadi relasi himpunan atau implikasi. Tandai kata “semua”, “sebagian”, dan “tidak satu pun”; pertahankan arah relasi, lalu uji opsi terhadap seluruh premis. Jangan mengubah pernyataan eksistensial menjadi universal atau membalik implikasi.';
-    return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, eksistensi, dan proposisi negatif',undefined,{schema:schema.id,x,y,w,z,premises,conclusion:correct});
+    const explanation=schema.explanation(x,y,w,z)+' '+frame+' '+proofMode;
+    const quick='Ubah setiap premis menjadi relasi himpunan atau implikasi. Tandai kata “semua”, “sebagian”, dan “tidak satu pun”; pertahankan arah relasi, lalu uji opsi terhadap seluruh premis. Jangan mengubah pernyataan eksistensial menjadi universal atau membalik implikasi. '+proofMode;
+    return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-SILOGISME','Logika formal: kuantor, inklusi himpunan, eksistensi, dan proposisi negatif',undefined,{schema:schema.id,x,y,w,z,premises,conclusion:correct,proofMode});
   }
   if(topic.includes('pola bilangan')||topic.includes('deret')||topic.includes('induktif')){
     const oA=2+(seed%7),oB=3+((seed>>>4)%6),oC=2+((seed>>>8)%4);
@@ -2944,7 +2969,8 @@ function veryHardTiu(q,seed){
     return veryHardMake(q,stem,answer,wrong,exp,quick,'TIU-FIGURAL','Penalaran figural: transformasi independen tiga atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:rows,expectedCell:answer,figureData,figureChoiceTokens:choices});
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
-    const people=['Alya','Bima','Citra','Damar','Eka','Faris'];
+    const namePool=['Alya','Bima','Citra','Damar','Eka','Faris','Gita','Hana','Indra','Jihan','Kamil','Laras','Mira','Nadia','Omar','Putri','Raka','Sinta','Tegar','Umar','Vina','Wahyu','Yasmin','Zaki','Aditya','Bella','Cakra','Dinda','Elang','Fauzan'];
+    const people=veryHardShuffle(namePool,veryHardHash(q.id+'|analytic-personnel')).slice(0,6);
     const target=veryHardShuffle(people,seed^0x7654321);
     const perms=[];
     function gen(prefix,rest){if(!rest.length){perms.push(prefix);return;}for(let i=0;i<rest.length;i++)gen(prefix.concat(rest[i]),rest.slice(0,i).concat(rest.slice(i+1)));}
