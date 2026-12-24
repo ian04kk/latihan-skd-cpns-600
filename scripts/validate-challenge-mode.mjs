@@ -373,7 +373,7 @@ const nonstandardForms=[
   [/\bdiijinkan\b/iu,'diizinkan'],
   [/\bdianalisa\b/iu,'dianalisis'],
   [/\bmenganalisa\b/iu,'menganalisis'],
-  [/\bmempraktekkan\b/iu,'mempraktikkan'],
+
   [/\bdimana\b/iu,'di mana'],
   [/\bterimakasih\b/iu,'terima kasih'],
   [/\bdetil\b/iu,'detail'],
