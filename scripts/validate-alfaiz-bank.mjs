@@ -21,17 +21,21 @@ try {
 
 const questions = Array.isArray(payload.questions) ? payload.questions : [];
 const archiveExpected = { TWK: 147, TIU: 237, TKP: 56 };
-const activeExpected = { TWK: 147, TIU: 236, TKP: 56 };
+const activeExpected = { TWK: 147, TIU: 234, TKP: 56 };
 const archiveCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const activeCounts = { TWK: 0, TIU: 0, TKP: 0 };
-const quarantinedIds = new Set(["ALF-TIU-06-001"]);
-const quarantineReason = "Opsi numerik sumber berulang dan stem/pembahasan ekstraksi tidak utuh; pertahankan di arsip sampai naskah asli diverifikasi.";
+const quarantinedIds = new Set(["ALF-TIU-06-001","ALF-TIU-06-004","ALF-TIU-06-018"]);
+const quarantineReasons = {
+  "ALF-TIU-06-001":"Stem/pembahasan ekstraksi tidak utuh dan opsi numerik berulang.",
+  "ALF-TIU-06-004":"Opsi sumber berulang setelah normalisasi huruf besar-kecil/spasi.",
+  "ALF-TIU-06-018":"Opsi sumber berulang setelah normalisasi huruf besar-kecil/spasi."
+};
 const ids = new Set();
 let figureCount = 0;
 
 check(payload.schemaVersion === 1, "Unexpected Al Faiz schemaVersion.");
 check(questions.length === 440, `Expected 440 archived source questions; received ${questions.length}.`);
-check(quarantinedIds.size === 1, "The explicit source quarantine manifest must contain one item.");
+check(quarantinedIds.size === 3 && Object.keys(quarantineReasons).length === 3, "The explicit source quarantine manifest must contain three documented items.");
 
 for (const [index, q] of questions.entries()) {
   const label = q?.id || `row ${index + 1}`;
@@ -47,8 +51,10 @@ for (const [index, q] of questions.entries()) {
   check(Number.isInteger(q?.correctIndex) && q.correctIndex >= 0 && q.correctIndex <= 4, `${label}: invalid correctIndex.`);
   check(typeof q?.explanation === "string" && q.explanation.trim().length > 0, `${label}: missing explanation.`);
   if (quarantinedIds.has(q?.id)) {
-    check(q.id === "ALF-TIU-06-001" && JSON.stringify(q.options) === JSON.stringify(["—60","15","3","3","15"]),
-      `${label}: quarantined source content has changed without a new review.`);
+    const normalized = q.options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\\s+/gu," ").trim());
+    check(new Set(normalized).size < 5, `${label}: quarantined item no longer exhibits the duplicate-option defect.`);
+    check(typeof quarantineReasons[q.id] === "string" && quarantineReasons[q.id].length > 20,
+      `${label}: quarantine reason is undocumented.`);
   } else {
     const normalized = q.options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu," ").trim());
     check(new Set(normalized).size === 5, `${label}: active options are not distinct after case/space normalization.`);
@@ -64,9 +70,9 @@ for (const section of Object.keys(archiveExpected)) {
   check(archiveCounts[section] === archiveExpected[section], `${section}: archived source expected ${archiveExpected[section]}, received ${archiveCounts[section]}.`);
   check(activeCounts[section] === activeExpected[section], `${section}: active bank expected ${activeExpected[section]}, received ${activeCounts[section]}.`);
 }
-check(quarantinedIds.size === 1 && questions.filter(q => quarantinedIds.has(q.id)).length === 1,
-  "Exactly one source item must be preserved in the quarantine archive.");
-check(questions.length - quarantinedIds.size === 439, "Expected 439 active Al Faiz questions after quarantine.");
+check(quarantinedIds.size === 3 && questions.filter(q => quarantinedIds.has(q.id)).length === 3,
+  "Exactly three source items must be preserved in the quarantine archive.");
+check(questions.length - quarantinedIds.size === 437, "Expected 437 active Al Faiz questions after quarantine.");
 check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
 
 try {
@@ -81,6 +87,8 @@ const html = fs.readFileSync(htmlPath, "utf8");
 for (const token of [
   "const ALFAIZ_QUARANTINE=Object.freeze({",
   "ALF-TIU-06-001",
+  "ALF-TIU-06-004",
+  "ALF-TIU-06-018",
   "ALFAIZ_QUARANTINE",
   "async function loadAlfaizBank",
   "databaseAlfaizCount",
