@@ -38,10 +38,10 @@ const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
 const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
 const alfaizArchive=alfaiz.questions||[];
-const ALFAIZ_QUARANTINED_IDS=new Set(['ALF-TIU-06-001','ALF-TIU-06-004','ALF-TIU-06-018']);
+const ALFAIZ_QUARANTINED_IDS=new Set(["ALF-TIU-06-001","ALF-TIU-06-004","ALF-TIU-06-018","ALF-TWK-01-008","ALF-TWK-01-012","ALF-TWK-02-009","ALF-TWK-02-013","ALF-TWK-02-014","ALF-TWK-02-015","ALF-TWK-02-016","ALF-TWK-02-019","ALF-TWK-02-020","ALF-TWK-02-021","ALF-TWK-02-022","ALF-TWK-03-007","ALF-TWK-03-011","ALF-TWK-03-012","ALF-TWK-03-015","ALF-TWK-04-003","ALF-TWK-04-010","ALF-TWK-04-013","ALF-TWK-04-016","ALF-TWK-05-007","ALF-TWK-07-019","ALF-TWK-08-010","ALF-TWK-08-020","ALF-TIU-01-008","ALF-TIU-01-014","ALF-TIU-01-022","ALF-TIU-01-023","ALF-TIU-01-026","ALF-TIU-01-028","ALF-TIU-01-029","ALF-TIU-01-030","ALF-TIU-02-003","ALF-TIU-02-004","ALF-TIU-02-026","ALF-TIU-02-027","ALF-TIU-03-006","ALF-TIU-03-007","ALF-TIU-03-008","ALF-TIU-03-009","ALF-TIU-03-010","ALF-TIU-03-011","ALF-TIU-05-001","ALF-TIU-05-010","ALF-TIU-05-020","ALF-TIU-06-005","ALF-TIU-06-006","ALF-TIU-06-007","ALF-TIU-06-008","ALF-TIU-06-009","ALF-TIU-06-010","ALF-TIU-06-011","ALF-TIU-06-014","ALF-TIU-06-016","ALF-TIU-06-017","ALF-TIU-06-019","ALF-TIU-07-009","ALF-TIU-07-017","ALF-TIU-10-021","ALF-TIU-10-023","ALF-TIU-11-003","ALF-TIU-11-007","ALF-TKP-01-004","ALF-TKP-01-010","ALF-TKP-02-010","ALF-TKP-02-014","ALF-TKP-03-007","ALF-TKP-03-009","ALF-TKP-03-011","ALF-TKP-04-005","ALF-TKP-04-008","ALF-TKP-04-012","ALF-TKP-05-004","ALF-TKP-05-007","ALF-TKP-06-004","ALF-TKP-06-009","ALF-TWK-05-014","ALF-TWK-06-013","ALF-TWK-06-017","ALF-TWK-06-020","ALF-TWK-07-010","ALF-TWK-07-017","ALF-TIU-02-008","ALF-TIU-02-017","ALF-TIU-03-018","ALF-TIU-04-010","ALF-TIU-04-014","ALF-TIU-05-022","ALF-TIU-07-005","ALF-TIU-07-012","ALF-TIU-07-022"]);
 const quarantinedAlfaiz=alfaizArchive.filter(q=>ALFAIZ_QUARANTINED_IDS.has(q.id));
 const alfaizItems=alfaizArchive.filter(q=>!ALFAIZ_QUARANTINED_IDS.has(q.id)).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),sourceOriginalCorrectIndex:q.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
-if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==3||!['ALF-TIU-06-001','ALF-TIU-06-004','ALF-TIU-06-018'].every(id=>ALFAIZ_QUARANTINED_IDS.has(id)))throw new Error('Arsip/karantina Al Faiz tidak sesuai manifest.');
+if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93)throw new Error('Arsip/karantina Al Faiz tidak sesuai manifest.');
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaizItems];
 
 const inventory={
@@ -54,7 +54,7 @@ const inventory={
   alfaizQuarantined:quarantinedAlfaiz.length,
   total:all.length
 };
-const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:437,alfaizArchive:440,alfaizQuarantined:3,total:1122};
+const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:347,alfaizArchive:440,alfaizQuarantined:93,total:1032};
 for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Error('Inventaris '+k+' berubah: '+inventory[k]+' bukan '+expected[k]);
 
 const sourceIds=new Set();
@@ -79,7 +79,7 @@ const sandbox={shuffle:items=>items.slice()};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
-if(hard.length!==1122)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah soal aktif setelah karantina tiga butir Al Faiz.');
+if(hard.length!==1032)throw new Error('Jumlah versi Advance harus sama dengan jumlah seluruh soal aktif setelah 93 butir Al Faiz dikarantina.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
 if(api.CAT_DURATION_MINUTES!==100||api.CAT_DURATION_NETRA_MINUTES!==130)throw new Error('Durasi CAT umum/netra tidak sesuai ketentuan 2026.');
 if(api.CAT_PASSING_THRESHOLDS.general.TWK!==65||api.CAT_PASSING_THRESHOLDS.general.TIU!==80||api.CAT_PASSING_THRESHOLDS.general.TKP!==166||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].total!==311||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].TIU!==85||api.CAT_PASSING_THRESHOLDS['disability-papua'].total!==286||api.CAT_PASSING_THRESHOLDS['disability-papua'].TIU!==60)throw new Error('Acuan ambang batas kebutuhan umum/khusus SKD 2026 tidak sesuai.');
@@ -390,7 +390,7 @@ if(optionLengthErrors.length)throw new Error('Keseimbangan opsi gagal pada '+opt
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
-if(sections.TWK!==392||sections.TIU!==468||sections.TKP!==262)throw new Error('Distribusi subtes versi sulit berubah.');
+if(sections.TWK!==363||sections.TIU!==421||sections.TKP!==248)throw new Error('Distribusi subtes versi sulit berubah.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
