@@ -123,7 +123,7 @@ const validDisplayedOrders = displayedOrderOptions.filter(x => {
     x.indexOf("D") < x.indexOf("A") &&
     x[0] !== "C";
 });
-check(validOrders.length === 4 && validDisplayedOrders.length === 1 &&
+check(validOrders.length === 3 && validDisplayedOrders.length === 1 &&
   displayedOrderOptions[q23.correctIndex] === validOrders.find(x => x === "BDC AE".replace(/ /g,"")),
   "ONL-023: scheduling solution/uniqueness check failed.");
 
@@ -224,7 +224,7 @@ const tkpRequirements = {
   "ONL-032":["kamus data bersama","membatasi pertukaran data","peran serta tenggat","mekanisme verifikasi"],
   "ONL-033":["bahasa yang mudah dipahami","akses komunikasi","beberapa kanal","pencatatan masukan"],
   "ONL-034":["alat atau lingkungan pemrosesan yang disetujui","minimisasi","memverifikasi keluaran","dokumen sumber"],
-  "ONL-035":["metode yang disepakati","jejak perubahan","jalur klarifikasi","akuntabilitas"],
+  "ONL-035":["metode yang disepakati","jejak perubahan","jalur klarifikasi","keterbatasannya"],
   "ONL-036":["tidak memperluas penyebaran","bukti relevan","keselamatan pihak","mekanisme resmi"]
 };
 for (const [id,phrases] of Object.entries(tkpRequirements)) {
