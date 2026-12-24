@@ -38,10 +38,10 @@ const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
 const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
 const alfaizArchive=alfaiz.questions||[];
-const ALFAIZ_QUARANTINED_IDS=new Set(['ALF-TIU-06-001']);
+const ALFAIZ_QUARANTINED_IDS=new Set(['ALF-TIU-06-001','ALF-TIU-06-004','ALF-TIU-06-018']);
 const quarantinedAlfaiz=alfaizArchive.filter(q=>ALFAIZ_QUARANTINED_IDS.has(q.id));
 const alfaizItems=alfaizArchive.filter(q=>!ALFAIZ_QUARANTINED_IDS.has(q.id)).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),sourceOriginalCorrectIndex:q.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
-if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==1||quarantinedAlfaiz[0]?.id!=='ALF-TIU-06-001')throw new Error('Arsip/karantina Al Faiz tidak sesuai manifest.');
+if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==3||!['ALF-TIU-06-001','ALF-TIU-06-004','ALF-TIU-06-018'].every(id=>ALFAIZ_QUARANTINED_IDS.has(id)))throw new Error('Arsip/karantina Al Faiz tidak sesuai manifest.');
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaizItems];
 
 const inventory={
@@ -54,7 +54,7 @@ const inventory={
   alfaizQuarantined:quarantinedAlfaiz.length,
   total:all.length
 };
-const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:439,alfaizArchive:440,alfaizQuarantined:1,total:1124};
+const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:437,alfaizArchive:440,alfaizQuarantined:3,total:1122};
 for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Error('Inventaris '+k+' berubah: '+inventory[k]+' bukan '+expected[k]);
 
 const sourceIds=new Set();
@@ -79,7 +79,7 @@ const sandbox={shuffle:items=>items.slice()};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
 const api=sandbox.__api;
 const hard=all.map(q=>api.createVeryHardVersion(q));
-if(hard.length!==1124)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah soal aktif setelah karantina satu butir Al Faiz.');
+if(hard.length!==1122)throw new Error('Jumlah versi Sangat Sulit tidak sama dengan jumlah soal aktif setelah karantina tiga butir Al Faiz.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
 if(api.CAT_DURATION_MINUTES!==100||api.CAT_DURATION_NETRA_MINUTES!==130)throw new Error('Durasi CAT umum/netra tidak sesuai ketentuan 2026.');
 if(api.CAT_PASSING_THRESHOLDS.general.TWK!==65||api.CAT_PASSING_THRESHOLDS.general.TIU!==80||api.CAT_PASSING_THRESHOLDS.general.TKP!==166||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].total!==311||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].TIU!==85||api.CAT_PASSING_THRESHOLDS['disability-papua'].total!==286||api.CAT_PASSING_THRESHOLDS['disability-papua'].TIU!==60)throw new Error('Acuan ambang batas kebutuhan umum/khusus SKD 2026 tidak sesuai.');
@@ -390,7 +390,7 @@ if(optionLengthErrors.length)throw new Error('Keseimbangan opsi gagal pada '+opt
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
-if(sections.TWK!==392||sections.TIU!==470||sections.TKP!==262)throw new Error('Distribusi subtes versi sulit berubah.');
+if(sections.TWK!==392||sections.TIU!==468||sections.TKP!==262)throw new Error('Distribusi subtes versi sulit berubah.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
