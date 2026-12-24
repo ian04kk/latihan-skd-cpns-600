@@ -2241,7 +2241,7 @@ function veryHardTkpScenarioVariation(topic,seed,q){
     quick:' Uji tambahan: pisahkan fakta terverifikasi, dugaan, dan opini; catat sumber serta waktu, lalu tentukan tindakan sesuai kewenangan.'
   };
 }
-function veryHardTkpAlternatives(topic,x,seed){
+function veryHardTkpAlternatives(topic,x,seed,q){
   const t=String(topic||'').toLocaleLowerCase('id-ID');
   let tiers;
   if(t.includes('pelayanan')||t.includes('publik')){
@@ -2450,7 +2450,7 @@ function veryHardTkp(q,seed){
     ];
   }
   const x=cases[veryHardHash(q.id+'|tkp-scenario')%cases.length];
-  const scoring=veryHardTkpAlternatives(topic,x,seed);
+  const scoring=veryHardTkpAlternatives(topic,x,seed,q);
   const scoreReasons=[
     'Skor 5: tindakan paling lengkap, proporsional, dan dapat dipertanggungjawabkan untuk seluruh batasan kasus.',
     ...scoring.reasons
