@@ -947,7 +947,7 @@ else{let x0=(width-(n*w+(n-1)*gap))/2;(items||[]).forEach((token,i)=>{let x=x0+i
 function renderQuestionExtras(q,host){
 if(!host)return;
 host.replaceChildren();
-if(q&&q.veryHardVersion)return;
+if(q&&q.veryHardVersion){host.classList.add('hidden');host.dataset.renderState='empty';return;}
 let shown=false;
 if(Number.isInteger(q.figureImageIndex)&&q.figureImageIndex>=0&&q.figureImageIndex<ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows){
  const index=q.figureImageIndex,col=index%ALFAIZ_ATLAS_CONFIG.columns,row=Math.floor(index/ALFAIZ_ATLAS_CONFIG.columns);
@@ -1013,7 +1013,7 @@ function saveProgress(){
   const remainingSnapshot=deadline?Math.max(0,deadline-Date.now()):pausedRemainingMs;
   try{
     localStorage.setItem(STORAGE_KEY,JSON.stringify({
-      version:2,session,answers:[...answers],flagged:[...flagged],current,deadline:null,lastConfig,
+      version:3,session,answers:[...answers],flagged:[...flagged],current,deadline:null,lastConfig,
       elapsedStartedAt:null,elapsedMsBase:elapsedSnapshot,pausedRemainingMs:remainingSnapshot
     }));
   }catch(e){toast('Penyimpanan lokal tidak tersedia; progres hanya tersimpan selama tab aktif.');}
@@ -1021,9 +1021,10 @@ function saveProgress(){
 function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
 function restoreProgress(){
   let saved;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){clearProgress();return;}
-  if(!saved||saved.version!==2||!Array.isArray(saved.session)||!saved.session.length)return;
+  if(!saved||!Array.isArray(saved.session)||!saved.session.length)return;
+  if(saved.version!==3){clearProgress();toast('Progres sesi sebelumnya telah dibersihkan karena struktur soal dan kunci jawaban diperbarui. Mulai sesi baru untuk menggunakan bank Sangat Sulit.');return;}
   const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK,...ALFAIZ_BANK].map(q=>q.id));
-  const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
+  const validSession=saved.session.every(q=>q&&q.veryHardVersion===true&&q.level==='Sangat Sulit'&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
   session=saved.session;
   const sessionIds=new Set(session.map(q=>q.id));
@@ -1092,7 +1093,7 @@ function start(){
     session=shuffle(pool.slice()).slice(0,amount);
   }
   session=session.map(q=>{
-    const opts=q.options.map((text,index)=>({text,sourceIndex:index,visualToken:(q.figureChoices||CHOICE_VISUALS[q.id]||[])[index]||null}));
+    const opts=q.options.map((text,index)=>({text,sourceIndex:index,visualToken:q.veryHardVersion?null:((q.figureChoices||CHOICE_VISUALS[q.id]||[])[index]||null)}));
     shuffle(opts);return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
   });
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
@@ -1164,7 +1165,7 @@ function renderQuestion(){
     const label=document.createElement('label');label.className='opt'+(answers.get(q.id)===j?' selected':'');
     const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=j;radio.checked=answers.get(q.id)===j;radio.setAttribute('aria-label',`${LETTERS[j]}. ${o.text}`);radio.style.cssText='position:absolute;opacity:0;width:1px;height:1px';
     const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[j];
-    const visualToken=o.visualToken||(CHOICE_VISUALS[q.id]||[])[o.sourceIndex];if(visualToken){const vh=document.createElement('span');vh.className='opt-visual-holder';vh.appendChild(tokenSVG(visualToken));label.appendChild(vh);}
+    const visualToken=q.veryHardVersion?null:(o.visualToken||(CHOICE_VISUALS[q.id]||[])[o.sourceIndex]);if(visualToken){const vh=document.createElement('span');vh.className='opt-visual-holder';vh.appendChild(tokenSVG(visualToken));label.appendChild(vh);}
     const text=document.createElement('span');text.className='opttext';text.textContent=o.text;
     label.append(radio,letter,text);label.addEventListener('click',()=>choose(j));options.appendChild(label);
   });
@@ -1625,6 +1626,14 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
     sourceOptions:Array.isArray(q.options)?q.options.slice():[],
     sourceCorrectIndex:Number.isInteger(q.sourceOriginalCorrectIndex)?q.sourceOriginalCorrectIndex:q.correctIndex,
     sourceExplanation:q.explanation,
+    sourceFigureImageIndex:Number.isInteger(q.figureImageIndex)?q.figureImageIndex:null,
+    sourceFigureChoices:Array.isArray(q.figureChoices)?q.figureChoices.slice():null,
+    sourceFigureData:q.figureData||null,
+    sourceFigureAnalogy:q.figureAnalogy||null,
+    figureImageIndex:null,
+    figureChoices:[],
+    figureData:null,
+    figureAnalogy:null,
     question:stem,
     options,
     correctIndex,
