@@ -3770,15 +3770,90 @@ async function loadOnlineUpdates(){
 }
 
 const ALFAIZ_QUARANTINE=Object.freeze({
- 'ALF-TIU-06-001':'Ditahan: ekstraksi sumber memuat opsi numerik berulang (15 dan 3), serta stem/pembahasan hasil ekstraksi tidak utuh. Tidak diaktifkan sampai naskah asli dapat diverifikasi.',
- 'ALF-TIU-06-004':'Ditahan: lima opsi sumber tidak unik setelah normalisasi huruf besar-kecil/spasi. Perlu pencocokan ulang dengan naskah asli.',
- 'ALF-TIU-06-018':'Ditahan: lima opsi sumber tidak unik setelah normalisasi huruf besar-kecil/spasi. Perlu pencocokan ulang dengan naskah asli.'
+  "ALF-TIU-06-001": "Ditahan: stem/pembahasan hasil ekstraksi tidak utuh dan pilihan numerik berulang. Perlu pencocokan dengan PDF sumber.",
+  "ALF-TIU-06-004": "Ditahan: opsi sumber berulang setelah normalisasi huruf besar-kecil dan spasi. Perlu pencocokan dengan PDF sumber.",
+  "ALF-TIU-06-018": "Ditahan: opsi sumber berulang setelah normalisasi huruf besar-kecil dan spasi. Perlu pencocokan dengan PDF sumber.",
+  "ALF-TWK-01-008": "Ditahan: salah satu opsi tercampur footer halaman dan pembahasan membahas topik Orde Baru yang tidak menjawab soal musyawarah.",
+  "ALF-TWK-01-012": "Ditahan: stem/opsi tercampur sisa halaman sebelumnya dan pembahasan membahas sila pertama, bukan identitas nasional.",
+  "ALF-TWK-02-009": "Ditahan: stem hanya berupa fragmen akhir kalimat, satu opsi berisi footer halaman, dan pembahasan merujuk kasus lain.",
+  "ALF-TWK-02-013": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-014": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-015": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-016": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-019": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-020": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-021": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-02-022": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
+  "ALF-TWK-03-007": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
+  "ALF-TWK-03-011": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
+  "ALF-TWK-03-012": "Ditahan: penjelasan tidak membahas pertanyaan nasionalisme/patriotisme yang ditampilkan; terindikasi tertukar dengan butir lain.",
+  "ALF-TWK-03-015": "Ditahan: penjelasan tidak membahas pertanyaan nasionalisme/patriotisme yang ditampilkan; terindikasi tertukar dengan butir lain.",
+  "ALF-TWK-04-003": "Ditahan: opsi jawaban tercampur fragmen teks dan dua pilihan tidak terpisah secara utuh.",
+  "ALF-TWK-04-010": "Ditahan: pembahasan tidak membahas tokoh/pernyataan/topik pada stem; terdapat indikasi perpindahan pembahasan antarbutir.",
+  "ALF-TWK-04-013": "Ditahan: pembahasan tidak membahas tokoh/pernyataan/topik pada stem; terdapat indikasi perpindahan pembahasan antarbutir.",
+  "ALF-TWK-04-016": "Ditahan: pembahasan tidak membahas tokoh/pernyataan/topik pada stem; terdapat indikasi perpindahan pembahasan antarbutir.",
+  "ALF-TWK-05-007": "Ditahan: salah satu opsi tercampur footer halaman sehingga lima opsi tidak lagi dapat dibaca sebagai pilihan yang bersih.",
+  "ALF-TWK-07-019": "Ditahan: pembahasan membahas COVID-19, sedangkan stem membahas sampah plastik.",
+  "ALF-TWK-08-010": "Ditahan: pembahasan tidak menjelaskan persoalan kalimat tidak logis tentang kangkung.",
+  "ALF-TWK-08-020": "Ditahan: pembahasan menyebut contoh 'Utami tidak makan sambal' yang tidak sesuai dengan stem/pilihan soal.",
+  "ALF-TIU-01-008": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-014": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-022": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-023": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-026": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-028": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-029": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-01-030": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
+  "ALF-TIU-02-003": "Ditahan: simbol dan data kuantitatif pada stem/opsi rusak oleh OCR; relasi X–Y tidak dapat ditentukan secara andal dari tampilan.",
+  "ALF-TIU-02-004": "Ditahan: simbol dan data kuantitatif pada stem/opsi rusak oleh OCR; relasi X–Y tidak dapat ditentukan secara andal dari tampilan.",
+  "ALF-TIU-02-026": "Ditahan: simbol dan data kuantitatif pada stem/opsi rusak oleh OCR; relasi X–Y tidak dapat ditentukan secara andal dari tampilan.",
+  "ALF-TIU-02-027": "Ditahan: simbol dan data kuantitatif pada stem/opsi rusak oleh OCR; relasi X–Y tidak dapat ditentukan secara andal dari tampilan.",
+  "ALF-TIU-03-006": "Ditahan: analogi dan/atau penjelasan tercampur dengan nomor soal berikutnya; stem, opsi, dan kunci tidak dapat dipasangkan secara andal.",
+  "ALF-TIU-03-007": "Ditahan: analogi dan/atau penjelasan tercampur dengan nomor soal berikutnya; stem, opsi, dan kunci tidak dapat dipasangkan secara andal.",
+  "ALF-TIU-03-008": "Ditahan: analogi dan/atau penjelasan tercampur dengan nomor soal berikutnya; stem, opsi, dan kunci tidak dapat dipasangkan secara andal.",
+  "ALF-TIU-03-009": "Ditahan: analogi dan/atau penjelasan tercampur dengan nomor soal berikutnya; stem, opsi, dan kunci tidak dapat dipasangkan secara andal.",
+  "ALF-TIU-03-010": "Ditahan: analogi dan/atau penjelasan tercampur dengan nomor soal berikutnya; stem, opsi, dan kunci tidak dapat dipasangkan secara andal.",
+  "ALF-TIU-03-011": "Ditahan: analogi dan/atau penjelasan tercampur dengan nomor soal berikutnya; stem, opsi, dan kunci tidak dapat dipasangkan secara andal.",
+  "ALF-TIU-05-001": "Ditahan: penjelasan silogisme memuat premis atau nomor soal lain yang tidak cocok dengan stem aktif.",
+  "ALF-TIU-05-010": "Ditahan: penjelasan silogisme memuat premis atau nomor soal lain yang tidak cocok dengan stem aktif.",
+  "ALF-TIU-05-020": "Ditahan: penjelasan silogisme memuat premis atau nomor soal lain yang tidak cocok dengan stem aktif.",
+  "ALF-TIU-06-005": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-006": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-007": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-008": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-009": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-010": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-011": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-014": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-016": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-017": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-06-019": "Ditahan: urutan bilangan, pilihan jawaban, atau pembahasan tercampur dengan deret berbeda; pembuktian kunci tidak dapat direkonsiliasi.",
+  "ALF-TIU-07-009": "Ditahan: pilihan atau stem perbandingan tercampur footer/fragmen halaman dan pembahasan tidak lengkap untuk verifikasi.",
+  "ALF-TIU-07-017": "Ditahan: pilihan atau stem perbandingan tercampur footer/fragmen halaman dan pembahasan tidak lengkap untuk verifikasi.",
+  "ALF-TIU-10-021": "Ditahan: pembahasan membahas rute jalan berlubang, bukan persoalan penerbangan pada stem.",
+  "ALF-TIU-10-023": "Ditahan: data rute/opsi terpotong dan pembahasan memerlukan diagram yang tidak terekonstruksi secara utuh.",
+  "ALF-TIU-11-003": "Ditahan: data tabel ter-flatten/OCR tidak utuh sehingga angka dan hubungan antarkolom tidak dapat dibaca secara andal.",
+  "ALF-TIU-11-007": "Ditahan: data tabel ter-flatten/OCR tidak utuh sehingga angka dan hubungan antarkolom tidak dapat dibaca secara andal.",
+  "ALF-TKP-01-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-01-010": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-02-010": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-02-014": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-03-007": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-03-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-03-011": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-04-005": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-04-008": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-04-012": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-05-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-05-007": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-06-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
+  "ALF-TKP-06-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin."
 });
 async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
-  // Arsip sumber tetap 440 butir; tiga butir yang belum dapat diverifikasi dikeluarkan
+  // Arsip sumber tetap 440 butir; 78 butir yang belum dapat diverifikasi dikeluarkan
   // dari bank aktif tanpa dihapus dari arsip aslinya.
   const bankResponse=await fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'});
   if(!bankResponse.ok)throw new Error('Database HTTP '+bankResponse.status);
@@ -3803,10 +3878,10 @@ async function loadAlfaizBank(){
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
    accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
-  if(payload.questions.length!==440||accepted.length!==437||quarantined.length!==3||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/437/3.');
-  // Commit atomik: bank aktif diganti hanya setelah semua 439 butir lolos validasi.
+  if(payload.questions.length!==440||accepted.length!==362||quarantined.length!==78||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/362/78.');
+  // Commit atomik: bank aktif diganti hanya setelah semua 362 butir lolos validasi.
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
-  status.textContent='Bank Al Faiz aktif: 437 soal (TWK 147, TIU 234, TKP 56); 3 soal ditahan untuk verifikasi. Arsip sumber 440 butir tetap dipertahankan; 38 soal sumber memiliki tautan atlas.';
+  status.textContent='Bank Al Faiz aktif: 362 soal (TWK 124, TIU 196, TKP 42); 78 soal ditahan untuk verifikasi isi. Arsip sumber 440 butir tetap dipertahankan; 38 soal sumber memiliki tautan atlas.';
  }catch(error){
   status.textContent='Bank Al Faiz gagal dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Data sumber tidak dihapus; bank lain tetap tersedia.';
   const state=$('databaseSyncState');
