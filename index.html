@@ -1691,8 +1691,8 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
       rule='Selesainya layanan tidak otomatis menghilangkan risiko gratifikasi atau persepsi konflik kepentingan';
       method='Nilai hubungan pemberi dengan kewenangan jabatan, dokumentasikan bentuk dan waktu pemberian, lalu gunakan mekanisme pelaporan resmi';
     }else{
-      const versions=2+h('data-versions')%6,mismatch=3+h('data-mismatch')%28,material=1+h('data-material')%5;
-      data='Rekonsiliasi menemukan '+mismatch+'% selisih pada '+versions.toLocaleString('id-ID')+' versi data, dengan '+material.toLocaleString('id-ID')+' indikator material yang memengaruhi alokasi sumber daya';
+      const versions=2+h('data-versions')%6,mismatch=3+h('data-mismatch')%28,material=1+h('data-material')%5,records=120+(veryHardQuestionOrdinal(q)*2);
+      data='Rekonsiliasi atas '+records.toLocaleString('id-ID')+' baris data menemukan '+mismatch+'% selisih pada '+versions.toLocaleString('id-ID')+' versi data, dengan '+material.toLocaleString('id-ID')+' indikator material yang memengaruhi alokasi sumber daya';
       evidence=pick('data-evidence',[
         'log perubahan, kertas kerja pemeriksaan, dan hasil rekonsiliasi sumber data',
         'dokumen sumber, formula agregasi, serta riwayat versi laporan',
@@ -2137,15 +2137,16 @@ function veryHardTwk(q,seed){
   const x=cases[veryHardHash(q.id+'|'+topic+'|case')%cases.length];
   return veryHardMake(q,x.stem,x.c,x.w,x.e,'Tentukan prinsip yang tidak boleh dikorbankan, lalu identifikasi penyesuaian yang dibenarkan oleh fakta. Bedakan kesetaraan formal dari keadilan substantif dan otonomi dari pemisahan negara.','TWK-GENERAL',x.ref);
 }
-function veryHardTkpScenarioVariation(topic,seed){
+function veryHardTkpScenarioVariation(topic,seed,q){
   const t=String(topic||'').toLocaleLowerCase('id-ID');
   const pick=(name,items)=>items[veryHardHash(String(seed)+'|tkp-context-'+name)%items.length];
+  const records=120+(veryHardQuestionOrdinal(q)*2);
   if(t.includes('pelayanan')||t.includes('publik')){
     const queue=42+(veryHardHash(String(seed)+'|tkp-queue')%119);
     const priority=3+(veryHardHash(String(seed)+'|tkp-priority')%12);
     const sla=60+(veryHardHash(String(seed)+'|tkp-sla')%4)*30;
     return {
-      stem:' Data tambahan: '+queue+' permohonan masih mengantre, '+priority+' di antaranya masuk kategori prioritas, sedangkan standar waktu layanan adalah '+sla+' menit.',
+      stem:' Data tambahan: penelusuran mencakup '+records+' rekaman permohonan; '+queue+' permohonan masih mengantre, '+priority+' di antaranya masuk kategori prioritas, sedangkan standar waktu layanan adalah '+sla+' menit.',
       correct:' sesuai SLA dan urgensi.',
       suffix:[
         '; SLA acuan '+sla+' menit belum dipantau.',
@@ -2153,7 +2154,7 @@ function veryHardTkpScenarioVariation(topic,seed){
         '; antrean '+queue+' permohonan belum dianalisis.',
         '; transaksi manual belum direkonsiliasi.'
       ],
-      explanation:' Angka antrean, jumlah kasus prioritas, dan batas '+sla+' menit menjadi dasar untuk menilai urgensi dan mengukur apakah pemulihan layanan berjalan sesuai standar.',
+      explanation:' Penelusuran '+records+' rekaman, angka antrean, jumlah kasus prioritas, dan batas '+sla+' menit menjadi dasar untuk menilai urgensi dan mengukur apakah pemulihan layanan berjalan sesuai standar.',
       quick:' Uji tambahan: bandingkan jumlah kasus prioritas dengan kapasitas petugas dan batas SLA; tentukan eskalasi sebelum batas waktu terlewati.'
     };
   }
@@ -2162,7 +2163,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const mismatch=4+(veryHardHash(String(seed)+'|tkp-mismatch')%17);
     const critical=2+(veryHardHash(String(seed)+'|tkp-critical')%5);
     return {
-      stem:' Data tambahan: tenggat tersisa '+days+' hari kerja, '+mismatch+'% data belum cocok antar-sumber, dan '+critical+' indikator bersifat material bagi keputusan.',
+      stem:' Data tambahan: rekonsiliasi mencakup '+records+' baris data; tenggat tersisa '+days+' hari kerja, '+mismatch+'% data belum cocok antar-sumber, dan '+critical+' indikator bersifat material bagi keputusan.',
       correct:' sebelum disahkan.',
       suffix:[
         '; tenggat '+days+' hari tidak disertai batas verifikasi.',
@@ -2170,7 +2171,7 @@ function veryHardTkpScenarioVariation(topic,seed){
         '; selisih data '+mismatch+'% belum ditandai.',
         '; data yang belum cocok disajikan sebagai final.'
       ],
-      explanation:'Ketidakcocokan '+mismatch+'% tidak boleh disamarkan, terutama ketika '+critical+' indikator material memengaruhi keputusan dan tenggat tinggal '+days+' hari kerja.',
+      explanation:'Pada '+records+' baris data, ketidakcocokan '+mismatch+'% tidak boleh disamarkan, terutama ketika '+critical+' indikator material memengaruhi keputusan dan tenggat tinggal '+days+' hari kerja.',
       quick:' Uji tambahan: petakan dampak setiap selisih, tetapkan pemilik verifikasi, dan pisahkan data tervalidasi dari asumsi sebelum mengunci laporan.'
     };
   }
@@ -2179,7 +2180,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const fields=3+(veryHardHash(String(seed)+'|tkp-fields')%9);
     const periods=2+(veryHardHash(String(seed)+'|tkp-periods')%4);
     return {
-      stem:' Data tambahan: '+units+' unit memakai '+fields+' indikator dengan definisi berbeda dan periode pelaporan '+periods+' bulan yang belum seluruhnya selaras.',
+      stem:' Data tambahan: konsolidasi mencakup '+records+' rekaman dari '+units+' unit yang memakai '+fields+' indikator dengan definisi berbeda dan periode pelaporan '+periods+' bulan yang belum seluruhnya selaras.',
       correct:' sebelum agregasi.',
       suffix:[
         '; pemilik '+fields+' indikator belum ditetapkan.',
@@ -2187,7 +2188,7 @@ function veryHardTkpScenarioVariation(topic,seed){
         '; perbedaan periode '+periods+' bulan diabaikan.',
         '; selisih antardefinisi dihapus tanpa jejak.'
       ],
-      explanation:'Perbedaan definisi pada '+fields+' indikator dan periode '+periods+' bulan memerlukan kamus data dan rekonsiliasi, bukan sekadar penyamaan format.',
+      explanation:'Konsolidasi '+records+' rekaman dengan perbedaan definisi pada '+fields+' indikator dan periode '+periods+' bulan memerlukan kamus data dan rekonsiliasi, bukan sekadar penyamaan format.',
       quick:' Uji tambahan: samakan definisi, satuan, populasi, serta periode sebelum menggabungkan data; catat variabel yang belum dapat dibandingkan.'
     };
   }
@@ -2196,7 +2197,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const accounts=1+(veryHardHash(String(seed)+'|tkp-accounts')%4);
     const sensitive=2+(veryHardHash(String(seed)+'|tkp-sensitive')%8);
     return {
-      stem:' Data tambahan: sistem mencatat '+events+' kejadian akses tidak lazim dari '+accounts+' akun, dengan '+sensitive+' kelompok data yang diklasifikasikan sensitif.',
+      stem:' Data tambahan: audit menelaah '+records+' rekaman log; sistem mencatat '+events+' kejadian akses tidak lazim dari '+accounts+' akun, dengan '+sensitive+' kelompok data yang diklasifikasikan sensitif.',
       correct:' melalui prosedur insiden.',
       suffix:[
         '; dampak pada '+sensitive+' kelompok data belum dipetakan.',
@@ -2204,7 +2205,7 @@ function veryHardTkpScenarioVariation(topic,seed){
         '; '+events+' log kejadian belum diamankan.',
         '; bukti akses dihapus sebelum pemeriksaan selesai.'
       ],
-      explanation:'Jumlah kejadian dan akun menunjukkan perlunya penilaian lingkup insiden. Klasifikasi '+sensitive+' kelompok data sensitif menentukan prioritas pembatasan akses dan pemberitahuan kepada fungsi keamanan.',
+      explanation:'Penelaahan '+records+' rekaman log serta jumlah kejadian dan akun menunjukkan perlunya penilaian lingkup insiden. Klasifikasi '+sensitive+' kelompok data sensitif menentukan prioritas pembatasan akses dan pemberitahuan kepada fungsi keamanan.',
       quick:' Uji tambahan: pertahankan log, batasi akses sesuai peran, petakan data sensitif terdampak, lalu ikuti prosedur respons insiden.'
     };
   }
@@ -2213,7 +2214,7 @@ function veryHardTkpScenarioVariation(topic,seed){
     const access=24+(veryHardHash(String(seed)+'|tkp-access')%51);
     const groups=2+(veryHardHash(String(seed)+'|tkp-groups')%5);
     return {
-      stem:' Data tambahan: kelompok sasaran tersebar pada '+groups+' wilayah, jarak layanan terjauh '+distance+' km, dan akses kanal digital hanya '+access+'% pada wilayah terpencil.',
+      stem:' Data tambahan: evaluasi mencakup '+records+' responden dari kelompok sasaran yang tersebar pada '+groups+' wilayah, jarak layanan terjauh '+distance+' km, dan akses kanal digital hanya '+access+'% pada wilayah terpencil.',
       correct:' menurut kebutuhan.',
       suffix:[
         '; hasil pada '+groups+' wilayah belum dibandingkan.',
@@ -2221,14 +2222,14 @@ function veryHardTkpScenarioVariation(topic,seed){
         '; akses digital '+access+'% dianggap merata.',
         '; wilayah terpencil dikeluarkan dari evaluasi.'
       ],
-      explanation:'Jarak '+distance+' km dan akses digital '+access+'% menunjukkan bahwa metode seragam berisiko mengecualikan kelompok di wilayah terpencil. Evaluasi harus memisahkan hasil menurut wilayah dan kelompok sasaran.',
+      explanation:'Basis evaluasi '+records+' responden, jarak '+distance+' km, dan akses digital '+access+'% menunjukkan bahwa metode seragam berisiko mengecualikan kelompok di wilayah terpencil. Evaluasi harus memisahkan hasil menurut wilayah dan kelompok sasaran.',
       quick:' Uji tambahan: bandingkan jarak, akses kanal, dan kebutuhan kelompok; ukur penyelesaian layanan menurut wilayah, bukan hanya total transaksi.'
     };
   }
   const versions=2+(veryHardHash(String(seed)+'|tkp-versions')%4);
   const reports=3+(veryHardHash(String(seed)+'|tkp-reports')%11);
   return {
-    stem:' Data tambahan: terdapat '+versions+' versi informasi yang beredar dan '+reports+' laporan warga yang belum semuanya diverifikasi.',
+    stem:' Data tambahan: pemeriksaan meliputi '+records+' catatan; terdapat '+versions+' versi informasi yang beredar dan '+reports+' laporan warga yang belum semuanya diverifikasi.',
     correct:' sesuai kewenangan.' ,
     suffix:[
       '; '+versions+' versi informasi belum dibandingkan.',
@@ -2236,7 +2237,7 @@ function veryHardTkpScenarioVariation(topic,seed){
       '; dampak kepada pihak terdampak belum dinilai.',
       '; penanganan dilakukan di luar kewenangan petugas.'
     ],
-    explanation:'Perbedaan '+versions+' versi informasi dan '+reports+' laporan warga menuntut pemeriksaan silang sumber, waktu, dan konteks sebelum keputusan atau komunikasi publik dilakukan.',
+    explanation:'Pemeriksaan atas '+records+' catatan serta perbedaan '+versions+' versi informasi dan '+reports+' laporan warga menuntut pemeriksaan silang sumber, waktu, dan konteks sebelum keputusan atau komunikasi publik dilakukan.',
     quick:' Uji tambahan: pisahkan fakta terverifikasi, dugaan, dan opini; catat sumber serta waktu, lalu tentukan tindakan sesuai kewenangan.'
   };
 }
@@ -2410,7 +2411,7 @@ function veryHardTkpAlternatives(topic,x,seed){
     const choice=veryHardHash(String(seed)+'|tkp-tier-'+String(index))%tier.length;
     return tier[choice];
   });
-  const variation=veryHardTkpScenarioVariation(topic,seed);
+  const variation=veryHardTkpScenarioVariation(topic,seed,q);
   return {
     options:picks.map((item,index)=>item.text+variation.suffix[index]),
     reasons:picks.map(item=>item.reason+variation.explanation),
@@ -2756,6 +2757,8 @@ function veryHardTiu(q,seed){
       explanation='Ketiga tindakan harus memiliki pelaku yang jelas dan bentuk predikat yang sejajar. Bentuk aktif mempertahankan '+actor+' sebagai subjek pada seluruh rangkaian.';
       quick='Periksa apakah subjek tetap sama pada seluruh deret. Sejajarkan bentuk predikat dan pastikan objek setiap verba tidak bergeser.';
     }
+    const auditSample=75+(veryHardQuestionOrdinal(q)*2);
+    stem='Audit redaksional terhadap '+auditSample+' naskah menemukan kasus berikut. '+stem;
     const contextAudit='Konteks kerja: '+actor+' memeriksa '+record+' '+context+' untuk menghasilkan '+output+' '+location+'.';
     explanation+=' '+contextAudit+' Gunakan konteks ini untuk memastikan pelaku, objek, tujuan, dan keterangan tidak bergeser ketika kalimat disunting.';
     quick+=' Uji pada konteks aktual: siapa '+actor+', apa '+record+' yang diperiksa, kapan '+context+', dan keluaran apa yang harus disusun, yaitu '+output+'.';
