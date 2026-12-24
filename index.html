@@ -1095,7 +1095,15 @@ function goHome(fromResults=false){
 }
 function resumeSession(){
   if(!session.length||submitted)return;
+  $('modeSelect').value=lastConfig.mode||'practice';
+  $('needTypeSelect').value=lastConfig.needType||'general';
+  $('timeAccommodationSelect').value=lastConfig.duration===CAT_DURATION_NETRA_MINUTES?'netra':'standard';
+  updateCatAccommodationControls();
   setExamInterfaceMode(lastConfig.mode==='simulation');
+  $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CAT BKN 2026':'Latihan '+(lastConfig.section==='ALL'?'Semua Subtes':lastConfig.section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
+  $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • '+(lastConfig.duration||CAT_DURATION_MINUTES)+' MENIT':'ADVANCE • '+session.length+' SOAL';
+  $('qLevel').textContent=lastConfig.mode==='simulation'?'CAT':'Advance';
+  $('timerWrap').classList.toggle('hidden',lastConfig.mode!=='simulation');
   $('setup').classList.add('hidden');
   $('results').classList.add('hidden');
   $('exam').classList.remove('hidden');
@@ -3638,7 +3646,10 @@ function updateSetupPreview(){
   const display=isSimulation?{TWK:30,TIU:35,TKP:45}:{TWK:section==='ALL'||section==='TWK'?counts.TWK:0,TIU:section==='ALL'||section==='TIU'?counts.TIU:0,TKP:section==='ALL'||section==='TKP'?counts.TKP:0};
   const raw=isSimulation?110:$('questionCountSelect').value,requested=raw==='ALL'?eligible.length:Number(raw),total=Math.min(requested,eligible.length);
   $('previewCount').textContent=total.toLocaleString('id-ID')+' soal';
-  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • 100 menit':('Seluruh bank • versi Advance • '+(section==='ALL'?'Semua subtes':section)+' • urutan dan opsi diacak');
+  const needType=$('needTypeSelect')?.value||'general';
+  const catDuration=needType==='disability-papua'&&$('timeAccommodationSelect')?.value==='netra'?CAT_DURATION_NETRA_MINUTES:CAT_DURATION_MINUTES;
+  const needLabel=needType==='general'?'kebutuhan umum':needType==='cumlaude-diaspora'?'cum laude/diaspora':needType==='disability-papua'?'disabilitas/putra-putri Papua':'olahragawan berprestasi';
+  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • '+catDuration+' menit • '+needLabel:('Seluruh bank • versi Advance • '+(section==='ALL'?'Semua subtes':section)+' • urutan dan opsi diacak');
   $('previewDistributionLabel').textContent=isSimulation?'KOMPOSISI SIMULASI CAT':'SOAL AKTIF TERSEDIA';
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{const key=['TWK','TIU','TKP'][i],value=display[key],sum=display.TWK+display.TIU+display.TKP;$('preview'+name+'Count').textContent=value.toLocaleString('id-ID');$('preview'+name).style.width=(sum?value/sum*100:0)+'%';});
   $('sectionSelect').disabled=isSimulation;$('questionCountSelect').disabled=isSimulation;
@@ -3849,7 +3860,7 @@ window.addEventListener('pageshow',event=>{
     elapsedStartedAt=Date.now();startTimer();
   }
 });
-$('sectionSelect').disabled=$('modeSelect').value==='simulation';$('questionCountSelect').disabled=$('modeSelect').value==='simulation';updateCatAccommodationControls();
+$('sectionSelect').disabled=$('modeSelect').value==='simulation';$('questionCountSelect').disabled=$('modeSelect').value==='simulation';updateCatAccommodationControls();updateSetupPreview();
 let savedTheme='light',savedScale=1;try{savedTheme=localStorage.getItem('skd600_theme')||'light';savedScale=parseFloat(localStorage.getItem('skd600_qscale')||'1')}catch(e){}
 applyTheme(savedTheme);applyQuestionScale(Number.isFinite(savedScale)?savedScale:1);validateQuestionBank();updateSetupPreview();
 Promise.allSettled([loadOnlineUpdates(),loadAlfaizBank()]).then(()=>{validateQuestionBank();updateSetupPreview();restoreProgress();});
