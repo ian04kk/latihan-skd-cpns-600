@@ -3770,7 +3770,9 @@ async function loadOnlineUpdates(){
 }
 
 const ALFAIZ_QUARANTINE=Object.freeze({
- 'ALF-TIU-06-001':'Ditahan: ekstraksi sumber memuat opsi numerik berulang (15 dan 3), serta stem/pembahasan hasil ekstraksi tidak utuh. Tidak diaktifkan sampai naskah asli dapat diverifikasi.'
+ 'ALF-TIU-06-001':'Ditahan: ekstraksi sumber memuat opsi numerik berulang (15 dan 3), serta stem/pembahasan hasil ekstraksi tidak utuh. Tidak diaktifkan sampai naskah asli dapat diverifikasi.',
+ 'ALF-TIU-06-004':'Ditahan: lima opsi sumber tidak unik setelah normalisasi huruf besar-kecil/spasi. Perlu pencocokan ulang dengan naskah asli.',
+ 'ALF-TIU-06-018':'Ditahan: lima opsi sumber tidak unik setelah normalisasi huruf besar-kecil/spasi. Perlu pencocokan ulang dengan naskah asli.'
 });
 async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
@@ -3801,10 +3803,10 @@ async function loadAlfaizBank(){
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
    accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
-  if(payload.questions.length!==440||accepted.length!==439||quarantined.length!==1||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/439/1.');
+  if(payload.questions.length!==440||accepted.length!==437||quarantined.length!==3||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k]))throw new Error('Jumlah arsip/aktif/karantina atau distribusi subtes tidak sesuai manifest 440/437/3.');
   // Commit atomik: bank aktif diganti hanya setelah semua 439 butir lolos validasi.
   ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
-  status.textContent='Bank Al Faiz aktif: 439 soal (TWK 147, TIU 236, TKP 56); 1 soal ditahan untuk verifikasi. Arsip sumber 440 butir tetap dipertahankan; 38 soal aktif terhubung ke atlas.';
+  status.textContent='Bank Al Faiz aktif: 437 soal (TWK 147, TIU 234, TKP 56); 3 soal ditahan untuk verifikasi. Arsip sumber 440 butir tetap dipertahankan; 38 soal sumber memiliki tautan atlas.';
  }catch(error){
   status.textContent='Bank Al Faiz gagal dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Data sumber tidak dihapus; bank lain tetap tersedia.';
   const state=$('databaseSyncState');
