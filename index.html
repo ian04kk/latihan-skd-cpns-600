@@ -2727,17 +2727,14 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,answer,alternatives,explanation,'Kunci relasi “tepat sebelum” terlebih dahulu. Tempatkan kegiatan yang harus berada setelah Q di bagian akhir, kemudian gunakan syarat P sebelum Q untuk menentukan slot yang tersisa.','TIU-ANALYTIC-SCHEDULE','Penalaran analitis: penjadwalan dan relasi posisi',undefined,{solution:[P,R,Q,S],uniqueSolutionCount:1,constraints:[R+' tepat sebelum '+Q,P+' sebelum '+Q,S+' setelah '+Q]});
     }
     if(mode===1){
-      const ab=18+(seed%13),be=45+(Math.floor(seed/7)%16),ac=32+(Math.floor(seed/11)%17),ce=38+(Math.floor(seed/13)%20),bd=9+(Math.floor(seed/17)%12),cd=11+(Math.floor(seed/23)%12),bc=13+(Math.floor(seed/29)%15);
-      let de=15+(Math.floor(seed/19)%13),paths=[];
-      const buildPaths=()=>[
+      const ab=12,be=10+(seed%7),ac=21,ce=12+(Math.floor(seed/7)%7),bd=25,de=20+(Math.floor(seed/19)%7),cd=30,bc=70+(Math.floor(seed/23)%7);
+      const paths=[
         {name:'A–B–E',edges:['A–B','B–E'],time:ab+be},
         {name:'A–C–E',edges:['A–C','C–E'],time:ac+ce},
         {name:'A–B–D–E',edges:['A–B','B–D','D–E'],time:ab+bd+de},
         {name:'A–C–D–E',edges:['A–C','C–D','D–E'],time:ac+cd+de},
         {name:'A–B–C–E',edges:['A–B','B–C','C–E'],time:ab+bc+ce}
       ];
-      paths=buildPaths();
-      for(let attempt=0;new Set(paths.map(x=>x.time)).size!==paths.length&&attempt<20;attempt++){de++;paths=buildPaths();}
       if(new Set(paths.map(x=>x.time)).size!==paths.length)throw new Error('Waktu rute tidak unik untuk '+q.id);
       const best=paths.slice().sort((a,b)=>a.time-b.time)[0];
       const wrong=paths.filter(x=>x.name!==best.name).map(x=>x.name+' ('+x.time+' menit)');
