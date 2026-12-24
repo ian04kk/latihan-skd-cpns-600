@@ -99,7 +99,7 @@ function fractionString(a){
   return d===1n?String(n):String(n)+'/'+String(d);
 }
 function verifyTiuProof(q){
-  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME']);
+  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL']);
   if(!supported.has(q.veryHardType))return;
   const d=q.answerProof?.details;
   if(!d)throw new Error(q.id+': jejak perhitungan independen TIU tidak tersedia.');
@@ -164,6 +164,70 @@ function verifyTiuProof(q){
     const arrows=['↑','→','↓','←'];
     const expected=count+' titik '+arrows[direction];
     if(count!==d.expectedCount||direction!==d.expectedDirection||expected!==d.answer||!correct.startsWith(expected))throw new Error(q.id+': aturan matriks dua sumbu tidak menghasilkan kunci yang dinyatakan.');
+  }else if(q.veryHardType==='TIU-INDUCTIVE'){
+    if(!['memperkuat','melemahkan'].includes(d.mode)||![d.pilotBefore,d.pilotAfter,d.controlBefore,d.controlAfter].every(Number.isFinite))throw new Error(q.id+': bukti induktif tidak lengkap.');
+    if(d.mode==='memperkuat'&&!correct.includes('relatif sama'))throw new Error(q.id+': penguat argumen tidak mengendalikan faktor perancu.');
+    if(d.mode==='melemahkan'&&(!correct.includes('tambahan petugas')||!correct.includes('penurunan permohonan')))throw new Error(q.id+': pelemah argumen tidak menunjukkan faktor perancu.');
+  }else if(q.veryHardType==='TIU-FIGURAL-ANALOGY'){
+    const tokens=d.figureData?.tokens||[];
+    if(d.figureData?.type!=='analogy'||tokens.length!==4||!Array.isArray(d.figureChoiceTokens)||d.figureChoiceTokens.length!==5)throw new Error(q.id+': data analogi figural tidak lengkap.');
+    const source=tokens[0].split('|'),mapped=tokens[1].split('|'),target=tokens[2].split('|'),expected=d.expectedToken.split('|');
+    if(source[1]!==mapped[1]||source[2]===mapped[2]||target[1]!==expected[1]||expected[2]!==mapped[2]||d.figureChoiceTokens[0]!==d.expectedToken||q.figureChoices[q.correctIndex]!==d.expectedToken)throw new Error(q.id+': transformasi analogi figural tidak konsisten.');
+  }else if(q.veryHardType==='TIU-FIGURAL-SERIAL'){
+    const items=d.figureData?.items||[];
+    if(d.figureData?.type!=='sequence'||items.length!==4||!Array.isArray(d.figureChoiceTokens)||d.figureChoiceTokens.length!==5||d.figureChoiceTokens[0]!==d.expected||q.figureChoices[q.correctIndex]!==d.expected)throw new Error(q.id+': serial figural tidak memiliki opsi lanjutan yang sesuai.');
+    const parts=items.map(x=>x.split('|'));
+    if(parts.some(x=>x.length!==3)||parts.some((x,i)=>i>0&&x[2]!==String((i*Number(parts[1][2]))%360)))throw new Error(q.id+': perubahan orientasi serial figural tidak konsisten.');
+  }else if(q.veryHardType==='TIU-FIGURAL-ODD'){
+    const items=d.figureData?.items||[];
+    if(d.figureData?.type!=='sequence'||items.length!==5||d.items?.length!==5||d.items.some((x,i)=>x!==items[i])||!Number.isInteger(d.oddIndex)||d.oddIndex<0||d.oddIndex>4||d.oddToken!=='trapezoid-outline'||items[d.oddIndex]!==d.oddToken||!correct.startsWith('Posisi ke-'+(d.oddIndex+1)))throw new Error(q.id+': ketidaksamaan figural tidak menunjuk bentuk pengecualian.');
+  }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE'){
+    if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||q.options[q.correctIndex]!==d.conclusion+'.')throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
+    d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': premis naratif '+(i+1)+' tidak sesuai dengan pembuktian.');});
+  }else if(q.veryHardType==='TIU-ANALYTIC-SCHEDULE'){
+    const [P,R,Q,S]=d.solution||[];
+    if(d.uniqueSolutionCount!==1||!Array.isArray(d.solution)||d.solution.length!==4||!correct.startsWith(d.solution.join(' → '))||d.constraints?.[0]!==R+' tepat sebelum '+Q||d.constraints?.[1]!==P+' sebelum '+Q||d.constraints?.[2]!==S+' setelah '+Q)throw new Error(q.id+': penjadwalan analitis tidak memiliki urutan tunggal yang konsisten.');
+    const perms=[];function permute(prefix,rest){if(!rest.length){perms.push(prefix);return;}for(let i=0;i<rest.length;i++)permute(prefix.concat(rest[i]),rest.slice(0,i).concat(rest.slice(i+1)));}permute([],d.solution);
+    const valid=perms.filter(x=>x.indexOf(R)===x.indexOf(Q)-1&&x.indexOf(P)<x.indexOf(Q)&&x.indexOf(S)>x.indexOf(Q));
+    if(valid.length!==1||valid[0].join('|')!==d.solution.join('|'))throw new Error(q.id+': enumerasi urutan tidak membuktikan solusi jadwal yang unik.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-ROUTE'){
+    const e=d.edges,expected={
+      'A–B–E':e.ab+e.be,
+      'A–C–E':e.ac+e.ce,
+      'A–B–D–E':e.ab+e.bd+e.de,
+      'A–C–D–E':e.ac+e.cd+e.de,
+      'A–B–C–E':e.ab+e.bc+e.ce
+    };
+    if(!Array.isArray(d.paths)||d.paths.length!==5||d.paths.some(x=>expected[x.name]!==x.time)||new Set(d.paths.map(x=>x.time)).size!==5)throw new Error(q.id+': waktu salah satu jalur atau keunikan total rute tidak valid.');
+    const best=d.paths.slice().sort((a,b)=>a.time-b.time)[0];
+    if(best.name!==d.best||best.time!==d.bestTime||!correct.startsWith(best.name+' ('+best.time+' menit)'))throw new Error(q.id+': jalur tercepat tidak cocok dengan perhitungan ulang.');
+  }else if(q.veryHardType==='TIU-ARITHMETIC-SOCIAL'){
+    const discounted=d.base*(100-d.discount)/100,tax=discounted*d.tax/100,total=discounted+tax+d.shipping;
+    const formatted='Rp '+String(Math.round(total)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    if(discounted!==d.discounted||tax!==d.taxAmount||total!==d.total||!correct.startsWith(formatted))throw new Error(q.id+': harga akhir setelah diskon, pajak, dan pengiriman tidak konsisten.');
+  }else if(q.veryHardType==='TIU-DATA-SUFFICIENCY'){
+    const x=(d.sum+d.difference)/2,y=(d.sum-d.difference)/2;
+    if(x!==d.x||y!==d.y||correct!=='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.')throw new Error(q.id+': kecukupan data tidak terverifikasi secara aljabar.');
+  }else if(q.veryHardType==='TIU-SERIES-FIBONACCI'){
+    const a=d.sequence;
+    if(!Array.isArray(a)||a.length!==7)throw new Error(q.id+': deret Fibonacci tidak memiliki tujuh suku awal.');
+    for(let i=2;i<a.length;i++)if(a[i]!==a[i-1]+a[i-2])throw new Error(q.id+': relasi rekurens Fibonacci tidak konsisten.');
+    const next=a[a.length-1]+a[a.length-2];if(d.next!==next||!correct.startsWith(String(next)))throw new Error(q.id+': suku Fibonacci berikutnya tidak benar.');
+  }else if(q.veryHardType==='TIU-SERIES-MATRIX'){
+    const expected=d.base+2*d.right+2*d.down,rows=d.rows;
+    if(d.answer!==expected||!correct.startsWith(String(expected))||!Array.isArray(rows)||rows.length!==3||rows.some(row=>row.length!==3)||rows.some(row=>row[1]-row[0]!==d.right||row[2]-row[1]!==d.right)||rows[1][0]-rows[0][0]!==d.down||rows[2][0]-rows[1][0]!==d.down)throw new Error(q.id+': pola matriks numerik tidak konsisten.');
+  }else if(q.veryHardType==='TIU-RATIO-RATE'){
+    if(d.mode==='speed'){
+      const average=(d.v1*d.t1+d.v2*d.t2)/(d.t1+d.t2);
+      if(average!==d.average||d.d1!==d.v1*d.t1||d.d2!==d.v2*d.t2||!correct.startsWith(String(average)+' km/jam'))throw new Error(q.id+': kecepatan rata-rata tidak dihitung dari total jarak dan waktu.');
+    }else if(d.mode==='flow'){
+      const net=d.inflow-d.outflow,time=d.volume/net;
+      if(net!==d.net||time!==d.hours||!correct.startsWith(String(time)+' menit'))throw new Error(q.id+': debit bersih atau waktu pengisian tidak konsisten.');
+    }else throw new Error(q.id+': mode perbandingan laju tidak dikenal.');
+  }else if(q.veryHardType==='TIU-TABLE-OPTIMAL'){
+    const best=d.pairs.filter(x=>x.feasible).sort((a,b)=>b.good-a.good)[0];
+    if(!best||best.name!==d.best||best.cost!==d.bestCost||Math.abs(best.good-d.bestGood)>1e-9||d.pairs.some(x=>x.feasible&&x.name!==best.name&&Math.abs(x.good-best.good)<1e-9)||!correct.startsWith(best.name+' ('))throw new Error(q.id+': pasangan tabel tidak menghasilkan solusi optimal tunggal.');
+    d.plans.forEach(plan=>{const pair=d.pairs.find(x=>x.name.split(' + ').includes(plan.name));if(!pair)throw new Error(q.id+': pasangan tabel tidak terarsip lengkap.');});
   }
 }
 function allOptionPermutations(){
@@ -248,13 +312,16 @@ for(const q of hard){
   if(JSON.stringify(q.sourceFigureData||null)!==JSON.stringify(original.figureData||null))throw new Error(q.id+': arsip data diagram sumber tidak dipertahankan.');
   if(JSON.stringify(q.sourceFigureAnalogy||null)!==JSON.stringify(original.figureAnalogy||null))throw new Error(q.id+': arsip analogi visual sumber tidak dipertahankan.');
   if(q.figureImageIndex!==null||q.figureAnalogy!==null)throw new Error(q.id+': indeks gambar atau analogi sumber masih menempel pada stem hasil tulis ulang.');
-  if(q.veryHardType==='TIU-FIGURAL'){
-    if(!q.figureData||q.figureData.type!=='matrix'||!Array.isArray(q.figureChoices)||q.figureChoices.length!==5)throw new Error(q.id+': visual figural baru belum lengkap.');
+  if(String(q.veryHardType).startsWith('TIU-FIGURAL')){
+    if(!q.figureData)throw new Error(q.id+': data visual figural baru belum lengkap.');
+    if(q.veryHardType==='TIU-FIGURAL-ODD'){
+      if(q.figureData.type!=='sequence'||!Array.isArray(q.figureData.items)||q.figureData.items.length!==5||!Array.isArray(q.figureChoices)||q.figureChoices.length!==0)throw new Error(q.id+': struktur ketidaksamaan figural tidak valid.');
+    }else if(!Array.isArray(q.figureChoices)||q.figureChoices.length!==5||q.figureChoices.some(token=>typeof token!=='string'||!token.startsWith('rotate|')))throw new Error(q.id+': lima pilihan visual figural belum lengkap.');
   }else if(!Array.isArray(q.figureChoices)||q.figureChoices.length!==0||q.figureData!==null)throw new Error(q.id+': visual sumber masih menempel pada soal hasil tulis ulang.');
   minStem=Math.min(minStem,q.question.length);
   minExplanation=Math.min(minExplanation,q.explanation.length);
   minQuick=Math.min(minQuick,q.quickMethod.length);
-  const stemIdentity=q.veryHardType==='TIU-FIGURAL'
+  const stemIdentity=String(q.veryHardType).startsWith('TIU-FIGURAL')
     ?q.question+'\\n'+JSON.stringify(q.figureData)+'\\n'+JSON.stringify(q.figureChoices)
     :q.question;
   if(stems.has(stemIdentity))duplicateStems++;stems.add(stemIdentity);
@@ -298,7 +365,7 @@ if(sections.TWK!==392||sections.TIU!==471||sections.TKP!==262)throw new Error('D
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
-if(!typeCounts['TIU-CAPACITY']||!typeCounts['TIU-MATRIX'])throw new Error('Generator kapasitas atau matriks TIU tidak digunakan oleh inventaris yang relevan.');
+for(const requiredType of ['TIU-CAPACITY','TIU-MATRIX','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TKP-TECH-ADAPTATION','TKP-ANTI-RADIKALISME'])if(!typeCounts[requiredType])throw new Error('Jenis soal variasi 2024–2025 belum terbentuk: '+requiredType+'.');
 
 const sampleByType={};
 for(const kind of Object.keys(typeCounts)){
@@ -342,13 +409,22 @@ if(!html.includes("version:4,session,answers:"))throw new Error('Penyimpanan pro
 if(!html.includes("saved.version!==4")||!html.includes("saved.version===3&&saved.lastConfig?.mode!=='simulation'"))throw new Error('Pemulihan progres belum membedakan sesi CAT campuran lama dari sesi latihan yang masih kompatibel.');
 const archivedFigureCount=hard.filter(q=>q.sourceFigureImageIndex!==null||q.sourceFigureChoices||q.sourceFigureData||q.sourceFigureAnalogy).length;
 if(archivedFigureCount<38)throw new Error('Arsip visual sumber tidak mencakup seluruh butir bergambar.');
-const figuralItems=hard.filter(q=>q.veryHardType==='TIU-FIGURAL');
+const figuralItems=hard.filter(q=>String(q.veryHardType).startsWith('TIU-FIGURAL'));
 for(const q of figuralItems){
-  if(!q.figureData||q.figureData.type!=='matrix'||!Array.isArray(q.figureData.rows)||q.figureData.rows.length!==3||q.figureData.rows.some(row=>!Array.isArray(row)||row.length!==3))throw new Error(q.id+': matriks figural harus memiliki struktur 3 × 3 yang dapat dirender.');
-  if(q.figureData.rows[2][2]!=='?')throw new Error(q.id+': sel matriks figural yang hilang tidak berada pada posisi kanan bawah.');
-  if(!Array.isArray(q.figureChoices)||q.figureChoices.length!==5||q.figureChoices.some(token=>typeof token!=='string'||!token.startsWith('rotate|')))throw new Error(q.id+': lima pilihan figural belum memiliki token visual rotasi yang valid.');
-  if(new Set(q.figureChoices).size!==5)throw new Error(q.id+': pilihan visual figural mengandung duplikasi.');
-  if(!q.answerProof?.details?.figureData||!Array.isArray(q.answerProof.details.figureChoiceTokens))throw new Error(q.id+': bukti figural tidak mengarsipkan matriks dan pilihan visual.');
+  const d=q.answerProof?.details;
+  if(!q.figureData||!d?.figureData)throw new Error(q.id+': data visual figural tidak tersimpan pada soal dan bukti.');
+  if(q.veryHardType==='TIU-FIGURAL-ANALOGY'){
+    if(q.figureData.type!=='analogy'||!Array.isArray(q.figureData.tokens)||q.figureData.tokens.length!==4||!Array.isArray(q.figureChoices)||q.figureChoices.length!==5||q.figureChoices.some(token=>!token.startsWith('rotate|')))throw new Error(q.id+': analogi figural tidak memiliki empat stimulus dan lima opsi visual.');
+  }else if(q.veryHardType==='TIU-FIGURAL-SERIAL'){
+    if(q.figureData.type!=='sequence'||!Array.isArray(q.figureData.items)||q.figureData.items.length!==4||!Array.isArray(q.figureChoices)||q.figureChoices.length!==5||q.figureChoices.some(token=>!token.startsWith('rotate|')))throw new Error(q.id+': serial figural tidak memiliki empat stimulus dan lima opsi visual.');
+  }else if(q.veryHardType==='TIU-FIGURAL-ODD'){
+    if(q.figureData.type!=='sequence'||!Array.isArray(q.figureData.items)||q.figureData.items.length!==5||!Array.isArray(q.figureChoices)||q.figureChoices.length!==0)throw new Error(q.id+': ketidaksamaan figural tidak memiliki lima stimulus yang valid.');
+  }else{
+    if(q.figureData.type!=='matrix'||!Array.isArray(q.figureData.rows)||q.figureData.rows.length!==3||q.figureData.rows.some(row=>!Array.isArray(row)||row.length!==3)||q.figureData.rows[2][2]!=='?')throw new Error(q.id+': matriks figural tidak valid.');
+    if(!Array.isArray(q.figureChoices)||q.figureChoices.length!==5||q.figureChoices.some(token=>!token.startsWith('rotate|')))throw new Error(q.id+': matriks figural tidak memiliki lima opsi visual.');
+  }
+  if(q.figureChoices.length===5&&new Set(q.figureChoices).size!==5)throw new Error(q.id+': lima opsi visual figural mengandung duplikasi.');
+  if(q.figureChoices.length===5&&(!Array.isArray(d.figureChoiceTokens)||d.figureChoiceTokens.length!==5))throw new Error(q.id+': arsip opsi visual figural tidak lengkap.');
 }
 const textQualityErrors=[];
 const nonstandardForms=[
