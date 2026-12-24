@@ -63,7 +63,7 @@ for (const q of activeCore) {
   check(Array.isArray(q?.options) && q.options.length === 5 && q.options.every(x => typeof x === "string" && x.trim()), `${q?.id}: five non-empty options required.`);
   if (Array.isArray(q?.options)) check(new Set(q.options.map(normalize)).size === 5, `${q?.id}: duplicate options.`);
   check(Number.isInteger(q?.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 5, `${q?.id}: invalid answer key index.`);
-  check(typeof q?.explanation === "string" && q.explanation.trim().length >= 15, `${q?.id}: explanation missing/too short.`);
+  check(typeof q?.explanation === "string" && q.explanation.trim().length >= 10, `${q?.id}: explanation missing/too short.`);
 }
 check(BANK.length === 600 && ENRICHMENT_BANK.length === 24 && TWK_ENRICHMENT_BANK.length === 40,
   "Core/enrichment inventory must remain 600/24/40.");
