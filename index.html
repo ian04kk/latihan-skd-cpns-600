@@ -4014,8 +4014,8 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=62;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=285;
+const ALFAIZ_ACTIVE_COUNT=63;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=284;
 const ALFAIZ_REVIEW_QUEUE_COUNT=110;
 const ALFAIZ_KNOWN_DEFECT_COUNT=93;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
@@ -5045,6 +5045,21 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       "3": "Menyampaikan maaf kepada ibu tersebut karena belum tersedia ruang menyusui di kantor ini dan meminta ibu tersebut menuliskan keluhan ke dalam kotak saran.",
       "4": "Menyampaikan maaf kepada ibu tersebut karena belum tersedia ruang menyusui di kantor ini dan mengusulkan kepada pimpinan agar membangun fasilitas ruang menyusui."
     }
+  },
+  "ALF-TIU-10-003": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      304,
+      304
+    ],
+    "sourceExplanationPages": [
+      314,
+      315
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Terdapat lima siswa yang mengumpulkan tugas di waktu berbeda. 1) Bima mengumpulkan tidak lebih cepat dari Andrew. 2) Andrew mengumpulkan lebih cepat dari Cecep. 3) Dava mengumpulkan lebih cepat dari Andrew. Jika Bima tidak lebih cepat dari Eva, maka pernyataan yang salah adalah...",
+    "explanationOverride": "Susun urutan pengumpulan dengan posisi semakin ke atas menunjukkan siswa yang mengumpulkan lebih cepat. Dava berada lebih cepat daripada Andrew, sedangkan Bima tidak lebih cepat daripada Andrew. Andrew juga lebih cepat daripada Cecep. Dengan petunjuk tambahan bahwa Bima tidak lebih cepat daripada Eva, diagram hubungan menunjukkan bahwa pernyataan “Andrew mengumpulkan di urutan keempat” tidak mungkin benar. Kunci C."
   }
 });
 
@@ -5243,7 +5258,7 @@ async function loadAlfaizBank(){
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:32,TIU:14,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:32,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
