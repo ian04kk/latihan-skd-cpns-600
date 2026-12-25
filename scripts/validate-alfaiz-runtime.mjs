@@ -121,7 +121,7 @@ assert.ok(tkp03004.options[4].includes("kemampuan sosial")&&!tkp03004.options[4]
 const expandedEvidenceIds=[
   "ALF-TWK-06-004","ALF-TWK-06-012",
   "ALF-TIU-07-023","ALF-TIU-07-024","ALF-TIU-07-025","ALF-TIU-10-004","ALF-TIU-10-007",
-  "ALF-TKP-01-009","ALF-TKP-03-008","ALF-TKP-03-010","ALF-TKP-04-006","ALF-TKP-04-010"
+  "ALF-TKP-01-009","ALF-TKP-03-008","ALF-TKP-03-010","ALF-TKP-04-006","ALF-TKP-04-007","ALF-TKP-04-010","ALF-TKP-04-011"
 ];
 for(const id of expandedEvidenceIds){
   const q=active.find(item=>item.id===id);
@@ -172,6 +172,14 @@ assert.ok(tiu07023.question.includes("menghabiskan")&&!tiu07023.question.include
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.options[4].includes("Desfira lebih ringan")&&!tiu10004.options[4].includes("Manakah"),"TIU 10-004 OCR fragment cleanup missing.");
 assert.ok(tiu10004.sourceExtractedOptions[4]!==tiu10004.options[4],"TIU 10-004 extracted option was not preserved separately.");
+assert.ok(!active.some(q=>q.id==="ALF-TIU-07-013"),"TIU 07-013 with the mismatched explanation context must remain pending.");
+assert.ok(!verifiedManifest["ALF-TIU-07-013"],"TIU 07-013 must not be in the verified allowlist.");
+const tiu07024=active.find(q=>q.id==="ALF-TIU-07-024");
+assert.ok(tiu07024.question.includes("menghabiskan")&&!tiu07024.question.includes("mengabiskan"),"TIU 07-024 stem correction missing.");
+const tiu10004A=tiu10004.options[0];
+assert.ok(tiu10004A.includes("Bilqis"),"TIU 10-004 name correction missing.");
+assert.ok(tiu10004A!==tiu10004.sourceExtractedOptions[0],"TIU 10-004 original OCR option was not preserved separately.");
+
 const tkpRubricValues=active.filter(q=>q.section==="TKP").flatMap(q=>q.optionScores||[]);
 assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,14,"Each active TKP must have a source score table.");
 const status=statusNodes.get("alfaizFeedStatus").textContent;
