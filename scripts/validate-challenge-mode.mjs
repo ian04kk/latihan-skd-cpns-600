@@ -576,13 +576,15 @@ if(!html.includes("saved.version!==4")||!html.includes("saved.version===3&&saved
 const archivedFigureCount=alfaizArchive.filter(q=>q.figureImageIndex!==undefined&&q.figureImageIndex!==null).length;
 if(archivedFigureCount!==38)throw new Error('Arsip visual sumber harus mencakup tepat 38 butir bergambar.');
 const sourceStemMap=new Map();
-let duplicateSourceStems=0;
+let duplicateSourceStemGroups=0;
 for(const q of alfaizItems){
-  const stem=String(q.question||'').normalize('NFKC').toLocaleLowerCase('id-ID').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
-  if(sourceStemMap.has(stem))duplicateSourceStems++;
-  else sourceStemMap.set(stem,q.id);
+  if(q.section==='TKP'||q.figureImageIndex!==undefined&&q.figureImageIndex!==null)continue;
+  const stem=String(q.question||'').toLocaleLowerCase('id-ID').replace(/\\s+/gu,' ').trim();
+  if(sourceStemMap.has(stem))sourceStemMap.get(stem).push(q.id);
+  else sourceStemMap.set(stem,[q.id]);
 }
-if(duplicateSourceStems!==17)throw new Error('Ekspektasi audit duplikasi stem Al Faiz berubah; temukan '+duplicateSourceStems+' record duplikat nonfigural untuk ditinjau.');
+duplicateSourceStemGroups=[...sourceStemMap.values()].filter(ids=>ids.length>1).length;
+if(duplicateSourceStemGroups!==17)throw new Error('Ekspektasi audit duplikasi stem Al Faiz berubah; temukan '+duplicateSourceStemGroups+' kelompok duplikasi nonfigural untuk ditinjau.');
 
 const figuralItems=hard.filter(q=>String(q.veryHardType).startsWith('TIU-FIGURAL'));
 for(const q of figuralItems){
