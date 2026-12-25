@@ -1,6 +1,6 @@
 # Audit awal Al Faiz 2024 — dokumen historis (superseded)
 
-Dokumen ini merekam screening heuristik awal sebelum seluruh hasil ekstraksi direkonsiliasi per halaman. Angka 347 kandidat non-karantina, 87 indikator anomali, 260 kandidat tanpa flag, dan 35 soal pada spot-check awal adalah **catatan historis**, bukan angka rilis saat ini.
+Dokumen ini merekam screening heuristik awal sebelum seluruh hasil ekstraksi direkonsiliasi per halaman. Angka 347 kandidat non-karantina, 87 indikator anomali, 260 kandidat tanpa flag, serta spot-check awal 35/63 butir adalah **catatan historis**, bukan angka rilis saat ini.
 
 ## Hasil screening historis
 
@@ -11,6 +11,6 @@ Dokumen ini merekam screening heuristik awal sebelum seluruh hasil ekstraksi dir
 
 ## Acuan status terkini
 
-Gunakan [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan manifest terkini [alfaiz_63_visual_spotcheck_manifest.csv](alfaiz_63_visual_spotcheck_manifest.csv). Kedua berkas tersebut harus sejalan dengan allowlist di `index.html` dan pemeriksaan otomatis di `scripts/validate-alfaiz-bank.mjs`.
+Gunakan [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan manifest aktif [alfaiz_64_visual_spotcheck_manifest.csv](alfaiz_64_visual_spotcheck_manifest.csv). Satu record dari antrean, `ALF-TWK-02-003`, disimpan di `alfaiz_reconstructed_items.json`; 109 nomor antrean lainnya masih memerlukan rekonstruksi. Manifest harus sejalan dengan allowlist di `index.html` dan pemeriksaan otomatis di `scripts/validate-alfaiz-bank.mjs`.
 
-**Batas rilis:** status aplikasi dan CI yang hijau tidak membuktikan seluruh 550 soal telah selesai. Record yang belum diverifikasi, temuan karantina, antrean rekonstruksi, dan pemetaan visual figural tetap tidak boleh disajikan sebagai soal aktif.
+**Batas rilis:** status aplikasi dan CI yang hijau tidak membuktikan seluruh 550 soal telah selesai. Record yang belum diverifikasi, temuan karantina, antrean rekonstruksi, pemetaan ID, pembahasan, serta aset figural tetap tidak boleh disajikan sebagai soal aktif.
