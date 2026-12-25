@@ -147,9 +147,9 @@ const archived = [...extractedArchived, ...reconstructedArchived];
 const knownDefectIds = new Set(Object.keys(quarantine));
 const verifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 const expectedArchive = 440;
-const expectedReconstructed = 1;
+const expectedReconstructed = 2;
 const expectedKnownDefects = 93;
-const expectedVerified = 64;
+const expectedVerified = 65;
 const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifiedIds.has(q.id));
 const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
 check(extractedArchived.length === expectedArchive, "Expected 440 extracted Al Faiz records, got " + extractedArchived.length + ".");
@@ -208,12 +208,12 @@ for (const q of activeAlfaiz) {
       q.id + ": TKP score table is malformed or the keyed option does not score 5.");
   }
 }
-check(activeAlfaiz.length === 64, "Exactly 64 Al Faiz records must be active in the source-practice mode.");
-check(sectionCounts.TWK === 33 && sectionCounts.TIU === 15 && sectionCounts.TKP === 16,
-  "Al Faiz source-mode counts must be TWK 33, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
+check(activeAlfaiz.length === 65, "Exactly 65 Al Faiz records must be active in the source-practice mode.");
+check(sectionCounts.TWK === 34 && sectionCounts.TIU === 15 && sectionCounts.TKP === 16,
+  "Al Faiz source-mode counts must be TWK 34, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
 check(tkpRubricCount === 16, "All 16 verified TKP records must include PDF-derived option-score tables.");
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=1") && html.includes("ALFAIZ_ACTIVE_COUNT=64") &&
-  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=284") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=109") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=2") && html.includes("ALFAIZ_ACTIVE_COUNT=65") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=284") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=108") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
   html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
   html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&
