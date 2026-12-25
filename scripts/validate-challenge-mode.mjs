@@ -302,10 +302,12 @@ function verifyTiuProof(q){
     if(!Array.isArray(terms)||terms.length!==7||diffs.some((x,i)=>i>0&&x-diffs[i-1]!==d.secondDifference)||diffs[0]!==d.firstDifference||diffs[diffs.length-1]+d.secondDifference!==d.nextDifference||terms[6]+d.nextDifference!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola satu menara tidak konsisten dengan selisih tingkat kedua.');
   }else if(q.veryHardType==='TIU-SERIES-TOWER-2'){
     const a=d.towerA,b=d.towerB;
-    if(!Array.isArray(a)||a.length!==5||!Array.isArray(b)||b.length!==5||a.some((x,i)=>i>0&&x-a[i-1]!==d.stepA)||b.some((x,i)=>i>0&&x-b[i-1]!==d.stepB)||b[4]+d.stepB!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola dua menara tidak konsisten.');
+    const diffsA=Array.isArray(a)?a.slice(1).map((x,i)=>x-a[i]):[];
+    const diffsB=Array.isArray(b)?b.slice(1).map((x,i)=>x-b[i]):[];
+    if(!Array.isArray(a)||a.length!==5||!Array.isArray(b)||b.length!==5||diffsA[0]!==d.diffA||diffsB[0]!==d.diffB||diffsA.some((x,i)=>i>0&&x-diffsA[i-1]!==d.accelA)||diffsB.some((x,i)=>i>0&&x-diffsB[i-1]!==d.accelB)||diffsB[3]+d.accelB!==d.nextDifference||b[4]+d.nextDifference!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola dua menara dengan selisih bertingkat tidak konsisten.');
   }else if(q.veryHardType==='TIU-SERIES-TOWER-3'){
-    const towers=d.towers,steps=d.steps;
-    if(!Array.isArray(towers)||towers.length!==3||towers.some(row=>!Array.isArray(row)||row.length!==5)||!Array.isArray(steps)||steps.length!==3||towers.some((row,i)=>row.some((x,j)=>j>0&&x-row[j-1]!==steps[i]))||towers[2][4]+steps[2]!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola tiga menara tidak konsisten.');
+    const towers=d.towers,first=d.firstDifferences,acc=d.accelerations;
+    if(!Array.isArray(towers)||towers.length!==3||towers.some(row=>!Array.isArray(row)||row.length!==5)||!Array.isArray(first)||first.length!==3||!Array.isArray(acc)||acc.length!==3||towers.some((row,i)=>{const diffs=row.slice(1).map((x,j)=>x-row[j]);return diffs[0]!==first[i]||diffs.some((x,j)=>j>0&&x-diffs[j-1]!==acc[i]);})||first[2]+4*acc[2]!==d.nextDifference||towers[2][4]+d.nextDifference!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola tiga menara dengan selisih bertingkat tidak konsisten.');
   }else if(q.veryHardType==='TIU-SERIES-MIXED'){
     const terms=d.terms;
     if(!Array.isArray(terms)||terms.length!==8||terms.some((x,i)=>i>0&&(i%2===1?x!==terms[i-1]*d.multiplier:x!==terms[i-1]+d.addition))||terms[7]+d.addition!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola operasi campuran tidak konsisten.');
