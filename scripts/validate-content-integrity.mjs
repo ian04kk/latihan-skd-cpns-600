@@ -51,6 +51,25 @@ for (let index = quarantineOpening; index < html.length; index++) {
 }
 if (quarantineEnd < 0) throw new Error("Unclosed Al Faiz quarantine manifest.");
 const quarantine = JSON.parse(html.slice(quarantineOpening, quarantineEnd));
+const verifiedMarker = "const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(";
+const verifiedMarkerAt = html.indexOf(verifiedMarker);
+if (verifiedMarkerAt < 0) throw new Error("Missing Al Faiz source-verification manifest.");
+const verifiedOpening = html.indexOf("{", verifiedMarkerAt + verifiedMarker.length);
+let verifiedDepth = 0, verifiedQuote = null, verifiedEscape = false, verifiedEnd = -1;
+for (let index = verifiedOpening; index < html.length; index++) {
+  const char = html[index];
+  if (verifiedQuote) {
+    if (verifiedEscape) verifiedEscape = false;
+    else if (char === "\\") verifiedEscape = true;
+    else if (char === verifiedQuote) verifiedQuote = null;
+    continue;
+  }
+  if (char === '"' || char === "'") { verifiedQuote = char; continue; }
+  if (char === "{") verifiedDepth++;
+  else if (char === "}" && --verifiedDepth === 0) { verifiedEnd = index + 1; break; }
+}
+if (verifiedEnd < 0) throw new Error("Unclosed Al Faiz source-verification manifest.");
+const sourceVerifiedRecords = JSON.parse(html.slice(verifiedOpening, verifiedEnd));
 const activeCore = [...BANK, ...ENRICHMENT_BANK, ...TWK_ENRICHMENT_BANK];
 const sourceIds = new Set();
 function normalize(value) {
@@ -101,36 +120,76 @@ const archivePath = new URL("../alfaiz_bank.json.gz", import.meta.url);
 const archive = JSON.parse(gunzipSync(fs.readFileSync(archivePath)).toString("utf8"));
 const archived = archive.questions || [];
 const knownDefectIds = new Set(Object.keys(quarantine));
-const quarantineIds = knownDefectIds;
+const verifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 const expectedArchive = 440;
 const expectedKnownDefects = 93;
-check(archived.length === expectedArchive, `Expected ${expectedArchive} Al Faiz records in the source archive, got ${archived.length}.`);
-check(quarantineIds.size === expectedKnownDefects, `Expected ${expectedKnownDefects} explicit quarantine records, got ${quarantineIds.size}.`);
+const expectedVerified = 35;
+const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifiedIds.has(q.id));
+const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
+check(archived.length === expectedArchive, "Expected 440 Al Faiz records in the source archive, got " + archived.length + ".");
+check(knownDefectIds.size === expectedKnownDefects, "Expected 93 explicit quarantine records, got " + knownDefectIds.size + ".");
+check(verifiedIds.size === expectedVerified, "Expected 35 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
+check(pendingAlfaiz.length === 312, "Expected 312 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
+check(![...verifiedIds].some(id => knownDefectIds.has(id)), "A source-verified record overlaps the known-defect quarantine.");
+const archiveById = new Map(archived.map(q => [q.id, q]));
 for (const [id, reason] of Object.entries(quarantine)) {
-  check(typeof reason === "string" && reason.length >= 35, `${id}: known-defect reason is missing or too short.`);
-  check(quarantineIds.has(id), `${id}: known-defect ID is absent from the source archive.`);
+  check(typeof reason === "string" && reason.length >= 35, id + ": known-defect reason is missing or too short.");
+  check(archiveById.has(id), id + ": known-defect ID is absent from the source archive.");
 }
 const sectionCounts = { TWK: 0, TIU: 0, TKP: 0 };
-const activeAlfaiz = archived.filter(q => !quarantineIds.has(q.id));
-for (const q of activeAlfaiz) sectionCounts[q.section]++;
-check(activeAlfaiz.length === 347, `Expected 347 structurally eligible Al Faiz records for the separate source mode, got ${activeAlfaiz.length}.`);
-check(sectionCounts.TWK === 118 && sectionCounts.TIU === 187 && sectionCounts.TKP === 42,
-  `Al Faiz separate-mode section counts mismatch: ${JSON.stringify(sectionCounts)}`);
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_COUNT=347") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
+const activeStems = new Set();
+let tkpRubricCount = 0;
+for (const q of activeAlfaiz) {
+  const evidence = sourceVerifiedRecords[q.id];
+  check(Boolean(archiveById.has(q.id)), q.id + ": verified ID is absent from source archive.");
+  check(evidence?.visualVerified === true && evidence?.verificationMethod === "visual-pdf-page-review",
+    q.id + ": visual source-verification evidence is missing.");
+  check(evidence?.correctIndex === q.correctIndex, q.id + ": verified PDF key differs from extracted source key.");
+  check(Array.isArray(evidence?.sourceQuestionPages) && evidence.sourceQuestionPages.length === 2 &&
+    Array.isArray(evidence?.sourceExplanationPages) && evidence.sourceExplanationPages.length === 2,
+    q.id + ": question/explanation page locators are incomplete.");
+  if (sectionCounts[q.section] !== undefined) sectionCounts[q.section]++;
+  const options = q.options.slice();
+  if (evidence.stripOptionScoreSuffixes) {
+    for (let i = 0; i < options.length; i++) options[i] = options[i].replace(/\s+\([1-5]\)\s*$/u, "");
+  }
+  if (evidence.optionOverrides) {
+    for (const [index, value] of Object.entries(evidence.optionOverrides)) options[Number(index)] = value;
+  }
+  const normalizedOptions = options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim());
+  check(options.length === 5 && options.every(value => value.trim()) && new Set(normalizedOptions).size === 5,
+    q.id + ": five source-reconciled options must be complete and distinct.");
+  const stem = String(q.question).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim();
+  check(!activeStems.has(stem), q.id + ": duplicate active source stem.");
+  activeStems.add(stem);
+  if (evidence.optionScores) {
+    tkpRubricCount++;
+    check(q.section === "TKP" && Array.isArray(evidence.optionScores) && evidence.optionScores.length === 5 &&
+      evidence.optionScores.every(value => Number.isInteger(value) && value >= 1 && value <= 5) &&
+      evidence.optionScores[evidence.correctIndex] === 5,
+      q.id + ": TKP score table is malformed or the keyed option does not score 5.");
+  }
+}
+check(activeAlfaiz.length === 35, "Exactly 35 Al Faiz records must be active in the source-practice mode.");
+check(sectionCounts.TWK === 22 && sectionCounts.TIU === 6 && sectionCounts.TKP === 7,
+  "Al Faiz source-mode counts must be TWK 22, TIU 6, TKP 7; got " + JSON.stringify(sectionCounts) + ".");
+check(tkpRubricCount === 7, "All 7 verified TKP records must include PDF-derived option-score tables.");
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_COUNT=35") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=312") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
-  html.includes("new Set(Object.keys(ALFAIZ_QUARANTINE))") &&
-  html.includes("function getAlfaizQuestionBank") && html.includes('value="alfaiz"') &&
-  html.includes("Sumber Al Faiz 2024"),
+  html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
+  html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&
+  html.includes("function getAlfaizQuestionBank") && html.includes("q.sourceVerified===true") &&
+  html.includes('value="alfaiz"') && html.includes("Sumber Al Faiz 2024"),
   "Application loader or isolated Al Faiz source-practice mode is incomplete.");
 const activeBankStart = html.indexOf("function getActiveQuestionBank");
 const activeBankEnd = html.indexOf("function getAlfaizQuestionBank", activeBankStart);
 check(activeBankStart >= 0 && activeBankEnd > activeBankStart &&
   !html.slice(activeBankStart, activeBankEnd).includes("ALFAIZ_BANK"),
   "Al Faiz source records must not leak into the Advance/CAT bank.");
-
 if (errors.length) {
   console.error("Content integrity validation failed:");
   for (const error of errors) console.error(" - " + error);
   process.exit(1);
 }
-console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz archive ${archived.length}, separate-mode eligible ${activeAlfaiz.length}, held ${quarantineIds.size}; ${knownDefectIds.size} known extraction defects documented.`);
+console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz archive ${archived.length}, visually verified active ${activeAlfaiz.length}, pending ${pendingAlfaiz.length}, known-defect holds ${knownDefectIds.size}.`);
