@@ -4014,10 +4014,10 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=69;
+const ALFAIZ_ACTIVE_COUNT=74;
 const ALFAIZ_PENDING_VERIFICATION_COUNT=284;
-const ALFAIZ_REVIEW_QUEUE_COUNT=104;
-const ALFAIZ_RECONSTRUCTED_COUNT=6;
+const ALFAIZ_REVIEW_QUEUE_COUNT=99;
+const ALFAIZ_RECONSTRUCTED_COUNT=11;
 const ALFAIZ_KNOWN_DEFECT_COUNT=93;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
@@ -5130,6 +5130,64 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-01-004": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      16,
+      17
+    ],
+    "sourceExplanationPages": [
+      25
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-01-009": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      18
+    ],
+    "sourceExplanationPages": [
+      27
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-01-018": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      21
+    ],
+    "sourceExplanationPages": [
+      28
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-01-019": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      21,
+      22
+    ],
+    "sourceExplanationPages": [
+      28
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-01-024": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      23
+    ],
+    "sourceExplanationPages": [
+      29,
+      30
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
   }
 });
 
@@ -5332,8 +5390,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:6,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:38,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:11,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:43,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
