@@ -110,6 +110,12 @@ function parsePageRange(value) {
   const match = /^(\d+)(?:-(\d+))?$/.exec(String(value ?? "").trim());
   return match ? [Number(match[1]), Number(match[2] ?? match[1])] : null;
 }
+function matchesPageLocator(value, pages) {
+  const range = parsePageRange(value);
+  if (!range || !Array.isArray(pages) || pages.length < 1 || pages.length > 2) return false;
+  if (range[0] === range[1]) return pages.every(page => page === range[0]);
+  return pages.length === 2 && pages[0] === range[0] && pages[1] === range[1];
+}
 function stableObject(value) {
   return JSON.stringify(Object.fromEntries(Object.entries(value ?? {}).sort(([a], [b]) => a.localeCompare(b))));
 }
@@ -158,8 +164,10 @@ for (const [index, q] of questions.entries()) {
     check(evidence && evidence.visualVerified === true &&
       evidence.verificationMethod === "visual-pdf-page-review" &&
       (evidence.originalExtractedCorrectIndex ?? evidence.correctIndex) === q.correctIndex &&
-      Array.isArray(evidence.sourceQuestionPages) && evidence.sourceQuestionPages.length === 2 &&
-      Array.isArray(evidence.sourceExplanationPages) && evidence.sourceExplanationPages.length === 2,
+      Array.isArray(evidence.sourceQuestionPages) && evidence.sourceQuestionPages.length >= 1 && evidence.sourceQuestionPages.length <= 2 &&
+      evidence.sourceQuestionPages.every(page => Number.isInteger(page) && page >= 1) &&
+      Array.isArray(evidence.sourceExplanationPages) && evidence.sourceExplanationPages.length >= 1 && evidence.sourceExplanationPages.length <= 2 &&
+      evidence.sourceExplanationPages.every(page => Number.isInteger(page) && page >= 1),
       label + ": source-verification evidence or PDF answer key mismatch.");
     const options = q.options.slice();
     if (evidence.stripOptionScoreSuffixes) {
@@ -213,9 +221,9 @@ for (const [sourceId, evidence] of Object.entries(sourceVerifiedRecords)) {
   check(Number(record.correct_index) === evidence.correctIndex &&
     record.correct_letter === "ABCDE"[evidence.correctIndex],
     sourceId + ": manifest answer key differs from the source-verification allowlist.");
-  check(JSON.stringify(parsePageRange(record.question_pdf_pages)) === JSON.stringify(evidence.sourceQuestionPages),
+  check(matchesPageLocator(record.question_pdf_pages, evidence.sourceQuestionPages),
     sourceId + ": manifest question-page locator differs from the source-verification allowlist.");
-  check(JSON.stringify(parsePageRange(record.explanation_pdf_pages)) === JSON.stringify(evidence.sourceExplanationPages),
+  check(matchesPageLocator(record.explanation_pdf_pages, evidence.sourceExplanationPages),
     sourceId + ": manifest explanation-page locator differs from the source-verification allowlist.");
   const manifestScores = record.tkp_option_scores_A_to_E
     ? record.tkp_option_scores_A_to_E.split("|").map(Number)
