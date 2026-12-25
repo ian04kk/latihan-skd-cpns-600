@@ -1,0 +1,36 @@
+id,section,number,question_pages,explanation_pages,answer_key,correct_index,stem_similarity,min_option_similarity,explanation_key_match,explanation_similarity,option_scores,editorial_note
+ALF-TWK-02-001,TWK,1,33-40,41-45,C,2,1.0,1.0,True,1.0,[],
+ALF-TWK-04-002,TWK,2,70-77,78-83,A,0,0.971,1.0,True,0.962,[],
+ALF-TWK-04-004,TWK,4,70-77,78-83,A,0,1.0,1.0,True,1.0,[],
+ALF-TWK-04-005,TWK,5,70-77,78-83,B,1,1.0,1.0,True,0.98,[],
+ALF-TWK-04-006,TWK,6,70-77,78-83,D,3,1.0,1.0,True,1.0,[],
+ALF-TWK-05-005,TWK,5,88-96,97-101,C,2,1.0,1.0,True,1.0,[],
+ALF-TWK-06-001,TWK,1,105-110,111-116,C,2,1.0,1.0,True,1.0,[],
+ALF-TWK-06-002,TWK,2,105-110,111-116,A,0,0.957,1.0,True,1.0,[],
+ALF-TWK-06-003,TWK,3,105-110,111-116,A,0,1.0,0.923,True,0.991,[],
+ALF-TWK-06-007,TWK,7,105-110,111-116,B,1,1.0,1.0,True,1.0,[],
+ALF-TWK-06-010,TWK,10,105-110,111-116,B,1,1.0,1.0,True,1.0,[],
+ALF-TWK-06-011,TWK,11,105-110,111-116,C,2,1.0,0.889,True,1.0,[],
+ALF-TWK-06-015,TWK,15,105-110,111-116,E,4,1.0,1.0,True,1.0,[],
+ALF-TWK-06-016,TWK,16,105-110,111-116,B,1,1.0,1.0,True,1.0,[],
+ALF-TWK-06-018,TWK,18,105-110,111-116,A,0,1.0,1.0,True,1.0,[],
+ALF-TWK-07-001,TWK,1,119-125,126-129,C,2,1.0,1.0,True,1.0,[],
+ALF-TWK-07-006,TWK,6,119-125,126-129,C,2,1.0,0.944,True,1.0,[],
+ALF-TWK-07-007,TWK,7,119-125,126-129,C,2,1.0,1.0,True,1.0,[],
+ALF-TWK-08-001,TWK,1,132-136,137-141,C,2,1.0,1.0,True,1.0,[],
+ALF-TWK-08-002,TWK,2,132-136,137-141,B,1,1.0,1.0,True,1.0,[],
+ALF-TWK-08-003,TWK,3,132-136,137-141,D,3,1.0,0.8,True,1.0,[],
+ALF-TWK-08-006,TWK,6,132-136,137-141,B,1,1.0,1.0,True,1.0,[],
+ALF-TIU-05-004,TIU,4,207-213,214-230,D,3,1.0,1.0,True,1.0,[],
+ALF-TIU-07-021,TIU,21,246-251,252-260,A,0,1.0,1.0,True,0.947,[],
+ALF-TIU-10-001,TIU,1,304-311,312-327,C,2,1.0,1.0,True,0.982,[],
+ALF-TIU-10-002,TIU,2,304-311,312-327,E,4,1.0,1.0,True,0.992,[],
+ALF-TIU-10-005,TIU,5,304-311,312-327,A,0,1.0,1.0,True,0.994,[],
+ALF-TIU-10-006,TIU,6,304-311,312-327,B,1,1.0,1.0,True,0.982,[],
+ALF-TKP-01-003,TKP,3,346-352,353-358,E,4,1.0,1.0,True,0.606,"[2, 4, 3, 1, 5]",OptionScores dibaca dari tabel Jawaban/Nilai pada halaman PDF 354.
+ALF-TKP-01-005,TKP,5,346-352,353-358,B,1,1.0,1.0,True,1.0,"[4, 5, 2, 3, 1]",Hapus sufiks nilai (1-5) dari teks opsi tampilan; simpan sebagai optionScores dari PDF.
+ALF-TKP-03-002,TKP,2,375-382,383-388,C,2,1.0,1.0,True,0.785,"[4, 1, 5, 2, 3]",OptionScores dibaca dari tabel Jawaban/Nilai pada halaman PDF 383.
+ALF-TKP-03-004,TKP,4,375-382,383-388,C,2,1.0,1.0,True,1.0,"[3, 4, 5, 2, 1]",OptionScores dibaca dari tabel Jawaban/Nilai pada halaman PDF 384; opsi E juga diperbaiki dari OCR.
+ALF-TKP-03-005,TKP,5,375-382,383-388,E,4,1.0,1.0,True,1.0,"[3, 2, 4, 1, 5]",OptionScores dibaca dari tabel Jawaban/Nilai pada halaman PDF 384.
+ALF-TKP-04-001,TKP,1,390-397,398-403,C,2,1.0,1.0,True,0.975,"[4, 2, 5, 1, 3]",OptionScores dibaca dari tabel Jawaban/Nilai pada halaman PDF 398.
+ALF-TKP-04-002,TKP,2,390-397,398-403,D,3,1.0,1.0,True,1.0,"[1, 4, 3, 5, 2]",OptionScores dibaca dari tabel Jawaban/Nilai pada halaman PDF 398.
