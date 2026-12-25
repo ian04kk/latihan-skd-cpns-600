@@ -306,6 +306,12 @@ Hasilnya: 53/275 stem tidak ditemukan, 134/275 hitungan opsi OCR bukan lima, 108
 
 **Disposition:** audit agregat ini tidak mengaktifkan nomor baru. Tema 1 dan 2 memiliki triage per item pada `docs/alfaiz_tiu01_ocr_triage.csv` dan `docs/alfaiz_tiu02_ocr_triage.csv`; kedua tema tetap pending/hold sampai PDF visual tersedia dan semua unsur diverifikasi.
 
+### TKP — konsolidasi enam tema: triage OCR agregat
+
+Audit agregat seluruh **90 nomor TKP** disimpan di `docs/alfaiz_tkp_full_ocr_triage.md`. Temuannya: 3/90 stem tidak ditemukan, 13/90 hasil parsing opsi bukan lima, 37/70 kunci kandidat berbeda dari kunci urutan OCR yang tersedia, 20 kunci OCR tidak tersedia, 34/90 pembahasan tidak terekstrak, 45/90 pemetaan ID berbeda, dan 26/90 kemiripan stem di bawah 0,80.
+
+Ini tidak mengubah verifikasi 16 butir TKP yang telah aktif dan memiliki rubrik A–E. Audit ini tidak mengaktifkan soal tambahan. Semua item lainnya tetap pending/hold sampai stem, opsi, kunci, pembahasan, dan rubrik skor A–E dicocokkan ke PDF secara visual.
+
 ## Penahanan yang tetap berlaku
 
 - **78 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
