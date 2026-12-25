@@ -93,13 +93,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,62,"Runtime loader did not load exactly 61 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,62,"Source-mode getter did not return 61 verified questions.");
+assert.equal(active.length,63,"Runtime loader did not load exactly 61 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,63,"Source-mode getter did not return 61 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,62,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,63,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:32,TIU:14,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:32,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const expectedIds=archiveQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
 assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
@@ -208,10 +208,18 @@ assert.deepEqual(tkp01002.optionScores,[1,5,2,3,4],"TKP 01-002 PDF score table m
 assert.ok(tkp01002.options[0].startsWith("Menyampaikan maaf")&&tkp01002.options[1].includes("mencarikan ruangan")&&tkp01002.options[4].includes("membangun fasilitas ruang menyusui"),"TKP 01-002 reconstructed options are incomplete.");
 assert.ok(tkp01002.options.every((value,index)=>value!==tkp01002.sourceExtractedOptions[index]),"TKP 01-002 original OCR options must be retained separately from reconstructed source options.");
 assert.ok(tkp01002.explanation.includes("solusi sementara")&&tkp01002.explanation.includes("Kunci B"),"TKP 01-002 source explanation mismatch.");
+
+const tiu10003=active.find(q=>q.id==="ALF-TIU-10-003");
+assert.ok(tiu10003,"TIU 10-003 PDF-verified record is missing.");
+assert.ok(tiu10003.question.includes("Dava mengumpulkan lebih cepat dari Andrew")&&!tiu10003.question.includes("Daya"),"TIU 10-003 source spelling correction missing.");
+assert.equal(tiu10003.correctIndex,2,"TIU 10-003 answer key should remain C.");
+assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original OCR stem was not preserved.");
+assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
+
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/62 soal telah dicocokkan secara visual/);
+assert.match(status,/63 soal telah dicocokkan secara visual/);
 assert.match(status,/93 record ditahan/);
-assert.match(status,/285 record menunggu verifikasi/);
+assert.match(status,/284 record menunggu verifikasi/);
 assert.match(status,/110 soal tambahan/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
