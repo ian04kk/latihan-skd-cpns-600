@@ -2852,7 +2852,7 @@ function veryHardTiuExpanded(q,seed,topic){
         'Masing-masing pernyataan secara terpisah sudah cukup.',
         'Kedua pernyataan bersama-sama tetap tidak cukup.'
       ];
-      const explanation='Pernyataan (1) hanya menentukan jumlah x dan y, sedangkan pernyataan (2) hanya menentukan selisihnya. Jika digabung, 2x = '+sum+' + '+difference+' = '+(2*x), ' sehingga x = '+x+'.';
+      const explanation='Pernyataan (1) hanya menentukan jumlah x dan y, sedangkan pernyataan (2) hanya menentukan selisihnya. Jika digabung, 2x = '+sum+' + '+difference+' = '+(2*x)+' sehingga x = '+x+'.';
       return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: aljabar dua variabel',undefined,{variant:'algebra',sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
     }
     if(variant===1){
