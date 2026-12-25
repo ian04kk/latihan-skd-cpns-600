@@ -1101,9 +1101,11 @@ function resumeSession(){
   $('timeAccommodationSelect').value=lastConfig.duration===CAT_DURATION_NETRA_MINUTES?'netra':'standard';
   updateCatAccommodationControls();
   setExamInterfaceMode(lastConfig.mode==='simulation');
-  $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CAT BKN 2026':'Latihan '+(lastConfig.section==='ALL'?'Semua Subtes':lastConfig.section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
-  $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • '+(lastConfig.duration||CAT_DURATION_MINUTES)+' MENIT':'ADVANCE • '+session.length+' SOAL';
-  $('qLevel').textContent=lastConfig.mode==='simulation'?'CAT':'Advance';
+  const isAlfaiz=lastConfig.mode==='alfaiz';
+  $('difficultySelect').disabled=isAlfaiz;
+  $('examTitle').textContent=lastConfig.mode==='simulation'?'Simulasi SKD CAT BKN 2026':isAlfaiz?'Latihan Sumber Al Faiz 2024 — '+(lastConfig.section==='ALL'?'Semua Subtes':lastConfig.section)+' • '+session.length.toLocaleString('id-ID')+' Soal':'Latihan '+(lastConfig.section==='ALL'?'Semua Subtes':lastConfig.section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
+  $('examTag').textContent=lastConfig.mode==='simulation'?'110 SOAL • '+(lastConfig.duration||CAT_DURATION_MINUTES)+' MENIT':isAlfaiz?'SUMBER AL FAIZ 2024 • '+session.length+' SOAL':'ADVANCE • '+session.length+' SOAL';
+  $('qLevel').textContent=lastConfig.mode==='simulation'?'CAT':isAlfaiz?'Sumber Al Faiz 2024':'Advance';
   $('timerWrap').classList.toggle('hidden',lastConfig.mode!=='simulation');
   $('setup').classList.add('hidden');
   $('results').classList.add('hidden');
