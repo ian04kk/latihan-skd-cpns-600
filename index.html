@@ -4014,8 +4014,8 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=61;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=286;
+const ALFAIZ_ACTIVE_COUNT=62;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=285;
 const ALFAIZ_REVIEW_QUEUE_COUNT=110;
 const ALFAIZ_KNOWN_DEFECT_COUNT=93;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
@@ -5014,6 +5014,37 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "explanationOverride": "Jawaban yang tepat adalah D, yaitu kerja keras. Hal ini karena Budi selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya. Jawaban D.",
     "editorialCorrectionType": "ocr-layout-header-contamination-removal",
     "editorialCorrectionNote": "Fragmen tata letak 'TEMA 5 Integritasi81' di dalam stem OCR dihapus setelah dicocokkan dengan halaman 88–89. Opsi D dan pembahasan nomor 4 halaman 97 cocok."
+  },
+  "ALF-TKP-01-002": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      346,
+      352
+    ],
+    "sourceExplanationPages": [
+      353,
+      358
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Nina adalah seorang petugas pelayanan di kantor kecamatan yang sedang menghadapi banyak warga yang datang untuk mengurus administrasi kependudukan. Seperti biasa, pada pagi hari Nina melihat sudah banyak antrean yang datang untuk mengurus berbagai keperluan seperti pembuatan KTP, KK, dan surat pindah. Kemudian ada seorang ibu yang datang menanyakan apakah kantor ini menyediakan ruang menyusui, karena ia membawa bayi dan ingin memberikan ASI sementara menunggu giliran. Kantor Nina selama ini masih belum memiliki ruang menyusui. Maka yang akan Nina lakukan adalah ... (TKP CPNS 2023)",
+    "optionsOverride": [
+      "Menyampaikan maaf kepada ibu tersebut karena belum tersedia ruang menyusui di kantor ini dan menawarkan untuk menyusui di sudut ruangan yang lebih sepi agar tidak mengganggu yang lain.",
+      "Menyampaikan maaf kepada ibu tersebut karena belum tersedia ruang menyusui di kantor ini dan meminta ibu tersebut untuk menunggu sebentar sambil mencarikan ruangan yang bisa dipakai.",
+      "Menyampaikan maaf kepada ibu tersebut karena belum memiliki ruang menyusui khusus.",
+      "Menyampaikan maaf kepada ibu tersebut karena belum tersedia ruang menyusui di kantor ini dan meminta ibu tersebut menuliskan keluhan ke dalam kotak saran.",
+      "Menyampaikan maaf kepada ibu tersebut karena belum tersedia ruang menyusui di kantor ini dan mengusulkan kepada pimpinan agar membangun fasilitas ruang menyusui."
+    ],
+    "explanationOverride": "Jawaban B merupakan pilihan terbaik dalam konteks pelayanan publik yang prima karena menunjukkan komitmen untuk memberikan solusi sementara yang cepat dan responsif terhadap kebutuhan masyarakat. Pelayanan publik yang prima menekankan pentingnya kecepatan dan efisiensi dalam memberikan layanan. Dengan berusaha mencarikan ruangan alternatif secepat mungkin, Nina menunjukkan bahwa ia menghargai waktu dan kenyamanan ibu tersebut. Ini mengurangi ketidaknyamanan dan stres yang mungkin dirasakan oleh ibu yang membawa bayi. Sikap responsif dan tindakan konkret yang diambil Nina mencerminkan pelayanan publik yang prima, di mana kebutuhan masyarakat menjadi prioritas utama dan setiap upaya dilakukan untuk memberikan layanan yang terbaik meskipun dengan keterbatasan yang ada. Kunci B.",
+    "optionScores": [
+      1,
+      5,
+      2,
+      3,
+      4
+    ],
+    "editorialCorrectionType": "ocr-option-truncation-and-source-retranscription",
+    "editorialCorrectionNote": "Opsi A–E dan stem dipulihkan dari citra halaman 346–347 karena arsip OCR terpotong/berisi tanda kutip berlebih. Tabel skor halaman 353 menunjukkan A=1, B=5, C=2, D=3, E=4."
   }
 });
 
@@ -5212,7 +5243,7 @@ async function loadAlfaizBank(){
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:32,TIU:14,TKP:15},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:32,TIU:14,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
