@@ -37,6 +37,7 @@ function constantNumber(name){
 }
 const quarantine=extractObject("const ALFAIZ_QUARANTINE=Object.freeze(");
 const verifiedManifest=extractObject("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(");
+const sourceReviewHolds=extractObject("const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(");
 const editorialOverrides={};
 assert.ok(Object.keys(verifiedManifest).every(id=>id!=="ALF-TWK-02-024"&&id!=="ALF-TWK-02-025"),"Verified allowlist must not rely on unverified editorial overrides.");
 const expectedArchive=constantNumber("ALFAIZ_ARCHIVE_COUNT");
@@ -57,6 +58,9 @@ const getterSource=html.slice(getterStart,getterEnd);
 assert.equal(archiveQuestions.length,expectedArchive,"Archive count mismatch.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
+assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
+assert.ok(sourceReviewHolds["ALF-TWK-02-002"]&&!Object.hasOwn(verifiedManifest,"ALF-TWK-02-002"),"Academically mismatched Article 1(1) question must remain held.");
+assert.ok(sourceReviewHolds["ALF-TIU-07-013"]&&!Object.hasOwn(verifiedManifest,"ALF-TIU-07-013"),"Mismatched TIU explanation context must remain held.");
 assert.equal(expectedArchive-expectedDefects-expectedActive,expectedPending,"Pending count does not reconcile.");
 
 const gzipBytes=fs.readFileSync(archivePath);
@@ -149,6 +153,15 @@ assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-010").optionScores,[5,4,2,1,4
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-006").optionScores,[4,2,5,3,1]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-010").optionScores,[3,2,4,1,5]);
 assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,15);
+const twk05004=active.find(q=>q.id==="ALF-TWK-05-004");
+assert.ok(twk05004&&twk05004.correctIndex===3,"TWK 05-004 must be active with source key D.");
+assert.ok(twk05004.question.includes("Budi memiliki etos kerja")&&!twk05004.question.includes("Integritasi81"),"TWK 05-004 layout contamination was not removed.");
+assert.ok(twk05004.explanation.includes("kerja keras")&&twk05004.explanation.includes("Jawaban D"),"TWK 05-004 source explanation correction missing.");
+const twk03003=active.find(q=>q.id==="ALF-TWK-03-003");
+assert.ok(twk03003.options[1].includes("modernitas")&&!twk03003.options[1].includes("modemitas"),"TWK 03-003 OCR spelling correction missing.");
+const tiu07004=active.find(q=>q.id==="ALF-TIU-07-004");
+assert.ok(tiu07004.question.includes("adalah ... km."),"TIU 07-004 missing original ellipsis before km.");
+assert.ok(tiu07004.explanation.includes("45 km")&&tiu07004.explanation.includes("Kunci E"),"TIU 07-004 source explanation missing.");
 const tiu10007=active.find(q=>q.id==="ALF-TIU-10-007");
 assert.ok(tiu10007.explanation.includes("ditayangkan terakhir"),"TIU 10-007 explanation override missing.");
 const tiu07023=active.find(q=>q.id==="ALF-TIU-07-023");
