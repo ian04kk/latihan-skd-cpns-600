@@ -2832,7 +2832,7 @@ function veryHardTiuExpanded(q,seed,topic){
       const wrong=ordered.slice(1).map(x=>x.name+' ('+x.time+' menit)');
       const stem='Sebuah tim harus bergerak dari titik A (depo) ke titik E (lokasi tujuan). Waktu tempuh setiap segmen adalah: A–B '+edges.ab+' menit; B–E '+edges.be+' menit; A–C '+edges.ac+' menit; C–E '+edges.ce+' menit; B–D '+edges.bd+' menit; D–E '+edges.de+' menit; C–D '+edges.cd+' menit; dan B–C '+edges.bc+' menit. Dengan menganggap waktu perpindahan antarsegi tetap dan tanpa berhenti, jalur dengan total waktu tempuh paling singkat adalah ...';
       const explanation=paths.map(x=>x.name+': '+(x.name==='A–B–E'?edges.ab+' + '+edges.be:x.name==='A–C–E'?edges.ac+' + '+edges.ce:x.name==='A–B–D–E'?edges.ab+' + '+edges.bd+' + '+edges.de:x.name==='A–C–D–E'?edges.ac+' + '+edges.cd+' + '+edges.de:edges.ab+' + '+edges.bc+' + '+edges.ce)+' = '+x.time+' menit').join('; ')+'. Waktu terkecil adalah '+best.time+' menit melalui '+best.name+'.';
-      return veryHardMake(q,stem,best.name+' ('+best.time+' menit)',wrong,explanation,'Daftarkan semua rute yang diizinkan, jumlahkan waktu setiap segmen secara terpisah, lalu urutkan totalnya. Jangan memilih rute berdasarkan jumlah segmen saja; bandingkan total waktu perjalanan.','TIU-ANALYTIC-ROUTE','Penalaran analitis: optimasi rute berdasarkan bobot waktu',undefined,{edges,paths,best:best.name,bestTime:best.time});
+      return veryHardMake(q,stem,best.name+' ('+best.time+' menit)',wrong,explanation,'Daftarkan semua rute yang diizinkan, jumlahkan waktu setiap segmen secara terpisah, lalu urutkan hasil penjumlahannya. Jangan memilih rute berdasarkan jumlah segmen saja; bandingkan waktu tempuh keseluruhan.','TIU-ANALYTIC-ROUTE','Penalaran analitis: optimasi rute berdasarkan bobot waktu',undefined,{edges,paths,best:best.name,bestTime:best.time});
     }
   }
   if(topic.includes('penalaran analitis')&&pick('analytic-distribution',4)===0){
@@ -2873,8 +2873,8 @@ function veryHardTiuExpanded(q,seed,topic){
       {P:'dokumen melewati verifikasi fisik',Q:'dokumen memiliki tanda tangan elektronik yang sah',R:'dokumen memperoleh otorisasi pembayaran',S:'dokumen masuk ke arsip final'},
       {P:'pemasok memenuhi evaluasi teknis',Q:'sertifikat pajak pemasok masih berlaku',R:'pemasok memenuhi syarat penetapan',S:'kontrak dapat ditandatangani'},
       {P:'pemohon memenuhi kriteria identitas',Q:'dokumen pendukung telah diverifikasi',R:'permohonan layak disetujui',S:'manfaat dapat disalurkan'},
-      {P:'mesin menyelesaikan pemeriksaan keselamatan',Q:'hasil kalibrasi masih berlaku',R:'mesin diizinkan beroperasi',S:'produk dapat dilepas ke proses berikutnya'},
-      {P:'tagihan cocok dengan pesanan',Q:'bukti penerimaan telah disahkan',R:'pembayaran dapat diotorisasi',S:'transaksi masuk ke arsip keuangan'},
+      {P:'mesin menyelesaikan pemeriksaan keselamatan',Q:'hasil kalibrasi masih berlaku',R:'mesin diizinkan beroperasi',S:'produk memperoleh izin untuk diproses pada tahap berikutnya'},
+      {P:'tagihan cocok dengan pesanan',Q:'bukti penerimaan telah disahkan',R:'pembayaran mendapat otorisasi',S:'transaksi masuk ke arsip keuangan'},
       {P:'data penerima lolos pencocokan identitas',Q:'dokumen pendukung dinyatakan lengkap',R:'penerima memenuhi kriteria program',S:'bantuan dapat ditetapkan'},
       {P:'sampel memenuhi pemeriksaan visual',Q:'hasil uji laboratorium memenuhi spesifikasi',R:'lot dinyatakan sesuai',S:'lot memperoleh izin pengiriman'}
     ];
@@ -3133,7 +3133,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const candidates=[answer+1,Math.max(1,answer-1),answer+factor,Math.max(1,answer-factor)].map(String);
     const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
     const stem='Perbandingan dua besaran adalah '+sourceFirst+':'+sourceSecond+'. Kedua suku dibagi dengan bilangan bulat positif yang sama sehingga suku pertama menjadi '+first+'. Nilai suku kedua pada perbandingan setara yang telah disederhanakan adalah ...';
-    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor+'. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Perbandingan sederhananya adalah '+first+':'+answer+'.';
+    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor+'. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Bentuk perbandingan setelah disederhanakan adalah '+first+':'+answer+'.';
     return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pembagi dari suku pertama, lalu bagi suku kedua dengan faktor yang sama. Perbandingan tetap setara karena kedua suku diubah secara proporsional.','TIU-RATIO-DIVISION','Perbandingan kuantitatif: pembagian setara',undefined,{sourceFirst,sourceSecond,factor,first,second:answer,answer});
   }
   if(topic.includes('perbandingan')&&pick('ratio-rate-variant',3)!==2){
