@@ -87,9 +87,9 @@ Seluruh lima opsi dicocokkan ke halaman soal; setiap kunci dicocokkan lagi ke ba
 ### Batch 5 — TWK Tema 3 nomor 6–9
 
 - `ALF-TWK-03-006`: soal PDF 49–50, pembahasan 58, kunci **D**. Direkonstruksi terpisah karena stem nomor 6 sebelumnya menempel pada ID nomor 7.
-- `ALF-TWK-03-007`: stem dan opsi dipulihkan ke soal cetak nomor 7 halaman 50; pembahasan/kunci **E** halaman 58. ID dikeluarkan dari karantina setelah pemetaan sumber direkonsiliasi.
-- `ALF-TWK-03-008`: stem dan opsi dipulihkan ke soal Sumpah Pemuda halaman 50; pembahasan/kunci **D** halaman 58.
-- `ALF-TWK-03-009`: stem dan opsi dipulihkan ke soal nasionalisme inklusif halaman 50; pembahasan/kunci **D** halaman 59.
+- `ALF-TWK-03-008`: stem dan opsi dipulihkan ke soal cetak nomor 7 halaman 50; pembahasan/kunci **E** halaman 58. Nomor cetak dan ID OCR direkonsiliasi terpisah.
+- `ALF-TWK-03-009`: stem dan opsi dipulihkan ke soal Sumpah Pemuda halaman 50; pembahasan/kunci **D** halaman 58.
+- `ALF-TWK-03-010`: soal nasionalisme inklusif nomor cetak 9 direkonstruksi dari halaman 50; pembahasan/kunci **D** halaman 59.
 
 Batch ini memperbaiki pergeseran nomor dan kontaminasi blok pembahasan, bukan sekadar mengganti label kunci.
 
@@ -112,8 +112,8 @@ ID 007 dikembalikan ke karantina karena mencampur tail soal nomor 5 dan stem nom
 
 ## Penahanan yang tetap berlaku
 
-- **93 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
-- **284 record** dari arsip OCR belum diverifikasi individual.
+- **91 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
+- **280 record** dari arsip OCR belum diverifikasi individual.
 - `ALF-TWK-02-002` tetap ditahan secara akademis karena pembahasan yang mengaitkan pertanggungjawaban menteri kepada Pasal 1 ayat (1) UUD 1945 tidak sesuai.
 - `ALF-TIU-07-013` tetap ditahan karena blok pembahasan membahas kebun/selang, bukan kolam/pompa.
 - `ALF-TWK-02-007`, `ALF-TWK-04-014`, dan `ALF-TIU-03-027` tetap ditahan akibat pergeseran nomor cetak terhadap ID arsip.
