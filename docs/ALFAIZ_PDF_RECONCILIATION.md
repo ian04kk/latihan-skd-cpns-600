@@ -319,8 +319,8 @@ Ini tidak mengubah verifikasi 16 butir TKP yang telah aktif dan memiliki rubrik 
 
 ## Penahanan yang tetap berlaku
 
-- **78 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
-- **225 record** dari arsip OCR belum diverifikasi individual.
+- **78 ID runtime** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina; dua di antaranya adalah alias mentah untuk soal cetak yang sudah dipulihkan, sehingga terdapat **76 soal sumber unik** yang masih ditahan.
+- **225 record arsip OCR** belum diverifikasi individual; setelah resolusi alias ID, matriks sumber memiliki **227 nomor sumber unik** berstatus pending.
 - `ALF-TWK-02-002` tetap ditahan secara akademis karena pembahasan yang mengaitkan pertanggungjawaban menteri kepada Pasal 1 ayat (1) UUD 1945 tidak sesuai.
 - `ALF-TIU-07-013` tetap ditahan karena blok pembahasan membahas kebun/selang, bukan kolam/pompa.
 - `ALF-TWK-02-007`, `ALF-TWK-04-014`, dan `ALF-TIU-03-027` tetap ditahan akibat pergeseran nomor cetak terhadap ID arsip.
@@ -336,4 +336,4 @@ Ini tidak mengubah verifikasi 16 butir TKP yang telah aktif dan memiliki rubrik 
 
 ## Batas rilis
 
-CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **175 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 78 hold, 225 pending, dan 72 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
+CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **175 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** Pada tingkat soal sumber unik, 76 hold, 227 pending, dan 72 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan. Angka 78 hold dan 225 pending tetap dipakai validator untuk hitungan record runtime, bukan partisi nomor sumber.
