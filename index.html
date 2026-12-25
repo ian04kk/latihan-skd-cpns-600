@@ -4029,6 +4029,10 @@ const ALFAIZ_EDITORIAL_OVERRIDES={
     explanation:"Hubungan kausal-organis berarti Pembukaan UUD 1945 menjadi landasan fundamental bagi keberadaan UUD, sedangkan pokok-pokok pikiran dan nilai yang terkandung di dalamnya dijabarkan ke dalam pasal-pasal Batang Tubuh. Karena itu nilai-nilai pada Pembukaan menjadi dasar bagi perumusan tiap pasal; opsi C paling tepat. Opsi E membalik hubungan, sedangkan opsi D terlalu luas karena Batang Tubuh bukan sekadar penjelasan seluruh aspek Pembukaan, melainkan penjabaran prinsip dan pokok pikiran konstitusional."
   }
 };
+const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze({
+  "ALF-TWK-02-002":"Ditahan untuk telaah akademis: soal meminta makna Pasal 1 ayat (1) UUD NRI Tahun 1945 tentang bentuk negara kesatuan dan republik, tetapi opsi berkunci C dan pembahasannya menghubungkan pasal tersebut dengan pertanggungjawaban menteri kepada Presiden. Hubungan itu tidak diturunkan dari Pasal 1 ayat (1), sehingga item tidak disajikan sampai soal/kunci dikoreksi secara akademis.",
+  "ALF-TIU-07-013":"Ditahan: blok pembahasan yang terpetakan membahas penyiraman kebun dengan selang, sedangkan soal membahas kolam renang dan pompa. Kecocokan angka tidak membuktikan kecocokan pembahasan."
+});
 const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-02-001": {
     "correctIndex": 2,
@@ -4792,20 +4796,6 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "verificationMethod": "visual-pdf-page-review",
     "explanationOverride": "Pilihan B merupakan tindakan warga negara yang sesuai, yaitu menciptakan suasana demokratis dan berkeadilan dalam kehidupan sehari-hari. Dalam pembahasan sumber, opsi A, C, D, dan E dikategorikan sebagai tindakan pemerintah. Kunci B."
   },
-  "ALF-TWK-02-002": {
-    "correctIndex": 2,
-    "sourceQuestionPages": [
-      33,
-      40
-    ],
-    "sourceExplanationPages": [
-      41,
-      45
-    ],
-    "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Pasal 1 ayat (1) UUD NRI Tahun 1945 menyatakan bahwa Indonesia adalah negara kesatuan yang berbentuk republik. Dalam sistem pemerintahan tersebut, menteri-menteri negara bertanggung jawab kepada Presiden. Kunci C."
-  },
   "ALF-TWK-03-003": {
     "correctIndex": 0,
     "sourceQuestionPages": [
@@ -4817,7 +4807,12 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       62
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "optionOverrides": {
+      "1": "Mengabaikan ideologi nasional dan mengadopsi ideologi luar sebagai cara untuk mencapai modernitas."
+    },
+    "editorialCorrectionType": "ocr-letter-correction",
+    "editorialCorrectionNote": "Opsi B hasil OCR membaca 'modemitas'; pada halaman 48 PDF tercetak 'modernitas'. Kunci A dan pembahasan nomor 3 halaman 57 cocok."
   },
   "ALF-TWK-05-003": {
     "correctIndex": 0,
@@ -4892,7 +4887,10 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Gunakan perbandingan senilai karena jarak tempuh berbanding lurus dengan jumlah bensin. Dengan 30 liter untuk 450 km, maka untuk 3 liter diperoleh x = (450 × 3) ÷ 30 = 45 km. Jadi, jarak yang dapat ditempuh adalah 45 km. Kunci E."
+    "explanationOverride": "Gunakan perbandingan senilai karena jarak tempuh berbanding lurus dengan jumlah bensin. Dengan 30 liter untuk 450 km, maka untuk 3 liter diperoleh x = (450 × 3) ÷ 30 = 45 km. Jadi, jarak yang dapat ditempuh adalah 45 km. Kunci E.",
+    "questionOverride": "Sebuah mobil memerlukan bensin 30 liter untuk menempuh jarak 450 km, jika mobil tersebut menghabiskan bensin 3 liter, jarak yang dapat ditempuh adalah ... km.",
+    "editorialCorrectionType": "ocr-missing-ellipsis-normalization",
+    "editorialCorrectionNote": "Ellipsis sebelum satuan km dipulihkan sesuai halaman 246. Kunci E dan pembahasan halaman 253 cocok."
   },
   "ALF-TIU-10-015": {
     "correctIndex": 2,
@@ -4999,6 +4997,23 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       4,
       5
     ]
+  },
+  "ALF-TWK-05-004": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      88,
+      96
+    ],
+    "sourceExplanationPages": [
+      97,
+      101
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Seorang karyawan bernama Budi memiliki etos kerja yang tinggi. Ia selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya. Berdasarkan narasi tersebut, sikap Budi menunjukkan bahwa Budi memiliki sikap ... (TWK CPNS 2023)",
+    "explanationOverride": "Jawaban yang tepat adalah D, yaitu kerja keras. Hal ini karena Budi selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya. Jawaban D.",
+    "editorialCorrectionType": "ocr-layout-header-contamination-removal",
+    "editorialCorrectionNote": "Fragmen tata letak 'TEMA 5 Integritasi81' di dalam stem OCR dihapus setelah dicocokkan dengan halaman 88–89. Opsi D dan pembahasan nomor 4 halaman 97 cocok."
   }
 });
 
