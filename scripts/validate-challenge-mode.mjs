@@ -122,7 +122,7 @@ function fractionString(a){
   return d===1n?String(n):String(n)+'/'+String(d);
 }
 function verifyTiuProof(q){
-  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TIU-FIGURAL-MATRIX','TIU-SILOGISME-NARRATIVE-3','TIU-ANALYTIC-ARGUMENT','TIU-ANALYTIC-DISTRIBUTION','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2','TIU-SERIES-TOWER-3','TIU-SERIES-MIXED','TIU-RATIO-MULTIPLICATION','TIU-RATIO-DIVISION','TIU-TABLE-STATEMENT']);
+  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TIU-FIGURAL-MATRIX','TIU-SILOGISME-NARRATIVE-3','TIU-ANALYTIC-ARGUMENT','TIU-ANALYTIC-DISTRIBUTION','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2','TIU-SERIES-TOWER-3','TIU-SERIES-MIXED','TIU-RATIO-MULTIPLICATION','TIU-RATIO-DIVISION','TIU-TABLE-STATEMENT','TIU-ANALYTIC-STATEMENT-LOGIC']);
   if(!supported.has(q.veryHardType))return;
   const d=q.answerProof?.details;
   if(!d)throw new Error(q.id+': jejak perhitungan independen TIU tidak tersedia.');
@@ -259,6 +259,23 @@ function verifyTiuProof(q){
     }else if(d.variant==='story'){
       if(d.rate<=0||d.hours<=0||d.total!==d.rate*d.hours||!correct.startsWith(standard)||!q.question.includes(d.statementOne)||!q.question.includes(d.statementTwo)||!q.question.includes('tanpa waktu henti'))throw new Error(q.id+': kecukupan data soal cerita laju-waktu tidak konsisten.');
     }else throw new Error(q.id+': varian kecukupan data tidak dikenal.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-STATEMENT-LOGIC'){
+    const expectedPremises=['Setidaknya salah satu dari P atau Q benar.','Jika P benar, maka R benar.','Jika Q benar, maka S benar.','R tidak benar.'];
+    const expectedVariables={P:'dokumen melewati verifikasi fisik',Q:'dokumen memiliki tanda tangan elektronik yang sah',R:'dokumen memperoleh otorisasi pembayaran',S:'dokumen masuk ke arsip final'};
+    if(JSON.stringify(d.premises)!==JSON.stringify(expectedPremises)||JSON.stringify(d.variables)!==JSON.stringify(expectedVariables)||d.correctIndex!==2)throw new Error(q.id+': premis atau pemetaan variabel logika pernyataan berubah.');
+    const satisfies=[];
+    for(let mask=0;mask<16;mask++){
+      const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
+      if((state.P||state.Q)&&(!state.P||state.R)&&(!state.Q||state.S)&&!state.R)satisfies.push(state);
+    }
+    const formTruth=(form,state)=>{
+      const left=form.left==='notS'?!state.S:state[form.left];
+      return left&&state[form.right];
+    };
+    const trueOptions=d.forms.map(form=>satisfies.every(state=>formTruth(form,state)));
+    const correctOption=q.options[q.correctIndex];
+    if(satisfies.length!==1||!satisfies[0]||satisfies[0].P||!satisfies[0].Q||satisfies[0].R||!satisfies[0].S||trueOptions.filter(Boolean).length!==1||trueOptions[2]!==true||correctOption!=='Q dan S benar.'||JSON.stringify(d.satisfyingAssignments)!==JSON.stringify(satisfies))throw new Error(q.id+': tabel kebenaran tidak membuktikan hanya satu simpulan yang benar.');
+    if(expectedPremises.some((p,i)=>!q.question.includes('('+(i+1)+') '+p)))throw new Error(q.id+': premis logika pernyataan tidak tampil sesuai bukti.');
   }else if(q.veryHardType==='TIU-ANALYTIC-ARGUMENT'){
     const expected=d.mode==='memperkuat'
       ?'Jumlah petugas, beban permohonan, jam layanan, definisi indikator, dan prosedur lain pada kedua kelompok relatif setara; perbedaan utamanya hanya penerapan prosedur baru pada kelompok uji.'
@@ -602,7 +619,7 @@ if(textQualityErrors.length)throw new Error('Pemeriksaan ejaan KBBI, numerik, da
 const requiredAdvanceTypes=[
   'TIU-SILOGISME-NARRATIVE-3','TIU-ANALYTIC-ARGUMENT','TIU-ANALYTIC-DISTRIBUTION',
   'TIU-DATA-SUFFICIENCY','TIU-RATIO-MULTIPLICATION','TIU-RATIO-DIVISION',
-  'TIU-TABLE-STATEMENT','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2',
+  'TIU-TABLE-STATEMENT','TIU-ANALYTIC-STATEMENT-LOGIC','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2',
   'TIU-SERIES-TOWER-3','TIU-SERIES-MIXED','TIU-FIGURAL-MATRIX'
 ];
 const missingAdvanceTypes=requiredAdvanceTypes.filter(type=>!typeCounts[type]);
