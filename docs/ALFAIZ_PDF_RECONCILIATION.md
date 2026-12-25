@@ -19,16 +19,16 @@ Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris
 
 | Status | Jumlah | Perlakuan |
 |---|---:|---|
-| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **136** | Ditampilkan |
-| Temuan ekstraksi yang sudah dikarantina | **86** | Ditahan |
-| Arsip OCR yang belum diverifikasi per halaman | **248** | Tidak ditampilkan |
+| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **143** | Ditampilkan |
+| Temuan ekstraksi yang sudah dikarantina | **83** | Ditahan |
+| Arsip OCR yang belum diverifikasi per halaman | **244** | Tidak ditampilkan |
 | Soal yang masih berada dalam antrean rekonstruksi | **80** | Belum dimuat |
 | **Total** | **550** | Seluruh sumber memiliki status |
 
-Distribusi 136 soal aktif: **TWK 105, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
+Distribusi 143 soal aktif: **TWK 112, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
 
 Rekonsiliasi:
-`136 + 86 + 248 + 80 = 550`.
+`143 + 83 + 244 + 80 = 550`.
 
 Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Tiga puluh record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
 
@@ -199,6 +199,35 @@ Verifikasi dilakukan pada halaman soal 88–96 dan halaman pembahasan 97–101. 
 
 Soal nomor 10 direkonstruksi agar stem, lima opsi, dan kunci cetaknya tidak hilang. Namun pembahasan tercetak untuk nomor tersebut justru membahas pemimpin yang meminta umpan balik dan peningkatan gaya bicara, bukan sikap Soekarno saat Proklamasi. Karena mismatch soal–pembahasan belum terselesaikan, ID `ALF-TWK-05-026` dikarantina dan tidak ditampilkan. Nomor 25 direkonstruksi lengkap dari halaman 96 dan pembahasan 101.
 
+### Batch 9 — TWK Tema 6 Bela Negara nomor 1–20
+
+Verifikasi visual dilakukan pada halaman soal 105–110 dan halaman pembahasan 111–116. Dua puluh record OCR telah dipetakan ke nomor cetak, seluruh kunci dicocokkan, dan tiga record yang semula ditahan (013, 017, 020) dilepas setelah kontaminasi OCR dipulihkan.
+
+| Nomor cetak | ID | Halaman soal | Halaman pembahasan | Kunci | Perlakuan |
+|---:|---|---:|---:|:---:|---|
+| 1 | `ALF-TWK-06-001` | 105 | 111 | C | Kunci/pembahasan dicocokkan |
+| 2 | `ALF-TWK-06-002` | 105 | 111 | A | Normalisasi redaksi “gerakan-gerakan” |
+| 3 | `ALF-TWK-06-003` | 105 | 111 | A | Stem dipulihkan dari OCR |
+| 4 | `ALF-TWK-06-004` | 105 | 111–112 | D | Pembahasan lintas halaman |
+| 5 | `ALF-TWK-06-005` | 105–106 | 112 | D | Footer “enno 98” dihapus dari stem |
+| 6 | `ALF-TWK-06-006` | 106 | 112 | B | Salah baca “saru” diperbaiki menjadi “satu” |
+| 7 | `ALF-TWK-06-007` | 106 | 112 | B | Kunci/pembahasan dicocokkan |
+| 8 | `ALF-TWK-06-008` | 106 | 113 | D | Salah baca “berpartisipati” diperbaiki |
+| 9 | `ALF-TWK-06-009` | 106 | 113 | B | Kunci/pembahasan dicocokkan |
+| 10 | `ALF-TWK-06-010` | 107 | 113 | B | Kunci/pembahasan dicocokkan |
+| 11 | `ALF-TWK-06-011` | 107 | 113 | C | Kunci/pembahasan dicocokkan |
+| 12 | `ALF-TWK-06-012` | 107 | 113–114 | A | Pembahasan lintas halaman |
+| 13 | `ALF-TWK-06-013` | 107–108 | 114 | D | Footer “100|Bela Negara TEMA 6” dihapus dari opsi A; dilepas dari hold |
+| 14 | `ALF-TWK-06-014` | 108 | 114 | A | Kunci/pembahasan dicocokkan |
+| 15 | `ALF-TWK-06-015` | 108 | 114 | E | Kunci/pembahasan dicocokkan |
+| 16 | `ALF-TWK-06-016` | 108 | 114 | B | Kunci/pembahasan dicocokkan |
+| 17 | `ALF-TWK-06-017` | 108–109 | 114–115 | C | Typo stem dan footer opsi D/E diperbaiki; dilepas dari hold |
+| 18 | `ALF-TWK-06-018` | 109 | 115 | A | Kunci/pembahasan dicocokkan |
+| 19 | `ALF-TWK-06-019` | 109 | 115 | E | Stem dan lima opsi dipisahkan dari OCR salah sambung |
+| 20 | `ALF-TWK-06-020` | 109–110 | 116 | A | Footer halaman dipisah dari opsi D dan angka OCR di akhir opsi E dihapus; dilepas dari hold |
+
+Kunci sumber nomor 1–20: **C, A, A, D, D, B, B, D, B, B, C, A, D, A, E, B, C, A, E, A**. Semua 20 butir sekarang memakai locator halaman spesifik, bukan rentang umum untuk seluruh tema.
+
 ## Penahanan yang tetap berlaku
 
 - **87 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
@@ -218,4 +247,4 @@ Soal nomor 10 direkonstruksi agar stem, lima opsi, dan kunci cetaknya tidak hila
 
 ## Batas rilis
 
-CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **136 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 86 hold, 248 pending, dan 80 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
+CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **143 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 83 hold, 244 pending, dan 80 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.

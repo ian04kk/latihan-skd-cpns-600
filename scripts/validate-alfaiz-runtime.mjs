@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,136,"Runtime loader did not load exactly 136 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,136,"Source-mode getter did not return 136 verified questions.");
+assert.equal(active.length,143,"Runtime loader did not load exactly 143 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,143,"Source-mode getter did not return 143 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,136,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,143,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:105,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:112,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -314,6 +314,29 @@ assert.equal(theme5q25.sourcePages.questions[0],96);assert.equal(theme5q25.sourc
 const theme5q10hold=reconstructedQuestions.find(q=>q.id==="ALF-TWK-05-026");
 assert.ok(theme5q10hold&&theme5q10hold.num===10&&theme5q10hold.correctIndex===3&&quarantine["ALF-TWK-05-026"]&&!verifiedManifest["ALF-TWK-05-026"],"Theme 5 q10 must remain a quarantined reconstruction due explanation mismatch.");
 
+
+const theme6Questions=active.filter(q=>q.id.startsWith("ALF-TWK-06-")).sort((a,b)=>a.num-b.num);
+assert.equal(theme6Questions.length,20,"All twenty printed Theme 6 questions must be active.");
+assert.equal(JSON.stringify(theme6Questions.map(q=>q.num)),JSON.stringify(Array.from({length:20},(_,i)=>i+1)));
+assert.equal(JSON.stringify(theme6Questions.map(q=>q.id)),JSON.stringify(Array.from({length:20},(_,i)=>"ALF-TWK-06-"+String(i+1).padStart(3,"0"))));
+assert.equal(JSON.stringify(theme6Questions.map(q=>q.correctIndex)),JSON.stringify([2,0,0,3,3,1,1,3,1,1,2,0,3,0,4,1,2,0,4,0]));
+assert.equal(JSON.stringify(theme6Questions.map(q=>q.sourceQuestionPages)),JSON.stringify([[105],[105],[105],[105],[105,106],[106],[106],[106],[106],[107],[107],[107],[107,108],[108],[108],[108],[108,109],[109],[109],[109,110]]));
+assert.equal(JSON.stringify(theme6Questions.map(q=>q.sourceExplanationPages)),JSON.stringify([[111],[111],[111],[111,112],[112],[112],[112],[113],[113],[113],[113],[113,114],[114],[114],[114],[114],[114,115],[115],[115],[116]]));
+const t6q5=theme6Questions[4];
+assert.ok(t6q5.question.includes("mengurangi beban Jakarta")&&!t6q5.question.includes("enno 98")&&t6q5.options[3].includes("lebih merata di seluruh Indonesia"));
+const t6q6=theme6Questions[5];
+assert.ok(t6q6.question.includes("Salah satu langkah")&&!t6q6.question.includes("saru"));
+const t6q8=theme6Questions[7];
+assert.ok(t6q8.question.includes("berpartisipasi")&&!t6q8.question.includes("berpartisipati"));
+const t6q13=theme6Questions[12];
+assert.ok(t6q13.correctIndex===3&&t6q13.options[0]==="Mensejahterakan seluruh rakyat Indonesia"&&!t6q13.options[0].includes("Bela Negara TEMA 6"));
+const t6q17=theme6Questions[16];
+assert.ok(t6q17.question.includes("Ia berhasil memperoleh")&&t6q17.options[3]==="Aktif memamerkan aktivitas sehari-harinya melalui media sosial"&&t6q17.options[4].includes("mencari pekerjaan dengan gaji tinggi"));
+const t6q19=theme6Questions[18];
+assert.ok(t6q19.question.includes("Berikut ini adalah beberapa upaya")&&t6q19.options[0].startsWith("Pendidikan bela negara")&&t6q19.options[4].includes("Pembentukan karakter"));
+const t6q20=theme6Questions[19];
+assert.ok(t6q20.options[3].includes("memelihara keutuhan wilayah, kedaulatan")&&t6q20.options[4].endsWith("seluruh rakyat Indonesia"));
+
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
 assert.notEqual(tiu10004.question,tiu10004.sourceExtractedQuestion,"TIU 10-004 original OCR stem was not preserved separately.");
@@ -414,9 +437,9 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/136 soal terverifikasi/);
-assert.match(status,/86 (?:record )?ditahan/);
-assert.match(status,/248 (?:record )?pending/);
+assert.match(status,/143 soal terverifikasi/);
+assert.match(status,/83 (?:record )?ditahan/);
+assert.match(status,/244 (?:record )?pending/);
 assert.match(status,/80 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");

@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=136;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=248;
+const ALFAIZ_ACTIVE_COUNT=143;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=244;
 const ALFAIZ_REVIEW_QUEUE_COUNT=80;
 const ALFAIZ_RECONSTRUCTED_COUNT=30;
-const ALFAIZ_KNOWN_DEFECT_COUNT=86;
+const ALFAIZ_KNOWN_DEFECT_COUNT=83;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -4112,119 +4112,112 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-06-001": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      105,
-      110
+      105
     ],
     "sourceExplanationPages": [
-      111,
-      116
+      111
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 1
   },
   "ALF-TWK-06-002": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      105,
-      110
+      105
     ],
     "sourceExplanationPages": [
-      111,
-      116
+      111
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 2,
+    "questionOverride": "Salah satu tantangan terhadap keutuhan NKRI adalah munculnya gerakan-gerakan yang ingin menggantikan ideologi Pancasila. Berikut ini adalah bentuk perwujudan kekuatan bangsa di bidang ideologi..."
   },
   "ALF-TWK-06-003": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      105,
-      110
+      105
     ],
     "sourceExplanationPages": [
-      111,
-      116
+      111
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 3,
+    "questionOverride": "Di bawah ini yang termasuk ke dalam bentuk membina persatuan dan kesatuan Indonesia adalah..."
   },
   "ALF-TWK-06-007": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      105,
-      110
+      106
     ],
     "sourceExplanationPages": [
-      112,
-      116
+      112
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 7
   },
   "ALF-TWK-06-010": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      105,
-      110
+      107
     ],
     "sourceExplanationPages": [
-      113,
-      116
+      113
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 10
   },
   "ALF-TWK-06-011": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      105,
-      110
+      107
     ],
     "sourceExplanationPages": [
-      113,
-      116
+      113
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 11
   },
   "ALF-TWK-06-015": {
     "correctIndex": 4,
     "sourceQuestionPages": [
-      105,
-      110
+      108
     ],
     "sourceExplanationPages": [
-      114,
-      116
+      114
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 15
   },
   "ALF-TWK-06-016": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      105,
-      110
+      108
     ],
     "sourceExplanationPages": [
-      114,
-      116
+      114
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 16
   },
   "ALF-TWK-06-018": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      105,
-      110
+      109
     ],
     "sourceExplanationPages": [
-      115,
-      116
+      115
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 18
   },
   "ALF-TWK-07-001": {
     "correctIndex": 2,
@@ -4542,35 +4535,28 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-06-004": {
     "correctIndex": 3,
     "sourceQuestionPages": [
-      105,
-      110
+      105
     ],
     "sourceExplanationPages": [
       111,
-      116
+      112
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Dalam konteks bela negara, terutama pada aspek politik, tindakan yang mendukung kestabilan, keadilan, dan integritas sistem politik merupakan bentuk nyata bela negara. Mengajak masyarakat memilih partai politik yang bebas dari korupsi, kolusi, dan nepotisme (KKN) memperkuat integritas politik serta mendukung demokrasi yang sehat. Tidak menyebarkan hoaks lebih relevan pada aspek sosial dan hukum karena bertujuan menjaga kedamaian dan ketertiban masyarakat, bukan secara khusus dalam ranah politik.",
-    "optionOverrides": {
-      "3": "Mengajak masyarakat untuk memilih partai politik yang bebas dari segala bentuk KKN"
-    },
-    "editorialCorrectionType": "source-wording-reconciliation",
-    "editorialCorrectionNote": "PDF mencetak 'berasal dari segala bentuk KKN', sedangkan pembahasan sumber menjelaskan partai politik yang 'bebas dari' KKN. Teks opsi dirapikan agar konsisten dengan pembahasan yang menjelaskan kunci D."
+    "sourceQuestionNumber": 4
   },
   "ALF-TWK-06-012": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      105,
-      110
+      107
     ],
     "sourceExplanationPages": [
-      111,
-      116
+      113,
+      114
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Bela negara merupakan kesadaran dan tindakan warga negara yang diterapkan karena cinta kepada Negara Kesatuan Republik Indonesia berdasarkan Pancasila dan Undang-Undang Dasar 1945 untuk memastikan kelangsungan hidup bangsa dan negara. Kesadaran bela negara dapat ditingkatkan dengan mencintai tanah air, memperkuat persatuan, dan memulai dari tindakan sederhana. Saling memotivasi untuk menjaga ketertiban dan keamanan lingkungan merupakan salah satu bentuk bela negara nonfisik. Dalam situasi pandemi Covid-19, tindakan bela negara dilakukan melalui hal-hal positif yang bermanfaat bagi diri sendiri dan orang lain. Kunci A."
+    "sourceQuestionNumber": 12
   },
   "ALF-TIU-07-023": {
     "correctIndex": 1,
@@ -4828,29 +4814,27 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-06-006": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      105,
-      110
+      106
     ],
     "sourceExplanationPages": [
-      111,
-      116
+      112
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 6,
     "questionOverride": "Kasus tambang timah 271 T mencuat ke publik karena dugaan adanya pelanggaran dalam proses penambangan dan distribusi timah. Pemerintah memiliki kewenangan untuk menangani kasus ini melalui berbagai mekanisme hukum dan administratif. Salah satu langkah yang dapat dilakukan pemerintah untuk menangani kasus ini adalah..."
   },
   "ALF-TWK-06-008": {
     "correctIndex": 3,
     "sourceQuestionPages": [
-      105,
-      110
+      106
     ],
     "sourceExplanationPages": [
-      111,
-      116
+      113
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 8,
     "questionOverride": "Dalam upaya menjaga persatuan dan kesatuan bangsa, setiap warga negara berhak dan wajib berpartisipasi dalam kegiatan bela negara. Salah satu bentuk tindakan bela negara dalam aspek sosial budaya adalah..."
   },
   "ALF-TWK-07-005": {
@@ -6084,6 +6068,116 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "verificationMethod": "visual-pdf-page-review",
     "sourceQuestionNumber": 25,
     "explanationOverride": "Integritas merupakan sikap yang mencerminkan hal-hal positif seperti kejujuran, kedisiplinan, mandiri, tanggung jawab, sederhana, bekerja keras, empati, simpati dan kepedulian. Integritas juga erat kaitannya dengan kejujuran karena jujur adalah kesamaan antara pikiran, hati, ucapan, dan perbuatan. Maka jawaban yang paling tepat adalah karena Pak Nadi tidak menyesuaikan antara perkataan dan perbuatan. Dengan begitu perilaku Pak Nadi tidak berintegritas karena tidak sesuai dengan perkataan dan perbuatan atau berbohong.\nJawaban: A"
+  },
+  "ALF-TWK-06-005": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      105,
+      106
+    ],
+    "sourceExplanationPages": [
+      112
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 5,
+    "questionOverride": "Pemerintah Indonesia telah menetapkan pemindahan Ibu Kota Negara (IKN) dari Jakarta ke Kalimantan Timur dengan tujuan untuk mengurangi beban Jakarta dan mendorong pemerataan pembangunan. Berikut ini adalah salah satu alasan utama pemindahan IKN yang tepat adalah..."
+  },
+  "ALF-TWK-06-009": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      106
+    ],
+    "sourceExplanationPages": [
+      113
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 9
+  },
+  "ALF-TWK-06-013": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      107,
+      108
+    ],
+    "sourceExplanationPages": [
+      114
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 13,
+    "optionOverrides": {
+      "0": "Mensejahterakan seluruh rakyat Indonesia"
+    }
+  },
+  "ALF-TWK-06-014": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      108
+    ],
+    "sourceExplanationPages": [
+      114
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 14
+  },
+  "ALF-TWK-06-017": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      108,
+      109
+    ],
+    "sourceExplanationPages": [
+      114,
+      115
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 17,
+    "questionOverride": "Reni telah berhasil maju selangkah demi mencapai cita-citanya. Ia berhasil memperoleh bantuan beasiswa LPDP di Australia untuk melanjutkan studi Magisternya. Wujud bela negara yang dapat dilakukan oleh Reni selama menempuh studi di Australia adalah...",
+    "optionOverrides": {
+      "3": "Aktif memamerkan aktivitas sehari-harinya melalui media sosial",
+      "4": "Mengesampingkan studi dan berfokus mencari pekerjaan dengan gaji tinggi"
+    }
+  },
+  "ALF-TWK-06-019": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      109
+    ],
+    "sourceExplanationPages": [
+      115
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 19,
+    "questionOverride": "Bela negara merupakan kewajiban setiap warga negara Indonesia. Namun, bela negara tidaklah sesuatu yang “taken for granted”, melainkan diperlukan upaya penyadaran dan terencana dalam menanamkan nilai-nilai bela negara. Berikut ini adalah beberapa upaya yang dapat dilakukan untuk menanamkan nilai-nilai bela negara adalah...",
+    "optionOverrides": {
+      "0": "Pendidikan bela negara di sekolah dan perguruan tinggi.",
+      "1": "Penyelenggaraan latihan dasar kemiliteran.",
+      "2": "Penyelenggaraan kegiatan ekstrakurikuler yang bersifat bela negara.",
+      "3": "Penyebaran informasi dan sosialisasi tentang bela negara.",
+      "4": "Pembentukan karakter dan kepribadian yang berjiwa bela negara."
+    }
+  },
+  "ALF-TWK-06-020": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      109,
+      110
+    ],
+    "sourceExplanationPages": [
+      116
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 20,
+    "optionOverrides": {
+      "3": "Bela negara adalah semangat dan jiwa warga negara yang tercermin dalam sikap dan perilaku untuk menghormati, menjaga, dan memelihara keutuhan wilayah, kedaulatan, dan martabat bangsa dan negara sesuai dengan norma-norma hukum dan etika.",
+      "4": "Bela negara adalah pengabdian dan pengorbanan warga negara yang dilandasi oleh rasa cinta, hormat, dan loyalitas terhadap bangsa dan negara dalam rangka menegakkan kebenaran, keadilan, dan kesejahteraan bagi seluruh rakyat Indonesia"
+    }
   }
 });
 
@@ -6247,9 +6341,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TKP-05-007": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
-  "ALF-TWK-06-013": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
-  "ALF-TWK-06-017": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
-  "ALF-TWK-06-020": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TWK-07-010": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TWK-07-017": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TIU-02-008": "Ditahan: opsi mengandung footer halaman/tema atau materi pertanyaan lain yang tidak boleh menjadi bagian dari pilihan jawaban.",
@@ -6280,7 +6371,7 @@ async function loadAlfaizBank(){
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
   const expectedReconstructed={TWK:30,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:105,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:112,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
