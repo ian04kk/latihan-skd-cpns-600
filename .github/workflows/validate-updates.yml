@@ -9,6 +9,7 @@ on:
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
+      - "scripts/validate-alfaiz-runtime.mjs"
       - "scripts/validate-challenge-mode.mjs"
       - "scripts/validate-academic-samples.mjs"
       - "scripts/validate-content-integrity.mjs"
@@ -60,6 +61,8 @@ jobs:
         run: node scripts/validate-academic-samples.mjs
       - name: Validate Al Faiz question bank and figural atlas
         run: node scripts/validate-alfaiz-bank.mjs
+      - name: Smoke-test actual Al Faiz source loader and option/key mapping
+        run: node scripts/validate-alfaiz-runtime.mjs
       - name: Validate complete inventory and challenge-mode capacity
         run: node scripts/validate-challenge-mode.mjs
       - name: Check spelling of all active question text
