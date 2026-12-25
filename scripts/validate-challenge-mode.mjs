@@ -224,7 +224,7 @@ function verifyTiuProof(q){
       expectedConclusion=cap(d.a)+' hanya dapat disahkan setelah verifikasi.';
     }else if(d.caseIndex===2){
       expectedPremises=['Semua '+d.b+' wajib diperiksa secara manual','Semua '+d.c+' harus ditunda penetapannya sampai pemeriksaan selesai',cap(d.a)+' memiliki ketidaksesuaian identitas'];
-      expectedConclusion='Penetapan '+cap(d.a)+' harus ditunda sampai pemeriksaan selesai.';
+      expectedConclusion='Penetapan '+d.a+' harus ditunda sampai pemeriksaan selesai.';
     }
     if(d.schema!=='A-to-B-to-C'||d.premiseCount!==3||!Array.isArray(d.premises)||d.premises.length!==3||d.premises.some((p,i)=>p!==expectedPremises[i])||d.conclusion!==expectedConclusion||!correct.startsWith(expectedConclusion))throw new Error(q.id+': silogisme naratif tiga premis tidak sesuai rantai implikasi yang dibuktikan.');
     d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': redaksi premis naratif tiga premis '+(i+1)+' tidak sesuai bukti.');});
@@ -298,7 +298,8 @@ function verifyTiuProof(q){
     const truth=[true,highestGross.name===lowestDefect.name,(rows[0].good+rows[2].good)>(rows[1].good+rows[3].good)];
     const mask=truth.reduce((out,value,index)=>out+(value?(1<<index):0),0);
     const labels=['Tidak ada pernyataan yang benar.','Hanya pernyataan (1) yang benar.','Hanya pernyataan (2) yang benar.','Pernyataan (1) dan (2) benar.','Hanya pernyataan (3) yang benar.','Pernyataan (1) dan (3) benar.','Pernyataan (2) dan (3) benar.','Pernyataan (1), (2), dan (3) benar.'];
-    if(JSON.stringify(d.truth)!==JSON.stringify(truth)||d.correctMask!==mask||!Array.isArray(d.optionMasks)||d.optionMasks.length!==5||new Set(d.optionMasks).size!==5||!d.optionMasks.includes(mask)||correct!==labels[mask]||d.bestUnit!==sorted[0].name||d.highestGrossUnit!==highestGross.name||d.lowestDefectUnit!==lowestDefect.name)throw new Error(q.id+': kombinasi pernyataan tabel tidak cocok dengan perhitungan ulang.');
+    const expectedStatements=['Unit '+sorted[0].name+' memiliki produktivitas unit baik per jam tertinggi.','Unit dengan produksi bruto tertinggi juga memiliki persentase cacat terendah.','Jumlah unit baik Unit A dan C lebih besar daripada jumlah unit baik Unit B dan D.'];
+    if(JSON.stringify(d.truth)!==JSON.stringify(truth)||d.correctMask!==mask||!Array.isArray(d.optionMasks)||d.optionMasks.length!==5||new Set(d.optionMasks).size!==5||!d.optionMasks.includes(mask)||correct!==labels[mask]||d.bestUnit!==sorted[0].name||d.highestGrossUnit!==highestGross.name||d.lowestDefectUnit!==lowestDefect.name||JSON.stringify(d.statements)!==JSON.stringify(expectedStatements))throw new Error(q.id+': kombinasi pernyataan tabel tidak cocok dengan perhitungan ulang.');
     const stemClaims=d.statements||[];
     if(stemClaims.length!==3||stemClaims.some((s,i)=>!q.question.includes('('+(i+1)+') '+s)))throw new Error(q.id+': redaksi pernyataan tabel tidak cocok dengan data bukti.');
   }else if(q.veryHardType==='TIU-SERIES-FIBONACCI'){
