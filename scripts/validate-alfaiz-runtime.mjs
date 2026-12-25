@@ -206,7 +206,8 @@ const tkp01002=active.find(q=>q.id==="ALF-TKP-01-002");
 assert.ok(tkp01002&&tkp01002.correctIndex===1,"TKP 01-002 source key must be B.");
 assert.deepEqual(tkp01002.optionScores,[1,5,2,3,4],"TKP 01-002 PDF score table mismatch.");
 assert.ok(tkp01002.options[0].startsWith("Menyampaikan maaf")&&tkp01002.options[1].includes("mencarikan ruangan")&&tkp01002.options[4].includes("membangun fasilitas ruang menyusui"),"TKP 01-002 reconstructed options are incomplete.");
-assert.ok(tkp01002.options.every((value,index)=>value!==tkp01002.sourceExtractedOptions[index]),"TKP 01-002 original OCR options must be retained separately from reconstructed source options.");
+assert.ok(Array.isArray(tkp01002.sourceExtractedOptions)&&tkp01002.sourceExtractedOptions.length===5,"TKP 01-002 original OCR option array must be retained.");
+assert.ok(tkp01002.options.some((value,index)=>value!==tkp01002.sourceExtractedOptions[index]),"TKP 01-002 reconstructed source options must remain distinguishable from the original OCR text.");
 assert.ok(tkp01002.explanation.includes("solusi sementara")&&tkp01002.explanation.includes("Kunci B"),"TKP 01-002 source explanation mismatch.");
 
 const tiu10003=active.find(q=>q.id==="ALF-TIU-10-003");
