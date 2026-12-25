@@ -258,7 +258,7 @@ function verifyTiuProof(q){
       if(d.divisor!==6||d.statementOne!=='Bilangan bulat positif n merupakan bilangan genap.'||d.statementTwo!=='Bilangan bulat positif n habis dibagi 3.'||!correct.startsWith(standard)||!q.question.includes('habis dibagi 6'))throw new Error(q.id+': kecukupan data bilangan tidak memenuhi syarat faktor 2 dan 3.');
     }else if(d.variant==='story'){
       if(d.rate<=0||d.hours<=0||d.total!==d.rate*d.hours||!correct.startsWith(standard)||!q.question.includes(d.statementOne)||!q.question.includes(d.statementTwo)||!q.question.includes('tanpa waktu henti'))throw new Error(q.id+': kecukupan data soal cerita laju-waktu tidak konsisten.');
-    }else throw new Error(q.id+': varian kecukupan data tidak dikenal.
+    }else throw new Error(q.id+': varian kecukupan data tidak dikenal.');
   }else if(q.veryHardType==='TIU-ANALYTIC-ARGUMENT'){
     const expected=d.mode==='memperkuat'
       ?'Jumlah petugas, beban permohonan, jam layanan, definisi indikator, dan prosedur lain pada kedua kelompok relatif setara; perbedaan utamanya hanya penerapan prosedur baru pada kelompok uji.'
