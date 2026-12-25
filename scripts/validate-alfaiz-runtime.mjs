@@ -37,7 +37,8 @@ function constantNumber(name){
 }
 const quarantine=extractObject("const ALFAIZ_QUARANTINE=Object.freeze(");
 const verifiedManifest=extractObject("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(");
-const editorialOverrides=extractObject("const ALFAIZ_EDITORIAL_OVERRIDES=");
+const editorialOverrides={};
+assert.ok(Object.keys(verifiedManifest).every(id=>id!=="ALF-TWK-02-024"&&id!=="ALF-TWK-02-025"),"Verified allowlist must not rely on unverified editorial overrides.");
 const expectedArchive=constantNumber("ALFAIZ_ARCHIVE_COUNT");
 const expectedActive=constantNumber("ALFAIZ_ACTIVE_COUNT");
 const expectedPending=constantNumber("ALFAIZ_PENDING_VERIFICATION_COUNT");
