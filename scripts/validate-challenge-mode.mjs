@@ -93,6 +93,8 @@ const inventory={
   online:online.length,
   alfaiz:alfaizItems.length,
   alfaizArchive:alfaizArchive.length,
+  alfaizExtracted:alfaizExtractedArchive.length,
+  alfaizReconstructed:alfaizReconstructed.length,
   alfaizQuarantined:quarantinedAlfaiz.length,
   alfaizPending:pendingAlfaiz.length,
   total:all.length
