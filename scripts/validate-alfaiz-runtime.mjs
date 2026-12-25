@@ -167,14 +167,11 @@ assert.ok(tkp04007.options[0].includes("seminar atau workshop")&&tkp04007.option
 assert.ok(tkp04011.options[0].startsWith("Menyusun materi")&&tkp04011.options[4].includes("teoritis, praktis, dan aktual"),"TKP 04-011 recovered options missing.");
 const twk06004=active.find(q=>q.id==="ALF-TWK-06-004");
 assert.ok(twk06004.options[3].includes("bebas dari segala bentuk KKN"),"TWK 06-004 option reconciliation missing.");
-const tiu07023=active.find(q=>q.id==="ALF-TIU-07-023");
 assert.ok(tiu07023.question.includes("menghabiskan")&&!tiu07023.question.includes("mengabiskan"),"TIU 07-023 stem correction missing.");
-const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.options[4].includes("Desfira lebih ringan")&&!tiu10004.options[4].includes("Manakah"),"TIU 10-004 OCR fragment cleanup missing.");
 assert.ok(tiu10004.sourceExtractedOptions[4]!==tiu10004.options[4],"TIU 10-004 extracted option was not preserved separately.");
 assert.ok(!active.some(q=>q.id==="ALF-TIU-07-013"),"TIU 07-013 with the mismatched explanation context must remain pending.");
 assert.ok(!verifiedManifest["ALF-TIU-07-013"],"TIU 07-013 must not be in the verified allowlist.");
-const tiu07024=active.find(q=>q.id==="ALF-TIU-07-024");
 assert.ok(tiu07024.question.includes("menghabiskan")&&!tiu07024.question.includes("mengabiskan"),"TIU 07-024 stem correction missing.");
 const tiu10004A=tiu10004.options[0];
 assert.ok(tiu10004A.includes("Bilqis"),"TIU 10-004 name correction missing.");
