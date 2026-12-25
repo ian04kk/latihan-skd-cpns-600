@@ -3020,25 +3020,31 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Hitung selisih berturut-turut, lalu periksa apakah selisih tersebut membentuk pola tetap. Jangan menganggap selisih pertama berlaku untuk seluruh tingkat.','TIU-SERIES-TOWER-1','Deret angka: pola satu menara',undefined,{variant:'tower-1',terms,firstDifference,secondDifference,nextDifference:difference,answer});
     }
     if(mode===3){
-      const baseA=12+(seed%19),stepA=2+(Math.floor(seed/19)%8),baseB=9+(Math.floor(seed/152)%23),stepB=3+(Math.floor(seed/437)%9);
-      const towerA=Array.from({length:5},(_,i)=>baseA+i*stepA),towerB=Array.from({length:5},(_,i)=>baseB+i*stepB),answer=baseB+5*stepB;
-      const wrong=[answer+stepB,answer-stepB,baseA+5*stepA,answer+stepA].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
-      while(wrong.length<4)wrong.push(answer+13+wrong.length);
+      const baseA=12+(seed%19),diffA=2+(Math.floor(seed/19)%5),accelA=1+(Math.floor(seed/95)%3);
+      const baseB=9+(Math.floor(seed/285)%23),diffB=3+(Math.floor(seed/6555)%6),accelB=1+(Math.floor(seed/39330)%4);
+      const towerA=Array.from({length:5},(_,i)=>baseA+i*diffA+accelA*i*(i-1)/2);
+      const towerB=Array.from({length:5},(_,i)=>baseB+i*diffB+accelB*i*(i-1)/2);
+      const nextDifference=diffB+4*accelB,answer=towerB[4]+nextDifference;
+      const wrong=[answer+accelB,answer-nextDifference,towerA[4]+diffA+4*accelA,answer+diffB].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+17+wrong.length);
       const stem='Dua menara angka memiliki pola masing-masing.\nMenara 1: '+towerA.join(' → ')+'\nMenara 2: '+towerB.join(' → ')+'→?\nNilai yang tepat untuk melanjutkan Menara 2 adalah ...';
-      const explanation='Menara 1 bertambah '+stepA+' pada setiap tingkat. Menara 2 bertambah '+stepB+' pada setiap tingkat; karena itu suku berikutnya adalah '+towerB[4]+' + '+stepB+' = '+answer+'. Pola kedua menara harus dibaca secara terpisah.';
-      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Pisahkan pola setiap menara. Cari selisih pada satu menara tanpa mencampurkannya dengan deret menara lain.','TIU-SERIES-TOWER-2','Deret angka: dua menara dengan pola terpisah',undefined,{variant:'tower-2',towerA,towerB,stepA,stepB,answer});
+      const explanation='Selisih Menara 1 adalah '+towerA.slice(1).map((x,i)=>x-towerA[i]).join(', ')+', dengan kenaikan selisih tetap '+accelA+'. Selisih Menara 2 adalah '+towerB.slice(1).map((x,i)=>x-towerB[i]).join(', ')+', dengan kenaikan selisih tetap '+accelB+'. Selisih berikutnya pada Menara 2 = '+towerB[4]+' − '+towerB[3]+' + '+accelB+' = '+nextDifference+'. Jadi suku berikutnya = '+towerB[4]+' + '+nextDifference+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Uji selisih pertama dan perubahan selisihnya pada setiap menara. Jangan menganggap kedua menara memakai laju perubahan yang sama; pilih pola yang diminta pada pertanyaan.','TIU-SERIES-TOWER-2','Deret angka: dua menara dengan pola selisih bertingkat',undefined,{variant:'tower-2-second-difference',towerA,towerB,diffA,accelA,diffB,accelB,nextDifference,answer});
     }
     if(mode===4){
       const bases=[7+(seed%13),11+(Math.floor(seed/13)%17),5+(Math.floor(seed/221)%19)];
-      const steps=[2+(Math.floor(seed/4199)%7),3+(Math.floor(seed/29393)%8),4+(Math.floor(seed/235144)%9)];
-      if(new Set(steps).size!==3){steps[1]=steps[1]%7+9;steps[2]=steps[2]%8+18;}
-      const towers=bases.map((base,i)=>Array.from({length:5},(_,j)=>base+j*steps[i]));
-      const answer=towers[2][4]+steps[2];
-      const wrong=[answer+steps[2],answer-steps[2],towers[1][4]+steps[1],towers[0][4]+steps[0]].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
-      while(wrong.length<4)wrong.push(answer+17+wrong.length);
-      const stem='Tiga menara angka disusun dengan pola berbeda.\nMenara A: '+towers[0].join(' → ')+'\nMenara B: '+towers[1].join(' → ')+'\nMenara C: '+towers[2].join(' → ')+'→?\nNilai berikutnya pada Menara C adalah ...';
-      const explanation='Selisih Menara A adalah '+steps[0]+', Menara B adalah '+steps[1]+', dan Menara C adalah '+steps[2]+'. Untuk Menara C, nilai berikutnya = '+towers[2][4]+' + '+steps[2]+' = '+answer+'.';
-      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Identifikasi selisih pada masing-masing menara secara independen. Terapkan hanya pola menara yang ditanyakan.','TIU-SERIES-TOWER-3','Deret angka: tiga menara dengan pola berbeda',undefined,{variant:'tower-3',towers,steps,answer});
+      const firstDifferences=[2+(Math.floor(seed/4199)%5),3+(Math.floor(seed/29393)%5),4+(Math.floor(seed/235144)%5)];
+      const accelerations=[1+(Math.floor(seed/1175720)%3),1+(Math.floor(seed/3527160)%4),1+(Math.floor(seed/14108640)%5)];
+      if(new Set(firstDifferences).size!==3){firstDifferences[1]+=7;firstDifferences[2]+=14;}
+      if(new Set(accelerations).size!==3){accelerations[1]+=5;accelerations[2]+=10;}
+      const towers=bases.map((base,i)=>Array.from({length:5},(_,j)=>base+j*firstDifferences[i]+accelerations[i]*j*(j-1)/2));
+      const nextDifference=firstDifferences[2]+4*accelerations[2];
+      const answer=towers[2][4]+nextDifference;
+      const wrong=[answer+accelerations[2],answer-nextDifference,towers[1][4]+firstDifferences[1]+4*accelerations[1],towers[0][4]+firstDifferences[0]+4*accelerations[0]].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+21+wrong.length);
+      const stem='Tiga menara angka disusun dengan pola selisih bertingkat yang berbeda.\nMenara A: '+towers[0].join(' → ')+'\nMenara B: '+towers[1].join(' → ')+'\nMenara C: '+towers[2].join(' → ')+'→?\nNilai berikutnya pada Menara C adalah ...';
+      const explanation='Pada Menara A, selisih awal '+firstDifferences[0]+' bertambah '+accelerations[0]+' setiap tahap. Pada Menara B, selisih awal '+firstDifferences[1]+' bertambah '+accelerations[1]+'. Pada Menara C, selisih awal '+firstDifferences[2]+' bertambah '+accelerations[2]+'. Selisih berikutnya Menara C = '+firstDifferences[2]+' + 4 × '+accelerations[2]+' = '+nextDifference+'. Nilai berikutnya = '+towers[2][4]+' + '+nextDifference+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Buat tiga kolom analisis untuk tiga menara. Hitung selisih pertama, lalu perubahan selisih. Gunakan hanya aturan menara yang ditanyakan dan hitung selisih tahap berikutnya sebelum menentukan suku.','TIU-SERIES-TOWER-3','Deret angka: tiga menara dengan pola selisih bertingkat berbeda',undefined,{variant:'tower-3-second-difference',towers,firstDifferences,accelerations,nextDifference,answer});
     }
     if(mode===5){
       const first=3+(seed%9),multiplier=2+(Math.floor(seed/9)%3),addition=3+(Math.floor(seed/27)%8);
@@ -3093,7 +3099,7 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('tabel')&&pick('table-statement-variant',2)===0){
     const rows=[];
     for(let i=0;i<4;i++){
-      const gross=720+((seed>>>((i*5)%24))%9)*65+i*37;
+      const gross=700+((seed>>>((i*5)%24))%9)*100+i*100;
       const defect=3+((seed>>>(i*3+2))%6);
       const hours=75+((seed>>>(i*4+1))%6)*10;
       rows.push({name:['A','B','C','D'][i],gross,defect,hours,good:gross*(100-defect)/100});
