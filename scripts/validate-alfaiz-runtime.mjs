@@ -89,13 +89,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,49,"Runtime loader did not load exactly 47 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,49,"Source-mode getter did not return 47 verified questions.");
+assert.equal(active.length,61,"Runtime loader did not load exactly 47 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,61,"Source-mode getter did not return 47 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,49,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,61,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:24,TIU:11,TKP:14},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:32,TIU:14,TKP:15},"Runtime source-mode section counts are incorrect.");
 
 const expectedIds=archiveQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
 assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
@@ -148,7 +148,7 @@ assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-008").optionScores,[4,5,2,3,1
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-010").optionScores,[5,4,2,1,4]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-006").optionScores,[4,2,5,3,1]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-010").optionScores,[3,2,4,1,5]);
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,14);
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,15);
 const tiu10007=active.find(q=>q.id==="ALF-TIU-10-007");
 assert.ok(tiu10007.explanation.includes("ditayangkan terakhir"),"TIU 10-007 explanation override missing.");
 const tiu07023=active.find(q=>q.id==="ALF-TIU-07-023");
@@ -178,11 +178,21 @@ assert.ok(tiu10004A.includes("Bilqis"),"TIU 10-004 name correction missing.");
 assert.ok(tiu10004A!==tiu10004.sourceExtractedOptions[0],"TIU 10-004 original OCR option was not preserved separately.");
 
 const tkpRubricValues=active.filter(q=>q.section==="TKP").flatMap(q=>q.optionScores||[]);
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,14,"Each active TKP must have a source score table.");
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,15,"Each active TKP must have a source score table.");
+
+const tiu10018=active.find(q=>q.id==="ALF-TIU-10-018");
+assert.equal(tiu10018.correctIndex,3,"TIU 10-018 PDF-corrected answer key should be D.");
+assert.equal(tiu10018.sourceOriginalCorrectIndex,2,"TIU 10-018 OCR key should remain auditable.");
+assert.ok(tiu10018.explanation.includes("Pingkan menempati ruang N")&&tiu10018.explanation.includes("Kunci D"),"TIU 10-018 PDF explanation correction missing.");
+assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-007").optionScores,[1,3,4,2,5]);
+assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-011").optionScores,[1,2,3,4,5]);
+assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-009").optionScores,[4,5,3,2,1]);
+assert.ok(!active.some(q=>q.id==="ALF-TWK-04-014"||q.id==="ALF-TIU-03-027"||q.id==="ALF-TWK-02-007"),"Three ID-shifted items must remain outside the source allowlist.");
+
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/49 soal telah dicocokkan secara visual/);
+assert.match(status,/61 soal telah dicocokkan secara visual/);
 assert.match(status,/93 record ditahan/);
-assert.match(status,/298 record menunggu verifikasi/);
+assert.match(status,/286 record menunggu verifikasi/);
 assert.match(status,/110 soal tambahan/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
@@ -200,6 +210,6 @@ console.log(JSON.stringify({
   bySection:sectionCounts,
   sourceOrderPreserved:true,
   optionKeyMapping:"PASS",
-  tkpRubrics:"14/14 PASS",
+  tkpRubrics:"15/15 PASS",
   advanceCatIsolation:"PASS"
 },null,2));
