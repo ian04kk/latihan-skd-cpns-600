@@ -3148,7 +3148,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Debit bersih = debit masuk − debit keluar = '+inflow+' − '+outflow+' = '+net+' liter/menit. Waktu pengisian = '+volume+' / '+net+' = '+hours+' menit.';
     return veryHardMake(q,stem,answer,wrong,explanation,'Untuk sistem dengan aliran masuk dan keluar bersamaan, hitung debit bersih terlebih dahulu. Setelah itu bagi volume target dengan debit bersih.','TIU-RATIO-RATE','Perbandingan kuantitatif: debit, volume, dan waktu',undefined,{mode:'flow',inflow,outflow,net,volume,hours});
   }
-  if(topic.includes('tabel')&&pick('table-statement-variant',2)===0){
+  if(topic.includes('tabel')&&q.id!=='TIU-191'&&pick('table-statement-variant',2)===0){
     const rows=[];
     for(let i=0;i<4;i++){
       const gross=700+((seed>>>((i*5)%24))%9)*100+i*100;
