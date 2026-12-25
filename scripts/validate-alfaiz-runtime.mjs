@@ -246,8 +246,8 @@ assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
 assert.match(status,/64 soal terverifikasi/);
-assert.match(status,/93 ditahan/);
-assert.match(status,/284 pending/);
+assert.match(status,/93 (?:record )?ditahan/);
+assert.match(status,/284 (?:record )?pending/);
 assert.match(status,/109 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
