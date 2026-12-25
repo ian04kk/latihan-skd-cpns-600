@@ -2822,7 +2822,7 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('penalaran analitis')&&pick('analytic-argument-variant',3)!==2){
     const mode=pick('analytic-argument-mode',2)===0?'memperkuat':'melemahkan';
     const pilotBefore=70+(seed%61),pilotAfter=20+(Math.floor(seed/61)%31);
-    const controlBefore=65+(Math.floor(seed/1891)%61),controlAfter=35+(Math.floor(seed/117943)%31);
+    const controlBefore=65+(Math.floor(seed/1891)%61),controlAfter=mode==='memperkuat'?controlBefore+(Math.floor(seed/117943)%7):35+(Math.floor(seed/117943)%31);
     const target=mode==='memperkuat'
       ?'Jumlah petugas, beban permohonan, jam layanan, definisi indikator, dan prosedur lain pada kedua kelompok relatif setara; perbedaan utamanya hanya penerapan prosedur baru pada kelompok uji.'
       :'Pada periode yang sama, kelompok uji memperoleh tambahan petugas dan penurunan jumlah permohonan, sedangkan kelompok pembanding tidak mengalami perubahan tersebut.';
