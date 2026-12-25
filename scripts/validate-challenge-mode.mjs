@@ -579,7 +579,7 @@ const sourceStemMap=new Map();
 let duplicateSourceStemGroups=0;
 for(const q of alfaizItems){
   if(q.section==='TKP'||q.figureImageIndex!==undefined&&q.figureImageIndex!==null)continue;
-  const stem=String(q.question||'').toLocaleLowerCase('id-ID').replace(/\\s+/gu,' ').trim();
+  const stem=String(q.question||'').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim();
   if(sourceStemMap.has(stem))sourceStemMap.get(stem).push(q.id);
   else sourceStemMap.set(stem,[q.id]);
 }
