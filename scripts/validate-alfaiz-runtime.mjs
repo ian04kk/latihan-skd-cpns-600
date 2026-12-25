@@ -356,7 +356,9 @@ assert.ok(tiu10018.explanation.includes("Pingkan menempati ruang N")&&tiu10018.e
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-007").optionScores,[1,3,4,2,5]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-011").optionScores,[1,2,3,4,5]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-009").optionScores,[4,5,3,2,1]);
-assert.ok(!active.some(q=>q.id==="ALF-TWK-04-014"||q.id==="ALF-TIU-03-027"||q.id==="ALF-TWK-02-007"),"Three ID-shifted items must remain outside the source allowlist.");
+const twk04014=active.find(q=>q.id==="ALF-TWK-04-014");
+assert.ok(twk04014&&twk04014.num===13&&twk04014.correctIndex===3,"Tema 4 OCR ID 04-014 must map to printed question 13 with key D.");
+assert.ok(!active.some(q=>q.id==="ALF-TIU-03-027"||q.id==="ALF-TWK-02-007"),"Two unresolved ID-shifted items must remain outside the source allowlist.");
 
 const tkp01002=active.find(q=>q.id==="ALF-TKP-01-002");
 assert.ok(tkp01002&&tkp01002.correctIndex===1,"TKP 01-002 source key must be B.");
