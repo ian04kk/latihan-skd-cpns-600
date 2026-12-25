@@ -70,6 +70,28 @@ for (let index = verifiedOpening; index < html.length; index++) {
 }
 if (verifiedEnd < 0) throw new Error("Unclosed Al Faiz source-verification manifest.");
 const sourceVerifiedRecords = JSON.parse(html.slice(verifiedOpening, verifiedEnd));
+const reviewHoldMarker = "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(";
+const reviewHoldMarkerAt = html.indexOf(reviewHoldMarker);
+if (reviewHoldMarkerAt < 0) throw new Error("Missing explicit Al Faiz review-hold manifest.");
+const reviewHoldOpening = html.indexOf("{", reviewHoldMarkerAt + reviewHoldMarker.length);
+let reviewHoldDepth = 0, reviewHoldQuote = null, reviewHoldEscape = false, reviewHoldEnd = -1;
+for (let index = reviewHoldOpening; index < html.length; index++) {
+  const char = html[index];
+  if (reviewHoldQuote) {
+    if (reviewHoldEscape) reviewHoldEscape = false;
+    else if (char === "\\\\") reviewHoldEscape = true;
+    else if (char === reviewHoldQuote) reviewHoldQuote = null;
+    continue;
+  }
+  if (char === '"' || char === "'") { reviewHoldQuote = char; continue; }
+  if (char === "{") reviewHoldDepth++;
+  else if (char === "}" && --reviewHoldDepth === 0) { reviewHoldEnd = index + 1; break; }
+}
+if (reviewHoldEnd < 0) throw new Error("Unclosed Al Faiz review-hold manifest.");
+const sourceReviewHolds = JSON.parse(html.slice(reviewHoldOpening, reviewHoldEnd));
+const expectedReviewHolds = ["ALF-TWK-02-002","ALF-TIU-07-013"];
+for (const id of expectedReviewHolds) check(typeof sourceReviewHolds[id] === "string" && sourceReviewHolds[id].length > 40, id + ": academic/source hold reason missing.");
+check(expectedReviewHolds.every(id => !Object.hasOwn(sourceVerifiedRecords,id)), "Held Al Faiz IDs must not appear in source-verified allowlist.");
 const activeCore = [...BANK, ...ENRICHMENT_BANK, ...TWK_ENRICHMENT_BANK];
 const sourceIds = new Set();
 function normalize(value) {
