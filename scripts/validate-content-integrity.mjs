@@ -147,16 +147,16 @@ const archived = [...extractedArchived, ...reconstructedArchived];
 const knownDefectIds = new Set(Object.keys(quarantine));
 const verifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 const expectedArchive = 440;
-const expectedReconstructed = 30;
-const expectedKnownDefects = 83;
-const expectedVerified = 143;
+const expectedReconstructed = 34;
+const expectedKnownDefects = 80;
+const expectedVerified = 159;
 const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifiedIds.has(q.id));
 const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
 check(extractedArchived.length === expectedArchive, "Expected 440 extracted Al Faiz records, got " + extractedArchived.length + ".");
-check(reconstructedArchived.length === expectedReconstructed && reconstructedArchived.every(q => q.sourceRecordType === "reconstructed-from-pdf-queue"), "Expected exactly thirty separately reconstructed Al Faiz queue records.");
-check(knownDefectIds.size === expectedKnownDefects, "Expected 83 explicit quarantine records, got " + knownDefectIds.size + ".");
-check(verifiedIds.size === expectedVerified, "Expected 143 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
-check(pendingAlfaiz.length === 244, "Expected 244 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
+check(reconstructedArchived.length === expectedReconstructed && reconstructedArchived.every(q => q.sourceRecordType === "reconstructed-from-pdf-queue"), "Expected exactly thirty-four separately reconstructed Al Faiz queue records.");
+check(knownDefectIds.size === expectedKnownDefects, "Expected 80 explicit quarantine records, got " + knownDefectIds.size + ".");
+check(verifiedIds.size === expectedVerified, "Expected 159 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
+check(pendingAlfaiz.length === 235, "Expected 235 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
 check(![...verifiedIds].some(id => knownDefectIds.has(id)), "A source-verified record overlaps the known-defect quarantine.");
 const archiveById = new Map(archived.map(q => [q.id, q]));
 for (const [id, reason] of Object.entries(quarantine)) {
@@ -209,12 +209,12 @@ for (const q of activeAlfaiz) {
       q.id + ": TKP score table is malformed or the keyed option does not score 5.");
   }
 }
-check(activeAlfaiz.length === 143, "Exactly 143 Al Faiz records must be active in the source-practice mode.");
-check(sectionCounts.TWK === 112 && sectionCounts.TIU === 15 && sectionCounts.TKP === 16,
-  "Al Faiz source-mode counts must be TWK 112, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
+check(activeAlfaiz.length === 159, "Exactly 159 Al Faiz records must be active in the source-practice mode.");
+check(sectionCounts.TWK === 128 && sectionCounts.TIU === 15 && sectionCounts.TKP === 16,
+  "Al Faiz source-mode counts must be TWK 128, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
 check(tkpRubricCount === 16, "All 16 verified TKP records must include PDF-derived option-score tables.");
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=30") && html.includes("ALFAIZ_ACTIVE_COUNT=143") &&
-  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=244") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=80") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=83") &&
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=34") && html.includes("ALFAIZ_ACTIVE_COUNT=159") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=235") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=76") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=80") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
   html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
   html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&

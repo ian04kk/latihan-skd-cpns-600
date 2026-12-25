@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,30,"Exactly thirty queue items should be reconstructed after Theme 5 source review.");
+assert.equal(reconstructedQuestions.length,34,"Exactly thirty-four queue items should be reconstructed after Theme 7 source review.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,143,"Runtime loader did not load exactly 143 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,143,"Source-mode getter did not return 143 verified questions.");
+assert.equal(active.length,159,"Runtime loader did not load exactly 159 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,159,"Source-mode getter did not return 159 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,143,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,159,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:112,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:128,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -291,6 +291,32 @@ for(const [num,qp,ep] of [[7,[71,72],[79]],[18,[74,75],[81]],[20,[75],[82]],[21,
 }
 
 
+
+const theme7Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Gagasan Utama").sort((a,b)=>a.num-b.num);
+assert.deepEqual(theme7Questions.map(q=>q.num),Array.from({length:20},(_,i)=>i+1),"Tema 7 must follow the 20 printed questions in PDF order.");
+assert.deepEqual(theme7Questions.map(q=>q.correctIndex),[2,0,4,4,2,2,2,2,3,0,2,0,1,3,0,3,0,0,0,2],"Tema 7 keys must match printed explanations on pages 126–129.");
+assert.deepEqual(theme7Questions.map(q=>q.id),["ALF-TWK-07-001","ALF-TWK-07-002","ALF-TWK-07-003","ALF-TWK-07-021","ALF-TWK-07-005","ALF-TWK-07-006","ALF-TWK-07-007","ALF-TWK-07-008","ALF-TWK-07-009","ALF-TWK-07-010","ALF-TWK-07-022","ALF-TWK-07-013","ALF-TWK-07-014","ALF-TWK-07-015","ALF-TWK-07-023","ALF-TWK-07-017","ALF-TWK-07-018","ALF-TWK-07-019","ALF-TWK-07-020","ALF-TWK-07-024"]);
+assert.deepEqual(theme7Questions[0].sourceQuestionPages,[119]);assert.deepEqual(theme7Questions[0].sourceExplanationPages,[126]);
+assert.deepEqual(theme7Questions[3].sourcePages,{questions:[119,120],explanations:[126]});
+assert.deepEqual(theme7Questions[10].sourcePages,{questions:[122],explanations:[127,128]});
+assert.deepEqual(theme7Questions[14].sourcePages,{questions:[123],explanations:[128]});
+assert.deepEqual(theme7Questions[19].sourcePages,{questions:[124,125],explanations:[129]});
+assert.deepEqual(theme7Questions[1].options,["Kegunaan bahan bakar minyak","Berbagai jenis kendaraan","Bahan bakar rumah tangga","Manfaat pertalite dan minyak tanah","Ibu menggunakan minyak tanah"]);
+assert.ok(theme7Questions[2].question.includes("agar belajar semakin nyaman")&&theme7Questions[2].options[4].includes("tugas semua"));
+assert.equal(theme7Questions[3].options[4],"1 dan 5");
+assert.ok(theme7Questions[4].question.includes("ekstrak air buah pare")&&!theme7Questions[4].question.includes("eksirak"));
+assert.ok(theme7Questions[5].options[2].includes("Musim penghujan menyebabkan banyak tempat")&&theme7Questions[5].options[4]==="Dua ekor piton masuk ke pemukiman warga.");
+assert.equal(theme7Questions[7].options[2],"Pengertian pupuk organik");
+assert.ok(theme7Questions[8].options[3].includes("Tidak ada hasil penelitian"));
+assert.ok(theme7Questions[9].options[4]==="Hiu blacktip menepi karena mengikuti mangsanya");
+assert.ok(theme7Questions[11].question.includes("konstruksi bangunan yang sudah tidak kuat")&&theme7Questions[11].options[0].includes("konstruksi kurang kuat"));
+assert.ok(theme7Questions[13].correctIndex===3&&theme7Questions[13].explanation.includes("850.000 orang"));
+assert.ok(theme7Questions[15].question.includes("Gedung-gedung kesehatan")&&theme7Questions[15].explanation.includes("JAWABAN: D"));
+assert.deepEqual(theme7Questions[16].options,["Ujian hidup seseorang","Kebahagiaan keluarga","Seseorang yang memiliki harta","Tanggung jawab yang berwenang","Ujian dalam memanfaatkan ilmu"]);
+assert.ok(theme7Questions[17].question.includes("dua pertiga")&&theme7Questions[17].options[0]==="Sampah plastik menjadi persoalan serius."&&theme7Questions[17].explanation.includes("JAWABAN: A"));
+assert.deepEqual(theme7Questions[18].options,["Dampak penyebaran COVID-19 terhadap bisnis perhotelan.","Penyebaran COVID-19 dari negeri Cina.","COVID-19 mengancam bisnis perhotelan di Cina.","Dampak COVID-19 terhadap penghuni hotel di berbagai daerah.","Dampak penyebaran COVID-19 dirasakan oleh para pengusaha."]);
+assert.ok(!quarantine["ALF-TWK-07-010"]&&!quarantine["ALF-TWK-07-017"]&&!quarantine["ALF-TWK-07-019"]);
+
 const theme5Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Integritas").sort((a,b)=>a.num-b.num);
 assert.deepEqual(theme5Questions.map(q=>q.num),[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],"Theme 5 items must be in printed PDF order, with mismatched q10 excluded.");
 assert.deepEqual(theme5Questions.map(q=>q.correctIndex),[2,2,0,3,2,1,2,2,3,0,3,1,3,1,2,0,2,3,4,4,3,1,3,0],"Theme 5 active answer keys must follow explanation pages 97-101.");
@@ -437,10 +463,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/143 soal terverifikasi/);
-assert.match(status,/83 (?:record )?ditahan/);
-assert.match(status,/244 (?:record )?pending/);
-assert.match(status,/80 nomor antrean tersisa/);
+assert.match(status,/159 soal terverifikasi/);
+assert.match(status,/80 (?:record )?ditahan/);
+assert.match(status,/235 (?:record )?pending/);
+assert.match(status,/76 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);

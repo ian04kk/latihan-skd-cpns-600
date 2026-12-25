@@ -829,6 +829,117 @@
           101
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-07-021",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 4,
+      "level": "Sumber 2024",
+      "topic": "Gagasan Utama",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "(1) Kebanyakan manusia lebih kuat lapar daripada haus. (2) Manusia masih dapat bertahan hidup meski kehilangan separuh atau semua persediaan hidrat arang dan lemak. (3) Akan tetapi, jika ia kekurangan air 10% saja, tubuhnya akan terancam bahaya. (4) Jika kekurangan itu sampai 25%, ia berhadapan dengan maut. (5) Sehingga rasa haus lebih berbahaya dibandingkan dengan rasa lapar. Kalimat utama paragraf tersebut ada pada kalimat ...",
+      "options": [
+        "1",
+        "2 dan 3",
+        "3",
+        "4",
+        "1 dan 5"
+      ],
+      "correctIndex": 4,
+      "explanation": "Kalimat utama adalah kalimat yang berisi penggalan intisari dari paragraf yang memuat keseluruhan isi. Pada paragraf tersebut kalimat utama dapat ditemukan pada awal dan akhir paragraf (variatif) karena pada awal dan akhir paragraf menyatakan hal yang sama. Jadi, kalimat utama pada paragraf tersebut berada di dua tempat.\nKUNCI JAWABAN: E. 1 dan 5",
+      "sourcePages": {
+        "questions": [
+          119,
+          120
+        ],
+        "explanations": [
+          126
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-07-022",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 11,
+      "level": "Sumber 2024",
+      "topic": "Gagasan Utama",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Simbiosis merupakan hubungan antara dua makhluk hidup yang berbeda. Simbiosis komensalisme terjadi jika satu makhluk hidup diuntungkan, yang lain tidak diuntungkan. Simbiosis parasitisme merupakan hubungan makhluk hidup yang satu untung dan yang lain rugi. Simbiosis mutualisme adalah hubungan dua makhluk hidup yang saling menguntungkan. Kalimat utama paragraf tersebut adalah ...",
+      "options": [
+        "Ada berbagai macam simbiosis yang diketahui oleh manusia.",
+        "Simbiosis komensalisme terjadi jika satu makhluk hidup diuntungkan, yang lain tidak diuntungkan.",
+        "Simbiosis merupakan hubungan antara dua makhluk hidup yang berbeda.",
+        "Simbiosis parasitisme merupakan hubungan makhluk hidup yang satu untung dan yang lain rugi.",
+        "Simbiosis mutualisme adalah hubungan dua makhluk hidup yang saling menguntungkan."
+      ],
+      "correctIndex": 2,
+      "explanation": "Kalimat utama pada paragraf tersebut berada di awal (deduktif). Di awal paragraf dinyatakan bahwa simbiosis merupakan hubungan antara dua makhluk hidup yang berbeda dan setelahnya baru berupa kalimat-kalimat penjelas.\nKUNCI JAWABAN: C. Simbiosis merupakan hubungan antara dua makhluk hidup yang berbeda.",
+      "sourcePages": {
+        "questions": [
+          122
+        ],
+        "explanations": [
+          127,
+          128
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-07-023",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Gagasan Utama",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "(1) Orang yang suka merokok sangat berpotensi terkena penyakit jantung dan paru-paru. (2) Dampak lain yang berhubungan dengan keturunan yakni berakibat pada kemandulan. (3) Bagi seorang ibu hamil, jika dia seorang perokok, maka ia akan mengalami gangguan pada janinnya. (4) Demikianlah bahaya dari merokok. Kalimat utama paragraf di atas terletak pada kalimat ke ...",
+      "options": [
+        "(4)",
+        "(2)",
+        "(1)",
+        "(5)",
+        "(3)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kalimat utama terletak pada kalimat terakhir (4). Pada kalimat terakhir dinyatakan “demikianlah bahaya dari merokok” dan kalimat-kalimat sebelumnya menjelaskan bahaya-bahaya yang berasal dari merokok.\nKUNCI JAWABAN: A. (4)",
+      "sourcePages": {
+        "questions": [
+          123
+        ],
+        "explanations": [
+          128
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-07-024",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 20,
+      "level": "Sumber 2024",
+      "topic": "Gagasan Utama",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Bertanya membuat seseorang memiliki kepekaan terhadap peristiwa-peristiwa yang terjadi di sekitar kita. Dari kegiatan tersebut, kita akan memperoleh informasi tentang berbagai hal yang sebelumnya tidak diketahui. Dalam segala aspek kehidupan kita pasti melakukan kegiatan bertanya. Siswa di sekolah akan bertanya kepada guru tentang materi pelajaran yang belum dipahaminya. Siswa melakukan kegiatan bertanya sebagai proses memahami materi secara utuh. Jadi berbagai manfaat bisa kita peroleh dengan bertanya. Gagasan utama paragraf tersebut adalah ...",
+      "options": [
+        "Bertanya membuat seseorang lebih peka terhadap peristiwa sekitar.",
+        "Kita bisa mengetahui segala hal yang tidak diketahui.",
+        "Berbagai manfaat bisa kita peroleh dengan bertanya.",
+        "Bertanya digunakan dalam setiap aspek kehidupan.",
+        "Bertanya menandakan siswa dapat menyerap materi pelajaran."
+      ],
+      "correctIndex": 2,
+      "explanation": "Gagasan utama pada wacana tersebut adalah “berbagai manfaat bisa diperoleh dengan bertanya”. Sementara kalimat-kalimat sebelumnya berisi penjelasan tentang manfaat dari bertanya.\nKUNCI JAWABAN: C. Berbagai manfaat bisa kita peroleh dengan bertanya.",
+      "sourcePages": {
+        "questions": [
+          124,
+          125
+        ],
+        "explanations": [
+          129
+        ]
+      }
     }
   ]
 }

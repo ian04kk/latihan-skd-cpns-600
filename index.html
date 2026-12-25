@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=143;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=244;
-const ALFAIZ_REVIEW_QUEUE_COUNT=80;
-const ALFAIZ_RECONSTRUCTED_COUNT=30;
-const ALFAIZ_KNOWN_DEFECT_COUNT=83;
+const ALFAIZ_ACTIVE_COUNT=159;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=235;
+const ALFAIZ_REVIEW_QUEUE_COUNT=76;
+const ALFAIZ_RECONSTRUCTED_COUNT=34;
+const ALFAIZ_KNOWN_DEFECT_COUNT=80;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -4225,41 +4225,49 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-07-001": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      119,
-      125
+      119
     ],
     "sourceExplanationPages": [
-      126,
-      129
+      126
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 1,
+    "explanationOverride": "Gagasan utama adalah sebuah topik atau pembahasan yang nantinya akan dibahas di dalam sebuah paragraf. Gagasan utama bersifat yang paling umum dibandingkan dengan kalimat-kalimat yang lain. Pada teks tersebut gagasan utama berada di bagian awal paragraf (deduktif) yaitu ancaman terhadap hewan bekantan di Kalimantan.\nKUNCI JAWABAN: C. Ancaman terhadap hewan bekantan di Kalimantan."
   },
   "ALF-TWK-07-006": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      119,
-      125
+      120
     ],
     "sourceExplanationPages": [
-      127,
-      129
+      127
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 6,
+    "explanationOverride": "Kalimat utama pada paragraf tersebut yaitu terdapat pada awal kalimat (deduktif). Hal ini karena kalimat selanjutnya merupakan penjelasan dari kalimat utama yang ada di awal paragraf.\nKUNCI JAWABAN: C. Musim penghujan menyebabkan banyak tempat yang tergenang, satwa-satwa yang tinggal di dalam tanah mencari tempat lain yang lebih aman.",
+    "optionOverrides": {
+      "0": "Ditemukan dua ekor satwa berbahaya ini sangat meresahkan warga.",
+      "1": "Warga masyarakat berusaha mengevakuasi dua ekor ular piton yang masuk ke pemukiman warga.",
+      "2": "Musim penghujan menyebabkan banyak tempat yang tergenang, satwa-satwa yang tinggal di dalam tanah mencari tempat lain yang lebih aman.",
+      "3": "Tidak hanya di rumah-rumah penduduk, warga juga menemukan beberapa ular piton yang berada di atas pohon.",
+      "4": "Dua ekor piton masuk ke pemukiman warga."
+    }
   },
   "ALF-TWK-07-007": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      119,
-      125
+      120,
+      121
     ],
     "sourceExplanationPages": [
-      127,
-      129
+      127
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 7,
+    "explanationOverride": "Gagasan utama pada paragraf tersebut berada di akhir paragraf (induktif). Dinyatakan bahwa berbagai penyakit muncul akibat banjir lumpur. Kemudian kalimat-kalimat selanjutnya menjelaskan berbagai jenis penyakit.\nKUNCI JAWABAN: C. Bencana banjir lumpur menimbulkan berbagai penyakit."
   },
   "ALF-TWK-08-001": {
     "correctIndex": 2,
@@ -4846,17 +4854,23 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-07-005": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      119,
-      125
+      120
     ],
     "sourceExplanationPages": [
-      126,
-      129
+      126
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "questionOverride": "Dari uji praklinik maupun klinik dapat disimpulkan bahwa pare sangat berpeluang dijadikan sumber fitofarmaka antidiabetes. Penelitian pare sebagai antidiabetes diawali dengan pembuktian secara alamiah mengenai kemampuannya menurunkan kadar glukosa darah pada hewan uji dalam kondisi normal maupun diabetes. Dilaporkan, ekstrak air buah pare menunjukkan efek hipoglikemik (menurunkan kadar glukosa darah) pada orang normal maupun diabetes yang diinduksi streptozotosin. Gagasan yang terkandung dalam penggalan wacana tersebut ialah...",
-    "explanationOverride": "Gagasan utama terdapat pada awal paragraf (deduktif), yaitu hasil uji praklinik dan klinik tentang pare. Kalimat-kalimat berikutnya menjelaskan hasil pengujian tersebut. Kunci C."
+    "sourceQuestionNumber": 5,
+    "questionOverride": "Dari uji praklinik maupun klinik dapat disimpulkan bahwa pare sangat berpeluang dijadikan sumber fitofarmaka antidiabetes. Penelitian pare sebagai antidiabetes diawali dengan pembuktian secara alamiah mengenai kemampuannya menurunkan kadar glukosa darah pada hewan uji dalam kondisi normal maupun diabetes. Dilaporkan, ekstrak air buah pare menunjukkan efek hipoglikemik (menurunkan kadar glukosa darah) pada orang normal maupun diabetes yang diinduksi streptozotosin. Gagasan yang terkandung dalam penggalan wacana tersebut ialah ...",
+    "explanationOverride": "Gagasan yang terkandung dalam wacana pada paragraf tersebut berada di awal paragraf (deduktif). Pada awal paragraf menyatakan tentang hasil uji praklinik dan klinik dari pare, dan pada kalimat selanjutnya menjelaskan tentang hasil uji tersebut.\nKUNCI JAWABAN: C. Hasil uji praklinik dan klinik tentang pare.",
+    "optionOverrides": {
+      "0": "Pare sangat berpeluang dijadikan sumber fitofarmaka antidiabetes.",
+      "1": "Penelitian pare sebagai antidiabetes diawali dengan pembuktian.",
+      "2": "Hasil uji praklinik dan klinik tentang pare.",
+      "3": "Pare menurunkan kadar glukosa darah pada hewan uji.",
+      "4": "Ekstrak air buah pare menurunkan kadar glukosa darah pada orang normal."
+    }
   },
   "ALF-TIU-07-004": {
     "correctIndex": 4,
@@ -6184,6 +6198,279 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       "3": "Bela negara adalah semangat dan jiwa warga negara yang tercermin dalam sikap dan perilaku untuk menghormati, menjaga, dan memelihara keutuhan wilayah, kedaulatan, dan martabat bangsa dan negara sesuai dengan norma-norma hukum dan etika.",
       "4": "Bela negara adalah pengabdian dan pengorbanan warga negara yang dilandasi oleh rasa cinta, hormat, dan loyalitas terhadap bangsa dan negara dalam rangka menegakkan kebenaran, keadilan, dan kesejahteraan bagi seluruh rakyat Indonesia"
     }
+  },
+  "ALF-TWK-07-002": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      119
+    ],
+    "sourceExplanationPages": [
+      126
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 2,
+    "explanationOverride": "Ide pokok atau gagasan utama pada paragraf di atas dapat ditemukan pada awal kalimat (deduktif). Dikarenakan kalimat-kalimat setelahnya berupa penjelasan dari kalimat utama yang ada di awal paragraf.\nKUNCI JAWABAN: A. Kegunaan bahan bakar minyak",
+    "optionOverrides": {
+      "0": "Kegunaan bahan bakar minyak",
+      "1": "Berbagai jenis kendaraan",
+      "2": "Bahan bakar rumah tangga",
+      "3": "Manfaat pertalite dan minyak tanah",
+      "4": "Ibu menggunakan minyak tanah"
+    }
+  },
+  "ALF-TWK-07-003": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      119
+    ],
+    "sourceExplanationPages": [
+      126
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 3,
+    "questionOverride": "Menjaga kebersihan di lingkungan Privat Al-Faiz tidak hanya dilakukan oleh petugas kebersihan saja. Menjaga kebersihan juga harus dilakukan para siswa. Para pengajar juga bertanggung jawab untuk menjaga kebersihan lingkungan Al-Faiz. Seluruh karyawan tanpa terkecuali harus sigap menjaga kebersihan lingkungan. Semua warga yang ada di Privat Al-Faiz wajib menjaga kebersihan lingkungan agar belajar semakin nyaman. Gagasan utama pada paragraf di atas adalah ...",
+    "explanationOverride": "Dalam paragraf tersebut gagasan utama berada di akhir paragraf (induktif). Pada kalimat-kalimat awal merupakan penjelasan dari kalimat yang ada di akhir paragraf. Sehingga gagasan utama pada paragraf di atas adalah menjaga kebersihan lingkungan Privat Al-Faiz adalah tugas semua.\nKUNCI JAWABAN: E. Menjaga kebersihan lingkungan Privat Al-Faiz adalah tugas semua.",
+    "optionOverrides": {
+      "0": "Menjaga kebersihan Privat Al-Faiz adalah tugas petugas kebersihan.",
+      "1": "Menjaga kebersihan Privat Al-Faiz bukan hanya tugas petugas kebersihan saja.",
+      "2": "Siswa Al-Faiz perlu menjaga kebersihan lingkungan.",
+      "3": "Tanggung jawab kebersihan adalah tugas para pengajar di Privat Al-Faiz.",
+      "4": "Menjaga kebersihan lingkungan Privat Al-Faiz adalah tugas semua."
+    }
+  },
+  "ALF-TWK-07-008": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      121
+    ],
+    "sourceExplanationPages": [
+      127
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 8,
+    "explanationOverride": "Paragraf tersebut membahas tentang apa itu pupuk organik sehingga dapat dikatakan bahwa ide pokok paragraf tersebut tentang pengertian pupuk organik.\nKUNCI JAWABAN: C. Pengertian pupuk organik.",
+    "optionOverrides": {
+      "0": "Pupuk dari kotoran hewan",
+      "1": "Sisa-sisa makhluk hidup",
+      "2": "Pengertian pupuk organik",
+      "3": "Kotoran manusia dapat dijadikan pupuk",
+      "4": "Pupuk organik yang berasal dari sisa tumbuhan misalnya tanaman orok-orok"
+    }
+  },
+  "ALF-TWK-07-009": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      121
+    ],
+    "sourceExplanationPages": [
+      127
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 9,
+    "explanationOverride": "Ide pokok yang terdapat pada paragraf tersebut berada di dalam paragraf (ineratif). Pada paragraf tersebut dijelaskan mengenai kebiasaan makan berdiri yang tidak baik dan belum adanya penelitian bahwa makan sambil berdiri dapat mengurangi kalori dalam tubuh manusia.\nKUNCI JAWABAN: D. Tidak ada hasil penelitian yang menunjukkan bahwa makan sambil berdiri adalah cara efektif untuk mengurangi kalori tubuh.",
+    "optionOverrides": {
+      "0": "Kebiasaan makan sambil berdiri adalah kebiasaan yang lumrah.",
+      "1": "Makan sambil duduk cenderung mengurangi kecepatan makanmu.",
+      "2": "Sejak kecil, harus dibiasakan untuk tidak makan sambil berdiri.",
+      "3": "Tidak ada hasil penelitian yang menunjukkan bahwa makan sambil berdiri adalah cara efektif untuk mengurangi kalori tubuh.",
+      "4": "Makan sambil berdiri atau sambil duduk tidak ada perbandingan yang sangat signifikan."
+    }
+  },
+  "ALF-TWK-07-010": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      121
+    ],
+    "sourceExplanationPages": [
+      127
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 10,
+    "optionOverrides": {
+      "4": "Hiu blacktip menepi karena mengikuti mangsanya"
+    },
+    "explanationOverride": "Paragraf di atas memiliki gagasan utama yang berada di awal paragraf (deduktif). Di awal dinyatakan bahwa terdapat sekumpulan hiu blacktip menepi ke bibir Pantai Nusa Dua. Kemudian setelahnya menjelaskan fenomena tersebut.\nKUNCI JAWABAN: A. Fenomena hiu blacktip yang menepi ke pantai Nusa Dua."
+  },
+  "ALF-TWK-07-013": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      122
+    ],
+    "sourceExplanationPages": [
+      128
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 12,
+    "originalExtractedCorrectIndex": 1,
+    "questionOverride": "Sebanyak ratusan ruko di kawasan pabrik dan pergudangan Jalan Raya Terong, Kabupaten Sukasaya pada Selasa siang mendadak roboh. Namun, sama sekali tidak ada korban jiwa maupun korban luka dalam peristiwa tersebut. Dugaan sementara, ratusan ruko itu ambruk akibat konstruksi bangunan yang sudah tidak kuat. Salah satu saksi mata kejadian saat dihubungi BeritaKota via telepon menuturkan bahwa ruko tersebut ambruk begitu saja. Ide pokok paragraf tersebut adalah ...",
+    "explanationOverride": "Ide pokok yang terdapat di paragraf tersebut berada di dalam paragraf (ineratif). Dinyatakan bahwa ratusan ruko itu ambruk akibat konstruksi bangunan yang sudah tidak kuat.\nKUNCI JAWABAN: A. Ratusan ruko ambruk karena konstruksi kurang kuat.",
+    "optionOverrides": {
+      "0": "Ratusan ruko ambruk karena konstruksi kurang kuat.",
+      "1": "Sukasaya adalah kawasan pabrik dan pergudangan.",
+      "2": "Tidak ada korban jiwa maupun luka dalam peristiwa tersebut.",
+      "3": "Ratusan ruko mendadak roboh.",
+      "4": "Seorang saksi mata menuturkan ratusan ruko ambruk begitu saja."
+    }
+  },
+  "ALF-TWK-07-014": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      122
+    ],
+    "sourceExplanationPages": [
+      128
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 13,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Gagasan utama yang terdapat pada teks tersebut adalah tentang dampak yang diakibatkan oleh perang gerilya yang dirasakan oleh masyarakat.\nKUNCI JAWABAN: B. Dampak perang gerilya bagi kehidupan masyarakat."
+  },
+  "ALF-TWK-07-015": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      123
+    ],
+    "sourceExplanationPages": [
+      128
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 14,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Gagasan pada kalimat yang bercetak miring dapat dinyatakan ulang tanpa mengubah maknanya, yaitu dengan kalimat “Kematian akibat penyakit ginjal kronis yang dilaporkan oleh WHO terjadi pada 850.000 orang setiap tahunnya”. Sehingga jawaban yang paling tepat adalah opsi D.\nKUNCI JAWABAN: D. Kematian akibat penyakit ginjal kronis yang dilaporkan oleh WHO terjadi pada 850.000 orang setiap tahunnya."
+  },
+  "ALF-TWK-07-017": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      123
+    ],
+    "sourceExplanationPages": [
+      128
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 16,
+    "originalExtractedCorrectIndex": 0,
+    "questionOverride": "Gedung-gedung kesehatan pada tingkat kecamatan dan kelurahan di wilayah Sukasaya berada dalam kondisi yang tidak baik. Banyak di antara gedung-gedung tersebut bangunannya hampir roboh. Sejumlah 30 gedung kesehatan dari 90 bangunan terhitung rusak. Banyak bangunan kesehatan yang pada bagian kusen dan temboknya mulai retak. Gagasan utama pada paragraf di atas adalah ...",
+    "explanationOverride": "Gagasan utama yang terdapat dalam paragraf tersebut berada pada awal paragraf (deduktif). Pada awal paragraf dinyatakan bahwa gedung-gedung kesehatan di wilayah Sukasaya berada dalam kondisi yang tidak baik. Sehingga bisa dinyatakan bahwa kondisi gedung kesehatan di wilayah Sukasaya mengalami kerusakan.\nKUNCI JAWABAN: D. Banyak bangunan kesehatan rusak di wilayah Sukasaya."
+  },
+  "ALF-TWK-07-018": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      124
+    ],
+    "sourceExplanationPages": [
+      128,
+      129
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 17,
+    "optionOverrides": {
+      "0": "Ujian hidup seseorang",
+      "1": "Kebahagiaan keluarga",
+      "2": "Seseorang yang memiliki harta",
+      "3": "Tanggung jawab yang berwenang",
+      "4": "Ujian dalam memanfaatkan ilmu"
+    },
+    "explanationOverride": "Ide pokok pada paragraf tersebut berada di awal paragraf (deduktif). Di awal paragraf dinyatakan bahwa seseorang akan diuji dengan apa yang dia miliki. Kemudian kalimat-kalimat selanjutnya berisi penjelasan setiap orang akan diuji dengan apa yang dimilikinya. Sehingga jawaban yang paling tepat adalah A.\nKUNCI JAWABAN: A. Ujian hidup seseorang."
+  },
+  "ALF-TWK-07-019": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      124
+    ],
+    "sourceExplanationPages": [
+      129
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 18,
+    "questionOverride": "Sampah plastik hingga kini masih menjadi masalah serius bagi Indonesia dan juga negara lain di dunia. Di Nusantara, sampah plastik tak hanya dijumpai di wilayah darat, tetapi juga sudah menyebar luas ke wilayah laut yang luasnya mencapai dua pertiga dari total luas Indonesia. Semua pihak diimbau untuk terus terlibat dalam penanganan sampah plastik yang ada di lautan. Semakin banyak sampah di laut maka semakin besar ancaman bagi kelestarian ekosistem di laut. (Sumber: www.detik.com) Ide pokok paragraf tersebut adalah ...",
+    "explanationOverride": "Ide pokok pada paragraf tersebut berada di awal paragraf (deduktif) yang menyatakan bahwa sampah plastik menjadi masalah serius tidak hanya di Indonesia tetapi juga di negara lain. Sementara kalimat-kalimat selanjutnya berisi tambahan informasi pada kalimat pertama.\nKUNCI JAWABAN: A. Sampah plastik menjadi persoalan serius.",
+    "optionOverrides": {
+      "0": "Sampah plastik menjadi persoalan serius.",
+      "1": "Sampah menjadi ancaman kelestarian laut.",
+      "2": "Sampah plastik tidak hanya ada di darat, tetapi juga di laut.",
+      "3": "Himbauan untuk terlibat dalam penanganan sampah plastik di lautan.",
+      "4": "Keterlibatan semua pihak dalam penanganan sampah plastik."
+    }
+  },
+  "ALF-TWK-07-020": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      124
+    ],
+    "sourceExplanationPages": [
+      129
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 19,
+    "originalExtractedCorrectIndex": 2,
+    "questionOverride": "Dampak merebaknya penyebaran pandemi COVID-19 dari negeri Cina mulai mengancam berbagai bidang bisnis termasuk perhotelan. Jumlah tamu, baik dari luar negeri maupun dalam negeri merosot hingga tingkat hunian hotel di berbagai daerah berkurang hingga sepuluh persen bahkan lebih. Ide pokok paragraf tersebut adalah ...",
+    "explanationOverride": "Ide pokok pada teks tersebut berada di awal (deduktif) yang menyatakan bahwa terdapat dampak penyebaran COVID-19 yang mengancam bisnis termasuk perhotelan. Sementara kalimat-kalimat selanjutnya merupakan tambahan informasi untuk kalimat pertama.\nKUNCI JAWABAN: A. Dampak penyebaran COVID-19 terhadap bisnis perhotelan.",
+    "optionOverrides": {
+      "0": "Dampak penyebaran COVID-19 terhadap bisnis perhotelan.",
+      "1": "Penyebaran COVID-19 dari negeri Cina.",
+      "2": "COVID-19 mengancam bisnis perhotelan di Cina.",
+      "3": "Dampak COVID-19 terhadap penghuni hotel di berbagai daerah.",
+      "4": "Dampak penyebaran COVID-19 dirasakan oleh para pengusaha."
+    }
+  },
+  "ALF-TWK-07-021": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      119,
+      120
+    ],
+    "sourceExplanationPages": [
+      126
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-07-022": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      122
+    ],
+    "sourceExplanationPages": [
+      127,
+      128
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-07-023": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      123
+    ],
+    "sourceExplanationPages": [
+      128
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-07-024": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      124,
+      125
+    ],
+    "sourceExplanationPages": [
+      129
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
   }
 });
 
@@ -6292,7 +6579,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TWK-02-021": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-02-022": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-03-011": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
-  "ALF-TWK-07-019": "Ditahan: pembahasan membahas COVID-19, sedangkan stem membahas sampah plastik.",
   "ALF-TWK-08-010": "Ditahan: pembahasan tidak menjelaskan persoalan kalimat tidak logis tentang kangkung.",
   "ALF-TWK-08-020": "Ditahan: pembahasan menyebut contoh 'Utami tidak makan sambal' yang tidak sesuai dengan stem/pilihan soal.",
   "ALF-TIU-01-008": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
@@ -6347,8 +6633,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TKP-05-007": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
-  "ALF-TWK-07-010": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
-  "ALF-TWK-07-017": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TIU-02-008": "Ditahan: opsi mengandung footer halaman/tema atau materi pertanyaan lain yang tidak boleh menjadi bagian dari pilihan jawaban.",
   "ALF-TIU-02-017": "Ditahan: opsi mengandung footer halaman/tema atau materi pertanyaan lain yang tidak boleh menjadi bagian dari pilihan jawaban.",
   "ALF-TIU-03-018": "Ditahan: opsi terakhir tercampur footer halaman, nomor halaman, dan tema berikutnya.",
@@ -6376,8 +6660,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:30,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:112,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:34,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:128,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
