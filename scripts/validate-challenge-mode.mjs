@@ -51,7 +51,7 @@ const alfaizItems=alfaizArchive.filter(q=>ALFAIZ_VERIFIED_IDS.has(q.id)).map(q=>
   if(evidence.optionOverrides)for(const [index,value] of Object.entries(evidence.optionOverrides))options[Number(index)]=value;
   return {...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),options,correctIndex:evidence.correctIndex,sourceVerified:true,sourceQuestionPages:evidence.sourceQuestionPages.slice(),sourceExplanationPages:evidence.sourceExplanationPages.slice(),...(evidence.optionScores?{optionScores:evidence.optionScores.slice()}:{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'};
 });
-if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93||alfaizItems.length!==35||pendingAlfaiz.length!==312||ALFAIZ_VERIFIED_IDS.size!==35)throw new Error('Inventaris Al Faiz harus memuat 440 arsip, 35 verified, 93 quarantined, dan 312 pending.');
+if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93||alfaizItems.length!==47||pendingAlfaiz.length!==300||ALFAIZ_VERIFIED_IDS.size!==47)throw new Error('Inventaris Al Faiz harus memuat 440 arsip, 47 verified, 93 quarantined, dan 300 pending.');
 if([...ALFAIZ_VERIFIED_IDS].some(id=>ALFAIZ_QUARANTINED_IDS.has(id)))throw new Error('ID Al Faiz tidak boleh sekaligus verified dan quarantined.');
 const alfaizCounts={TWK:0,TIU:0,TKP:0};
 let tkpRubricCount=0;
@@ -71,7 +71,7 @@ for(const q of alfaizItems){
     if(q.section!=='TKP'||q.optionScores.length!==5||q.optionScores.some(value=>!Number.isInteger(value)||value<1||value>5)||q.optionScores[q.correctIndex]!==5)throw new Error(q.id+': rubrik skor TKP sumber tidak valid.');
   }else if(q.section==='TKP')throw new Error(q.id+': tabel skor TKP dari PDF belum dimasukkan.');
 }
-if(alfaizCounts.TWK!==22||alfaizCounts.TIU!==6||alfaizCounts.TKP!==7||tkpRubricCount!==7)throw new Error('Distribusi mode Al Faiz atau rubrik TKP salah: '+JSON.stringify({alfaizCounts,tkpRubricCount}));
+if(alfaizCounts.TWK!==24||alfaizCounts.TIU!==11||alfaizCounts.TKP!==12||tkpRubricCount!==12)throw new Error('Distribusi mode Al Faiz atau rubrik TKP salah: '+JSON.stringify({alfaizCounts,tkpRubricCount}));
 if([...ALFAIZ_QUARANTINED_IDS,...ALFAIZ_VERIFIED_IDS].some(id=>!alfaizArchive.some(q=>q.id===id)))throw new Error('ID Al Faiz terverifikasi/karantina tidak ditemukan pada arsip.');
 if(!html.includes('function getAlfaizQuestionBank')||!html.includes('value="alfaiz"')||!html.slice(html.indexOf('function getActiveQuestionBank'),html.indexOf('function getAlfaizQuestionBank')).includes('const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK]')||!html.includes('q.sourceVerified===true'))throw new Error('Mode Al Faiz harus berdiri terpisah dari Advance/CAT dan memfilter verified saja.');
 
@@ -92,7 +92,7 @@ const inventory={
   alfaizPending:pendingAlfaiz.length,
   total:all.length
 };
-const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:35,alfaizArchive:440,alfaizQuarantined:93,alfaizPending:312,total:685};
+const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:47,alfaizArchive:440,alfaizQuarantined:93,alfaizPending:300,total:685};
 for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Error('Inventaris '+k+' berubah: '+inventory[k]+' bukan '+expected[k]);
 
 const sourceIds=new Set();
