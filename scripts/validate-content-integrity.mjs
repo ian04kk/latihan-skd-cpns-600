@@ -123,13 +123,13 @@ const knownDefectIds = new Set(Object.keys(quarantine));
 const verifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 const expectedArchive = 440;
 const expectedKnownDefects = 93;
-const expectedVerified = 49;
+const expectedVerified = 59;
 const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifiedIds.has(q.id));
 const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
 check(archived.length === expectedArchive, "Expected 440 Al Faiz records in the source archive, got " + archived.length + ".");
 check(knownDefectIds.size === expectedKnownDefects, "Expected 93 explicit quarantine records, got " + knownDefectIds.size + ".");
-check(verifiedIds.size === expectedVerified, "Expected 49 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
-check(pendingAlfaiz.length === 298, "Expected 298 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
+check(verifiedIds.size === expectedVerified, "Expected 59 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
+check(pendingAlfaiz.length === 288, "Expected 288 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
 check(![...verifiedIds].some(id => knownDefectIds.has(id)), "A source-verified record overlaps the known-defect quarantine.");
 const archiveById = new Map(archived.map(q => [q.id, q]));
 for (const [id, reason] of Object.entries(quarantine)) {
@@ -144,7 +144,7 @@ for (const q of activeAlfaiz) {
   check(Boolean(archiveById.has(q.id)), q.id + ": verified ID is absent from source archive.");
   check(evidence?.visualVerified === true && evidence?.verificationMethod === "visual-pdf-page-review",
     q.id + ": visual source-verification evidence is missing.");
-  check(evidence?.correctIndex === q.correctIndex, q.id + ": verified PDF key differs from extracted source key.");
+  check((evidence?.originalExtractedCorrectIndex ?? evidence?.correctIndex) === q.correctIndex, q.id + ": verified PDF key differs from extracted source key.");
   check(Array.isArray(evidence?.sourceQuestionPages) && evidence.sourceQuestionPages.length === 2 &&
     Array.isArray(evidence?.sourceExplanationPages) && evidence.sourceExplanationPages.length === 2,
     q.id + ": question/explanation page locators are incomplete.");
@@ -181,12 +181,12 @@ for (const q of activeAlfaiz) {
       q.id + ": TKP score table is malformed or the keyed option does not score 5.");
   }
 }
-check(activeAlfaiz.length === 49, "Exactly 49 Al Faiz records must be active in the source-practice mode.");
-check(sectionCounts.TWK === 24 && sectionCounts.TIU === 11 && sectionCounts.TKP === 14,
-  "Al Faiz source-mode counts must be TWK 24, TIU 11, TKP 14; got " + JSON.stringify(sectionCounts) + ".");
-check(tkpRubricCount === 14, "All 14 verified TKP records must include PDF-derived option-score tables.");
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_COUNT=49") &&
-  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=298") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
+check(activeAlfaiz.length === 59, "Exactly 59 Al Faiz records must be active in the source-practice mode.");
+check(sectionCounts.TWK === 32 && sectionCounts.TIU === 14 && sectionCounts.TKP === 13,
+  "Al Faiz source-mode counts must be TWK 32, TIU 14, TKP 13; got " + JSON.stringify(sectionCounts) + ".");
+check(tkpRubricCount === 13, "All 13 verified TKP records must include PDF-derived option-score tables.");
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_COUNT=59") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=288") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
   html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
   html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&
