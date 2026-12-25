@@ -44,6 +44,10 @@ const alfaizItems=[];
 if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==440||ALFAIZ_QUARANTINED_IDS.size!==440)throw new Error('Seluruh 440 record Al Faiz wajib berada di arsip nonaktif sampai PDF sumber diverifikasi.');
 
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaizItems];
+const removedTiuAnalogy=BANK.filter(q=>q.section==='TIU'&&q.topic==='Analogi Kata dan Kalimat');
+const removedTiuAnalogyIds=new Set(removedTiuAnalogy.map(q=>q.id));
+if(removedTiuAnalogy.length!==17||removedTiuAnalogyIds.size!==17)throw new Error('Jumlah soal Analogi Kata dan Kalimat yang dicoret dari kurikulum harus tepat 17 record.');
+
 
 const inventory={
   core:BANK.length,
@@ -74,13 +78,18 @@ for(const q of all){
 }
 
 const engineStart=html.indexOf('function veryHardHash');
-const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
+const engineEnd=html.indexOf('const SKD_2026_REMOVED_TIU_SYLLABUS_IDS',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
 const sandbox={shuffle:items=>items.slice()};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
 const api=sandbox.__api;
-const hard=all.map(q=>api.createVeryHardVersion(q));
-if(hard.length!==685)throw new Error('Jumlah versi Advance harus sama dengan 685 soal aktif yang telah lolos integrasi dan validasi.');
+const removedFiguralOdd=BANK.filter(q=>q.section==='TIU'&&api.createVeryHardVersion(q).veryHardType==='TIU-FIGURAL-ODD');
+if(removedFiguralOdd.length!==1)throw new Error('Harus ada tepat satu record tipe Ketidaksamaan figural lama yang dicoret.');
+const removedSyllabusIds=new Set([...removedTiuAnalogyIds,...removedFiguralOdd.map(q=>q.id)]);
+if(removedSyllabusIds.size!==18)throw new Error('Jumlah butir submateri yang dicoret tidak sesuai inventaris.');
+const activeAll=all.filter(q=>!removedSyllabusIds.has(q.id));
+const hard=activeAll.map(q=>api.createVeryHardVersion(q));
+if(hard.length!==667||activeAll.some(q=>removedSyllabusIds.has(q.id)))throw new Error('Jumlah pool aktif SKD 2026 harus 667; 17 soal analogi verbal dan satu soal ketidaksamaan figural yang dicoret tidak boleh masuk latihan atau CAT.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
 if(api.CAT_DURATION_MINUTES!==100||api.CAT_DURATION_NETRA_MINUTES!==130)throw new Error('Durasi CAT umum/netra tidak sesuai ketentuan 2026.');
 if(api.CAT_PASSING_THRESHOLDS.general.TWK!==65||api.CAT_PASSING_THRESHOLDS.general.TIU!==80||api.CAT_PASSING_THRESHOLDS.general.TKP!==166||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].total!==311||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].TIU!==85||api.CAT_PASSING_THRESHOLDS['disability-papua'].total!==286||api.CAT_PASSING_THRESHOLDS['disability-papua'].TIU!==60)throw new Error('Acuan ambang batas kebutuhan umum/khusus SKD 2026 tidak sesuai.');
@@ -122,7 +131,7 @@ function fractionString(a){
   return d===1n?String(n):String(n)+'/'+String(d);
 }
 function verifyTiuProof(q){
-  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL']);
+  const supported=new Set(['TIU-FRACTION','TIU-XY','TIU-SERIES','TIU-RATIO','TIU-FIGURAL','TIU-ANALYTIC','TIU-TABLE','TIU-CAPACITY','TIU-MATRIX','TIU-SILOGISME','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TIU-FIGURAL-MATRIX','TIU-SILOGISME-NARRATIVE-3','TIU-ANALYTIC-ARGUMENT','TIU-ANALYTIC-DISTRIBUTION','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2','TIU-SERIES-TOWER-3','TIU-SERIES-MIXED','TIU-RATIO-MULTIPLICATION','TIU-RATIO-DIVISION','TIU-TABLE-STATEMENT','TIU-ANALYTIC-STATEMENT-LOGIC']);
   if(!supported.has(q.veryHardType))return;
   const d=q.answerProof?.details;
   if(!d)throw new Error(q.id+': jejak perhitungan independen TIU tidak tersedia.');
@@ -143,7 +152,7 @@ function verifyTiuProof(q){
   }else if(q.veryHardType==='TIU-RATIO'){
     const remaining=d.total-d.completed,capacity=d.hours*d.rate*d.days,need=Math.ceil(remaining/capacity);
     if(remaining!==d.remaining||capacity!==d.capacity||need!==d.need||!correct.startsWith(String(need)+' pekerja'))throw new Error(q.id+': produktivitas/rasio pekerja tidak konsisten.');
-  }else if(q.veryHardType==='TIU-FIGURAL'){
+  }else if(q.veryHardType==='TIU-FIGURAL'||q.veryHardType==='TIU-FIGURAL-MATRIX'){
     if(!correct.startsWith(d.expectedCell))throw new Error(q.id+': sel figural tidak cocok dengan jawaban yang dibuktikan.');
   }else if(q.veryHardType==='TIU-ANALYTIC'){
     if(d.uniqueSolutionCount!==1||!correct.startsWith(d.solution.join(' – ')))throw new Error(q.id+': teka-teki analitis tidak memiliki tepat satu solusi.');
@@ -187,6 +196,31 @@ function verifyTiuProof(q){
     const arrows=['↑','→','↓','←'];
     const expected=count+' titik '+arrows[direction];
     if(count!==d.expectedCount||direction!==d.expectedDirection||expected!==d.answer||!correct.startsWith(expected))throw new Error(q.id+': aturan matriks dua sumbu tidak menghasilkan kunci yang dinyatakan.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-STATEMENT-LOGIC'){
+    const variables=d.variables||{};
+    if(!['P','Q','R','S'].every(k=>typeof variables[k]==='string'&&variables[k].trim().length>8)){
+      throw new Error(q.id+': definisi variabel logika tidak lengkap.');
+    }
+    const states=[];
+    for(let mask=0;mask<16;mask++){
+      const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
+      const premises=[state.P||state.Q,!state.P||state.R,!state.Q||state.S,!state.R];
+      if(premises.every(Boolean))states.push(state);
+    }
+    const expectedForms=[
+      ['P','Q'],['P','notS'],['Q','S'],['R','S'],['Q','notS']
+    ];
+    const atom=(value,state)=>value==='notS'?!state.S:state[value];
+    const alwaysTrue=expectedForms.map(([left,right])=>states.every(state=>atom(left,state)&&atom(right,state)));
+    if(states.length!==1||alwaysTrue.filter(Boolean).length!==1||alwaysTrue[2]!==true||
+      JSON.stringify(d.satisfyingAssignments)!==JSON.stringify(states)||
+      !correct.includes(variables.Q)||!correct.includes(variables.S)){
+      throw new Error(q.id+': simpulan logika pernyataan gagal dihitung ulang melalui tabel kebenaran.');
+    }
+    if(!q.question.includes(variables.P)||!q.question.includes(variables.Q)||
+      !q.question.includes(variables.R)||!q.question.includes(variables.S)){
+      throw new Error(q.id+': konteks variabel tidak konsisten dengan redaksi soal.');
+    }
   }else if(q.veryHardType==='TIU-INDUCTIVE'){
     if(!['memperkuat','melemahkan'].includes(d.mode)||![d.pilotBefore,d.pilotAfter,d.controlBefore,d.controlAfter].every(Number.isFinite))throw new Error(q.id+': bukti induktif tidak lengkap.');
     if(d.mode==='memperkuat'&&!correct.includes('relatif sama'))throw new Error(q.id+': penguat argumen tidak mengendalikan faktor perancu.');
@@ -213,6 +247,21 @@ function verifyTiuProof(q){
   }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE'){
     if(!Array.isArray(d.premises)||d.premises.length!==2||d.premiseCount!==2||!q.options[q.correctIndex].startsWith(d.conclusion))throw new Error(q.id+': silogisme naratif tidak cocok dengan dua premis atau simpulan.');
     d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': premis naratif '+(i+1)+' tidak sesuai dengan pembuktian.');});
+  }else if(q.veryHardType==='TIU-SILOGISME-NARRATIVE-3'){
+    const cap=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
+    let expectedPremises=[],expectedConclusion='';
+    if(d.caseIndex===0){
+      expectedPremises=['Semua '+d.b+' wajib melalui kajian risiko','Semua '+d.c+' harus dicatat dalam register pengendalian',cap(d.a)+' memengaruhi keselamatan'];
+      expectedConclusion=cap(d.a)+' harus dicatat dalam register pengendalian.';
+    }else if(d.caseIndex===1){
+      expectedPremises=['Semua '+d.b+' wajib diverifikasi ulang','Semua '+d.c+' hanya dapat disahkan setelah verifikasi',cap(d.a)+' mengalami perubahan setelah evaluasi'];
+      expectedConclusion=cap(d.a)+' hanya dapat disahkan setelah verifikasi.';
+    }else if(d.caseIndex===2){
+      expectedPremises=['Semua '+d.b+' wajib diperiksa secara manual','Semua '+d.c+' harus ditunda penetapannya sampai pemeriksaan selesai',cap(d.a)+' memiliki ketidaksesuaian identitas'];
+      expectedConclusion='Penetapan '+d.a+' harus ditunda sampai pemeriksaan selesai.';
+    }
+    if(d.schema!=='A-to-B-to-C'||d.premiseCount!==3||!Array.isArray(d.premises)||d.premises.length!==3||d.premises.some((p,i)=>p!==expectedPremises[i])||d.conclusion!==expectedConclusion||!correct.startsWith(expectedConclusion))throw new Error(q.id+': silogisme naratif tiga premis tidak sesuai rantai implikasi yang dibuktikan.');
+    d.premises.forEach((premise,i)=>{if(!q.question.includes('Premis '+(i+1)+': '+premise+'.'))throw new Error(q.id+': redaksi premis naratif tiga premis '+(i+1)+' tidak sesuai bukti.');});
   }else if(q.veryHardType==='TIU-ANALYTIC-SCHEDULE'){
     const [P,R,Q,S]=d.solution||[];
     if(d.uniqueSolutionCount!==1||!Array.isArray(d.solution)||d.solution.length!==4||!correct.startsWith(d.solution.join(' → '))||d.constraints?.[0]!==R+' tepat sebelum '+Q||d.constraints?.[1]!==P+' sebelum '+Q||d.constraints?.[2]!==S+' setelah '+Q)throw new Error(q.id+': penjadwalan analitis tidak memiliki urutan tunggal yang konsisten.');
@@ -235,8 +284,84 @@ function verifyTiuProof(q){
     const formatted='Rp '+String(Math.round(total)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
     if(discounted!==d.discounted||tax!==d.taxAmount||total!==d.total||!correct.startsWith(formatted))throw new Error(q.id+': harga akhir setelah diskon, pajak, dan pengiriman tidak konsisten.');
   }else if(q.veryHardType==='TIU-DATA-SUFFICIENCY'){
-    const x=(d.sum+d.difference)/2,y=(d.sum-d.difference)/2;
-    if(x!==d.x||y!==d.y||!correct.startsWith('Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.'))throw new Error(q.id+': kecukupan data tidak terverifikasi secara aljabar.');
+    const standard='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
+    if(d.variant==='algebra'){
+      const x=(d.sum+d.difference)/2,y=(d.sum-d.difference)/2;
+      if(x!==d.x||y!==d.y||x<=0||y<=0||!correct.startsWith(standard)||!q.question.includes(d.statementOne)||!q.question.includes(d.statementTwo))throw new Error(q.id+': kecukupan data aljabar tidak terverifikasi.');
+    }else if(d.variant==='number'){
+      const factorOne=Number(d.factorOne),factorTwo=Number(d.factorTwo),divisor=Number(d.divisor);
+      const expectedOne='Bilangan bulat positif n habis dibagi '+factorOne+'.';
+      const expectedTwo='Bilangan bulat positif n habis dibagi '+factorTwo+'.';
+      if(!Number.isInteger(factorOne)||!Number.isInteger(factorTwo)||factorOne<2||factorTwo<2||
+        gcdBig(BigInt(factorOne),BigInt(factorTwo))!==1n||factorOne*factorTwo!==divisor||
+        d.statementOne!==expectedOne||d.statementTwo!==expectedTwo||
+        !correct.startsWith(standard)||!q.question.includes('habis dibagi '+divisor)||
+        !q.question.includes(expectedOne)||!q.question.includes(expectedTwo)){
+        throw new Error(q.id+': kecukupan data faktor relatif prima tidak lolos pembuktian independen.');
+      }
+    }else if(d.variant==='story'){
+      if(d.rate<=0||d.hours<=0||d.total!==d.rate*d.hours||!correct.startsWith(standard)||!q.question.includes(d.statementOne)||!q.question.includes(d.statementTwo)||!q.question.includes('tanpa waktu henti'))throw new Error(q.id+': kecukupan data soal cerita laju-waktu tidak konsisten.');
+    }else throw new Error(q.id+': varian kecukupan data tidak dikenal.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-STATEMENT-LOGIC'){
+    const expectedPremises=['Setidaknya salah satu dari P atau Q benar.','Jika P benar, maka R benar.','Jika Q benar, maka S benar.','R tidak benar.'];
+    const expectedVariables={P:'dokumen melewati verifikasi fisik',Q:'dokumen memiliki tanda tangan elektronik yang sah',R:'dokumen memperoleh otorisasi pembayaran',S:'dokumen masuk ke arsip final'};
+    if(JSON.stringify(d.premises)!==JSON.stringify(expectedPremises)||JSON.stringify(d.variables)!==JSON.stringify(expectedVariables)||d.correctIndex!==2)throw new Error(q.id+': premis atau pemetaan variabel logika pernyataan berubah.');
+    const satisfies=[];
+    for(let mask=0;mask<16;mask++){
+      const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
+      if((state.P||state.Q)&&(!state.P||state.R)&&(!state.Q||state.S)&&!state.R)satisfies.push(state);
+    }
+    const atom=(value,state)=>value==='notS'?!state.S:state[value];
+    const formTruth=(form,state)=>atom(form.left,state)&&atom(form.right,state);
+    const trueOptions=d.forms.map(form=>satisfies.every(state=>formTruth(form,state)));
+    const correctOption=q.options[q.correctIndex];
+    if(satisfies.length!==1||!satisfies[0]||satisfies[0].P||!satisfies[0].Q||satisfies[0].R||!satisfies[0].S||trueOptions.filter(Boolean).length!==1||trueOptions[2]!==true||correctOption!=='Q dan S benar.'||JSON.stringify(d.satisfyingAssignments)!==JSON.stringify(satisfies))throw new Error(q.id+': tabel kebenaran tidak membuktikan hanya satu simpulan yang benar.');
+    if(expectedPremises.some((p,i)=>!q.question.includes('('+(i+1)+') '+p)))throw new Error(q.id+': premis logika pernyataan tidak tampil sesuai bukti.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-ARGUMENT'){
+    const expected=d.mode==='memperkuat'
+      ?'Jumlah petugas, beban permohonan, jam layanan, indikator, dan tren awal kedua kelompok setara; pembeda utamanya hanya penerapan prosedur baru.'
+      :'Pada periode yang sama, kelompok uji mendapat tambahan petugas dan volume permohonan turun, sedangkan kelompok pembanding tidak mengalami kedua perubahan tersebut.';
+    if(!['memperkuat','melemahkan'].includes(d.mode)||![d.pilotBefore,d.pilotAfter,d.controlBefore,d.controlAfter].every(Number.isFinite)||d.pilotAfter>=d.pilotBefore||correct!==expected)throw new Error(q.id+': uji kekuatan argumen tidak konsisten dengan mode atau data pembanding.');
+    if(d.mode==='memperkuat'&&d.controlAfter<d.controlBefore)throw new Error(q.id+': data pembanding justru membaik pada varian memperkuat.');
+    if(d.mode==='melemahkan'&&(!correct.includes('tambahan petugas')||!correct.includes('volume permohonan turun')))throw new Error(q.id+': varian melemahkan tidak menunjukkan faktor perancu.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-DISTRIBUTION'){
+    const people=d.people,categories=d.categories,solution=d.solution,clues=d.clues;
+    if(!Array.isArray(people)||people.length!==4||new Set(people).size!==4||!Array.isArray(categories)||categories.length!==4||new Set(categories).size!==4||!Array.isArray(solution)||solution.length!==4||new Set(solution).size!==4||!Array.isArray(clues)||!clues.length||d.uniqueSolutionCount!==1)throw new Error(q.id+': data distribusi kategori tidak lengkap.');
+    const all=[];function permute(prefix,rest){if(!rest.length){all.push(prefix);return;}for(let i=0;i<rest.length;i++)permute(prefix.concat(rest[i]),rest.slice(0,i).concat(rest.slice(i+1)));}permute([],categories);
+    const valid=all.filter(assignment=>clues.every(clue=>{const index=people.indexOf(clue.person);if(index<0||!categories.includes(clue.category))return false;const same=assignment[index]===clue.category;return clue.relation==='is'?same:clue.relation==='not'?!same:false;}));
+    const expected=people.map((person,i)=>person+' — '+solution[i]).join('; ');
+    if(valid.length!==1||valid[0].join('|')!==solution.join('|')||correct!==expected)throw new Error(q.id+': distribusi petugas dan kategori tidak memiliki solusi unik yang sama dengan kunci.');
+  }else if(q.veryHardType==='TIU-SERIES-TOWER-1'){
+    const terms=d.terms,diffs=Array.isArray(terms)?terms.slice(1).map((x,i)=>x-terms[i]):[];
+    if(!Array.isArray(terms)||terms.length!==7||diffs.some((x,i)=>i>0&&x-diffs[i-1]!==d.secondDifference)||diffs[0]!==d.firstDifference||diffs[diffs.length-1]+d.secondDifference!==d.nextDifference||terms[6]+d.nextDifference!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola satu menara tidak konsisten dengan selisih tingkat kedua.');
+  }else if(q.veryHardType==='TIU-SERIES-TOWER-2'){
+    const a=d.towerA,b=d.towerB;
+    const diffsA=Array.isArray(a)?a.slice(1).map((x,i)=>x-a[i]):[];
+    const diffsB=Array.isArray(b)?b.slice(1).map((x,i)=>x-b[i]):[];
+    if(!Array.isArray(a)||a.length!==5||!Array.isArray(b)||b.length!==5||diffsA[0]!==d.diffA||diffsB[0]!==d.diffB||diffsA.some((x,i)=>i>0&&x-diffsA[i-1]!==d.accelA)||diffsB.some((x,i)=>i>0&&x-diffsB[i-1]!==d.accelB)||diffsB[3]+d.accelB!==d.nextDifference||b[4]+d.nextDifference!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola dua menara dengan selisih bertingkat tidak konsisten.');
+  }else if(q.veryHardType==='TIU-SERIES-TOWER-3'){
+    const towers=d.towers,first=d.firstDifferences,acc=d.accelerations;
+    if(!Array.isArray(towers)||towers.length!==3||towers.some(row=>!Array.isArray(row)||row.length!==5)||!Array.isArray(first)||first.length!==3||!Array.isArray(acc)||acc.length!==3||towers.some((row,i)=>{const diffs=row.slice(1).map((x,j)=>x-row[j]);return diffs[0]!==first[i]||diffs.some((x,j)=>j>0&&x-diffs[j-1]!==acc[i]);})||first[2]+4*acc[2]!==d.nextDifference||towers[2][4]+d.nextDifference!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola tiga menara dengan selisih bertingkat tidak konsisten.');
+  }else if(q.veryHardType==='TIU-SERIES-MIXED'){
+    const terms=d.terms;
+    if(!Array.isArray(terms)||terms.length!==8||terms.some((x,i)=>i>0&&(i%2===1?x!==terms[i-1]*d.multiplier:x!==terms[i-1]+d.addition))||terms[7]+d.addition!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pola operasi campuran tidak konsisten.');
+  }else if(q.veryHardType==='TIU-RATIO-MULTIPLICATION'){
+    if(d.first*d.factor!==d.answer||d.second*d.factor!==d.targetSecond||!correct.startsWith(String(d.answer)))throw new Error(q.id+': perkalian setara mengubah rasio secara tidak konsisten.');
+  }else if(q.veryHardType==='TIU-RATIO-DIVISION'){
+    if(d.sourceFirst/d.factor!==d.first||d.sourceSecond/d.factor!==d.second||d.second!==d.answer||!correct.startsWith(String(d.answer)))throw new Error(q.id+': pembagian setara mengubah rasio secara tidak konsisten.');
+  }else if(q.veryHardType==='TIU-TABLE-STATEMENT'){
+    const rows=d.rows;
+    if(!Array.isArray(rows)||rows.length!==4||new Set(rows.map(x=>x.name)).size!==4||rows.some(x=>x.good!==x.gross*(100-x.defect)/100||x.hours<=0))throw new Error(q.id+': tabel pernyataan memiliki data dasar tidak valid.');
+    const sorted=rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
+    if(new Set(sorted.map(x=>x.rate.toFixed(10))).size!==4)throw new Error(q.id+': produktivitas pada tabel pernyataan tidak unik.');
+    const highestGross=rows.slice().sort((a,b)=>b.gross-a.gross)[0],lowestDefect=rows.slice().sort((a,b)=>a.defect-b.defect)[0];
+    const truth=[true,highestGross.name===lowestDefect.name,(rows[0].good+rows[2].good)>(rows[1].good+rows[3].good)];
+    const mask=truth.reduce((out,value,index)=>out+(value?(1<<index):0),0);
+    const labels=['Tidak ada pernyataan yang benar.','Hanya pernyataan (1) yang benar.','Hanya pernyataan (2) yang benar.','Pernyataan (1) dan (2) benar.','Hanya pernyataan (3) yang benar.','Pernyataan (1) dan (3) benar.','Pernyataan (2) dan (3) benar.','Pernyataan (1), (2), dan (3) benar.'];
+    const expectedStatements=['Unit '+sorted[0].name+' memiliki produktivitas unit baik per jam tertinggi.','Unit dengan produksi bruto tertinggi juga memiliki persentase cacat terendah.','Jumlah unit baik Unit A dan C lebih besar daripada jumlah unit baik Unit B dan D.'];
+    if(JSON.stringify(d.truth)!==JSON.stringify(truth)||d.correctMask!==mask||!Array.isArray(d.optionMasks)||d.optionMasks.length!==5||new Set(d.optionMasks).size!==5||!d.optionMasks.includes(mask)||correct!==labels[mask]||d.bestUnit!==sorted[0].name||d.highestGrossUnit!==highestGross.name||d.lowestDefectUnit!==lowestDefect.name||JSON.stringify(d.statements)!==JSON.stringify(expectedStatements))throw new Error(q.id+': kombinasi pernyataan tabel tidak cocok dengan perhitungan ulang.');
+    const stemClaims=d.statements||[];
+    if(stemClaims.length!==3||stemClaims.some((s,i)=>!q.question.includes('('+(i+1)+') '+s)))throw new Error(q.id+': redaksi pernyataan tabel tidak cocok dengan data bukti.');
   }else if(q.veryHardType==='TIU-SERIES-FIBONACCI'){
     const a=d.sequence;
     if(!Array.isArray(a)||a.length!==7)throw new Error(q.id+': deret Fibonacci tidak memiliki tujuh suku awal.');
@@ -391,11 +516,11 @@ if(optionLengthErrors.length)throw new Error('Keseimbangan opsi gagal pada '+opt
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
-if(sections.TWK!==245||sections.TIU!==234||sections.TKP!==206)throw new Error('Distribusi subtes versi sulit berubah.');
+if(sections.TWK!==245||sections.TIU!==216||sections.TKP!==206)throw new Error('Distribusi pool aktif SKD 2026 berubah setelah pengecualian submateri yang dicoret.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
-for(const requiredType of ['TIU-CAPACITY','TIU-MATRIX','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TKP-TECH-ADAPTATION','TKP-ANTI-RADIKALISME'])if(!typeCounts[requiredType])throw new Error('Jenis soal variasi 2024–2025 belum terbentuk: '+requiredType+'.');
+for(const requiredType of ['TIU-CAPACITY','TIU-MATRIX','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TKP-TECH-ADAPTATION','TKP-ANTI-RADIKALISME'])if(!typeCounts[requiredType])throw new Error('Jenis soal variasi 2024–2025 belum terbentuk: '+requiredType+'.');
 
 const sampleByType={};
 for(const kind of Object.keys(typeCounts)){
@@ -534,6 +659,15 @@ for(const q of hard){
 }
 if(textQualityErrors.length)throw new Error('Pemeriksaan ejaan KBBI, numerik, dan tanda baca menemukan '+textQualityErrors.length+' temuan: '+JSON.stringify(textQualityErrors.slice(0,60)));
 
+const requiredAdvanceTypes=[
+  'TIU-SILOGISME-NARRATIVE-3','TIU-ANALYTIC-ARGUMENT','TIU-ANALYTIC-DISTRIBUTION',
+  'TIU-DATA-SUFFICIENCY','TIU-RATIO-MULTIPLICATION','TIU-RATIO-DIVISION',
+  'TIU-TABLE-STATEMENT','TIU-ANALYTIC-STATEMENT-LOGIC','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2',
+  'TIU-SERIES-TOWER-3','TIU-SERIES-MIXED','TIU-FIGURAL-MATRIX'
+];
+const missingAdvanceTypes=requiredAdvanceTypes.filter(type=>!typeCounts[type]);
+if(missingAdvanceTypes.length)throw new Error('Cakupan subtipe Advance SKD 2026 belum lengkap: '+missingAdvanceTypes.join(', '));
+console.log('SKD 2026 subtype coverage PASS — '+requiredAdvanceTypes.map(type=>type+': '+typeCounts[type]).join('; '));
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),

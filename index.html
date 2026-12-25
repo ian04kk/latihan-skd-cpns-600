@@ -813,24 +813,24 @@ body[data-theme="dark"] .math-operator{color:#c0ceff}
       <h2>Inventaris bank soal</h2>
       <p class="database-description">Jumlah dihitung dari butir unik yang berhasil dimuat aplikasi. Angka dan distribusi subtes ikut berubah saat data bank atau feed online bertambah.</p>
     </div>
-    <div class="database-total"><strong id="databaseTotal">664</strong><span>SOAL TERSEDIA</span></div>
+    <div class="database-total"><strong id="databaseTotal">667</strong><span>SOAL TERSEDIA</span></div>
   </div>
   <div class="database-subtests" aria-label="Distribusi soal per subtes">
-    <div class="database-subtest"><span>TWK</span><strong id="databaseTwkCount">240</strong></div>
-    <div class="database-subtest"><span>TIU</span><strong id="databaseTiuCount">224</strong></div>
-    <div class="database-subtest"><span>TKP</span><strong id="databaseTkpCount">200</strong></div>
+    <div class="database-subtest"><span>TWK</span><strong id="databaseTwkCount">245</strong></div>
+    <div class="database-subtest"><span>TIU</span><strong id="databaseTiuCount">216</strong></div>
+    <div class="database-subtest"><span>TKP</span><strong id="databaseTkpCount">206</strong></div>
   </div>
   <div class="database-sources" aria-label="Komposisi sumber bank">
-    <span class="database-source">Bank inti <strong id="databaseCoreCount">600</strong></span>
+    <span class="database-source">Bank inti aktif <strong id="databaseCoreCount">582</strong></span>
     <span class="database-source">Pengayaan <strong id="databaseEnrichmentCount">64</strong></span>
-    <span class="database-source">Pembaruan online <strong id="databaseOnlineCount">0</strong></span>
+    <span class="database-source">Pembaruan online <strong id="databaseOnlineCount">21</strong></span>
     <span class="database-source">Al Faiz 2024 <strong id="databaseAlfaizCount">0</strong></span>
   </div>
   <p id="databaseSyncState" class="database-sync">Menghitung database lokal dan memeriksa feed pembaruan online…</p>
 </section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Seluruh 1.125 butir disajikan dalam versi Advance yang ditulis ulang dengan lima opsi pengecoh seimbang, pembahasan langkah demi langkah, dan cara cepat spesifik. Redaksi sumber tetap diarsipkan untuk audit; jumlah soal tidak dikurangi.</p>
+  <p class="muted small">Seluruh butir aktif dalam cakupan SKD 2026 disajikan dalam versi Advance dengan lima opsi, pembahasan langkah demi langkah, dan cara cepat. Delapan belas record dari tipe yang dicoret tetap tersimpan sebagai data sumber, tetapi tidak disertakan dalam latihan maupun simulasi CAT 2026.</p>
   <div class="grid" style="margin-top:18px">
     <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan Advance — seluruh bank aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
     <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua subtes — memuat database aktif…</option></select></div>
@@ -2712,6 +2712,36 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,answer,wrong,explanation,'Tentukan sifat geometris yang menjadi dasar pengelompokan, lalu periksa setiap gambar satu per satu. Abaikan perubahan orientasi jika sifat bentuknya tetap sama; bedakan poligon beraturan dari objek yang bukan poligon atau poligon tak beraturan.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi perbedaan bentuk berdasarkan ciri geometri',undefined,{oddIndex,items:reordered,oddToken,oddShape,oddAngle,correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Klasifikasi figural: perbedaan bentuk dan orientasi',items:reordered}});
     }
   }
+  if(topic.includes('silogisme')&&pick('syllogism-narrative-three',4)===0){
+    const code=String(100+(seed%9900));
+    const cases=[
+      {a:'perubahan parameter mesin pada lini produksi '+code,b:'perubahan yang memengaruhi keselamatan',c:'perubahan yang wajib melalui kajian risiko',d:'perubahan yang harus dicatat dalam register pengendalian',premises:[
+        'Semua perubahan yang memengaruhi keselamatan wajib melalui kajian risiko',
+        'Semua perubahan yang wajib melalui kajian risiko harus dicatat dalam register pengendalian',
+        'Perubahan parameter mesin pada lini produksi '+code+' memengaruhi keselamatan'
+      ],conclusion:'Perubahan parameter mesin pada lini produksi '+code+' harus dicatat dalam register pengendalian'},
+      {a:'dokumen pengadaan paket '+code,b:'dokumen yang mengalami perubahan setelah evaluasi',c:'dokumen yang wajib diverifikasi ulang',d:'dokumen yang hanya dapat disahkan setelah verifikasi',premises:[
+        'Semua dokumen yang mengalami perubahan setelah evaluasi wajib diverifikasi ulang',
+        'Semua dokumen yang wajib diverifikasi ulang hanya dapat disahkan setelah verifikasi',
+        'Dokumen pengadaan paket '+code+' mengalami perubahan setelah evaluasi'
+      ],conclusion:'Dokumen pengadaan paket '+code+' hanya dapat disahkan setelah verifikasi'},
+      {a:'permohonan layanan nomor '+code,b:'permohonan yang memiliki ketidaksesuaian identitas',c:'permohonan yang wajib diperiksa secara manual',d:'permohonan yang penetapannya harus ditunda sampai pemeriksaan selesai',premises:[
+        'Semua permohonan yang memiliki ketidaksesuaian identitas wajib diperiksa secara manual',
+        'Semua permohonan yang wajib diperiksa secara manual harus ditunda penetapannya sampai pemeriksaan selesai',
+        'Permohonan layanan nomor '+code+' memiliki ketidaksesuaian identitas'
+      ],conclusion:'Penetapan permohonan layanan nomor '+code+' harus ditunda sampai pemeriksaan selesai'}
+    ];
+    const caseIndex=pick('syllogism-narrative-three-case',cases.length),c=cases[caseIndex];
+    const wrong=[
+      'Semua '+c.c+' merupakan '+c.b+'.',
+      'Tidak ada '+c.a+' yang memenuhi konsekuensi premis kedua.',
+      'Sebagian '+c.a+' dapat dikecualikan tanpa informasi tambahan.',
+      c.premises[1].replace(/^Semua /,'Tidak satu pun ')
+    ];
+    const stem='Dalam penelaahan kasus, berlaku tiga premis berikut.\n'+c.premises.map((p,i)=>'Premis '+(i+1)+': '+p+'.').join('\n')+'\nSimpulan yang secara logis harus benar adalah ...';
+    const explanation='Premis pertama menetapkan hubungan A → B, sedangkan premis kedua menetapkan B → C. Premis ketiga menyatakan bahwa objek pada kasus memenuhi A. Dengan menerapkan rantai implikasi tanpa membalik arah hubungan, objek tersebut harus memenuhi C: '+c.conclusion+'.';
+    return veryHardMake(q,stem,c.conclusion+'.',wrong,explanation,'Rangkai premis secara berurutan: A mengakibatkan B, B mengakibatkan C, lalu uji apakah objek pada premis ketiga memenuhi A. Hindari membalik implikasi atau mengubah satu objek menjadi pernyataan universal.','TIU-SILOGISME-NARRATIVE-3','Silogisme naratif tiga premis: rantai implikasi',undefined,{premises:c.premises,conclusion:c.conclusion+'.',premiseCount:3,schema:'A-to-B-to-C',caseIndex,a:c.a,b:c.b,c:c.c,d:c.d});
+  }
   if(topic.includes('silogisme')&&pick('syllogism-narrative',3)===0){
     const cases=[
       {subject:'penyesuaian parameter mesin pada lini produksi',classA:'perubahan yang memengaruhi keselamatan',classB:'perubahan yang wajib melalui kajian risiko',premises:[
@@ -2755,6 +2785,164 @@ function veryHardTiuExpanded(q,seed,topic){
     ];
     const explanation='Premis pertama menetapkan implikasi dari kondisi A menuju kewajiban B. Premis kedua menyatakan bahwa subjek memenuhi kondisi A. Dengan menerapkan aturan implikasi langsung, subjek tersebut harus memenuhi konsekuensi B; arah hubungan dalam premis tidak boleh dipertukarkan.';
     return veryHardMake(q,stem,c.conclusion+'.',wrong,explanation,'Ubah premis pertama menjadi bentuk “jika A, maka B”. Pastikan premis kedua benar-benar memenuhi A, lalu simpulkan B. Jangan membalik implikasi atau mengubah satu kasus menjadi pernyataan universal.','TIU-SILOGISME-NARRATIVE','Silogisme naratif: dua premis dan penerapan implikasi',undefined,{premises:c.premises,conclusion:c.conclusion+'.',premiseCount:2,subject:c.subject,classA:c.classA,classB:c.classB});
+  }
+  if(topic.includes('penalaran analitis')||topic.includes('analitis')){
+    const analyticFamily=pick('analytic-routing-family',3);
+    if(analyticFamily===0){
+      const labelPool=['Pemeriksaan kelengkapan berkas','Verifikasi substantif','Persetujuan keputusan','Publikasi hasil','Validasi identitas','Uji kelengkapan','Penetapan layanan','Pengarsipan dokumen','Pengumpulan data','Analisis temuan','Penyusunan rekomendasi','Persetujuan akhir','Audit pemasok','Uji material','Persetujuan mutu','Penerbitan sertifikat','Rekonsiliasi biaya','Evaluasi risiko','Serah terima pekerjaan','Konfirmasi penerimaan'];
+      const labels=veryHardShuffle(labelPool,seed^0x582d1).slice(0,4);
+      const c={P:labels[0],R:labels[1],Q:labels[2],S:labels[3]};
+      const solution=[c.P,c.R,c.Q,c.S];
+      const constraints=[c.R+' tepat sebelum '+c.Q,c.P+' sebelum '+c.Q,c.S+' setelah '+c.Q];
+      const options=[
+        [c.R,c.P,c.Q,c.S],
+        [c.P,c.Q,c.R,c.S],
+        [c.P,c.R,c.S,c.Q],
+        [c.S,c.P,c.R,c.Q]
+      ].map(x=>x.join(' → '));
+      const stem='Empat agenda harus dijadwalkan pada empat slot berurutan, yaitu 08:00, 09:00, 10:00, dan 11:00. Agenda yang harus dijadwalkan adalah '+[c.P,c.R,c.Q,c.S].join('; ')+'. Berlaku ketentuan berikut: '+constraints.map((x,i)=>'('+String(i+1)+') '+x+'.').join(' ')+' Urutan agenda yang memenuhi seluruh ketentuan adalah ...';
+      const explanation='Ketentuan (1) menempatkan '+c.R+' tepat sebelum '+c.Q+'. Ketentuan (2) mengharuskan '+c.P+' berada sebelum '+c.Q+'. Karena hanya tersedia empat slot dan ketentuan (3) menempatkan '+c.S+' setelah '+c.Q+', susunan yang memenuhi seluruh batasan adalah '+solution.join(' → ')+'. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan satu susunan yang valid.';
+      return veryHardMake(q,stem,solution.join(' → '),options.filter(x=>x!==solution.join(' → ')),explanation,'Tempatkan pasangan yang harus berurutan terlebih dahulu. Sisakan posisi sebelum pasangan untuk agenda P dan posisi setelah Q untuk agenda S; lalu uji seluruh urutan agar tidak ada ketentuan yang terlewat.','TIU-ANALYTIC-SCHEDULE','Penalaran analitis: penjadwalan empat agenda dengan kendala posisi',undefined,{solution,constraints,uniqueSolutionCount:1,slotLabels:['08:00','09:00','10:00','11:00']});
+    }
+    if(analyticFamily===1){
+      const edges={
+        ab:4+(seed%3),
+        be:5+(Math.floor(seed/3)%3),
+        ac:8+(Math.floor(seed/9)%3),
+        ce:9+(Math.floor(seed/27)%3),
+        bd:10+(Math.floor(seed/81)%3),
+        de:6+(Math.floor(seed/243)%3),
+        cd:7+(Math.floor(seed/729)%3),
+        bc:4+(Math.floor(seed/2187)%3)
+      };
+      const buildPaths=()=>[
+        {name:'A–B–E',time:edges.ab+edges.be},
+        {name:'A–C–E',time:edges.ac+edges.ce},
+        {name:'A–B–D–E',time:edges.ab+edges.bd+edges.de},
+        {name:'A–C–D–E',time:edges.ac+edges.cd+edges.de},
+        {name:'A–B–C–E',time:edges.ab+edges.bc+edges.ce}
+      ];
+      let paths=buildPaths(),attempt=0;
+      while(new Set(paths.map(x=>x.time)).size<5&&attempt<40){
+        edges.be+=1;edges.ce+=2;edges.bd+=3;edges.cd+=4;edges.bc+=5;
+        paths=buildPaths();attempt++;
+      }
+      if(new Set(paths.map(x=>x.time)).size!==5)throw new Error('Waktu lima alternatif rute tidak dapat dibedakan untuk '+q.id);
+      const ordered=paths.slice().sort((a,b)=>a.time-b.time),best=ordered[0];
+      const wrong=ordered.slice(1).map(x=>x.name+' ('+x.time+' menit)');
+      const stem='Sebuah tim harus bergerak dari titik A (depo) ke titik E (lokasi tujuan). Waktu tempuh setiap segmen adalah: A–B '+edges.ab+' menit; B–E '+edges.be+' menit; A–C '+edges.ac+' menit; C–E '+edges.ce+' menit; B–D '+edges.bd+' menit; D–E '+edges.de+' menit; C–D '+edges.cd+' menit; dan B–C '+edges.bc+' menit. Dengan menganggap waktu perpindahan antarsegi tetap dan tanpa berhenti, jalur dengan total waktu tempuh paling singkat adalah ...';
+      const explanation=paths.map(x=>x.name+': '+(x.name==='A–B–E'?edges.ab+' + '+edges.be:x.name==='A–C–E'?edges.ac+' + '+edges.ce:x.name==='A–B–D–E'?edges.ab+' + '+edges.bd+' + '+edges.de:x.name==='A–C–D–E'?edges.ac+' + '+edges.cd+' + '+edges.de:edges.ab+' + '+edges.bc+' + '+edges.ce)+' = '+x.time+' menit').join('; ')+'. Waktu terkecil adalah '+best.time+' menit melalui '+best.name+'.';
+      return veryHardMake(q,stem,best.name+' ('+best.time+' menit)',wrong,explanation,'Daftarkan semua rute yang diizinkan, jumlahkan waktu setiap segmen secara terpisah, lalu urutkan hasil penjumlahannya. Jangan memilih rute berdasarkan jumlah segmen saja; bandingkan waktu tempuh keseluruhan.','TIU-ANALYTIC-ROUTE','Penalaran analitis: optimasi rute berdasarkan bobot waktu',undefined,{edges,paths,best:best.name,bestTime:best.time});
+    }
+  }
+  if(topic.includes('penalaran analitis')&&pick('analytic-distribution',4)===0){
+    const people=veryHardShuffle(['Alya','Bima','Citra','Damar','Eka','Faris','Gita','Hana'],seed^0x71a23).slice(0,4);
+    const categories=['Arsip','Data','Pengadaan','Pelayanan'];
+    const solution=veryHardShuffle(categories,seed^0x42b17);
+    const assignments=[];
+    function enumerate(prefix,remaining){
+      if(!remaining.length){assignments.push(prefix);return;}
+      for(let i=0;i<remaining.length;i++)enumerate(prefix.concat(remaining[i]),remaining.slice(0,i).concat(remaining.slice(i+1)));
+    }
+    enumerate([],categories);
+    const candidates=[];
+    for(let i=0;i<people.length;i++)for(const category of categories){
+      candidates.push({person:people[i],category,relation:solution[i]===category?'is':'not'});
+    }
+    const clues=veryHardShuffle(candidates,seed^0x13579);
+    let selected=[],matches=assignments;
+    const conforms=(assignment,clue)=>{
+      const index=people.indexOf(clue.person),same=assignment[index]===clue.category;
+      return clue.relation==='is'?same:!same;
+    };
+    for(const clue of clues){
+      const next=matches.filter(a=>conforms(a,clue));
+      if(next.length<matches.length){selected.push(clue);matches=next;}
+      if(matches.length===1)break;
+    }
+    if(matches.length!==1||matches[0].join('|')!==solution.join('|'))throw new Error('Distribusi kategori tidak menghasilkan solusi tunggal untuk '+q.id);
+    const clueText=clue=>clue.person+(clue.relation==='is'?' ditempatkan pada kategori ':' tidak ditempatkan pada kategori ')+clue.category+'.';
+    const answer=people.map((person,i)=>person+' — '+solution[i]).join('; ');
+    const alternatives=assignments.filter(a=>a.join('|')!==solution.join('|')).slice(0,4).map(a=>people.map((person,i)=>person+' — '+a[i]).join('; '));
+    const stem='Empat petugas masing-masing ditempatkan pada satu kategori pekerjaan yang berbeda: Arsip, Data, Pengadaan, dan Pelayanan. Setiap kategori hanya dapat diisi satu petugas. Berlaku seluruh petunjuk berikut: '+selected.map(clueText).join(' ')+' Susunan penempatan yang memenuhi semua petunjuk adalah ...';
+    const explanation='Uji setiap petunjuk sebagai batasan penempatan, lalu eliminasi kombinasi yang melanggar ketentuan. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan tepat satu susunan yang memenuhi semua petunjuk, yaitu '+answer+'.';
+    return veryHardMake(q,stem,answer,alternatives,explanation,'Buat matriks petugas × kategori. Tandai penempatan yang dilarang lebih dahulu, tetapkan petunjuk positif, lalu eliminasi seluruh kombinasi yang membuat satu kategori diisi lebih dari satu petugas.','TIU-ANALYTIC-DISTRIBUTION','Penalaran analitis: distribusi petugas ke kategori',undefined,{people,categories,solution,clues:selected,uniqueSolutionCount:matches.length});
+  }
+  if(topic.includes('penalaran analitis')&&pick('analytic-statement-logic',2)===0){
+    const contexts=[
+      {P:'dokumen melewati verifikasi fisik',Q:'dokumen memiliki tanda tangan elektronik yang sah',R:'dokumen memperoleh otorisasi pembayaran',S:'dokumen masuk ke arsip final'},
+      {P:'pemasok memenuhi evaluasi teknis',Q:'sertifikat pajak pemasok masih berlaku',R:'pemasok memenuhi syarat penetapan',S:'kontrak dapat ditandatangani'},
+      {P:'pemohon memenuhi kriteria identitas',Q:'dokumen pendukung telah diverifikasi',R:'permohonan layak disetujui',S:'manfaat dapat disalurkan'},
+      {P:'mesin menyelesaikan pemeriksaan keselamatan',Q:'hasil kalibrasi masih berlaku',R:'mesin diizinkan beroperasi',S:'produk memperoleh izin untuk diproses pada tahap berikutnya'},
+      {P:'tagihan cocok dengan pesanan',Q:'bukti penerimaan telah disahkan',R:'pembayaran mendapat otorisasi',S:'transaksi masuk ke arsip keuangan'},
+      {P:'data penerima lolos pencocokan identitas',Q:'dokumen pendukung dinyatakan lengkap',R:'penerima memenuhi kriteria program',S:'bantuan dapat ditetapkan'},
+      {P:'sampel memenuhi pemeriksaan visual',Q:'hasil uji laboratorium memenuhi spesifikasi',R:'lot dinyatakan sesuai',S:'lot memperoleh izin pengiriman'}
+    ];
+    const numericId=Number(String(q.id).match(/(\d+)$/)?.[1]||0);
+    const variables=contexts[numericId%contexts.length];
+    const premises=[
+      'Setidaknya salah satu dari P atau Q benar.',
+      'Jika P benar, maka R benar.',
+      'Jika Q benar, maka S benar.',
+      'R tidak benar.'
+    ];
+    const options=[
+      variables.P+' dan '+variables.Q+' benar.',
+      variables.P+' benar, tetapi '+variables.S+' salah.',
+      variables.Q+' dan '+variables.S+' benar.',
+      variables.R+' dan '+variables.S+' benar.',
+      variables.Q+' benar, tetapi '+variables.S+' salah.'
+    ];
+    const forms=[
+      {op:'and',left:'P',right:'Q'},
+      {op:'and',left:'P',right:'notS'},
+      {op:'and',left:'Q',right:'S'},
+      {op:'and',left:'R',right:'S'},
+      {op:'and',left:'Q',right:'notS'}
+    ];
+    const states=[];
+    for(let mask=0;mask<16;mask++){
+      const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
+      const premiseTruth=[state.P||state.Q,!state.P||state.R,!state.Q||state.S,!state.R];
+      if(premiseTruth.every(Boolean))states.push(state);
+    }
+    const atom=(value,state)=>value==='notS'?!state.S:state[value];
+    const alwaysTrue=forms.map(form=>states.every(state=>atom(form.left,state)&&atom(form.right,state)));
+    const correctIndex=alwaysTrue.findIndex(Boolean);
+    if(states.length===0||correctIndex!==2||alwaysTrue.filter(Boolean).length!==1)throw new Error('Logika pernyataan tidak memiliki satu simpulan unik untuk '+q.id);
+    const explanation='Premis (2) menyatakan bahwa '+variables.P+' mengakibatkan '+variables.R+'. Karena premis (4) menyatakan '+variables.R+' tidak benar, '+variables.P+' harus tidak benar berdasarkan modus tollens. Premis (1) kemudian memaksa '+variables.Q+' benar; dari premis (3), '+variables.S+' juga benar. Pemeriksaan seluruh 16 kombinasi nilai P, Q, R, dan S menunjukkan hanya simpulan tersebut yang selalu benar.';
+    const quick='Gunakan modus tollens: negasi konsekuen '+variables.R+' meniadakan '+variables.P+'. Karena sekurang-kurangnya P atau Q benar, Q harus benar; teruskan implikasi Q menuju '+variables.S+'.';
+    const stem='Dalam evaluasi proses, gunakan simbol berikut: P = '+variables.P+'; Q = '+variables.Q+'; R = '+variables.R+'; S = '+variables.S+'. Diketahui empat pernyataan: '+premises.map((p,i)=>'('+ (i+1) +') '+p).join(' ')+' Simpulan yang selalu benar adalah ...';
+    return veryHardMake(q,stem,options[correctIndex],options.filter((x,i)=>i!==correctIndex),explanation,quick,'TIU-ANALYTIC-STATEMENT-LOGIC','Logika pernyataan: disjungsi, implikasi, dan negasi',undefined,{variables,premises,forms,correctIndex,satisfyingAssignments:states});
+  }
+  if(topic.includes('penalaran analitis')&&pick('analytic-argument-variant',2)===0){
+    const mode=pick('analytic-argument-mode',2)===0?'memperkuat':'melemahkan';
+    const pilotBefore=70+(seed%61),pilotAfter=20+(Math.floor(seed/61)%31);
+    const controlBefore=65+(Math.floor(seed/1891)%61),controlAfter=mode==='memperkuat'?controlBefore+(Math.floor(seed/117943)%7):35+(Math.floor(seed/117943)%31);
+    const target=mode==='memperkuat'
+      ?'Jumlah petugas, beban permohonan, jam layanan, indikator, dan tren awal kedua kelompok setara; pembeda utamanya hanya penerapan prosedur baru.'
+      :'Pada periode yang sama, kelompok uji mendapat tambahan petugas dan volume permohonan turun, sedangkan kelompok pembanding tidak mengalami kedua perubahan tersebut.';
+    const wrong=mode==='memperkuat'
+      ?[
+        'Kelompok uji memperoleh tambahan petugas dan beban permohonan lebih rendah selama evaluasi dibandingkan kelompok pembanding yang tidak mendapat perubahan tersebut.',
+        'Data hanya dikumpulkan setelah prosedur baru diterapkan sehingga kondisi awal dan tren perubahan kedua kelompok tidak dapat dibandingkan secara langsung.',
+        'Kelompok pembanding memakai definisi berkas tertunda dan periode pencatatan berbeda sehingga angka kedua kelompok tidak sebanding.',
+        'Sebagian unit kelompok uji masih memakai prosedur lama tanpa pencatatan jumlah unit dan lama penggunaan sehingga dampaknya tidak dapat dipisahkan.'
+      ]
+      :[
+        'Jumlah petugas, beban permohonan, jam layanan, indikator, dan karakteristik kedua kelompok setara selama periode pengukuran sehingga tidak ada faktor perancu.',
+        'Kedua kelompok menggunakan definisi indikator dan periode pencatatan yang sama sehingga angka keduanya dapat dibandingkan secara langsung.',
+        'Penurunan berkas tertunda tidak muncul pada kelompok pembanding, sementara kelompok uji menunjukkan penurunan setelah prosedur baru diterapkan.',
+        'Kelompok pembanding memiliki kondisi awal dan tren perubahan yang serupa dengan kelompok uji sebelum penerapan prosedur baru.'
+      ];
+    const stem='Sebuah unit menguji prosedur verifikasi baru. Rata-rata berkas tertunda pada kelompok uji turun dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi. Pada kelompok pembanding, angka berubah dari '+controlBefore+' menjadi '+controlAfter+' per 100 transaksi. Tim menyimpulkan bahwa prosedur baru menyebabkan penurunan berkas tertunda. Informasi tambahan yang paling tepat untuk '+mode+' argumen tersebut adalah ...';
+    const pilotReduction=pilotBefore-pilotAfter,controlReduction=controlBefore-controlAfter;
+    const comparison='Pada kelompok uji, angka berubah dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi (penurunan '+pilotReduction+'); pada kelompok pembanding, angka berubah dari '+controlBefore+' menjadi '+controlAfter+' (perubahan bersih '+controlReduction+').';
+    const explanation=comparison+' '+(mode==='memperkuat'
+      ?'Pola pada kelompok pembanding yang tidak menunjukkan penurunan sebanding membuat bukti lebih konsisten dengan kemungkinan kontribusi prosedur baru. Namun, atribusi kausal tetap mensyaratkan kesetaraan faktor lain dan rancangan evaluasi yang memadai.'
+      :'Penurunan pada kelompok uji tidak dapat langsung diatribusikan kepada prosedur baru karena tambahan petugas dan penurunan volume permohonan merupakan faktor perancu yang terjadi bersamaan. Perubahan kelompok pembanding tetap harus dihitung sebagai pembanding tren.');
+    const quick='Hitung perubahan masing-masing kelompok terlebih dahulu: kelompok uji '+pilotBefore+' − '+pilotAfter+' = '+pilotReduction+', sedangkan pembanding '+controlBefore+' − '+controlAfter+' = '+controlReduction+'. Setelah itu periksa kesetaraan beban, jumlah petugas, definisi indikator, dan periode pengukuran; selisih angka saja belum membuktikan sebab-akibat.';
+    return veryHardMake(q,stem,target,wrong,explanation,quick,'TIU-ANALYTIC-ARGUMENT','Penalaran analitis: memperkuat dan memperlemah argumen',undefined,{mode,pilotBefore,pilotAfter,controlBefore,controlAfter,pilotReduction,controlReduction});
   }
   if(topic.includes('penalaran analitis')){
     const mode=pick('analytic-variant',3);
@@ -2810,9 +2998,43 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Diskon dihitung terlebih dahulu: '+fmt(base)+' × '+(100-discount)+'% = '+fmt(discounted)+'. Pajak dihitung atas harga setelah diskon, yaitu '+fmt(taxAmount)+'. Setelah ditambah biaya pengiriman '+fmt(shipping)+', total pembayaran menjadi '+fmt(total)+'.';
     return veryHardMake(q,stem,correct,wrong,explanation,'Jangan langsung menjumlahkan persentase. Terapkan diskon pada harga awal, hitung pajak dari basis yang dinyatakan soal, lalu tambahkan biaya tetap di akhir.','TIU-ARITHMETIC-SOCIAL','Aritmetika sosial: diskon, pajak, dan biaya tetap',undefined,{base,discount,tax,shipping,discounted,taxAmount,total});
   }
-  if(topic.includes('hubungan x')&&pick('data-sufficiency',2)===0){
-    const x=60+(seed%71),y=5+(Math.floor(seed/71)%37),sum=x+y,difference=x-y;
-    const stem='Tentukan apakah nilai x dapat ditentukan secara tunggal.\n(1) x + y = '+sum+'.\n(2) x − y = '+difference+'.\nPernyataan (1) dan (2) dinilai secara terpisah, kemudian secara bersama-sama.';
+  if(topic.includes('hubungan x')){
+    const variant=pick('data-sufficiency-2026',3);
+    if(variant===0){
+      const x=60+(seed%71),y=5+(Math.floor(seed/71)%37),sum=x+y,difference=x-y;
+      const stem='Tentukan apakah nilai x dapat ditentukan secara tunggal.\n(1) x + y = '+sum+'.\n(2) x − y = '+difference+'.\nPernyataan (1) dan (2) dinilai secara terpisah, kemudian secara bersama-sama.';
+      const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
+      const wrong=[
+        'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
+        'Pernyataan (2) saja cukup, sedangkan pernyataan (1) saja tidak cukup.',
+        'Masing-masing pernyataan secara terpisah sudah cukup.',
+        'Kedua pernyataan bersama-sama tetap tidak cukup.'
+      ];
+      const explanation='Pernyataan (1) hanya menentukan jumlah x dan y, sedangkan pernyataan (2) hanya menentukan selisihnya. Jika digabung, 2x = '+sum+' + '+difference+' = '+(2*x)+' sehingga x = '+x+'.';
+      return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: aljabar dua variabel',undefined,{variant:'algebra',sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
+    }
+    if(variant===1){
+      const factorPairs=[[2,3],[2,5],[3,5],[2,7],[3,7],[2,11],[3,11],[5,7],[2,13],[5,11],[7,11],[2,17],[3,13]];
+      const numericId=Number(String(q.id).match(/(\d+)$/)?.[1]||0);
+      const [factorOne,factorTwo]=factorPairs[numericId%factorPairs.length];
+      const divisor=factorOne*factorTwo;
+      const statementOne='Bilangan bulat positif n habis dibagi '+factorOne+'.';
+      const statementTwo='Bilangan bulat positif n habis dibagi '+factorTwo+'.';
+      const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
+      const wrong=[
+        'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
+        'Pernyataan (2) saja cukup, sedangkan pernyataan (1) saja tidak cukup.',
+        'Masing-masing pernyataan secara terpisah sudah cukup.',
+        'Kedua pernyataan bersama-sama tetap tidak cukup.'
+      ];
+      const stem='Tentukan apakah bilangan bulat positif n habis dibagi '+divisor+'.\n(1) '+statementOne+'\n(2) '+statementTwo+'\nNilai n tidak diketahui dan setiap pernyataan harus diuji sendiri sebelum digabung.';
+      const explanation='Pernyataan (1) hanya menjamin faktor '+factorOne+', sedangkan pernyataan (2) hanya menjamin faktor '+factorTwo+'; masing-masing belum menjamin keterbagian oleh '+divisor+'. Karena faktor '+factorOne+' dan '+factorTwo+' relatif prima, jika keduanya berlaku n pasti habis dibagi hasil kali '+factorOne+' × '+factorTwo+' = '+divisor+'.';
+      const quick='Uji setiap syarat secara terpisah. Periksa apakah kedua faktor '+factorOne+' dan '+factorTwo+' relatif prima; masing-masing saja belum cukup, sedangkan gabungannya menjamin keterbagian oleh '+divisor+'.';
+      return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-DATA-SUFFICIENCY','Kecukupan data: faktor prima dan keterbagian',undefined,{variant:'number',divisor,factorOne,factorTwo,statementOne,statementTwo});
+    }
+    const rate=35+(seed%26),hours=8+(Math.floor(seed/26)%13),total=rate*hours;
+    const statementOne='Laju produksi mesin konstan sebesar '+rate+' unit per jam.';
+    const statementTwo='Mesin beroperasi selama '+hours+' jam tanpa waktu henti.';
     const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
     const wrong=[
       'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
@@ -2820,11 +3042,12 @@ function veryHardTiuExpanded(q,seed,topic){
       'Masing-masing pernyataan secara terpisah sudah cukup.',
       'Kedua pernyataan bersama-sama tetap tidak cukup.'
     ];
-    const explanation='Pernyataan (1) hanya menentukan jumlah x dan y, sehingga masih ada beberapa pasangan yang mungkin. Pernyataan (2) hanya menentukan selisihnya. Jika digabung, 2x = '+sum+' + '+difference+' = '+(2*x)+', sehingga x = '+x+'.';
-    return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: dua variabel dan dua pernyataan',undefined,{sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
+    const stem='Tentukan jumlah unit yang dihasilkan oleh satu mesin dalam satu giliran.\n(1) '+statementOne+'\n(2) '+statementTwo+'\nAnggap tidak ada produk gagal dan tidak ada waktu henti di luar yang dinyatakan.';
+    const explanation='Pernyataan (1) saja memberikan laju, tetapi tidak memberikan durasi. Pernyataan (2) saja memberikan durasi, tetapi tidak memberikan laju. Jika digabung, jumlah produksi = '+rate+' × '+hours+' = '+total+' unit; dengan asumsi yang dinyatakan, hasilnya dapat ditentukan secara tunggal.';
+    return veryHardMake(q,stem,correct,wrong,explanation,'Untuk soal cerita kecukupan data, pisahkan variabel laju dan waktu. Keduanya harus tersedia untuk memperoleh jumlah produksi; jangan menganggap salah satu nilai dapat disimpulkan dari konteks.','TIU-DATA-SUFFICIENCY','Kecukupan data: soal cerita laju dan waktu',undefined,{variant:'story',rate,hours,total,statementOne,statementTwo});
   }
   if(topic.includes('pola bilangan')){
-    const mode=pick('number-series-variant',3);
+    const mode=pick('number-series-variant',6);
     if(mode===0){
       const a=2+(seed%19),b=3+(Math.floor(seed/19)%17);
       const sequence=[a,b];while(sequence.length<7)sequence.push(sequence[sequence.length-1]+sequence[sequence.length-2]);
@@ -2842,6 +3065,76 @@ function veryHardTiuExpanded(q,seed,topic){
       const explanation='Pola horizontal bertambah '+right+' pada setiap kolom, sedangkan pola vertikal bertambah '+down+' pada setiap baris. Nilai kanan bawah = '+base+' + 2('+right+') + 2('+down+') = '+answer+'.';
       return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Baca perubahan secara terpisah: selisih antarkolom dan selisih antarbaris. Terapkan kedua perubahan dua kali dari sel kiri atas.','TIU-SERIES-MATRIX','Deret numerik: pola bilangan dalam matriks tabel',undefined,{base,right,down,rows,answer});
     }
+    if(mode===2){
+      const first=8+(seed%13),firstDifference=3+(Math.floor(seed/13)%7),secondDifference=2+(Math.floor(seed/91)%4);
+      const terms=[first];let difference=firstDifference;
+      while(terms.length<7){terms.push(terms[terms.length-1]+difference);difference+=secondDifference;}
+      const answer=terms[6]+difference;
+      const wrong=[answer+secondDifference,answer-firstDifference,terms[6]+firstDifference,answer+firstDifference].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+20+wrong.length);
+      const stem='Satu menara angka disusun dari atas ke bawah sebagai berikut:\n'+terms.join('\n')+'\nNilai yang tepat untuk tingkat berikutnya adalah ...';
+      const explanation='Selisih berurutan adalah '+terms.slice(1).map((x,i)=>x-terms[i]).join(', ')+'. Selisih tingkat kedua tetap '+secondDifference+'. Selisih berikutnya = '+difference+', sehingga suku berikutnya = '+terms[6]+' + '+difference+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Hitung selisih berturut-turut, lalu periksa apakah selisih tersebut membentuk pola tetap. Jangan menganggap selisih pertama berlaku untuk seluruh tingkat.','TIU-SERIES-TOWER-1','Deret angka: pola satu menara',undefined,{variant:'tower-1',terms,firstDifference,secondDifference,nextDifference:difference,answer});
+    }
+    if(mode===3){
+      const baseA=12+(seed%19),diffA=2+(Math.floor(seed/19)%5),accelA=1+(Math.floor(seed/95)%3);
+      const baseB=9+(Math.floor(seed/285)%23),diffB=3+(Math.floor(seed/6555)%6),accelB=1+(Math.floor(seed/39330)%4);
+      const towerA=Array.from({length:5},(_,i)=>baseA+i*diffA+accelA*i*(i-1)/2);
+      const towerB=Array.from({length:5},(_,i)=>baseB+i*diffB+accelB*i*(i-1)/2);
+      const nextDifference=diffB+4*accelB,answer=towerB[4]+nextDifference;
+      const wrong=[answer+accelB,answer-nextDifference,towerA[4]+diffA+4*accelA,answer+diffB].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+17+wrong.length);
+      const stem='Dua menara angka memiliki pola masing-masing.\nMenara 1: '+towerA.join(' → ')+'\nMenara 2: '+towerB.join(' → ')+'→?\nNilai yang tepat untuk melanjutkan Menara 2 adalah ...';
+      const explanation='Selisih Menara 1 adalah '+towerA.slice(1).map((x,i)=>x-towerA[i]).join(', ')+', dengan kenaikan selisih tetap '+accelA+'. Selisih Menara 2 adalah '+towerB.slice(1).map((x,i)=>x-towerB[i]).join(', ')+', dengan kenaikan selisih tetap '+accelB+'. Selisih berikutnya pada Menara 2 = '+towerB[4]+' − '+towerB[3]+' + '+accelB+' = '+nextDifference+'. Jadi suku berikutnya = '+towerB[4]+' + '+nextDifference+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Uji selisih pertama dan perubahan selisihnya pada setiap menara. Jangan menganggap kedua menara memakai laju perubahan yang sama; pilih pola yang diminta pada pertanyaan.','TIU-SERIES-TOWER-2','Deret angka: dua menara dengan pola selisih bertingkat',undefined,{variant:'tower-2-second-difference',towerA,towerB,diffA,accelA,diffB,accelB,nextDifference,answer});
+    }
+    if(mode===4){
+      const bases=[7+(seed%13),11+(Math.floor(seed/13)%17),5+(Math.floor(seed/221)%19)];
+      const firstDifferences=[2+(Math.floor(seed/4199)%5),3+(Math.floor(seed/29393)%5),4+(Math.floor(seed/235144)%5)];
+      const accelerations=[1+(Math.floor(seed/1175720)%3),1+(Math.floor(seed/3527160)%4),1+(Math.floor(seed/14108640)%5)];
+      if(new Set(firstDifferences).size!==3){firstDifferences[1]+=7;firstDifferences[2]+=14;}
+      if(new Set(accelerations).size!==3){accelerations[1]+=5;accelerations[2]+=10;}
+      const towers=bases.map((base,i)=>Array.from({length:5},(_,j)=>base+j*firstDifferences[i]+accelerations[i]*j*(j-1)/2));
+      const nextDifference=firstDifferences[2]+4*accelerations[2];
+      const answer=towers[2][4]+nextDifference;
+      const wrong=[answer+accelerations[2],answer-nextDifference,towers[1][4]+firstDifferences[1]+4*accelerations[1],towers[0][4]+firstDifferences[0]+4*accelerations[0]].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+21+wrong.length);
+      const stem='Tiga menara angka disusun dengan pola selisih bertingkat yang berbeda.\nMenara A: '+towers[0].join(' → ')+'\nMenara B: '+towers[1].join(' → ')+'\nMenara C: '+towers[2].join(' → ')+'→?\nNilai berikutnya pada Menara C adalah ...';
+      const explanation='Pada Menara A, selisih awal '+firstDifferences[0]+' bertambah '+accelerations[0]+' setiap tahap. Pada Menara B, selisih awal '+firstDifferences[1]+' bertambah '+accelerations[1]+'. Pada Menara C, selisih awal '+firstDifferences[2]+' bertambah '+accelerations[2]+'. Selisih berikutnya Menara C = '+firstDifferences[2]+' + 4 × '+accelerations[2]+' = '+nextDifference+'. Nilai berikutnya = '+towers[2][4]+' + '+nextDifference+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Buat tiga kolom analisis untuk tiga menara. Hitung selisih pertama, lalu perubahan selisih. Gunakan hanya aturan menara yang ditanyakan dan hitung selisih tahap berikutnya sebelum menentukan suku.','TIU-SERIES-TOWER-3','Deret angka: tiga menara dengan pola selisih bertingkat berbeda',undefined,{variant:'tower-3-second-difference',towers,firstDifferences,accelerations,nextDifference,answer});
+    }
+    if(mode===5){
+      const first=3+(seed%9),multiplier=2+(Math.floor(seed/9)%3),addition=3+(Math.floor(seed/27)%8);
+      const terms=[first];
+      for(let i=0;i<7;i++)terms.push(i%2===0?terms[terms.length-1]*multiplier:terms[terms.length-1]+addition);
+      const answer=terms[7]+addition;
+      const wrong=[terms[7]*multiplier,terms[7]*multiplier+addition,terms[7]+multiplier,terms[7]*2].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+19+wrong.length);
+      const operations=terms.slice(1).map((x,i)=>i%2===0?'× '+multiplier:'+ '+addition);
+      const stem='Deret angka berikut menggunakan pola operasi campuran yang berulang: '+terms.join(', ')+', ... Suku berikutnya adalah ...';
+      const explanation='Operasi antarsuku bergantian: '+operations.join(', ')+'. Setelah suku terakhir '+terms[7]+', operasi berikutnya adalah penambahan '+addition+' sehingga diperoleh '+terms[7]+' + '+addition+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Catat operasi di antara setiap pasangan suku, bukan hanya selisihnya. Periksa apakah pola operasi bergantian secara konsisten sebelum menentukan langkah berikutnya.','TIU-SERIES-MIXED','Deret angka: operasi campuran berulang',undefined,{variant:'mixed',terms,multiplier,addition,operations,answer});
+    }
+  }
+  if(topic.includes('perbandingan')&&pick('equivalent-ratio-variant',4)<2){
+    const mode=pick('equivalent-ratio-operation',2);
+    if(mode===0){
+      const first=3+(seed%8),second=5+(Math.floor(seed/8)%9),factor=3+(Math.floor(seed/72)%8);
+      const targetSecond=second*factor,answer=first*factor;
+      const candidates=[answer+first,Math.max(1,answer-first),answer+factor,Math.max(1,answer-factor*2)].map(String);
+      const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
+      let distractorOffset=1;while(wrong.length<4){const candidate=String(answer+factor*10+first+distractorOffset++);if(candidate!==String(answer)&&!wrong.includes(candidate))wrong.push(candidate);}
+      const stem='Perbandingan dua komponen adalah '+first+':'+second+'. Kedua suku dikalikan dengan bilangan bulat positif yang sama sehingga suku kedua menjadi '+targetSecond+'. Nilai suku pertama pada perbandingan yang setara adalah ...';
+      const explanation='Faktor pengali = '+targetSecond+' ÷ '+second+' = '+factor+'. Faktor yang sama harus diterapkan pada suku pertama: '+first+' × '+factor+' = '+answer+'. Perbandingan setaranya adalah '+answer+':'+targetSecond+'.';
+      return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pengali dari suku yang diketahui, kemudian kalikan suku lainnya dengan faktor identik. Jangan mengubah hanya satu suku karena perbandingan harus tetap setara.','TIU-RATIO-MULTIPLICATION','Perbandingan kuantitatif: perkalian setara',undefined,{first,second,factor,targetSecond,answer});
+    }
+    const factor=3+(seed%8),first=5+(Math.floor(seed/8)%9),second=7+(Math.floor(seed/72)%11);
+    const sourceFirst=first*factor,sourceSecond=second*factor,answer=second;
+    const candidates=[answer+1,Math.max(1,answer-1),answer+factor,Math.max(1,answer-factor)].map(String);
+    const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
+    const stem='Perbandingan dua besaran adalah '+sourceFirst+':'+sourceSecond+'. Kedua suku dibagi dengan bilangan bulat positif yang sama sehingga suku pertama menjadi '+first+'. Nilai suku kedua pada perbandingan setara yang telah disederhanakan adalah ...';
+    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor+'. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Bentuk perbandingan setelah disederhanakan adalah '+first+':'+answer+'.';
+    return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pembagi dari suku pertama, lalu bagi suku kedua dengan faktor yang sama. Perbandingan tetap setara karena kedua suku diubah secara proporsional.','TIU-RATIO-DIVISION','Perbandingan kuantitatif: pembagian setara',undefined,{sourceFirst,sourceSecond,factor,first,second:answer,answer});
   }
   if(topic.includes('perbandingan')&&pick('ratio-rate-variant',3)!==2){
     const mode=pick('ratio-rate-mode',2);
@@ -2860,7 +3153,47 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Debit bersih = debit masuk − debit keluar = '+inflow+' − '+outflow+' = '+net+' liter/menit. Waktu pengisian = '+volume+' / '+net+' = '+hours+' menit.';
     return veryHardMake(q,stem,answer,wrong,explanation,'Untuk sistem dengan aliran masuk dan keluar bersamaan, hitung debit bersih terlebih dahulu. Setelah itu bagi volume target dengan debit bersih.','TIU-RATIO-RATE','Perbandingan kuantitatif: debit, volume, dan waktu',undefined,{mode:'flow',inflow,outflow,net,volume,hours});
   }
-  if(topic.includes('tabel')&&pick('table-variant',2)===0){
+  if(topic.includes('tabel')&&q.id!=='TIU-191'&&pick('table-statement-variant',2)===0){
+    const rows=[];
+    for(let i=0;i<4;i++){
+      const gross=700+((seed>>>((i*5)%24))%9)*100+i*100;
+      const defect=3+((seed>>>(i*3+2))%6);
+      const hours=75+((seed>>>(i*4+1))%6)*10;
+      rows.push({name:['A','B','C','D'][i],gross,defect,hours,good:gross*(100-defect)/100});
+    }
+    for(let attempt=0;attempt<80;attempt++){
+      if(new Set(rows.map(x=>(x.good/x.hours).toFixed(10))).size===4)break;
+      rows[(seed+attempt)%4].hours+=1;
+    }
+    const sorted=rows.map(x=>({...x,rate:x.good/x.hours})).sort((a,b)=>b.rate-a.rate);
+    const best=sorted[0],highestGross=rows.slice().sort((a,b)=>b.gross-a.gross)[0],lowestDefect=rows.slice().sort((a,b)=>a.defect-b.defect)[0];
+    const statements=[
+      'Unit '+best.name+' memiliki produktivitas unit baik per jam tertinggi.',
+      'Unit dengan produksi bruto tertinggi juga memiliki persentase cacat terendah.',
+      'Jumlah unit baik Unit A dan C lebih besar daripada jumlah unit baik Unit B dan D.'
+    ];
+    const truth=[true,highestGross.name===lowestDefect.name,(rows[0].good+rows[2].good)>(rows[1].good+rows[3].good)];
+    const correctMask=truth.reduce((mask,value,index)=>mask+(value?(1<<index):0),0);
+    const labels=[
+      'Tidak ada pernyataan yang benar.',
+      'Hanya pernyataan (1) yang benar.',
+      'Hanya pernyataan (2) yang benar.',
+      'Pernyataan (1) dan (2) benar.',
+      'Hanya pernyataan (3) yang benar.',
+      'Pernyataan (1) dan (3) benar.',
+      'Pernyataan (2) dan (3) benar.',
+      'Pernyataan (1), (2), dan (3) benar.'
+    ];
+    const maskOrder=veryHardShuffle([0,1,2,3,4,5,6,7].filter(x=>x!==correctMask),seed^0x6f11).slice(0,4);
+    const optionMasks=veryHardShuffle([correctMask,...maskOrder],seed^0x71f2);
+    const options=optionMasks.map(mask=>labels[mask]);
+    const table=rows.map(x=>x.name+' | '+x.gross+' unit | '+x.defect+'% | '+x.hours+' jam').join('\n');
+    const stem='Perhatikan data empat unit kerja berikut.\nUnit | Produksi bruto | Cacat | Jam kerja\n'+table+'\nJumlah unit baik = produksi bruto × (100% − tingkat cacat). Produktivitas = jumlah unit baik ÷ jam kerja.\nTentukan kebenaran tiga pernyataan berikut:\n(1) '+statements[0]+'\n(2) '+statements[1]+'\n(3) '+statements[2]+'\nKombinasi pernyataan yang benar adalah ...';
+    const explanation=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% ÷ '+x.hours+' = '+veryHardFormatDecimal(x.good/x.hours,3)+' unit baik/jam').join('; ')+'. Karena produktivitas tertinggi dimiliki Unit '+best.name+', pernyataan (1) benar. Produksi bruto tertinggi dimiliki Unit '+highestGross.name+', sedangkan cacat terendah dimiliki Unit '+lowestDefect.name+', sehingga pernyataan (2) '+(truth[1]?'benar':'salah')+'. Unit A+C menghasilkan '+veryHardFormatDecimal(rows[0].good+rows[2].good,2)+' unit baik, sedangkan B+D menghasilkan '+veryHardFormatDecimal(rows[1].good+rows[3].good,2)+' unit baik, sehingga pernyataan (3) '+(truth[2]?'benar':'salah')+'.';
+    const correct=labels[correctMask],wrong=options.filter(x=>x!==correct);
+    return veryHardMake(q,stem,correct,wrong,explanation,'Hitung unit baik dan produktivitas setiap baris terlebih dahulu. Setelah itu, uji setiap pernyataan secara independen; jangan menyimpulkan kombinasi hanya dari satu indikator tabel.','TIU-TABLE-STATEMENT','Tabel pernyataan: kombinasi kebenaran berdasarkan data',undefined,{rows,statements,truth,correctMask,optionMasks,bestUnit:best.name,highestGrossUnit:highestGross.name,lowestDefectUnit:lowestDefect.name});
+  }
+  if(topic.includes('tabel')&&(q.id==='TIU-191'||pick('table-variant',2)===0)){
     const offset=seed%37,outputShift=Math.floor(seed/37)%29,defectShift=Math.floor(seed/1073)%5;
     const plans=[
       {name:'A',cost:44+offset,output:78+3*outputShift,defect:3+defectShift},
@@ -3464,7 +3797,7 @@ function veryHardTiu(q,seed){
     const exp='Analisis setiap atribut secara terpisah. Bentuk bergeser '+rightStep+' posisi ke kanan dan '+downStep+' posisi ke bawah pada siklus tujuh bentuk. Orientasi bertambah '+(rightRotation*90)+'° per kolom dan '+(downRotation*90)+'° per baris pada siklus 360°. Arsiran berubah menurut paritas baris dan kolom (toggle baris '+rowToggle+', toggle kolom '+columnToggle+', fase '+phase+'). Karena itu, sel kanan bawah harus memuat '+answer+'.';
     const quick='Gunakan tiga lapis pemeriksaan: (1) bentuk—hitung indeks secara modulo 7; (2) orientasi—jumlahkan rotasi baris dan kolom modulo 360°; (3) arsiran—gunakan paritas baris/kolom. Cocokkan ketiganya pada setiap opsi; satu atribut salah sudah menggugurkan opsi.';
     const figureData={type:'matrix',title:'Matriks figural 3 × 3: bentuk, orientasi, dan arsiran',rows,caption:'Setiap sel menampilkan satu bentuk geometris. Rotasi dibaca dari arah bentuk; arsiran penuh dan kosong dibedakan melalui isi bentuk. Sel kanan bawah sengaja dikosongkan.',reconstructed:true};
-    return veryHardMake(q,stem,answer,wrong,exp,quick,'TIU-FIGURAL','Penalaran figural: transformasi independen tiga atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:rows,expectedCell:answer,figureData,figureChoiceTokens:choices});
+    return veryHardMake(q,stem,answer,wrong,exp,quick,'TIU-FIGURAL-MATRIX','Penalaran figural: transformasi independen tiga atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:rows,expectedCell:answer,figureData,figureChoiceTokens:choices});
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
     const namePool=['Alya','Bima','Citra','Damar','Eka','Faris','Gita','Hana','Indra','Jihan','Kamil','Laras','Mira','Nadia','Omar','Putri','Raka','Sinta','Tegar','Umar','Vina','Wahyu','Yasmin','Zaki','Aditya','Bella','Cakra','Dinda','Elang','Fauzan'];
@@ -3600,10 +3933,11 @@ function isValidCatSimulationSequence(items){
   }
   return offset===CAT_TOTAL_QUESTIONS;
 }
+const SKD_2026_REMOVED_TIU_SYLLABUS_IDS=new Set([...BANK.filter(q=>q&&q.section==='TIU'&&q.topic==='Analogi Kata dan Kalimat'),...BANK.filter(q=>q&&q.section==='TIU'&&createVeryHardVersion(q).veryHardType==='TIU-FIGURAL-ODD')].map(q=>q.id));
 function getActiveQuestionBank(){
   const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK,ALFAIZ_BANK],seen=new Set(),active=[];
   for(const source of sources)for(const q of source){
-    if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
+    if(!q||typeof q.id!=='string'||seen.has(q.id)||SKD_2026_REMOVED_TIU_SYLLABUS_IDS.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
     if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)continue;
     if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())continue;
     seen.add(q.id);active.push(createVeryHardVersion(q));
@@ -3625,7 +3959,7 @@ function updateDatabaseStats(){
   const groups=[{id:'core',items:BANK},{id:'enrichment',items:[...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK]},{id:'online',items:ONLINE_UPDATE_BANK},{id:'alfaiz',items:ALFAIZ_BANK}];
   const seen=new Set(),totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0,alfaiz:0};
   for(const group of groups)for(const q of group.items){
-    if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
+    if(!q||typeof q.id!=='string'||seen.has(q.id)||SKD_2026_REMOVED_TIU_SYLLABUS_IDS.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
     if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4||!q.question||!q.explanation)continue;
     seen.add(q.id);totals.all++;totals[group.id]++;totals[q.section]++;
   }
@@ -3635,7 +3969,7 @@ function updateDatabaseStats(){
   const footer=$('footerQuestionCount');if(footer)footer.textContent=totals.all.toLocaleString('id-ID')+' soal aktif';
   updateSectionOptions({TWK:totals.TWK,TIU:totals.TIU,TKP:totals.TKP});
   const quarantinedCount=typeof ALFAIZ_ARCHIVE_COUNT!=='undefined'?ALFAIZ_ARCHIVE_COUNT:0;
-  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.'+(quarantinedCount?' Seluruh '+quarantinedCount+' record Al Faiz tetap diarsipkan dan tidak disajikan sampai PDF sumber diverifikasi; '+ALFAIZ_KNOWN_DEFECT_COUNT+' record memiliki temuan ekstraksi yang terdokumentasi.':'');
+  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.'+(quarantinedCount?' Seluruh '+quarantinedCount+' record Al Faiz tetap diarsipkan dan tidak disajikan sampai PDF sumber diverifikasi; '+ALFAIZ_KNOWN_DEFECT_COUNT+' record memiliki temuan ekstraksi yang terdokumentasi.':'')+' '+SKD_2026_REMOVED_TIU_SYLLABUS_IDS.size+' soal dari tipe yang dicoret pada daftar 2026 (analogi verbal dan ketidaksamaan figural) dikecualikan dari pool aktif.';
 }
 function updateSetupPreview(){
   updateDatabaseStats();
