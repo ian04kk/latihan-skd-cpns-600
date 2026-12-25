@@ -90,8 +90,15 @@ const sandbox={
   Response,
   Date,
   fetch:async url=>{
-    assert.match(String(url),/^\.\/alfaiz_bank\.json\.gz\?fresh=/,"Unexpected fetch URL.");
-    return {ok:true,status:200,body:new Response(gzipBytes).body};
+    const requestedUrl=String(url);
+    if(/^\.\/alfaiz_bank\.json\.gz\?fresh=/.test(requestedUrl)) {
+      return {ok:true,status:200,body:new Response(gzipBytes).body};
+    }
+    if(/^\.\/alfaiz_reconstructed_items\.json\?fresh=/.test(requestedUrl)) {
+      const reconstructedJson=JSON.stringify(reconstructedPayload);
+      return {ok:true,status:200,json:async()=>JSON.parse(reconstructedJson)};
+    }
+    assert.fail("Unexpected fetch URL: "+requestedUrl);
   },
   $:id=>statusNodes.get(id)||null,
   updateDatabaseStats:()=>{}
