@@ -5199,7 +5199,7 @@ async function loadAlfaizBank(){
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:24,TIU:11,TKP:14},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:32,TIU:14,TKP:15},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
