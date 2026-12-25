@@ -598,6 +598,15 @@ for(const q of hard){
 }
 if(textQualityErrors.length)throw new Error('Pemeriksaan ejaan KBBI, numerik, dan tanda baca menemukan '+textQualityErrors.length+' temuan: '+JSON.stringify(textQualityErrors.slice(0,60)));
 
+const requiredAdvanceTypes=[
+  'TIU-SILOGISME-NARRATIVE-3','TIU-ANALYTIC-ARGUMENT','TIU-ANALYTIC-DISTRIBUTION',
+  'TIU-DATA-SUFFICIENCY','TIU-RATIO-MULTIPLICATION','TIU-RATIO-DIVISION',
+  'TIU-TABLE-STATEMENT','TIU-SERIES-TOWER-1','TIU-SERIES-TOWER-2',
+  'TIU-SERIES-TOWER-3','TIU-SERIES-MIXED','TIU-FIGURAL-MATRIX'
+];
+const missingAdvanceTypes=requiredAdvanceTypes.filter(type=>!typeCounts[type]);
+if(missingAdvanceTypes.length)throw new Error('Cakupan subtipe Advance SKD 2026 belum lengkap: '+missingAdvanceTypes.join(', '));
+console.log('SKD 2026 subtype coverage PASS — '+requiredAdvanceTypes.map(type=>type+': '+typeCounts[type]).join('; '));
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
