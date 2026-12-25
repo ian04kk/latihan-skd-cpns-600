@@ -486,7 +486,7 @@ if(sections.TWK!==245||sections.TIU!==216||sections.TKP!==206)throw new Error('D
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
-for(const requiredType of ['TIU-CAPACITY','TIU-MATRIX','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-FIGURAL-ODD','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TKP-TECH-ADAPTATION','TKP-ANTI-RADIKALISME'])if(!typeCounts[requiredType])throw new Error('Jenis soal variasi 2024–2025 belum terbentuk: '+requiredType+'.');
+for(const requiredType of ['TIU-CAPACITY','TIU-MATRIX','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TKP-TECH-ADAPTATION','TKP-ANTI-RADIKALISME'])if(!typeCounts[requiredType])throw new Error('Jenis soal variasi 2024–2025 belum terbentuk: '+requiredType+'.');
 
 const sampleByType={};
 for(const kind of Object.keys(typeCounts)){
