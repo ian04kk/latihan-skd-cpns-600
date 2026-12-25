@@ -34,6 +34,33 @@
           42
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-03-005",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 5,
+      "level": "Sumber 2024",
+      "topic": "Nasionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Ekosistem lingkungan hidup merupakan aset berharga yang harus dilestarikan demi kelangsungan kehidupan dan kesejahteraan manusia. Pemerintah dan masyarakat memiliki peran penting dalam menjaga dan mempertahankan ekosistem lingkungan hidup agar tetap lestari. Bagaimana seharusnya pemerintah dan masyarakat berperan dalam menjaga keberlanjutan ekosistem lingkungan hidup? (TWK CPNS 2023)",
+      "options": [
+        "Pemerintah harus memberlakukan kebijakan yang ketat terkait pengelolaan sumber daya alam dan pelestarian lingkungan.",
+        "Masyarakat harus lebih sadar dan aktif dalam menjaga kebersihan lingkungan, seperti mengurangi penggunaan plastik sekali pakai.",
+        "Pemerintah dan masyarakat harus bekerja sama dalam mendukung program penanaman pohon dan konservasi habitat alami.",
+        "Pemerintah perlu mengalokasikan dana yang besar untuk melakukan penelitian dan inovasi dalam bidang keberlanjutan lingkungan.",
+        "Masyarakat perlu mengubah gaya hidup konsumtif menjadi lebih ramah lingkungan, misalnya dengan mengurangi konsumsi energi dan air."
+      ],
+      "correctIndex": 2,
+      "explanation": "Pada soal ini, menjaga keberlanjutan ekosistem lingkungan hidup membutuhkan peran aktif baik dari pemerintah maupun masyarakat. Pilihan jawaban C menjadi pilihan terbaik karena menggarisbawahi pentingnya kerja sama antara pemerintah dan masyarakat dalam mendukung program penanaman pohon dan konservasi habitat alami. Pemerintah memiliki peran penting dalam memberlakukan kebijakan yang ketat terkait pengelolaan sumber daya alam dan pelestarian lingkungan (pilihan jawaban A). Namun, pilihan jawaban C menjadi pilihan terbaik karena mencakup kerja sama yang diperlukan antara pemerintah dan masyarakat dalam menjaga keberlanjutan ekosistem lingkungan hidup. Melalui program penanaman pohon dan konservasi habitat alami, baik pemerintah maupun masyarakat dapat berperan aktif dalam menjaga dan mempertahankan ekosistem lingkungan hidup. Dengan demikian, kedua pihak bersama-sama berkontribusi menjaga ekosistem tetap lestari. Jawaban: C.",
+      "sourcePages": {
+        "questions": [
+          49
+        ],
+        "explanations": [
+          58
+        ]
+      }
     }
   ]
 }
