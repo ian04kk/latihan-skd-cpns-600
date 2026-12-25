@@ -49,7 +49,7 @@ const alfaizItems=alfaizArchive.filter(q=>ALFAIZ_VERIFIED_IDS.has(q.id)).map(q=>
   const options=q.options.slice();
   if(evidence.stripOptionScoreSuffixes)for(let i=0;i<options.length;i++)options[i]=options[i].replace(/\s+\([1-5]\)\s*$/u,'');
   if(evidence.optionOverrides)for(const [index,value] of Object.entries(evidence.optionOverrides))options[Number(index)]=value;
-  return {...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),options,correctIndex:evidence.correctIndex,sourceVerified:true,sourceQuestionPages:evidence.sourceQuestionPages.slice(),sourceExplanationPages:evidence.sourceExplanationPages.slice(),...(evidence.optionScores?{optionScores:evidence.optionScores.slice()}:{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'};
+  return {...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),question:evidence.questionOverride||q.question,explanation:evidence.explanationOverride||q.explanation,sourceExtractedQuestion:q.question,sourceExtractedExplanation:q.explanation,options,correctIndex:evidence.correctIndex,sourceVerified:true,sourceQuestionPages:evidence.sourceQuestionPages.slice(),sourceExplanationPages:evidence.sourceExplanationPages.slice(),...(evidence.optionScores?{optionScores:evidence.optionScores.slice()}:{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'};
 });
 if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93||alfaizItems.length!==47||pendingAlfaiz.length!==300||ALFAIZ_VERIFIED_IDS.size!==47)throw new Error('Inventaris Al Faiz harus memuat 440 arsip, 47 verified, 93 quarantined, dan 300 pending.');
 if([...ALFAIZ_VERIFIED_IDS].some(id=>ALFAIZ_QUARANTINED_IDS.has(id)))throw new Error('ID Al Faiz tidak boleh sekaligus verified dan quarantined.');
