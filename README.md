@@ -26,7 +26,7 @@ Workflow memakai alur resmi GitHub Pages Actions: checkout, konfigurasi Pages, u
 
 ## Cakupan bank soal dan audit materi
 
-- **Bank inti: 600 butir** — 200 TWK, 200 TIU, dan 200 TKP; terbagi menjadi 300 tingkat Dasar dan 300 tingkat Advance.
+- **Bank inti: 600 record sumber** — 200 TWK, 200 TIU, dan 200 TKP. Delapan belas record dari tipe yang secara eksplisit dicoret pada daftar SKD 2026 (17 analogi verbal dan satu ketidaksamaan figural) tetap tersimpan, tetapi dinonaktifkan dari pool latihan/CAT 2026.
 - **Arsip Al Faiz 2024: 440 butir** — seluruhnya nonaktif dan tetap tersimpan sebagai arsip; 93 record memiliki temuan ekstraksi terdokumentasi, sedangkan 347 record lainnya belum dapat disahkan satu per satu terhadap PDF asli. Tidak ada butir Al Faiz yang disajikan dalam latihan sebelum rekonsiliasi sumber.
 - **Paket pengayaan: 64 butir** — 24 TIU (12 penalaran induktif dan 12 analogi figural) serta 40 TWK Advance; terpisah dari bank inti.
 - **Pengayaan online: 21 butir** — feed TWK, TIU, dan TKP yang ditelaah secara editorial dan diperiksa dengan validator akademis sampel.
@@ -36,10 +36,12 @@ Workflow memakai alur resmi GitHub Pages Actions: checkout, konfigurasi Pages, u
 
 Pemeriksaan otomatis mencakup jumlah soal, keunikan ID, lima pilihan berbeda, indeks kunci, sintaks JavaScript, pemunculan 600 butir, pengacakan opsi, pemulihan progres, simulasi 110 butir, timer, dan tampilan hasil. Jalur validasi TIU menghitung ulang bukti matematis/logis dan pola figural. `scripts/validate-academic-samples.mjs` memeriksa ulang kunci, penalaran, dan pembahasan pada 21 butir feed online; validasi struktur seluruh bank tidak boleh ditafsirkan sebagai pengesahan semantik manual seluruh butir. Pengujian CAT juga mencakup durasi 100/130 menit serta ambang batas kebutuhan umum dan khusus sesuai KepmenPANRB No. 674 Tahun 2026.
 
-Jumlah bank aktif yang disajikan: **685 butir** (600 inti + 64 pengayaan + 21 feed online), dengan distribusi TWK 245, TIU 234, dan TKP 206. Seluruh 440 record Al Faiz tetap dalam arsip dan tidak aktif sampai stem, opsi, gambar, kunci, dan pembahasan diverifikasi terhadap PDF asli. Dari 440 itu, 93 memiliki defect ekstraksi yang sudah diidentifikasi; 347 lainnya belum diverifikasi satu per satu. Di luar itu masih terdapat 110 record dalam antrean review ekstraksi yang belum diaktifkan. Pemeriksaan tersebut **bukan** pengesahan akademik atas seluruh kunci atau pembahasan dan bukan kalibrasi psikometrik. Belum ada data uji coba peserta untuk menghitung tingkat kesukaran empiris, daya pembeda, fungsi pengecoh, atau reliabilitas tes.
+Jumlah pool aktif untuk cakupan SKD 2026: **667 butir** (582 bank inti aktif + 64 pengayaan + 21 feed online), dengan distribusi TWK 245, TIU 216, dan TKP 206. Delapan belas record yang berasal dari tipe yang dicoret (17 analogi verbal dan satu ketidaksamaan figural) tetap tersimpan di bank sumber, tetapi tidak masuk latihan atau CAT 2026. Seluruh 440 record Al Faiz tetap dalam arsip dan tidak aktif sampai stem, opsi, gambar, kunci, dan pembahasan diverifikasi terhadap PDF asli. Dari 440 itu, 93 memiliki defect ekstraksi yang sudah diidentifikasi; 347 lainnya belum diverifikasi satu per satu. Di luar itu masih terdapat 110 record dalam antrean review ekstraksi yang belum diaktifkan. Pemeriksaan tersebut **bukan** pengesahan akademik atas seluruh kunci atau pembahasan dan bukan kalibrasi psikometrik. Belum ada data uji coba peserta untuk menghitung tingkat kesukaran empiris, daya pembeda, fungsi pengecoh, atau reliabilitas tes.
 
 Untuk materi hasil rekonstruksi dan soal yang perlu pembacaan konteks, penelaah tetap disarankan membandingkannya dengan dokumen sumber asli. Aplikasi ini adalah sarana latihan, bukan naskah atau sistem CAT resmi.
  
+
+Pemetaan subtipe dan hasil elaborasi berdasarkan daftar SKD 2026 tersedia di [`docs/TIU_2026_TYPE_COVERAGE.md`](docs/TIU_2026_TYPE_COVERAGE.md). Dokumen tersebut membedakan tipe yang sudah memiliki generator khusus, tipe tambahan/legacy, serta tipe yang belum dapat direplikasi tanpa contoh PDF Al Faiz (khususnya label “Hijab” dan “Template”).
 ## Privasi dan penyimpanan
 
 Aplikasi tidak mengirim jawaban ke server. Progres sesi disimpan di `localStorage` browser. Hasil latihan yang disimpan lokal tidak otomatis tersinkron lintas perangkat.
