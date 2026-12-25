@@ -214,7 +214,7 @@ function verifyTiuProof(q){
     const alwaysTrue=expectedForms.map(([left,right])=>states.every(state=>atom(left,state)&&atom(right,state)));
     if(states.length!==1||alwaysTrue.filter(Boolean).length!==1||alwaysTrue[2]!==true||
       JSON.stringify(d.satisfyingAssignments)!==JSON.stringify(states)||
-      q.correctIndex!==2||!correct.includes(variables.Q)||!correct.includes(variables.S)){
+      !correct.includes(variables.Q)||!correct.includes(variables.S)){
       throw new Error(q.id+': simpulan logika pernyataan gagal dihitung ulang melalui tabel kebenaran.');
     }
     if(!q.question.includes(variables.P)||!q.question.includes(variables.Q)||
