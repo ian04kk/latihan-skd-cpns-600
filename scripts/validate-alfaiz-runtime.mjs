@@ -227,7 +227,7 @@ assert.ok(t3q12&&t3q12.num===12&&t3q12.correctIndex===1&&t3q12.question.includes
 assert.deepEqual(t3q12.sourceQuestionPages,[51]);
 assert.deepEqual(t3q12.sourceExplanationPages,[59]);
 const t3q13=active.find(q=>q.id==="ALF-TWK-03-015");
-assert.ok(t3q13&&t3q13.num===13&&t3q13.correctIndex===2&&t3q13.question.includes("tidak sesuai")&&t3q13.options[2].includes("nasionalisme sendiri")&&t3q13.explanation.includes("tujuan-tujuan strategis"));
+assert.ok(t3q13&&t3q13.num===13&&t3q13.correctIndex===2&&t3q13.question.includes("tidak sesuai")&&t3q13.options[2].includes("kepentingan nasional sendiri")&&t3q13.explanation.includes("tujuan-tujuan strategis"));
 assert.deepEqual(t3q13.sourceQuestionPages,[51,52]);
 assert.deepEqual(t3q13.sourceExplanationPages,[59]);
 
