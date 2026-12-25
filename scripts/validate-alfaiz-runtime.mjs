@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,1,"Exactly one queue item should be reconstructed in this batch.");
+assert.equal(reconstructedQuestions.length,2,"Exactly two queue items should be reconstructed in this batch.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,64,"Runtime loader did not load exactly 64 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,64,"Source-mode getter did not return 64 verified questions.");
+assert.equal(active.length,65,"Runtime loader did not load exactly 65 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,65,"Source-mode getter did not return 65 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,64,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,65,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:33,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:34,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 for(const reconstructed of reconstructedQuestions){
@@ -232,6 +232,13 @@ assert.ok(tkp01002.explanation.includes("solusi sementara")&&tkp01002.explanatio
 
 const twk02003=active.find(q=>q.id==="ALF-TWK-02-003");
 assert.ok(twk02003,"Reconstructed TWK 02-003 is missing from the source session.");
+const twk03005=active.find(q=>q.id==="ALF-TWK-03-005");
+assert.ok(twk03005,"Reconstructed TWK 03-005 is missing from the source session.");
+assert.equal(twk03005.correctIndex,2,"TWK 03-005 answer key must be C.");
+assert.equal(twk03005.sourceRecordType,"reconstructed-from-pdf-queue","TWK 03-005 reconstruction provenance missing.");
+assert.deepEqual(twk03005.sourcePages,{questions:[49],explanations:[58]},"TWK 03-005 PDF page locators mismatch.");
+assert.ok(twk03005.question.includes("Ekosistem lingkungan hidup merupakan aset berharga")&&twk03005.options[2].includes("bekerja sama"),"TWK 03-005 question/options mismatch.");
+assert.ok(twk03005.explanation.includes("kerja sama antara pemerintah dan masyarakat")&&twk03005.explanation.includes("Jawaban: C"),"TWK 03-005 explanation/key mismatch.");
 assert.equal(twk02003.correctIndex,4,"TWK 02-003 answer key must be E.");
 assert.equal(twk02003.sourceRecordType,"reconstructed-from-pdf-queue","TWK 02-003 reconstruction provenance missing.");
 assert.deepEqual(twk02003.sourcePages,{questions:[33,34],explanations:[41,42]},"TWK 02-003 PDF page locators mismatch.");
@@ -245,10 +252,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/64 soal terverifikasi/);
+assert.match(status,/65 soal terverifikasi/);
 assert.match(status,/93 (?:record )?ditahan/);
 assert.match(status,/284 (?:record )?pending/);
-assert.match(status,/109 nomor antrean tersisa/);
+assert.match(status,/108 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
