@@ -1,0 +1,19 @@
+id,section,number,question_pdf_pages,explanation_pdf_pages,pdf_key,correct_index,original_extracted_key,stem_matches_printed_number,visual_disposition,runtime_disposition,option_scores,question_override_applied,explanation_override_applied,reason_or_correction
+ALF-TWK-01-001,TWK,1,16-24,25-30,C,2,2,True,VISUALLY_VERIFIED,ACTIVE,,False,True,All five options and key C checked on question page; explanation page 25 confirms C.
+ALF-TWK-01-002,TWK,2,16-24,25-30,B,1,1,True,VISUALLY_VERIFIED,ACTIVE,,False,True,All five options and key B checked; explanation page 25 confirms B.
+ALF-TWK-02-002,TWK,2,33-40,41-45,C,2,2,True,VISUALLY_VERIFIED,ACTIVE,,False,True,Question stem/options and explanation page 41 both confirm key C.
+ALF-TWK-03-003,TWK,3,48-56,57-62,A,0,0,True,VISUALLY_VERIFIED,ACTIVE,,False,False,Question page 48 and explanation page 57 confirm key A.
+ALF-TWK-05-003,TWK,3,88-96,97-101,A,0,0,True,VISUALLY_VERIFIED,ACTIVE,,True,True,OCR typo fragments corrected in question/options; original OCR values are retained separately.
+ALF-TWK-06-006,TWK,6,105-110,111-116,B,1,1,True,VISUALLY_VERIFIED,ACTIVE,,True,False,OCR “saru” corrected to source “satu”; key B confirmed on explanation page 112.
+ALF-TWK-06-008,TWK,8,105-110,111-116,D,3,3,True,VISUALLY_VERIFIED,ACTIVE,,True,False,OCR “berpartisipati” corrected to “berpartisipasi”; key D confirmed on page 113.
+ALF-TWK-07-005,TWK,5,119-125,126-129,C,2,2,True,VISUALLY_VERIFIED,ACTIVE,,True,True,Question OCR corrected (“eksirak” to “ekstrak”); page 126 explicitly states key C.
+ALF-TIU-07-004,TIU,4,246-251,252-260,E,4,4,True,VISUALLY_VERIFIED,ACTIVE,,False,True,Thirty litres for 450 km gives 45 km for 3 litres; page 253 confirms E.
+ALF-TIU-10-015,TIU,15,304-311,312-327,C,2,2,True,VISUALLY_VERIFIED,ACTIVE,,False,True,Page 322 shows the valid order starts Putu and third Rendra; key C.
+ALF-TIU-10-018,TIU,18,304-311,312-327,D,3,2,True,VISUALLY_VERIFIED,ACTIVE,,False,True,Source page 323 confirms D; original extracted key C was from the neighbouring item and remains recorded as originalExtractedCorrectIndex.
+ALF-TKP-04-009,TKP,9,390-397,398-403,B,1,1,True,VISUALLY_VERIFIED,ACTIVE,"[4,5,3,2,1]",False,True,Page 401 confirms B and score table A4 B5 C3 D2 E1.
+ALF-TKP-04-007,TKP,7,392-393,400-401,E,4,4,True,VISUALLY_VERIFIED,ACTIVE,"[1,3,4,2,5]",True,True,Manual transcription of A-E from page 393 and explanation/key/rubric from pages 400-401.
+ALF-TKP-04-011,TKP,11,395,402,E,4,4,True,VISUALLY_VERIFIED,ACTIVE,"[1,2,3,4,5]",True,True,Manual transcription of A-E from page 395 and explanation/key/rubric from page 402.
+ALF-TWK-02-007,TWK,7,33-40,41-45,C,2,3,False,ID_SHIFT_HOLD,PENDING,,False,False,Archive ID 007 stem is printed as question 5; PDF Q5 key is C but extracted key was D. Requires ID remapping, so do not activate.
+ALF-TWK-04-014,TWK,14,70-77,78-83,C,2,3,False,ID_SHIFT_HOLD,PENDING,,False,False,Archive ID 014 stem is printed as question 13 and its corresponding explanation Q13 key is D; printed Q14 is different. Requires ID remapping.
+ALF-TIU-03-027,TIU,27,179-183,184-187,A,0,2,False,ID_SHIFT_HOLD,PENDING,,False,False,Archive ID 027 stem is printed as question 28 (PDF explanation Q28 key C); PDF Q27 is a different stem and key A.
+ALF-TIU-07-013,TIU,13,246-251,252-260,D,3,13,True,EXPLANATION_MISMATCH_HOLD,PENDING,,False,False,Question OCR maps to a different explanation block (garden/hose); correct source explanation not established.
