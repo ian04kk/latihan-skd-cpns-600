@@ -3870,10 +3870,11 @@ function isValidCatSimulationSequence(items){
   }
   return offset===CAT_TOTAL_QUESTIONS;
 }
+const SKD_2026_REMOVED_TIU_ANALOGY_IDS=new Set(BANK.filter(q=>q&&q.section==='TIU'&&q.topic==='Analogi Kata dan Kalimat').map(q=>q.id));
 function getActiveQuestionBank(){
   const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK,ALFAIZ_BANK],seen=new Set(),active=[];
   for(const source of sources)for(const q of source){
-    if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
+    if(!q||typeof q.id!=='string'||seen.has(q.id)||SKD_2026_REMOVED_TIU_ANALOGY_IDS.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
     if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)continue;
     if(typeof q.question!=='string'||!q.question.trim()||typeof q.explanation!=='string'||!q.explanation.trim())continue;
     seen.add(q.id);active.push(createVeryHardVersion(q));
@@ -3895,7 +3896,7 @@ function updateDatabaseStats(){
   const groups=[{id:'core',items:BANK},{id:'enrichment',items:[...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK]},{id:'online',items:ONLINE_UPDATE_BANK},{id:'alfaiz',items:ALFAIZ_BANK}];
   const seen=new Set(),totals={all:0,TWK:0,TIU:0,TKP:0,core:0,enrichment:0,online:0,alfaiz:0};
   for(const group of groups)for(const q of group.items){
-    if(!q||typeof q.id!=='string'||seen.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
+    if(!q||typeof q.id!=='string'||seen.has(q.id)||SKD_2026_REMOVED_TIU_ANALOGY_IDS.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
     if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4||!q.question||!q.explanation)continue;
     seen.add(q.id);totals.all++;totals[group.id]++;totals[q.section]++;
   }
@@ -3905,7 +3906,7 @@ function updateDatabaseStats(){
   const footer=$('footerQuestionCount');if(footer)footer.textContent=totals.all.toLocaleString('id-ID')+' soal aktif';
   updateSectionOptions({TWK:totals.TWK,TIU:totals.TIU,TKP:totals.TKP});
   const quarantinedCount=typeof ALFAIZ_ARCHIVE_COUNT!=='undefined'?ALFAIZ_ARCHIVE_COUNT:0;
-  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.'+(quarantinedCount?' Seluruh '+quarantinedCount+' record Al Faiz tetap diarsipkan dan tidak disajikan sampai PDF sumber diverifikasi; '+ALFAIZ_KNOWN_DEFECT_COUNT+' record memiliki temuan ekstraksi yang terdokumentasi.':'');
+  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.'+(quarantinedCount?' Seluruh '+quarantinedCount+' record Al Faiz tetap diarsipkan dan tidak disajikan sampai PDF sumber diverifikasi; '+ALFAIZ_KNOWN_DEFECT_COUNT+' record memiliki temuan ekstraksi yang terdokumentasi.':'')+' '+SKD_2026_REMOVED_TIU_ANALOGY_IDS.size+' soal Analogi Kata dan Kalimat lama dikecualikan dari pool aktif 2026 sesuai daftar materi yang dicoret.';
 }
 function updateSetupPreview(){
   updateDatabaseStats();
