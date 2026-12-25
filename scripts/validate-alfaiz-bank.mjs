@@ -205,12 +205,12 @@ check(questions.filter(q => quarantinedIds.has(q.id)).length === 92,
   "All 92 quarantined IDs must exist in the Al Faiz source archive.");
 check([...quarantinedIds].every(id => ids.has(id)),
   "Every quarantined ID must resolve to a source record.");
-check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 74,
-  "All 74 verified IDs must resolve to source archive or reconstruction records.");
+check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 78,
+  "All 78 verified IDs must resolve to source archive or reconstruction records.");
 check([...sourceVerifiedIds].every(id => ids.has(id)),
   "Every source-verified ID must resolve to a source record.");
 check(extractedQuestions.length - quarantinedIds.size - (sourceVerifiedIds.size - reconstructedQuestions.length) === 282 && pendingCount === 282,
-  "Exactly 284 extracted records must remain pending source verification.");
+  "Exactly 282 extracted records must remain pending source verification.");
 check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
 
 for (const [sourceId, evidence] of Object.entries(sourceVerifiedRecords)) {
