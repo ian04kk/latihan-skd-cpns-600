@@ -2731,7 +2731,7 @@ function veryHardTiuExpanded(q,seed,topic){
         'Permohonan layanan nomor '+code+' memiliki ketidaksesuaian identitas'
       ],conclusion:'Penetapan permohonan layanan nomor '+code+' harus ditunda sampai pemeriksaan selesai'}
     ];
-    const c=cases[pick('syllogism-narrative-three-case',cases.length)];
+    const caseIndex=pick('syllogism-narrative-three-case',cases.length),c=cases[caseIndex];
     const wrong=[
       'Semua '+c.c+' merupakan '+c.b+'.',
       'Tidak ada '+c.a+' yang memenuhi konsekuensi premis kedua.',
@@ -2740,7 +2740,7 @@ function veryHardTiuExpanded(q,seed,topic){
     ];
     const stem='Dalam penelaahan kasus, berlaku tiga premis berikut.\n'+c.premises.map((p,i)=>'Premis '+(i+1)+': '+p+'.').join('\n')+'\nSimpulan yang secara logis harus benar adalah ...';
     const explanation='Premis pertama menetapkan hubungan A → B, sedangkan premis kedua menetapkan B → C. Premis ketiga menyatakan bahwa objek pada kasus memenuhi A. Dengan menerapkan rantai implikasi tanpa membalik arah hubungan, objek tersebut harus memenuhi C: '+c.conclusion+'.';
-    return veryHardMake(q,stem,c.conclusion+'.',wrong,explanation,'Rangkai premis secara berurutan: A mengakibatkan B, B mengakibatkan C, lalu uji apakah objek pada premis ketiga memenuhi A. Hindari membalik implikasi atau mengubah satu objek menjadi pernyataan universal.','TIU-SILOGISME-NARRATIVE-3','Silogisme naratif tiga premis: rantai implikasi',undefined,{premises:c.premises,conclusion:c.conclusion+'.',premiseCount:3,schema:'A-to-B-to-C'});
+    return veryHardMake(q,stem,c.conclusion+'.',wrong,explanation,'Rangkai premis secara berurutan: A mengakibatkan B, B mengakibatkan C, lalu uji apakah objek pada premis ketiga memenuhi A. Hindari membalik implikasi atau mengubah satu objek menjadi pernyataan universal.','TIU-SILOGISME-NARRATIVE-3','Silogisme naratif tiga premis: rantai implikasi',undefined,{premises:c.premises,conclusion:c.conclusion+'.',premiseCount:3,schema:'A-to-B-to-C',caseIndex,a:c.a,b:c.b,c:c.c,d:c.d});
   }
   if(topic.includes('silogisme')&&pick('syllogism-narrative',3)===0){
     const cases=[
@@ -2913,7 +2913,7 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: aljabar dua variabel',undefined,{variant:'algebra',sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
     }
     if(variant===1){
-      const n=120+(seed%80)*6,divisor=6,even=n%2===0,multipleThree=n%3===0;
+      const divisor=6;
       const statementOne='Bilangan bulat positif n merupakan bilangan genap.';
       const statementTwo='Bilangan bulat positif n habis dibagi 3.';
       const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
@@ -2925,7 +2925,7 @@ function veryHardTiuExpanded(q,seed,topic){
       ];
       const stem='Tentukan apakah bilangan bulat positif n habis dibagi 6.\n(1) '+statementOne+'\n(2) '+statementTwo+'\nNilai n tidak diketahui dan setiap pernyataan harus diuji sendiri sebelum digabung.';
       const explanation='Pernyataan (1) saja hanya menjamin faktor 2, sedangkan pernyataan (2) saja hanya menjamin faktor 3; masing-masing belum menjamin keterbagian oleh 6. Jika keduanya berlaku, n habis dibagi 2 dan 3 sekaligus. Karena 2 dan 3 relatif prima, n pasti habis dibagi 6.';
-      return veryHardMake(q,stem,correct,wrong,explanation,'Uji setiap syarat secara terpisah. Untuk keterbagian oleh 6, pastikan faktor 2 dan faktor 3 sama-sama terpenuhi; satu syarat saja belum cukup.','TIU-DATA-SUFFICIENCY','Kecukupan data: bilangan dan keterbagian',undefined,{variant:'number',n,divisor,statementOne,statementTwo,even,multipleThree});
+      return veryHardMake(q,stem,correct,wrong,explanation,'Uji setiap syarat secara terpisah. Untuk keterbagian oleh 6, pastikan faktor 2 dan faktor 3 sama-sama terpenuhi; satu syarat saja belum cukup.','TIU-DATA-SUFFICIENCY','Kecukupan data: bilangan dan keterbagian',undefined,{variant:'number',divisor,statementOne,statementTwo});
     }
     const rate=35+(seed%26),hours=8+(Math.floor(seed/26)%13),total=rate*hours;
     const statementOne='Laju produksi mesin konstan sebesar '+rate+' unit per jam.';
