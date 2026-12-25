@@ -122,7 +122,10 @@ check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_
   html.includes("function getAlfaizQuestionBank") && html.includes('value="alfaiz"') &&
   html.includes("Sumber Al Faiz 2024"),
   "Application loader or isolated Al Faiz source-practice mode is incomplete.");
-check(!html.slice(html.indexOf("function getActiveQuestionBank"),html.indexOf("function getActiveSectionCounts")).includes("ALFAIZ_BANK"),
+const activeBankStart = html.indexOf("function getActiveQuestionBank");
+const activeBankEnd = html.indexOf("function getAlfaizQuestionBank", activeBankStart);
+check(activeBankStart >= 0 && activeBankEnd > activeBankStart &&
+  !html.slice(activeBankStart, activeBankEnd).includes("ALFAIZ_BANK"),
   "Al Faiz source records must not leak into the Advance/CAT bank.");
 
 if (errors.length) {
