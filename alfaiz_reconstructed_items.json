@@ -61,6 +61,115 @@
           58
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-02-004",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 4,
+      "level": "Sumber 2024",
+      "topic": "Implementasi UUD 1945",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dalam proses pengangkatan duta, peran Dewan Perwakilan Rakyat (DPR) menjadi sangat penting dalam memberikan pertimbangan kepada Presiden. Aspek yang paling tepat mencerminkan pentingnya pertimbangan DPR dalam pengangkatan duta adalah ... (TWK CPNS 2023)",
+      "options": [
+        "DPR memiliki wewenang untuk secara langsung mengangkat duta tanpa melibatkan Presiden.",
+        "DPR bertugas untuk menentukan gaji dan tunjangan bagi para duta yang diangkat oleh Presiden.",
+        "DPR memberikan saran dan evaluasi terhadap calon duta yang diajukan oleh Presiden.",
+        "DPR memiliki hak untuk menggantikan calon duta yang diajukan oleh Presiden.",
+        "DPR bertanggung jawab dalam merancang kebijakan luar negeri yang melibatkan duta-duta yang diangkat oleh Presiden."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dalam proses pengangkatan duta, peran Dewan Perwakilan Rakyat (DPR) menjadi sangat penting dalam memberikan pertimbangan kepada Presiden. Aspek yang paling tepat mencerminkan pentingnya pertimbangan DPR adalah saran dan evaluasi yang diberikan terhadap calon duta yang diajukan oleh Presiden. DPR memiliki tugas untuk memberikan penilaian dan evaluasi terhadap latar belakang, kompetensi, dan kualifikasi calon duta yang diajukan. Melalui proses ini, DPR dapat memastikan bahwa calon duta yang diangkat oleh Presiden memiliki kemampuan yang sesuai dengan tugas dan tanggung jawab sebagai perwakilan diplomatik negara di luar negeri.\nJAWABAN: C",
+      "sourcePages": {
+        "questions": [
+          34
+        ],
+        "explanations": [
+          42
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-02-005",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 5,
+      "level": "Sumber 2024",
+      "topic": "Implementasi UUD 1945",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "MPR, DPR, Presiden, BPK, MA, dan MK melaksanakan kekuasaannya sesuai dengan batasan yang diatur dalam konstitusi UUD NRI 1945. Dari pilihan di bawah ini, manakah yang menunjukkan bahwa praktik ketatanegaraan tersebut adalah penerapan prinsip konstitusionalisme dalam NKRI? (TWK CPNS 2023)",
+      "options": [
+        "Kekuasan negara yang terpisah satu dengan yang lain sama sekali tidak berhubungan",
+        "Presiden menjalankan fungsi sebagai pemegang kekuasaan negara secara penuh",
+        "Mewujudkan kekuasan negara yang sederajat dan saling mengontrol satu sama lain",
+        "Para politiknya pejabat legislatif menjalankan tugas sesuai kebijakan organisasi politiknya",
+        "Rakyat sebagai pemegang kedaulatan berwenang mengatur pemerintah"
+      ],
+      "correctIndex": 2,
+      "explanation": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 sebagai konstitusi Indonesia mengatur keberadaan lembaga-lembaga negara mulai dari tugas, fungsi, kewenangan hingga susunan dan kedudukannya. MPR, DPR, Presiden, BPK, MA, dan MK sebagai lembaga tinggi negara berkedudukan sejajar dan menerapkan prinsip check and balance (saling mengontrol dan menjaga keseimbangan) dalam pelaksanaannya. Contohnya ketika Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (Pasal 14 ayat (1)).\nJAWABAN: C",
+      "sourcePages": {
+        "questions": [
+          34
+        ],
+        "explanations": [
+          42
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-02-008",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 8,
+      "level": "Sumber 2024",
+      "topic": "Implementasi UUD 1945",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Pasal 27 ayat (1) UUD NRI Tahun 1945 menyatakan, “Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.” Hal ini menunjukkan adanya keseimbangan antara hak dan kewajiban serta tidak adanya diskriminasi di antara warga negara mengenai kedua hal itu. Berikut merupakan kewajiban warga negara terhadap negara Indonesia yang berdampak pada ketertiban masyarakat adalah ...",
+      "options": [
+        "Menghormati orang tua dan guru",
+        "Membayar pajak kendaraan bermotor",
+        "Menaati peraturan dan perundangan yang berlaku",
+        "Bekerja sungguh-sungguh sesuai dengan profesinya",
+        "Menggunakan hak pilih aktif dalam pemilihan umum"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pasal 27 ayat (1) UUD NRI Tahun 1945 menyatakan, “Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.” Yang merupakan kewajiban warga negara terhadap negara Indonesia yang berdampak pada ketertiban masyarakat adalah menaati peraturan dan perundangan yang berlaku.\nJAWABAN: C",
+      "sourcePages": {
+        "questions": [
+          35
+        ],
+        "explanations": [
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-02-023",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 23,
+      "level": "Sumber 2024",
+      "topic": "Implementasi UUD 1945",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Pokok pikiran pertama Pembukaan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, “Negara melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia dengan berdasar atas persatuan dengan mewujudkan keadilan sosial bagi seluruh rakyat Indonesia”. Perwujudannya di antaranya adalah ...",
+      "options": [
+        "Pembangunan nasional di segala bidang",
+        "Pembentukan TNI dan Kepolisian",
+        "Pembentukan kementerian pertahanan",
+        "Adanya pendidikan bela negara",
+        "Adanya konsep wawasan nusantara"
+      ],
+      "correctIndex": 1,
+      "explanation": "Undang-Undang Dasar 1945 memuat empat pokok pikiran, dan keempat alinea masing-masing mengandung cita-cita luhur dan filosofis. Perwujudan pokok pikiran “Negara melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia dengan berdasar atas persatuan dengan mewujudkan keadilan sosial bagi seluruh rakyat Indonesia” adalah pembentukan TNI dan Kepolisian sebagai upaya melindungi dan menjaga keamanan seluruh rakyat Indonesia.\nJAWABAN: B",
+      "sourcePages": {
+        "questions": [
+          39
+        ],
+        "explanations": [
+          45
+        ]
+      }
     }
   ]
 }

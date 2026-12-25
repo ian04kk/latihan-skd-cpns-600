@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,2,"Exactly two queue items should be reconstructed in this batch.");
+assert.equal(reconstructedQuestions.length,6,"Exactly six queue items should be reconstructed in this batch.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,65,"Runtime loader did not load exactly 65 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,65,"Source-mode getter did not return 65 verified questions.");
+assert.equal(active.length,69,"Runtime loader did not load exactly 69 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,69,"Source-mode getter did not return 69 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,65,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,69,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:34,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:38,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 for(const reconstructed of reconstructedQuestions){
@@ -154,6 +154,30 @@ for(const id of expandedEvidenceIds){
   assert.ok(q.sourceExtractedQuestion&&q.sourceExtractedExplanation,"Original extracted stem/explanation was not preserved: "+id);
   assert.ok(q.explanation&&q.explanation.length>80,"Source explanation cleanup is missing: "+id);
 }
+const reconstructedT2Q4=active.find(q=>q.id==="ALF-TWK-02-004");
+assert.ok(reconstructedT2Q4,"Reconstructed TWK 02-004 is missing.");
+assert.equal(reconstructedT2Q4.correctIndex,2,"TWK 02-004 answer key must be C.");
+assert.deepEqual(reconstructedT2Q4.sourcePages,{questions:[34],explanations:[42]});
+assert.ok(reconstructedT2Q4.options[2].includes("saran dan evaluasi")&&reconstructedT2Q4.explanation.includes("perwakilan diplomatik"));
+const reconstructedT2Q5=active.find(q=>q.id==="ALF-TWK-02-005");
+assert.ok(reconstructedT2Q5,"Reconstructed TWK 02-005 is missing.");
+assert.equal(reconstructedT2Q5.correctIndex,2,"TWK 02-005 answer key must be C.");
+assert.deepEqual(reconstructedT2Q5.sourcePages,{questions:[34],explanations:[42]});
+assert.ok(reconstructedT2Q5.options[3].includes("Para politiknya pejabat legislatif"),"Printed source wording must be preserved for option D.");
+assert.ok(reconstructedT2Q5.explanation.includes("check and balance"));
+const reconstructedT2Q8=active.find(q=>q.id==="ALF-TWK-02-008");
+assert.ok(reconstructedT2Q8,"Reconstructed TWK 02-008 is missing.");
+assert.equal(reconstructedT2Q8.correctIndex,2,"TWK 02-008 answer key must be C.");
+assert.deepEqual(reconstructedT2Q8.sourcePages,{questions:[35],explanations:[42,43]});
+assert.equal(reconstructedT2Q8.options[2],"Menaati peraturan dan perundangan yang berlaku");
+assert.ok(reconstructedT2Q8.explanation.includes("ketertiban masyarakat"));
+const reconstructedT2Q23=active.find(q=>q.id==="ALF-TWK-02-023");
+assert.ok(reconstructedT2Q23,"Reconstructed TWK 02-023 is missing.");
+assert.equal(reconstructedT2Q23.correctIndex,1,"TWK 02-023 answer key must be B.");
+assert.deepEqual(reconstructedT2Q23.sourcePages,{questions:[39],explanations:[45]});
+assert.equal(reconstructedT2Q23.options[1],"Pembentukan TNI dan Kepolisian");
+assert.ok(reconstructedT2Q23.explanation.includes("menjaga keamanan seluruh rakyat Indonesia"));
+
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
 assert.notEqual(tiu10004.question,tiu10004.sourceExtractedQuestion,"TIU 10-004 original OCR stem was not preserved separately.");
@@ -252,10 +276,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/65 soal terverifikasi/);
+assert.match(status,/69 soal terverifikasi/);
 assert.match(status,/93 (?:record )?ditahan/);
 assert.match(status,/284 (?:record )?pending/);
-assert.match(status,/108 nomor antrean tersisa/);
+assert.match(status,/104 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
