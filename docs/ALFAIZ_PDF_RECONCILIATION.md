@@ -298,6 +298,14 @@ Inventaris menunjuk halaman soal PDF 160–166 dan pembahasan 167–175, sebanya
 
 **Disposition:** tidak ada butir yang diaktifkan. Rincian item: `alfaiz_tiu02_ocr_triage.csv`; penjelasan audit: `alfaiz_tiu02_ocr_triage.md`. Triage OCR tidak menggantikan pemeriksaan visual halaman sumber.
 
+### TIU — konsolidasi 11 tema: triage OCR agregat
+
+Audit triage atas seluruh **275 nomor TIU** disimpan di `docs/alfaiz_tiu_full_ocr_triage.md`. Rekap per item dan per tema tersedia dari paket audit OCR; dokumen baru merangkum indikator mutu ekstraksi lintas tema.
+
+Hasilnya: 53/275 stem tidak ditemukan, 134/275 hitungan opsi OCR bukan lima, 108/216 kunci kandidat berbeda dari kunci urutan OCR yang tersedia, 59 kunci OCR tidak tersedia, 177/275 blok pembahasan tidak terekstrak, 136/275 pemetaan ID sumber bergeser, dan 120/275 kemiripan stem di bawah 0,80. Semua kunci itu tetap berstatus hasil OCR, bukan konfirmasi visual sumber.
+
+**Disposition:** audit agregat ini tidak mengaktifkan nomor baru. Tema 1 dan 2 memiliki triage per item pada `docs/alfaiz_tiu01_ocr_triage.csv` dan `docs/alfaiz_tiu02_ocr_triage.csv`; kedua tema tetap pending/hold sampai PDF visual tersedia dan semua unsur diverifikasi.
+
 ## Penahanan yang tetap berlaku
 
 - **78 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
