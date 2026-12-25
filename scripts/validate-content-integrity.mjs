@@ -214,7 +214,7 @@ check(sectionCounts.TWK === 144 && sectionCounts.TIU === 15 && sectionCounts.TKP
   "Al Faiz source-mode counts must be TWK 144, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
 check(tkpRubricCount === 16, "All 16 verified TKP records must include PDF-derived option-score tables.");
 check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=38") && html.includes("ALFAIZ_ACTIVE_COUNT=175") &&
-  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=225") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=76") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=78") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=225") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=72") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=78") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
   html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
   html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&
