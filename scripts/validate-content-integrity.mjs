@@ -100,29 +100,30 @@ for (const q of activeCore) {
 const archivePath = new URL("../alfaiz_bank.json.gz", import.meta.url);
 const archive = JSON.parse(gunzipSync(fs.readFileSync(archivePath)).toString("utf8"));
 const archived = archive.questions || [];
-const quarantineIds = new Set(Object.keys(quarantine));
-const expectedQuarantine = 93;
-check(archived.length === 440, `Expected 440 archived Al Faiz records, got ${archived.length}.`);
-check(quarantineIds.size === expectedQuarantine, `Expected ${expectedQuarantine} documented quarantine entries, got ${quarantineIds.size}.`);
+const knownDefectIds = new Set(Object.keys(quarantine));
+const quarantineIds = new Set(archived.map(q => q.id));
+const expectedArchive = 440;
+const expectedKnownDefects = 93;
+check(archived.length === expectedArchive, `Expected ${expectedArchive} archived Al Faiz records, got ${archived.length}.`);
+check(quarantineIds.size === expectedArchive, `All ${expectedArchive} Al Faiz source records must be non-active.`);
+check(knownDefectIds.size === expectedKnownDefects, `Expected ${expectedKnownDefects} individually documented extraction defects, got ${knownDefectIds.size}.`);
 for (const [id, reason] of Object.entries(quarantine)) {
-  check(typeof reason === "string" && reason.length >= 35, `${id}: quarantine reason is missing or too short.`);
-  check(archived.some(q => q.id === id), `${id}: quarantined ID is absent from the source archive.`);
+  check(typeof reason === "string" && reason.length >= 35, `${id}: known-defect reason is missing or too short.`);
+  check(quarantineIds.has(id), `${id}: known-defect ID is absent from the source archive.`);
 }
 const sectionCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const activeAlfaiz = archived.filter(q => !quarantineIds.has(q.id));
 for (const q of activeAlfaiz) sectionCounts[q.section]++;
-check(activeAlfaiz.length === 347, `Expected 347 active Al Faiz records, got ${activeAlfaiz.length}.`);
-check(sectionCounts.TWK === 118 && sectionCounts.TIU === 187 && sectionCounts.TKP === 42,
-  `Al Faiz active section distribution mismatch: ${JSON.stringify(sectionCounts)}`);
-const optionArtifact = /(?:\b\d{2,3}\s*\|\s*(?:[A-Z][a-z]+|TWK|TIU|TKP)|\bTEMA\s+\d+\b|\bHalaman\s+\d+\b)/i;
-for (const q of activeAlfaiz) {
-  for (let index = 0; index < (q.options || []).length; index++) {
-    check(!optionArtifact.test(q.options[index]), `${q.id}: page/footer artifact remains in option ${index + 1}.`);
-  }
-}
+check(activeAlfaiz.length === 0, `No Al Faiz item may be active before source reconciliation; got ${activeAlfaiz.length}.`);
+check(sectionCounts.TWK === 0 && sectionCounts.TIU === 0 && sectionCounts.TKP === 0,
+  `Al Faiz active distribution must be zero: ${JSON.stringify(sectionCounts)}`);
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
+  html.includes("accepted.length!==0") && html.includes("quarantined.length!==ALFAIZ_ARCHIVE_COUNT"),
+  "Application loader does not enforce full Al Faiz non-activation.");
+
 if (errors.length) {
   console.error("Content integrity validation failed:");
   for (const error of errors) console.error(" - " + error);
   process.exit(1);
 }
-console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; ${activeAlfaiz.length}/${archived.length} Al Faiz source items active; ${quarantineIds.size} quarantined; no active option footer artifacts.`);
+console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz archive ${archived.length}, active ${activeAlfaiz.length}, withheld ${quarantineIds.size}; ${knownDefectIds.size} known extraction defects documented.`);
