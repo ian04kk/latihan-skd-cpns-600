@@ -101,12 +101,11 @@ const archivePath = new URL("../alfaiz_bank.json.gz", import.meta.url);
 const archive = JSON.parse(gunzipSync(fs.readFileSync(archivePath)).toString("utf8"));
 const archived = archive.questions || [];
 const knownDefectIds = new Set(Object.keys(quarantine));
-const quarantineIds = new Set(archived.map(q => q.id));
+const quarantineIds = knownDefectIds;
 const expectedArchive = 440;
 const expectedKnownDefects = 93;
-check(archived.length === expectedArchive, `Expected ${expectedArchive} archived Al Faiz records, got ${archived.length}.`);
-check(quarantineIds.size === expectedArchive, `All ${expectedArchive} Al Faiz source records must be non-active.`);
-check(knownDefectIds.size === expectedKnownDefects, `Expected ${expectedKnownDefects} individually documented extraction defects, got ${knownDefectIds.size}.`);
+check(archived.length === expectedArchive, `Expected ${expectedArchive} Al Faiz records in the source archive, got ${archived.length}.`);
+check(quarantineIds.size === expectedKnownDefects, `Expected ${expectedKnownDefects} explicit quarantine records, got ${quarantineIds.size}.`);
 for (const [id, reason] of Object.entries(quarantine)) {
   check(typeof reason === "string" && reason.length >= 35, `${id}: known-defect reason is missing or too short.`);
   check(quarantineIds.has(id), `${id}: known-defect ID is absent from the source archive.`);
@@ -114,16 +113,21 @@ for (const [id, reason] of Object.entries(quarantine)) {
 const sectionCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const activeAlfaiz = archived.filter(q => !quarantineIds.has(q.id));
 for (const q of activeAlfaiz) sectionCounts[q.section]++;
-check(activeAlfaiz.length === 0, `No Al Faiz item may be active before source reconciliation; got ${activeAlfaiz.length}.`);
-check(sectionCounts.TWK === 0 && sectionCounts.TIU === 0 && sectionCounts.TKP === 0,
-  `Al Faiz active distribution must be zero: ${JSON.stringify(sectionCounts)}`);
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
-  html.includes("accepted.length!==0") && html.includes("quarantined.length!==ALFAIZ_ARCHIVE_COUNT"),
-  "Application loader does not enforce full Al Faiz non-activation.");
+check(activeAlfaiz.length === 347, `Expected 347 structurally eligible Al Faiz records for the separate source mode, got ${activeAlfaiz.length}.`);
+check(sectionCounts.TWK === 118 && sectionCounts.TIU === 187 && sectionCounts.TKP === 42,
+  `Al Faiz separate-mode section counts mismatch: ${JSON.stringify(sectionCounts)}`);
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_COUNT=347") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
+  html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
+  html.includes("new Set(Object.keys(ALFAIZ_QUARANTINE))") &&
+  html.includes("function getAlfaizQuestionBank") && html.includes('value="alfaiz"') &&
+  html.includes("Sumber Al Faiz 2024"),
+  "Application loader or isolated Al Faiz source-practice mode is incomplete.");
+check(!html.slice(html.indexOf("function getActiveQuestionBank"),html.indexOf("function getActiveSectionCounts")).includes("ALFAIZ_BANK"),
+  "Al Faiz source records must not leak into the Advance/CAT bank.");
 
 if (errors.length) {
   console.error("Content integrity validation failed:");
   for (const error of errors) console.error(" - " + error);
   process.exit(1);
 }
-console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz archive ${archived.length}, active ${activeAlfaiz.length}, withheld ${quarantineIds.size}; ${knownDefectIds.size} known extraction defects documented.`);
+console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz archive ${archived.length}, separate-mode eligible ${activeAlfaiz.length}, held ${quarantineIds.size}; ${knownDefectIds.size} known extraction defects documented.`);
