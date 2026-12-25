@@ -2786,6 +2786,58 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Premis pertama menetapkan implikasi dari kondisi A menuju kewajiban B. Premis kedua menyatakan bahwa subjek memenuhi kondisi A. Dengan menerapkan aturan implikasi langsung, subjek tersebut harus memenuhi konsekuensi B; arah hubungan dalam premis tidak boleh dipertukarkan.';
     return veryHardMake(q,stem,c.conclusion+'.',wrong,explanation,'Ubah premis pertama menjadi bentuk “jika A, maka B”. Pastikan premis kedua benar-benar memenuhi A, lalu simpulkan B. Jangan membalik implikasi atau mengubah satu kasus menjadi pernyataan universal.','TIU-SILOGISME-NARRATIVE','Silogisme naratif: dua premis dan penerapan implikasi',undefined,{premises:c.premises,conclusion:c.conclusion+'.',premiseCount:2,subject:c.subject,classA:c.classA,classB:c.classB});
   }
+  if(topic.includes('penalaran analitis')||topic.includes('analitis')){
+    const analyticFamily=pick('analytic-routing-family',3);
+    if(analyticFamily===0){
+      const cases=[
+        {P:'Pemeriksaan kelengkapan berkas',R:'Verifikasi substantif',Q:'Persetujuan keputusan',S:'Publikasi hasil'},
+        {P:'Validasi identitas',R:'Uji kelengkapan',Q:'Penetapan layanan',S:'Pengarsipan dokumen'},
+        {P:'Pengumpulan data',R:'Analisis temuan',Q:'Penyusunan rekomendasi',S:'Persetujuan akhir'}
+      ];
+      const c=cases[pick('analytic-schedule-case',cases.length)];
+      const solution=[c.P,c.R,c.Q,c.S];
+      const constraints=[c.R+' tepat sebelum '+c.Q,c.P+' sebelum '+c.Q,c.S+' setelah '+c.Q];
+      const options=[
+        [c.R,c.P,c.Q,c.S],
+        [c.P,c.Q,c.R,c.S],
+        [c.P,c.R,c.S,c.Q],
+        [c.S,c.P,c.R,c.Q]
+      ].map(x=>x.join(' → '));
+      const stem='Empat agenda harus dijadwalkan pada empat slot berurutan, yaitu 08.00, 09.00, 10.00, dan 11.00. Agenda yang harus dijadwalkan adalah '+[c.P,c.R,c.Q,c.S].join('; ')+'. Berlaku ketentuan berikut: '+constraints.map((x,i)=>'('+String(i+1)+') '+x+'.').join(' ')+' Urutan agenda yang memenuhi seluruh ketentuan adalah ...';
+      const explanation='Ketentuan (1) menempatkan '+c.R+' tepat sebelum '+c.Q+'. Ketentuan (2) mengharuskan '+c.P+' berada sebelum '+c.Q+,'. Karena hanya tersedia empat slot dan ketentuan (3) menempatkan '+c.S+' setelah '+c.Q+', susunan yang memenuhi seluruh batasan adalah '+solution.join(' → ')+'. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan satu susunan yang valid.';
+      return veryHardMake(q,stem,solution.join(' → '),options.filter(x=>x!==solution.join(' → ')),explanation,'Tempatkan pasangan yang harus berurutan terlebih dahulu. Sisakan posisi sebelum pasangan untuk agenda P dan posisi setelah Q untuk agenda S; lalu uji seluruh urutan agar tidak ada ketentuan yang terlewat.','TIU-ANALYTIC-SCHEDULE','Penalaran analitis: penjadwalan empat agenda dengan kendala posisi',undefined,{solution,constraints,uniqueSolutionCount:1,slotLabels:['08.00','09.00','10.00','11.00']});
+    }
+    if(analyticFamily===1){
+      const edges={
+        ab:4+(seed%3),
+        be:5+(Math.floor(seed/3)%3),
+        ac:8+(Math.floor(seed/9)%3),
+        ce:9+(Math.floor(seed/27)%3),
+        bd:10+(Math.floor(seed/81)%3),
+        de:6+(Math.floor(seed/243)%3),
+        cd:7+(Math.floor(seed/729)%3),
+        bc:4+(Math.floor(seed/2187)%3)
+      };
+      const buildPaths=()=>[
+        {name:'A–B–E',time:edges.ab+edges.be},
+        {name:'A–C–E',time:edges.ac+edges.ce},
+        {name:'A–B–D–E',time:edges.ab+edges.bd+edges.de},
+        {name:'A–C–D–E',time:edges.ac+edges.cd+edges.de},
+        {name:'A–B–C–E',time:edges.ab+edges.bc+edges.ce}
+      ];
+      let paths=buildPaths(),attempt=0;
+      while(new Set(paths.map(x=>x.time)).size<5&&attempt<40){
+        edges.be+=1;edges.ce+=2;edges.bd+=3;edges.cd+=4;edges.bc+=5;
+        paths=buildPaths();attempt++;
+      }
+      if(new Set(paths.map(x=>x.time)).size!==5)throw new Error('Waktu lima alternatif rute tidak dapat dibedakan untuk '+q.id);
+      const ordered=paths.slice().sort((a,b)=>a.time-b.time),best=ordered[0];
+      const wrong=ordered.slice(1).map(x=>x.name+' ('+x.time+' menit)');
+      const stem='Sebuah tim harus bergerak dari titik A (depo) ke titik E (lokasi tujuan). Waktu tempuh setiap segmen adalah: A–B '+edges.ab+' menit; B–E '+edges.be+' menit; A–C '+edges.ac+' menit; C–E '+edges.ce+' menit; B–D '+edges.bd+' menit; D–E '+edges.de+' menit; C–D '+edges.cd+' menit; dan B–C '+edges.bc+' menit. Dengan menganggap waktu perpindahan antarsegi tetap dan tanpa berhenti, jalur dengan total waktu tempuh paling singkat adalah ...';
+      const explanation=paths.map(x=>x.name+': '+(x.name==='A–B–E'?edges.ab+' + '+edges.be:x.name==='A–C–E'?edges.ac+' + '+edges.ce:x.name==='A–B–D–E'?edges.ab+' + '+edges.bd+' + '+edges.de:x.name==='A–C–D–E'?edges.ac+' + '+edges.cd+' + '+edges.de:edges.ab+' + '+edges.bc+' + '+edges.ce)+' = '+x.time+' menit').join('; ')+'. Waktu terkecil adalah '+best.time+' menit melalui '+best.name+'.';
+      return veryHardMake(q,stem,best.name+' ('+best.time+' menit)',wrong,explanation,'Daftarkan semua rute yang diizinkan, jumlahkan waktu setiap segmen secara terpisah, lalu urutkan totalnya. Jangan memilih rute berdasarkan jumlah segmen saja; bandingkan total waktu perjalanan.','TIU-ANALYTIC-ROUTE','Penalaran analitis: optimasi rute berdasarkan bobot waktu',undefined,{edges,paths,best:best.name,bestTime:best.time});
+    }
+  }
   if(topic.includes('penalaran analitis')&&pick('analytic-distribution',4)===0){
     const people=veryHardShuffle(['Alya','Bima','Citra','Damar','Eka','Faris','Gita','Hana'],seed^0x71a23).slice(0,4);
     const categories=['Arsip','Data','Pengadaan','Pelayanan'];
