@@ -4233,7 +4233,7 @@ async function loadAlfaizBank(){
    if(item.figureImageIndex!==undefined&&item.figureImageIndex!==null&&(!Number.isInteger(item.figureImageIndex)||item.figureImageIndex<0||item.figureImageIndex>=ALFAIZ_ATLAS_CONFIG.columns*ALFAIZ_ATLAS_CONFIG.rows))throw new Error('Indeks gambar di luar atlas pada '+item.id+'.');
    ids.add(item.id);observed[item.section]++;
    if(quarantineIds.has(item.id)){quarantined.push(item.id);continue;}
-   const normalizedOptions=item.options.map(v=>String(v).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\\s+/gu,' ').trim());
+   const normalizedOptions=item.options.map(v=>String(v).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim());
    if(new Set(normalizedOptions).size!==5)throw new Error('Opsi duplikat di luar daftar karantina pada '+item.id+'.');
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
    accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
