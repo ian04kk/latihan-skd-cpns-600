@@ -268,10 +268,8 @@ function verifyTiuProof(q){
       const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
       if((state.P||state.Q)&&(!state.P||state.R)&&(!state.Q||state.S)&&!state.R)satisfies.push(state);
     }
-    const formTruth=(form,state)=>{
-      const left=form.left==='notS'?!state.S:state[form.left];
-      return left&&state[form.right];
-    };
+    const atom=(value,state)=>value==='notS'?!state.S:state[value];
+    const formTruth=(form,state)=>atom(form.left,state)&&atom(form.right,state);
     const trueOptions=d.forms.map(form=>satisfies.every(state=>formTruth(form,state)));
     const correctOption=q.options[q.correctIndex];
     if(satisfies.length!==1||!satisfies[0]||satisfies[0].P||!satisfies[0].Q||satisfies[0].R||!satisfies[0].S||trueOptions.filter(Boolean).length!==1||trueOptions[2]!==true||correctOption!=='Q dan S benar.'||JSON.stringify(d.satisfyingAssignments)!==JSON.stringify(satisfies))throw new Error(q.id+': tabel kebenaran tidak membuktikan hanya satu simpulan yang benar.');
