@@ -170,6 +170,144 @@
           45
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-01-004",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 4,
+      "level": "Sumber 2024",
+      "topic": "Implementasi Pancasila",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Gotong royong merupakan nilai budaya Indonesia yang mengajarkan pentingnya saling membantu dan bekerja sama dalam kehidupan sehari-hari. Mengapa penting bagi masyarakat Indonesia untuk memahami makna dari nilai gotong royong dan menerapkannya dalam kehidupan sehari-hari? (TWK CPNS 2023)",
+      "options": [
+        "Agar dapat menjaga keutuhan wilayah Indonesia",
+        "Agar dapat mencapai kesejahteraan ekonomi yang lebih baik",
+        "Agar dapat mempertahankan kedaulatan negara Indonesia",
+        "Agar dapat memperkuat hubungan antar suku dan agama",
+        "Agar dapat mencapai keadilan sosial yang lebih baik"
+      ],
+      "correctIndex": 4,
+      "explanation": "Didalam butir sila ke-5 terdapat butir yang berisi Mengembangkan perbuatan yang luhur, yang mencerminkan sikap dan suasana kekeluargaan dan kegotongroyongan. Maka memahami memahami makna dari nilai gotong royong dan menerapkannya dalam kehidupan sehari-hari dapat mencapai keadilan sosial yang lebih baik.\nJAWABAN: E",
+      "sourcePages": {
+        "questions": [
+          16,
+          17
+        ],
+        "explanations": [
+          25
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-01-009",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 9,
+      "level": "Sumber 2024",
+      "topic": "Implementasi Pancasila",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Indonesia merupakan negara kesatuan yang berdaulat. Indonesia memiliki wilayah dari Sabang sampai Merauke yang diproklamasikan pada tanggal 17 Agustus 1945. Sebagai negara besar dengan berbagai macam perbedaan di dalam masyarakat, seperti suku, ras serta sosial dan budaya, bangsa Indonesia tetap harus menjaga persatuan dan kesatuan nasional. Pancasila adalah ideologi dan salah satu sarana pemersatu bangsa dan negara dengan alasan ...",
+      "options": [
+        "Mampu menyesuaikan diri dengan masa kemerdekaan dan era pembangunan",
+        "Digali oleh Bung Karno dari sejarah perkembangan kehidupan masyarakat",
+        "Disepakati setelah terjadi perdebatan dalam sidang PPKI tahun 1945",
+        "Sebagai kesepakatan atau perjanjian luhur bangsa yang menaungi kebhinekaan",
+        "Ditetapkan oleh para pendiri bangsa yang merupakan representasi rakyat Indonesia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Makna Pancasila sebagai ideologi negara adalah nilai-nilai yang terkandung dalam Pancasila menjadi cita-cita normatif penyelenggaraan negara. Nilai-nilai yang telah disepakati bersama itu juga menjadi sarana menyatukan masyarakat dan dapat digunakan sebagai prosedur penyelesaian konflik. Maka dari itu jawaban yang paling tepat adalah sebagai kesepakatan atau perjanjian luhur bangsa yang menaungi kebhinekaan.\nJAWABAN: D",
+      "sourcePages": {
+        "questions": [
+          18
+        ],
+        "explanations": [
+          27
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-01-018",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 18,
+      "level": "Sumber 2024",
+      "topic": "Implementasi Pancasila",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Pak Dani bekerja sebagai aparatur sipil negara (ASN) di Kementerian Pemuda dan Olahraga. Beliau ingin berperilaku yang sesuai dengan nilai-nilai sila kelima Pancasila. Untuk mewujudkannya, ketika menjalankan tugasnya ia sebaiknya ...",
+      "options": [
+        "Mengembangkan sikap saling tenggang rasa dan tepa selira dengan rekannya",
+        "Membina kerukunan hidup dengan teman-temannya meskipun berbeda agama",
+        "Tidak menggunakan mobil dinas untuk mengantar anak-anaknya pergi les bimbel",
+        "Sanggup dan rela berkorban untuk kepentingan bangsa dan negara apabila diperlukan",
+        "Dengan itikad baik dan rasa tanggung jawab menerima dan melaksanakan hasil keputusan rapat dengan adil"
+      ],
+      "correctIndex": 2,
+      "explanation": "Opsi A sesuai dengan sila kedua, opsi B sesuai dengan sila pertama, opsi D sesuai dengan sila ketiga, opsi C sesuai dengan nilai dalam sila kelima, yaitu tidak merugikan kepentingan umum, sedangkan opsi E sesuai sila keempat.\nJAWABAN: C",
+      "sourcePages": {
+        "questions": [
+          21
+        ],
+        "explanations": [
+          28
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-01-019",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 19,
+      "level": "Sumber 2024",
+      "topic": "Implementasi Pancasila",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Penegakan hukum Indonesia belum berjalan dengan baik, hal ini terlihat adanya kasus-kasus pelanggaran hukum yang belum terselesaikan dengan tuntas, seperti illegal logging. Hal ini menunjukkan bahwa penegakan hukum di Indonesia masih belum berjalan secara tepat sesuai dengan Pancasila. Penegakan hukum di Indonesia seharusnya berpedoman pada Pancasila, terutama sila ...",
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Ketiga",
+        "Keempat",
+        "Kelima"
+      ],
+      "correctIndex": 4,
+      "explanation": "Penegakan hukum harus adil sesuai dengan keadilan sosial bagi seluruh rakyat Indonesia.\nJAWABAN: E",
+      "sourcePages": {
+        "questions": [
+          21,
+          22
+        ],
+        "explanations": [
+          28
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-01-024",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 24,
+      "level": "Sumber 2024",
+      "topic": "Implementasi Pancasila",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Pancasila sebagai satu-satunya asas adalah sebagai konsekuensi ditetapkannya Pancasila oleh bangsa Indonesia sebagai dasar negara dan juga merupakan perwujudan melaksanakan Pancasila secara murni dan konsekuen. Pancasila dijadikan kerangka, acuan, tolok ukur, parameter, arah, dan tujuan dari pembangunan. Ditetapkannya Pancasila sebagai satu-satunya sebagai asas dalam hidup bermasyarakat, berbangsa, dan bernegara, bertujuan untuk ...",
+      "options": [
+        "Menghindari terjadinya perpecahan antar sesama warga negara",
+        "Menyatukan tekad dan semangat untuk meraih cita-cita dan tujuan bersama",
+        "Mewujudkan rasa syukur segenap rakyat Indonesia terhadap Tuhan Yang Maha Esa",
+        "Menyatukan suku-suku di Indonesia yang berbeda-beda adat kebiasaan dan bahasanya",
+        "Memberikan kesadaran dan pemahaman kepada segenap rakyat Indonesia akan keluhuran dan kebesaran leluhur bangsa Indonesia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tujuan utama ditetapkannya Pancasila sebagai satu-satunya asas dalam hidup bermasyarakat, berbangsa, dan bernegara adalah untuk menyatukan semangat dan tekad seluruh warga negara Indonesia untuk bekerja sama dan bekerja keras untuk meraih cita-cita dan tujuan bersama. Pancasila bertujuan untuk memberikan landasan yang kokoh bagi setiap warga negara Indonesia untuk bekerja sama dan bekerja keras demi kebaikan dan kemajuan bersama.\nJAWABAN: B",
+      "sourcePages": {
+        "questions": [
+          23
+        ],
+        "explanations": [
+          29,
+          30
+        ]
+      }
     }
   ]
 }

@@ -8,9 +8,9 @@ Sumber: `AL FAIZ CPNS 2024 TWK TIU TKP.pdf` (434 halaman, dokumen pindai).
 | Status sumber | TWK | TIU | TKP | Total |
 |---|---:|---:|---:|---:|
 | Arsip hasil ekstraksi OCR | 147 | 237 | 56 | **440** |
-| Rekonstruksi manual terverifikasi | 6 | 0 | 0 | **6** |
-| **Record dalam runtime archive** | **153** | **237** | **56** | **446** |
-| Antrean rekonstruksi tersisa | 32 | 38 | 34 | **104** |
+| Rekonstruksi manual terverifikasi | 11 | 0 | 0 | **11** |
+| **Record dalam runtime archive** | **158** | **237** | **56** | **451** |
+| Antrean rekonstruksi tersisa | 27 | 38 | 34 | **99** |
 | **Cakupan PDF** | **185** | **275** | **90** | **550** |
 
 Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris lama berasal dari tiga tema TWK terakhir yang sebelumnya masing-masing dihitung 25, sedangkan inventaris terkoreksi menetapkan 20.
@@ -19,18 +19,18 @@ Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris
 
 | Status | Jumlah | Perlakuan |
 |---|---:|---|
-| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **69** | Ditampilkan |
+| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **74** | Ditampilkan |
 | Temuan ekstraksi yang sudah dikarantina | **93** | Ditahan |
 | Arsip OCR yang belum diverifikasi per halaman | **284** | Tidak ditampilkan |
-| Soal yang masih berada dalam antrean rekonstruksi | **104** | Belum dimuat |
+| Soal yang masih berada dalam antrean rekonstruksi | **99** | Belum dimuat |
 | **Total** | **550** | Seluruh sumber memiliki status |
 
-Distribusi 69 soal aktif: **TWK 38, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
+Distribusi 74 soal aktif: **TWK 43, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
 
 Rekonsiliasi:
-`69 + 93 + 284 + 104 = 550`.
+`74 + 93 + 284 + 99 = 550`.
 
-Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Enam record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
+Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Sebelas record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
 
 ## Rekonstruksi antrean
 
@@ -55,7 +55,7 @@ Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. En
 - ID tidak ada di 440 arsip OCR. Opsi, kunci, dan penjelasan ditranskripsi dari PDF lalu disimpan sebagai record rekonstruksi terpisah.
 - Loader menyisipkan record sebelum nomor cetak 7 dalam tema Nasionalisme.
 
-Antrean turun dari 110 menjadi 104. Distribusi antrean tersisa: TWK 32, TIU 38, TKP 34.
+Antrean turun dari 110 menjadi 99. Distribusi antrean tersisa: TWK 27, TIU 38, TKP 34.
 
 ### Batch 3 — TWK Tema 2 nomor 4, 5, 8, dan 23
 
@@ -69,6 +69,20 @@ Empat soal ini direkonstruksi setelah pencocokan visual halaman soal dan halaman
 | `ALF-TWK-02-023` | 39 | 45 | **B** | Pembentukan TNI dan Kepolisian merupakan upaya melindungi seluruh rakyat. |
 
 Kelima opsi tiap butir ditranskripsi dari halaman soal. Pada nomor 5, opsi D mempertahankan redaksi yang tercetak (“Para politiknya pejabat legislatif ...”); redaksi janggal tersebut tidak diam-diam diperbaiki. Kandidat OCR lama untuk nomor 5 menyebut kunci D, sedangkan halaman 42 secara eksplisit menyatakan `JAWABAN: C`; kunci C dipakai sesuai PDF. Seluruh butir disimpan terpisah dari arsip OCR mentah.
+
+### Batch 4 — TWK Tema 1 nomor 4, 9, 18, 19, dan 24
+
+Lima soal tambahan ini direkonstruksi dari halaman soal dan pembahasan yang diperiksa secara visual:
+
+| ID | Halaman soal PDF | Halaman pembahasan PDF | Kunci |
+|---|---:|---:|:---:|
+| `ALF-TWK-01-004` | 16–17 | 25 | **E** |
+| `ALF-TWK-01-009` | 18 | 27 | **D** |
+| `ALF-TWK-01-018` | 21 | 28 | **C** |
+| `ALF-TWK-01-019` | 21–22 | 28 | **E** |
+| `ALF-TWK-01-024` | 23 | 29–30 | **B** |
+
+Seluruh lima opsi dicocokkan ke halaman soal; setiap kunci dicocokkan lagi ke baris `JAWABAN` pada halaman pembahasan. Contoh penting: nomor 4 secara eksplisit berkunci E pada halaman 25, walaupun hasil ekstraksi kunci sebelumnya tidak selaras. Kelima record disimpan sebagai rekonstruksi terpisah tanpa mengubah arsip OCR.
 
 ## Penahanan yang tetap berlaku
 
@@ -89,4 +103,4 @@ Kelima opsi tiap butir ditranskripsi dari halaman soal. Pada nomor 5, opsi D mem
 
 ## Batas rilis
 
-CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **69 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 93 hold, 284 pending, dan 104 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
+CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **74 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 93 hold, 284 pending, dan 99 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
