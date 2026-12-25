@@ -2819,7 +2819,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Uji setiap petunjuk sebagai batasan penempatan, lalu eliminasi kombinasi yang melanggar ketentuan. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan tepat satu susunan yang memenuhi semua petunjuk, yaitu '+answer+'.';
     return veryHardMake(q,stem,answer,alternatives,explanation,'Buat matriks petugas × kategori. Tandai penempatan yang dilarang lebih dahulu, tetapkan petunjuk positif, lalu eliminasi seluruh kombinasi yang membuat satu kategori diisi lebih dari satu petugas.','TIU-ANALYTIC-DISTRIBUTION','Penalaran analitis: distribusi petugas ke kategori',undefined,{people,categories,solution,clues:selected,uniqueSolutionCount:matches.length});
   }
-  if(topic.includes('penalaran analitis')&&pick('analytic-statement-logic',4)===0){
+  if(topic.includes('penalaran analitis')&&pick('analytic-statement-logic',2)===0){
     const variables={
       P:'dokumen melewati verifikasi fisik',
       Q:'dokumen memiliki tanda tangan elektronik yang sah',
@@ -2859,11 +2859,8 @@ function veryHardTiuExpanded(q,seed,topic){
       const premiseTruth=[state.P||state.Q,!state.P||state.R,!state.Q||state.S,!state.R];
       if(premiseTruth.every(Boolean))states.push(state);
     }
-    const alwaysTrue=forms.map(form=>states.every(state=>{
-      const left=form.left==='notS'?!state.S:state[form.left];
-      const right=state[form.right];
-      return left&&right;
-    }));
+    const atom=(value,state)=>value==='notS'?!state.S:state[value];
+    const alwaysTrue=forms.map(form=>states.every(state=>atom(form.left,state)&&atom(form.right,state)));
     const correctIndex=alwaysTrue.findIndex(Boolean);
     if(states.length===0||correctIndex!==2||alwaysTrue.filter(Boolean).length!==1)throw new Error('Logika pernyataan tidak memiliki satu simpulan unik untuk '+q.id);
     const explanation='Dari premis (2) dan (4), karena R tidak benar, P juga tidak benar (modus tollens). Premis (1) menyatakan P atau Q benar; karena P salah, Q harus benar. Dengan premis (3), Q mengakibatkan S. Jadi Q dan S benar. Pemeriksaan seluruh 16 kombinasi nilai P, Q, R, dan S menunjukkan hanya opsi tersebut yang selalu benar.';
