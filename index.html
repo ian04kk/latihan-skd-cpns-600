@@ -3060,6 +3060,7 @@ function veryHardTiuExpanded(q,seed,topic){
       const targetSecond=second*factor,answer=first*factor;
       const candidates=[answer+first,Math.max(1,answer-first),answer+factor,Math.max(1,answer-factor*2)].map(String);
       const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
+      let distractorOffset=1;while(wrong.length<4){const candidate=String(answer+factor*10+first+distractorOffset++);if(candidate!==String(answer)&&!wrong.includes(candidate))wrong.push(candidate);}
       const stem='Perbandingan dua komponen adalah '+first+' : '+second+'. Kedua suku dikalikan dengan bilangan bulat positif yang sama sehingga suku kedua menjadi '+targetSecond+'. Nilai suku pertama pada perbandingan yang setara adalah ...';
       const explanation='Faktor pengali = '+targetSecond+' ÷ '+second+' = '+factor+'. Faktor yang sama harus diterapkan pada suku pertama: '+first+' × '+factor+' = '+answer+'. Perbandingan setaranya adalah '+answer+' : '+targetSecond+'.';
       return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pengali dari suku yang diketahui, kemudian kalikan suku lainnya dengan faktor identik. Jangan mengubah hanya satu suku karena perbandingan harus tetap setara.','TIU-RATIO-MULTIPLICATION','Perbandingan kuantitatif: perkalian setara',undefined,{first,second,factor,targetSecond,answer});
