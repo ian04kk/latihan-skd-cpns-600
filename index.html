@@ -2804,7 +2804,7 @@ function veryHardTiuExpanded(q,seed,topic){
         [c.S,c.P,c.R,c.Q]
       ].map(x=>x.join(' → '));
       const stem='Empat agenda harus dijadwalkan pada empat slot berurutan, yaitu 08.00, 09.00, 10.00, dan 11.00. Agenda yang harus dijadwalkan adalah '+[c.P,c.R,c.Q,c.S].join('; ')+'. Berlaku ketentuan berikut: '+constraints.map((x,i)=>'('+String(i+1)+') '+x+'.').join(' ')+' Urutan agenda yang memenuhi seluruh ketentuan adalah ...';
-      const explanation='Ketentuan (1) menempatkan '+c.R+' tepat sebelum '+c.Q+'. Ketentuan (2) mengharuskan '+c.P+' berada sebelum '+c.Q+,'. Karena hanya tersedia empat slot dan ketentuan (3) menempatkan '+c.S+' setelah '+c.Q+', susunan yang memenuhi seluruh batasan adalah '+solution.join(' → ')+'. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan satu susunan yang valid.';
+      const explanation='Ketentuan (1) menempatkan '+c.R+' tepat sebelum '+c.Q+'. Ketentuan (2) mengharuskan '+c.P+' berada sebelum '+c.Q+'. Karena hanya tersedia empat slot dan ketentuan (3) menempatkan '+c.S+' setelah '+c.Q+', susunan yang memenuhi seluruh batasan adalah '+solution.join(' → ')+'. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan satu susunan yang valid.';
       return veryHardMake(q,stem,solution.join(' → '),options.filter(x=>x!==solution.join(' → ')),explanation,'Tempatkan pasangan yang harus berurutan terlebih dahulu. Sisakan posisi sebelum pasangan untuk agenda P dan posisi setelah Q untuk agenda S; lalu uji seluruh urutan agar tidak ada ketentuan yang terlewat.','TIU-ANALYTIC-SCHEDULE','Penalaran analitis: penjadwalan empat agenda dengan kendala posisi',undefined,{solution,constraints,uniqueSolutionCount:1,slotLabels:['08.00','09.00','10.00','11.00']});
     }
     if(analyticFamily===1){
