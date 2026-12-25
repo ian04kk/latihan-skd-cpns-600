@@ -1,37 +1,44 @@
 # Audit Integritas Materi SKD — Desember 2026
 
-## Status dan ruang lingkup
+## Status akhir aktivasi
 
-Audit ini memisahkan integritas struktur, keterbacaan sumber, dan kebenaran akademis. Keberhasilan validasi otomatis tidak diperlakukan sebagai bukti bahwa semua kunci pada semua butir telah diperiksa manual.
+Audit lanjutan menemukan ketidaksesuaian semantik yang tidak terdeteksi oleh pemeriksaan struktur sebelumnya pada beberapa record Al Faiz yang semula aktif. Gejalanya mencakup pembahasan bernomor milik soal lain, pembahasan yang tidak menjawab stem, kunci yang bertentangan dengan penjelasan, serta angka/tabel/ekspresi yang rusak akibat OCR. Karena PDF asli tidak tersedia untuk rekonsiliasi, seluruh sumber Al Faiz dinonaktifkan secara konservatif.
 
-## Inventaris aktif setelah tindakan korektif
+## Inventaris bank yang boleh disajikan
 
 | Sumber | TWK | TIU | TKP | Total |
 |---|---:|---:|---:|---:|
 | Bank inti | 200 | 200 | 200 | 600 |
 | Pengayaan | 40 | 24 | 0 | 64 |
 | Feed online editorial | 5 | 10 | 6 | 21 |
-| Al Faiz aktif | 118 | 187 | 42 | 347 |
-| **Total aktif** | **363** | **421** | **248** | **1.032** |
+| Al Faiz aktif | 0 | 0 | 0 | 0 |
+| **Total aktif** | **245** | **234** | **206** | **685** |
 
-Arsip sumber Al Faiz tetap menyimpan 440 record asli. Dari jumlah itu, 93 record dikarantina dan tidak disajikan dalam sesi latihan: 29 TWK, 50 TIU, dan 14 TKP. Alasan spesifik per ID tercantum dalam `ALFAIZ_QUARANTINE` di `index.html`. Antara lain: fragmen stem, angka/tabel yang rusak oleh OCR, footer halaman yang ikut menjadi opsi, opsi yang tercampur dengan butir lain, dan pembahasan yang jelas tidak sesuai dengan stem.
+Komposisi aktif: 600 bank inti, 64 pengayaan, dan 21 feed online yang memiliki pemeriksaan akademis independen. Kapasitas tetap mencukupi komposisi simulasi CAT 30 TWK, 35 TIU, dan 45 TKP.
 
-Karantina mempertahankan data mentah sumber; tidak ada record yang dihapus dari arsip. Jumlah aktif berkurang karena mempertahankan soal yang cacat akan membuat kunci dan skor latihan tidak dapat dipertanggungjawabkan.
+## Arsip Al Faiz dan antrean ekstraksi
+
+- **440 record Al Faiz asli** tetap tersimpan tanpa dihapus. Tidak satu pun yang disajikan sebagai soal aktif.
+- **93 record** memiliki defect ekstraksi spesifik yang didokumentasikan per ID di `ALFAIZ_QUARANTINE` pada `index.html`.
+- **347 record sisanya** tidak dinyatakan rusak satu per satu, tetapi belum diverifikasi semantik dan kesesuaian kunci/pembahasannya terhadap PDF asli. Karena audit mendalam menemukan contoh mismatch pada bagian yang semula aktif, seluruh kelompok ini juga ditahan hingga rekonsiliasi sumber selesai.
+- **110 record tambahan** dari antrean review ekstraksi sebelumnya tetap disimpan dan belum aktif.
+
+Audit lokal terhadap kelompok 347 sebelumnya menemukan 59 pembahasan dengan nomor pembuka yang tidak sama dengan nomor butir pada ID; selain itu ditemukan kasus nyata salah pasangan pembahasan, data tabel tidak lengkap, dan hasil hitung yang bertentangan dengan kunci. Pemeriksaan nomor ini merupakan indikator mismatch yang kuat, bukan dengan sendirinya bukti bahwa setiap item tersebut salah. Temuan ini cukup untuk membatalkan asumsi bahwa validasi struktur sebelumnya sudah cukup menjamin kebenaran isi.
 
 ## Perbaikan yang sudah diterapkan
 
-1. **17 soal TWK yang kehilangan bacaan** (`TWK-091`–`TWK-095`, `TWK-177`–`TWK-188`) kini memuat paragraf lengkap di dalam stem. Pembahasannya disesuaikan agar menjelaskan gagasan yang ditanyakan. Konteks ini merupakan rekonstruksi editorial dari stem, opsi, kunci, dan pembahasan yang masih tersisa; bukan transkripsi asli PDF.
-2. **93 butir Al Faiz** yang tidak dapat dipercaya dari ekstraksi saat ini dikeluarkan dari bank aktif dan tetap disimpan di arsip.
-3. **Regresi otomatis** kini memeriksa bahwa seluruh referensi paragraf pada bank inti memiliki konteks yang terbaca, ID aktif tidak ganda, opsi lengkap dan unik, kunci berada pada rentang yang valid, semua alasan karantina terdokumentasi, serta tidak ada footer/artefak halaman dalam opsi Al Faiz yang masih aktif.
-4. Validasi bank dan mode Advance diperbarui sesuai inventaris baru 1.032 soal, termasuk kapasitas subtes untuk simulasi CAT 30/35/45.
+1. **17 soal TWK yang kehilangan bacaan** (`TWK-091`–`TWK-095`, `TWK-177`–`TWK-188`) kini memuat paragraf mandiri di dalam stem. Pembahasannya disesuaikan agar menjelaskan gagasan yang ditanyakan. Konteks tersebut merupakan rekonstruksi editorial, bukan transkripsi naskah PDF asli.
+2. **Seluruh Al Faiz dinonaktifkan**: loader memverifikasi integritas 440 record arsip, lalu memasukkan nol record ke bank aktif. Arsip dan atlas figural tetap disimpan.
+3. **Penghitung dan konfigurasi Advance** diselaraskan dengan 685 soal aktif dan distribusi TWK/TIU/TKP 245/234/206.
+4. **Regresi CI** memeriksa konteks bacaan, ID, lima opsi, indeks kunci, pembahasan, inventaris arsip, jumlah nonaktif, dan keberadaan alasan bagi 93 defect ekstraksi yang sudah diketahui.
 
-## Keterbatasan yang masih harus dibedakan
+## Batas jaminan akademis
 
-- 21 soal feed online mendapat pemeriksaan akademis terperinci melalui `scripts/validate-academic-samples.mjs`. Validator struktural seluruh bank tidak sama dengan verifikasi semantik satu per satu.
-- 600 butir inti, 64 butir pengayaan, serta 347 butir Al Faiz aktif sudah melewati pemeriksaan struktur yang diperluas; itu belum membuktikan setiap jawaban TWK/TIU/TKP benar secara akademis.
-- Tidak ada data respons peserta yang dapat dipakai untuk mengukur indeks kesukaran, daya pembeda, fungsi pengecoh, atau reliabilitas.
-- Arsip publikasi saat ini memuat 440 record Al Faiz. Proses ekstraksi sebelumnya juga memiliki 110 record dalam antrean review yang belum diaktifkan. Naskah PDF sumber asli tidak tersedia pada berkas percakapan/Library yang dapat diakses saat audit ini berlangsung. Karena itu, record yang dikarantina dan antrean tersebut tidak boleh dipulihkan dengan menebak stem, opsi, gambar, atau kunci.
+- 21 butir feed online mendapat penghitungan/pemeriksaan kunci independen melalui `scripts/validate-academic-samples.mjs`.
+- Bank inti 600 butir dan pengayaan 64 butir melewati pemeriksaan struktur, duplikasi, opsi, kunci-index, ejaan, serta regresi generator. Itu **bukan** verifikasi editorial manual satu per satu atas seluruh 664 kunci dan pembahasannya.
+- Tidak ada data respons peserta untuk menghitung indeks kesukaran, daya pembeda, fungsi pengecoh, atau reliabilitas empiris.
+- PDF sumber Al Faiz 434 halaman tidak tersedia di berkas percakapan/Library yang dapat diakses. Tanpa PDF, 440 record arsip dan 110 antrean ekstraksi tidak dapat direkonstruksi atau disahkan dengan presisi. Tidak ada stem, opsi, gambar, atau kunci yang dibuat-buat untuk memulihkannya.
 
-## Syarat pemulihan materi Al Faiz
+## Syarat mengaktifkan kembali Al Faiz
 
-Untuk mengembalikan butir yang dikarantina atau memeriksa antrean 110 record, bandingkan kembali setiap stem, lima opsi, jawaban, pembahasan, serta gambar dengan PDF sumber asli. Setelah pencocokan dan pemeriksaan akademis, butir dapat diaktifkan melalui perubahan manifest karantina dan validasi CI. Sampai saat itu, arsip dipertahankan tetapi tidak disajikan sebagai soal aktif.
+Setiap butir wajib dicocokkan langsung dengan PDF asli: stem utuh, kelima opsi, gambar/diagram, kunci, dan pembahasan. Untuk soal hitungan/penalaran, hasil juga perlu dihitung ulang secara independen; untuk TWK, dasar hukum/fakta harus diperiksa; untuk TKP, setiap opsi dan urutan skor harus punya justifikasi yang konsisten. Setelah itu, butir dapat diajukan kembali melalui PR dan CI. Sampai seluruh pemeriksaan tersebut selesai, status nonaktif dipertahankan.
