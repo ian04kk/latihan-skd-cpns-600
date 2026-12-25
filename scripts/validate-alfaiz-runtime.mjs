@@ -9,6 +9,9 @@ const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 const archivePath=path.join(root,"alfaiz_bank.json.gz");
 const archive=JSON.parse(gunzipSync(fs.readFileSync(archivePath)).toString("utf8"));
 const archiveQuestions=archive.questions||[];
+const reconstructedPath=path.join(root,"alfaiz_reconstructed_items.json");
+const reconstructedPayload=JSON.parse(fs.readFileSync(reconstructedPath,"utf8"));
+const reconstructedQuestions=reconstructedPayload.questions||[];
 
 function extractObject(declaration){
   const markerAt=html.indexOf(declaration);
@@ -45,6 +48,7 @@ const expectedActive=constantNumber("ALFAIZ_ACTIVE_COUNT");
 const expectedPending=constantNumber("ALFAIZ_PENDING_VERIFICATION_COUNT");
 const expectedDefects=constantNumber("ALFAIZ_KNOWN_DEFECT_COUNT");
 const reviewQueue=constantNumber("ALFAIZ_REVIEW_QUEUE_COUNT");
+const expectedReconstructed=constantNumber("ALFAIZ_RECONSTRUCTED_COUNT");
 
 const loaderStart=html.indexOf("async function loadAlfaizBank(){");
 const loaderEnd=html.indexOf("\nfunction validateQuestionBank(){",loaderStart);
@@ -55,13 +59,15 @@ const getterEnd=html.indexOf("\nfunction getActiveSectionCounts",getterStart);
 assert.ok(getterStart>=0&&getterEnd>getterStart,"Al Faiz source bank getter is missing.");
 const getterSource=html.slice(getterStart,getterEnd);
 
-assert.equal(archiveQuestions.length,expectedArchive,"Archive count mismatch.");
+assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
+assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
+assert.equal(reconstructedQuestions.length,1,"Exactly one queue item should be reconstructed in this batch.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
 assert.ok(sourceReviewHolds["ALF-TWK-02-002"]&&!Object.hasOwn(verifiedManifest,"ALF-TWK-02-002"),"Academically mismatched Article 1(1) question must remain held.");
 assert.ok(sourceReviewHolds["ALF-TIU-07-013"]&&!Object.hasOwn(verifiedManifest,"ALF-TIU-07-013"),"Mismatched TIU explanation context must remain held.");
-assert.equal(expectedArchive-expectedDefects-expectedActive,expectedPending,"Pending count does not reconcile.");
+assert.equal(expectedArchive+expectedReconstructed-expectedDefects-expectedActive,expectedPending,"Pending count does not reconcile across extracted and reconstructed source.");
 
 const gzipBytes=fs.readFileSync(archivePath);
 const statusNodes=new Map([
@@ -72,6 +78,7 @@ const sandbox={
   ALFAIZ_BANK:[],
   ALFAIZ_ATLAS_CONFIG:{columns:5,rows:8},
   ALFAIZ_ARCHIVE_COUNT:expectedArchive,
+  ALFAIZ_RECONSTRUCTED_COUNT:expectedReconstructed,
   ALFAIZ_ACTIVE_COUNT:expectedActive,
   ALFAIZ_PENDING_VERIFICATION_COUNT:expectedPending,
   ALFAIZ_KNOWN_DEFECT_COUNT:expectedDefects,
@@ -93,15 +100,21 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,63,"Runtime loader did not load exactly 61 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,63,"Source-mode getter did not return 61 verified questions.");
+assert.equal(active.length,64,"Runtime loader did not load exactly 64 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,64,"Source-mode getter did not return 64 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,63,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,64,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:32,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:33,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
-const expectedIds=archiveQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
+const sourceQuestions=archiveQuestions.slice();
+for(const reconstructed of reconstructedQuestions){
+  const target=sourceQuestions.findIndex(item=>item.section===reconstructed.section&&item.topic===reconstructed.topic&&Number(item.num)>Number(reconstructed.num));
+  if(target>=0)sourceQuestions.splice(target,0,reconstructed);
+  else sourceQuestions.push(reconstructed);
+}
+const expectedIds=sourceQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
 assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
 for(const q of active){
   assert.ok(Array.isArray(q.options)&&q.options.length===5,"A runtime source item has an invalid option count: "+q.id);
@@ -210,6 +223,13 @@ assert.ok(Array.isArray(tkp01002.sourceExtractedOptions)&&tkp01002.sourceExtract
 assert.ok(tkp01002.options.some((value,index)=>value!==tkp01002.sourceExtractedOptions[index]),"TKP 01-002 reconstructed source options must remain distinguishable from the original OCR text.");
 assert.ok(tkp01002.explanation.includes("solusi sementara")&&tkp01002.explanation.includes("Kunci B"),"TKP 01-002 source explanation mismatch.");
 
+const twk02003=active.find(q=>q.id==="ALF-TWK-02-003");
+assert.ok(twk02003,"Reconstructed TWK 02-003 is missing from the source session.");
+assert.equal(twk02003.correctIndex,4,"TWK 02-003 answer key must be E.");
+assert.equal(twk02003.sourceRecordType,"reconstructed-from-pdf-queue","TWK 02-003 reconstruction provenance missing.");
+assert.deepEqual(twk02003.sourcePages,{questions:[33,34],explanations:[41,42]},"TWK 02-003 PDF page locators mismatch.");
+assert.ok(twk02003.question.includes("MK memainkan peran penting")&&twk02003.options[4].includes("membatalkan undang-undang"),"TWK 02-003 source question/options mismatch.");
+assert.ok(twk02003.explanation.includes("kemampuannya untuk membatalkan")&&twk02003.explanation.includes("konstitusi"),"TWK 02-003 source explanation mismatch.");
 const tiu10003=active.find(q=>q.id==="ALF-TIU-10-003");
 assert.ok(tiu10003,"TIU 10-003 PDF-verified record is missing.");
 assert.ok(tiu10003.question.includes("Dava mengumpulkan lebih cepat dari Andrew")&&!tiu10003.question.includes("Daya"),"TIU 10-003 source spelling correction missing.");
@@ -218,10 +238,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/63 soal telah dicocokkan secara visual/);
+assert.match(status,/64 soal terverifikasi/);
 assert.match(status,/93 record ditahan/);
-assert.match(status,/284 record menunggu verifikasi/);
-assert.match(status,/110 soal tambahan/);
+assert.match(status,/284 record pending/);
+assert.match(status,/109 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
@@ -232,6 +252,8 @@ console.log("AL FAIZ RUNTIME VALIDATION PASSED");
 console.log(JSON.stringify({
   archive:archiveQuestions.length,
   verifiedActive:active.length,
+  extractedArchive:archiveQuestions.length,
+  reconstructedFromQueue:reconstructedQuestions.length,
   heldKnownDefects:expectedDefects,
   pendingSourceVerification:expectedPending,
   reviewQueue,
