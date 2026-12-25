@@ -301,7 +301,7 @@ assert.deepEqual(theme7Questions[3].sourcePages,{questions:[119,120],explanation
 assert.deepEqual(theme7Questions[10].sourcePages,{questions:[122],explanations:[127,128]});
 assert.deepEqual(theme7Questions[14].sourcePages,{questions:[123],explanations:[128]});
 assert.deepEqual(theme7Questions[19].sourcePages,{questions:[124,125],explanations:[129]});
-assert.deepEqual(theme7Questions[1].options,["Kegunaan bahan bakar minyak","Berbagai jenis kendaraan","Bahan bakar rumah tangga","Manfaat pertalite dan minyak tanah","Ibu menggunakan minyak tanah"]);
+assert.equal(JSON.stringify(theme7Questions[1].options),JSON.stringify(["Kegunaan bahan bakar minyak","Berbagai jenis kendaraan","Bahan bakar rumah tangga","Manfaat pertalite dan minyak tanah","Ibu menggunakan minyak tanah"]));
 assert.ok(theme7Questions[2].question.includes("agar belajar semakin nyaman")&&theme7Questions[2].options[4].includes("tugas semua"));
 assert.equal(theme7Questions[3].options[4],"1 dan 5");
 assert.ok(theme7Questions[4].question.includes("ekstrak air buah pare")&&!theme7Questions[4].question.includes("eksirak"));
@@ -312,9 +312,9 @@ assert.ok(theme7Questions[9].options[4]==="Hiu blacktip menepi karena mengikuti 
 assert.ok(theme7Questions[11].question.includes("konstruksi bangunan yang sudah tidak kuat")&&theme7Questions[11].options[0].includes("konstruksi kurang kuat"));
 assert.ok(theme7Questions[13].correctIndex===3&&theme7Questions[13].explanation.includes("850.000 orang"));
 assert.ok(theme7Questions[15].question.includes("Gedung-gedung kesehatan")&&theme7Questions[15].explanation.includes("JAWABAN: D"));
-assert.deepEqual(theme7Questions[16].options,["Ujian hidup seseorang","Kebahagiaan keluarga","Seseorang yang memiliki harta","Tanggung jawab yang berwenang","Ujian dalam memanfaatkan ilmu"]);
+assert.equal(JSON.stringify(theme7Questions[16].options),JSON.stringify(["Ujian hidup seseorang","Kebahagiaan keluarga","Seseorang yang memiliki harta","Tanggung jawab yang berwenang","Ujian dalam memanfaatkan ilmu"]));
 assert.ok(theme7Questions[17].question.includes("dua pertiga")&&theme7Questions[17].options[0]==="Sampah plastik menjadi persoalan serius."&&theme7Questions[17].explanation.includes("JAWABAN: A"));
-assert.deepEqual(theme7Questions[18].options,["Dampak penyebaran COVID-19 terhadap bisnis perhotelan.","Penyebaran COVID-19 dari negeri Cina.","COVID-19 mengancam bisnis perhotelan di Cina.","Dampak COVID-19 terhadap penghuni hotel di berbagai daerah.","Dampak penyebaran COVID-19 dirasakan oleh para pengusaha."]);
+assert.equal(JSON.stringify(theme7Questions[18].options),JSON.stringify(["Dampak penyebaran COVID-19 terhadap bisnis perhotelan.","Penyebaran COVID-19 dari negeri Cina.","COVID-19 mengancam bisnis perhotelan di Cina.","Dampak COVID-19 terhadap penghuni hotel di berbagai daerah.","Dampak penyebaran COVID-19 dirasakan oleh para pengusaha."]));
 assert.ok(!quarantine["ALF-TWK-07-010"]&&!quarantine["ALF-TWK-07-017"]&&!quarantine["ALF-TWK-07-019"]);
 
 const theme5Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Integritas").sort((a,b)=>a.num-b.num);
