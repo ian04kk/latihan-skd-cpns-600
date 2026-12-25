@@ -15,6 +15,7 @@ on:
       - "scripts/validate-content-integrity.mjs"
       - "cspell.json"
       - "alfaiz_bank.json.gz"
+      - "alfaiz_reconstructed_items.json"
       - "alfaiz_figural_atlas.webp"
       - "scripts/generate-questions.mjs"
       - ".github/workflows/generate-questions.yml"
