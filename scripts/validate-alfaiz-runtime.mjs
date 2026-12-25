@@ -336,7 +336,7 @@ assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).
 const twk05004=active.find(q=>q.id==="ALF-TWK-05-004");
 assert.ok(twk05004&&twk05004.correctIndex===3,"TWK 05-004 must be active with source key D.");
 assert.ok(twk05004.question.includes("Budi memiliki etos kerja")&&!twk05004.question.includes("Integritasi81"),"TWK 05-004 layout contamination was not removed.");
-assert.ok(twk05004.explanation.includes("kerja keras")&&twk05004.explanation.includes("Jawaban D"),"TWK 05-004 source explanation correction missing.");
+assert.ok(twk05004.explanation.includes("kerja keras")&&twk05004.explanation.includes("Jawaban: D"),"TWK 05-004 source explanation correction missing.");
 const twk03003=active.find(q=>q.id==="ALF-TWK-03-003");
 assert.ok(twk03003.options[1].includes("modernitas")&&!twk03003.options[1].includes("modemitas"),"TWK 03-003 OCR spelling correction missing.");
 const tiu07004=active.find(q=>q.id==="ALF-TIU-07-004");
