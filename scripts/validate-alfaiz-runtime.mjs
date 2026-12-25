@@ -89,13 +89,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,35,"Runtime loader did not load exactly 35 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,35,"Source-mode getter did not return 35 verified questions.");
+assert.equal(active.length,47,"Runtime loader did not load exactly 47 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,47,"Source-mode getter did not return 47 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
 assert.equal(new Set(active.map(q=>q.id)).size,35,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:22,TIU:6,TKP:7},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:24,TIU:11,TKP:12},"Runtime source-mode section counts are incorrect.");
 
 const expectedIds=archiveQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
 assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
@@ -118,10 +118,36 @@ assert.ok(tkp001005.options.every(option=>!/\s+\([1-5]\)\s*$/u.test(option)),"Pr
 assert.ok(tkp001005.sourceExtractedOptions.some(option=>/\s+\([1-5]\)\s*$/u.test(option)),"Original extracted option text was not preserved.");
 const tkp03004=active.find(q=>q.id==="ALF-TKP-03-004");
 assert.ok(tkp03004.options[4].includes("kemampuan sosial")&&!tkp03004.options[4].includes("kemapuan"),"Visual OCR correction for TKP option E was not applied.");
+const expandedEvidenceIds=[
+  "ALF-TWK-06-004","ALF-TWK-06-012",
+  "ALF-TIU-07-023","ALF-TIU-07-024","ALF-TIU-07-025","ALF-TIU-10-004","ALF-TIU-10-007",
+  "ALF-TKP-01-009","ALF-TKP-03-008","ALF-TKP-03-010","ALF-TKP-04-006","ALF-TKP-04-010"
+];
+for(const id of expandedEvidenceIds){
+  const q=active.find(item=>item.id===id);
+  assert.ok(q,"New PDF-verified record is missing: "+id);
+  assert.ok(q.sourceVerified===true&&q.sourceQuestionPages.length===2&&q.sourceExplanationPages.length===2,"Page evidence is incomplete: "+id);
+  assert.ok(q.sourceExtractedQuestion&&q.sourceExtractedExplanation,"Original extracted stem/explanation was not preserved: "+id);
+  assert.ok(q.explanation&&q.explanation.length>80,"Source explanation cleanup is missing: "+id);
+}
+const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
+assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
+assert.notEqual(tiu10004.question,tiu10004.sourceExtractedQuestion,"TIU 10-004 original OCR stem was not preserved separately.");
+const tkp01009=active.find(q=>q.id==="ALF-TKP-01-009");
+const tkp03008=active.find(q=>q.id==="ALF-TKP-03-008");
+const tkp03010=active.find(q=>q.id==="ALF-TKP-03-010");
+const tkp04006=active.find(q=>q.id==="ALF-TKP-04-006");
+const tkp04010=active.find(q=>q.id==="ALF-TKP-04-010");
+assert.deepEqual(tkp01009.optionScores,[2,4,5,3,1]);
+assert.deepEqual(tkp03008.optionScores,[4,5,2,3,1]);
+assert.deepEqual(tkp03010.optionScores,[5,4,2,1,4]);
+assert.deepEqual(tkp04006.optionScores,[4,2,5,3,1]);
+assert.deepEqual(tkp04010.optionScores,[3,2,4,1,5]);
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,12);
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/35 soal telah dicocokkan secara visual/);
+assert.match(status,/47 soal telah dicocokkan secara visual/);
 assert.match(status,/93 record ditahan/);
-assert.match(status,/312 record menunggu verifikasi/);
+assert.match(status,/300 record menunggu verifikasi/);
 assert.match(status,/110 soal tambahan/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
@@ -139,6 +165,6 @@ console.log(JSON.stringify({
   bySection:sectionCounts,
   sourceOrderPreserved:true,
   optionKeyMapping:"PASS",
-  tkpRubrics:"7/7 PASS",
+  tkpRubrics:"12/12 PASS",
   advanceCatIsolation:"PASS"
 },null,2));
