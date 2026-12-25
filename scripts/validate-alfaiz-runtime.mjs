@@ -248,7 +248,7 @@ const t3q16=active.find(q=>q.id==="ALF-TWK-03-028");
 assert.ok(t3q16&&t3q16.num===16&&t3q16.correctIndex===3&&t3q16.question.includes("Pendidikan mengenai nasionalisme")&&t3q16.options[3].includes("kegiatan sosial dan lingkungan")&&t3q16.explanation.includes("JAWABAN: D"));
 assert.deepEqual(t3q16.sourcePages,{questions:[53],explanations:[60]});
 const t3q17=active.find(q=>q.id==="ALF-TWK-03-021");
-assert.ok(t3q17&&t3q17.num===17&&t3q17.correctIndex===4&&t3q17.question.includes("nasionalisme yang sehat dan positif")&&t3q17.options[1].includes("gerakan-gerakan ekstrem")&&t3q17.options[4].includes("kebebasan berekspresi")&&t3q17.explanation.includes("JAWABAN: E"));
+assert.ok(t3q17&&t3q17.num===17&&t3q17.correctIndex===4&&t3q17.question.includes("Nasionalisme yang sehat dan positif")&&t3q17.options[1].includes("gerakan-gerakan ekstrem")&&t3q17.options[4].includes("kebebasan berekspresi")&&t3q17.explanation.includes("JAWABAN: E"));
 assert.deepEqual(t3q17.sourceQuestionPages,[53]);
 assert.deepEqual(t3q17.sourceExplanationPages,[60]);
 const t3q18=active.find(q=>q.id==="ALF-TWK-03-029");
