@@ -308,6 +308,34 @@
           30
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-03-006",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 6,
+      "level": "Sumber 2024",
+      "topic": "Nasionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Pada tingkat politis, nasionalisme mengandung arti yang mendalam dalam membentuk identitas suatu bangsa dan mendorong perjuangan kolektif. Bagaimana konsep nasionalisme politis ini tercermin dalam upaya merebut kemerdekaan, mengakhiri penjajahan, dan juga sebagai pendorong untuk memajukan masyarakat, bangsa, dan negara? (TWK CPNS 2023)",
+      "options": [
+        "Nasionalisme politis berperan sebagai alat untuk memaksakan kehendak pada negara lain dan menegakkan dominasi tanpa perdamaian.",
+        "Manifestasi nasionalisme yang kuat mengakibatkan permusuhan antarbangsa dan ketegangan yang berkepanjangan.",
+        "Makna nasionalisme politis tercermin dalam penolakan terhadap keberagaman budaya dan identitas etnis, mengakibatkan ketidakharmonisan dalam masyarakat.",
+        "Kesadaran nasional yang kuat mendorong suatu bangsa untuk terbuka terhadap ide-ide dan pengaruh baru yang membawa kemajuan bagi seluruh bangsa.",
+        "Nasionalisme politis bertujuan untuk menciptakan supremasi rasial di dalam wilayah negara, mengabaikan persamaan hak semua warga negara."
+      ],
+      "correctIndex": 3,
+      "explanation": "Nasionalisme politis mencakup kesadaran kolektif dari anggota suatu bangsa terhadap identitas dan kepentingan bersama. Dalam konteks merebut kemerdekaan dan mengakhiri penjajahan, nasionalisme politis berperan sebagai kekuatan pendorong yang kuat. Bangsa yang ingin merdeka akan menggalang semangat nasionalisme untuk bersatu dan berjuang bersama demi kemerdekaan dari penjajahan atau kekuasaan asing. Selain itu, nasionalisme politis juga dapat menjadi pendorong bagi kemajuan masyarakat, bangsa, dan negara. Ketika kesadaran nasional bangkit, rakyat bangsa tersebut biasanya memiliki semangat untuk memajukan diri dan negaranya. Mereka akan terbuka terhadap ide-ide baru, inovasi, dan pengaruh luar yang dapat membawa kemajuan bagi seluruh bangsa, baik dalam bidang politik, ekonomi, maupun sosial.\nJAWABAN: D",
+      "sourcePages": {
+        "questions": [
+          49,
+          50
+        ],
+        "explanations": [
+          58
+        ]
+      }
     }
   ]
 }

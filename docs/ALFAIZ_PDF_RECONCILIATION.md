@@ -8,9 +8,9 @@ Sumber: `AL FAIZ CPNS 2024 TWK TIU TKP.pdf` (434 halaman, dokumen pindai).
 | Status sumber | TWK | TIU | TKP | Total |
 |---|---:|---:|---:|---:|
 | Arsip hasil ekstraksi OCR | 147 | 237 | 56 | **440** |
-| Rekonstruksi manual terverifikasi | 11 | 0 | 0 | **11** |
-| **Record dalam runtime archive** | **158** | **237** | **56** | **451** |
-| Antrean rekonstruksi tersisa | 27 | 38 | 34 | **99** |
+| Rekonstruksi manual terverifikasi | 12 | 0 | 0 | **12** |
+| **Record dalam runtime archive** | **159** | **237** | **56** | **452** |
+| Antrean rekonstruksi tersisa | 26 | 38 | 34 | **98** |
 | **Cakupan PDF** | **185** | **275** | **90** | **550** |
 
 Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris lama berasal dari tiga tema TWK terakhir yang sebelumnya masing-masing dihitung 25, sedangkan inventaris terkoreksi menetapkan 20.
@@ -19,18 +19,18 @@ Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris
 
 | Status | Jumlah | Perlakuan |
 |---|---:|---|
-| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **74** | Ditampilkan |
-| Temuan ekstraksi yang sudah dikarantina | **93** | Ditahan |
-| Arsip OCR yang belum diverifikasi per halaman | **284** | Tidak ditampilkan |
-| Soal yang masih berada dalam antrean rekonstruksi | **99** | Belum dimuat |
+| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **78** | Ditampilkan |
+| Temuan ekstraksi yang sudah dikarantina | **92** | Ditahan |
+| Arsip OCR yang belum diverifikasi per halaman | **282** | Tidak ditampilkan |
+| Soal yang masih berada dalam antrean rekonstruksi | **98** | Belum dimuat |
 | **Total** | **550** | Seluruh sumber memiliki status |
 
-Distribusi 74 soal aktif: **TWK 43, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
+Distribusi 78 soal aktif: **TWK 47, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
 
 Rekonsiliasi:
-`74 + 93 + 284 + 99 = 550`.
+`78 + 92 + 282 + 98 = 550`.
 
-Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Sebelas record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
+Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Dua belas record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
 
 ## Rekonstruksi antrean
 
@@ -84,6 +84,15 @@ Lima soal tambahan ini direkonstruksi dari halaman soal dan pembahasan yang dipe
 
 Seluruh lima opsi dicocokkan ke halaman soal; setiap kunci dicocokkan lagi ke baris `JAWABAN` pada halaman pembahasan. Contoh penting: nomor 4 secara eksplisit berkunci E pada halaman 25, walaupun hasil ekstraksi kunci sebelumnya tidak selaras. Kelima record disimpan sebagai rekonstruksi terpisah tanpa mengubah arsip OCR.
 
+### Batch 5 — TWK Tema 3 nomor 6–9
+
+- `ALF-TWK-03-006`: soal PDF 49–50, pembahasan 58, kunci **D**. Direkonstruksi terpisah karena stem nomor 6 sebelumnya menempel pada ID nomor 7.
+- `ALF-TWK-03-007`: stem dan opsi dipulihkan ke soal cetak nomor 7 halaman 50; pembahasan/kunci **E** halaman 58. ID dikeluarkan dari karantina setelah pemetaan sumber direkonsiliasi.
+- `ALF-TWK-03-008`: stem dan opsi dipulihkan ke soal Sumpah Pemuda halaman 50; pembahasan/kunci **D** halaman 58.
+- `ALF-TWK-03-009`: stem dan opsi dipulihkan ke soal nasionalisme inklusif halaman 50; pembahasan/kunci **D** halaman 59.
+
+Batch ini memperbaiki pergeseran nomor dan kontaminasi blok pembahasan, bukan sekadar mengganti label kunci.
+
 ## Penahanan yang tetap berlaku
 
 - **93 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
@@ -103,4 +112,4 @@ Seluruh lima opsi dicocokkan ke halaman soal; setiap kunci dicocokkan lagi ke ba
 
 ## Batas rilis
 
-CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **74 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 93 hold, 284 pending, dan 99 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
+CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **78 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 92 hold, 282 pending, dan 98 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.

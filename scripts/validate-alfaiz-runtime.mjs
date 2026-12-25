@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,11,"Exactly eleven queue items should be reconstructed in this batch.");
+assert.equal(reconstructedQuestions.length,12,"Exactly twelve queue items should be reconstructed in this batch.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,74,"Runtime loader did not load exactly 74 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,74,"Source-mode getter did not return 74 verified questions.");
+assert.equal(active.length,78,"Runtime loader did not load exactly 78 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,78,"Source-mode getter did not return 78 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,74,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,78,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:43,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:47,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 for(const reconstructed of reconstructedQuestions){
@@ -199,6 +199,19 @@ const p1q24=active.find(q=>q.id==="ALF-TWK-01-024");
 assert.ok(p1q24&&p1q24.correctIndex===1,"TWK 01-024 must be verified with key B.");
 assert.deepEqual(p1q24.sourcePages,{questions:[23],explanations:[29,30]});
 assert.ok(p1q24.options[1].includes("tekad dan semangat")&&p1q24.explanation.includes("tujuan bersama"));
+
+const t3q6=active.find(q=>q.id==="ALF-TWK-03-006");
+assert.ok(t3q6&&t3q6.correctIndex===3&&t3q6.sourceRecordType==="reconstructed-from-pdf-queue");
+assert.deepEqual(t3q6.sourcePages,{questions:[49,50],explanations:[58]});
+const t3q7=active.find(q=>q.id==="ALF-TWK-03-007");
+assert.ok(t3q7&&t3q7.correctIndex===4&&t3q7.question.includes("memasyarakatkan Pancasila")&&t3q7.options[4].includes("rasa cinta tanah air")&&t3q7.explanation.includes("JAWABAN: E"));
+assert.deepEqual(t3q7.sourcePages,{questions:[50],explanations:[58]});
+const t3q8=active.find(q=>q.id==="ALF-TWK-03-008");
+assert.ok(t3q8&&t3q8.correctIndex===3&&t3q8.question.includes("Sumpah Pemuda")&&t3q8.options[3].includes("bahasa pemersatu")&&t3q8.explanation.includes("JAWABAN: D"));
+assert.deepEqual(t3q8.sourcePages,{questions:[50],explanations:[58]});
+const t3q9=active.find(q=>q.id==="ALF-TWK-03-009");
+assert.ok(t3q9&&t3q9.correctIndex===3&&t3q9.question.includes("tidak termasuk bentuk yang memperburuk")&&t3q9.options[3].includes("memperkuat persatuan")&&t3q9.explanation.includes("JAWABAN: D"));
+assert.deepEqual(t3q9.sourcePages,{questions:[50],explanations:[59]});
 
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
@@ -298,10 +311,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/74 soal terverifikasi/);
-assert.match(status,/93 (?:record )?ditahan/);
-assert.match(status,/284 (?:record )?pending/);
-assert.match(status,/99 nomor antrean tersisa/);
+assert.match(status,/78 soal terverifikasi/);
+assert.match(status,/92 (?:record )?ditahan/);
+assert.match(status,/282 (?:record )?pending/);
+assert.match(status,/98 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);

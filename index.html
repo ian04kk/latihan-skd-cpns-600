@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=74;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=284;
-const ALFAIZ_REVIEW_QUEUE_COUNT=99;
-const ALFAIZ_RECONSTRUCTED_COUNT=11;
-const ALFAIZ_KNOWN_DEFECT_COUNT=93;
+const ALFAIZ_ACTIVE_COUNT=78;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=282;
+const ALFAIZ_REVIEW_QUEUE_COUNT=98;
+const ALFAIZ_RECONSTRUCTED_COUNT=12;
+const ALFAIZ_KNOWN_DEFECT_COUNT=92;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -5188,6 +5188,78 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-03-006": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      49,
+      50
+    ],
+    "sourceExplanationPages": [
+      58
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-03-007": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      50
+    ],
+    "sourceExplanationPages": [
+      58
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Memberikan sosialisasi kepada pelajar yang berisi Pancasila dan pendidikan Pancasila di lingkungan sekolah biasa disebut dengan memasyarakatkan Pancasila di lingkungan sekolah. Memasyarakatkan Pancasila di lingkungan sekolah memiliki tujuan yaitu untuk ...",
+    "explanationOverride": "Jiwa Pancasila sangat perlu ditumbuhkan sedari dini baik dalam lingkungan keluarga, lingkungan bermasyarakat serta dalam lingkungan sekolah. Upaya memasyarakatkan Pancasila salah satunya bertujuan untuk menumbuhkan jiwa dan semangat nasionalisme serta rasa cinta tanah air siswa kepada negara.\nJAWABAN: E",
+    "optionOverrides": {
+      "0": "Membangun sikap semangat kompetitif bagi kaum pelajar dan mahasiswa",
+      "1": "Mewujudkan masyarakat khususnya pelajar dan mahasiswa agar mereka sadar hukum",
+      "2": "Agar pelajar dan mahasiswa memiliki sikap demokrasi yang tertib dan beradab",
+      "3": "Menjadikan warga negara yang berkarakter dalam menjunjung nilai kemanusiaan",
+      "4": "Menumbuhkan jiwa dan semangat nasionalisme dan rasa cinta tanah air"
+    }
+  },
+  "ALF-TWK-03-008": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      50
+    ],
+    "sourceExplanationPages": [
+      58
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Peristiwa Sumpah Pemuda pada tanggal 28 Oktober 1928 telah memberikan semangat kepada para pemuda Indonesia untuk bersatu. Dengan dilaksanakannya Sumpah Pemuda, rasa nasionalisme para pemuda saat itu mulai muncul secara nyata. Bentuk nyata rasa nasionalisme tersebut terimplementasi pada isi Sumpah Pemuda. Bentuk nyata implementasi rasa nasionalisme yang dimaksud adalah ...",
+    "explanationOverride": "Bentuk nyata implementasi rasa nasionalisme yang dimaksud adalah mengakui bahasa Indonesia sebagai bahasa pemersatu.\nJAWABAN: D",
+    "optionOverrides": {
+      "0": "Meyakini kemerdekaan merupakan hak segala bangsa",
+      "1": "Memilih Ir. Soekarno menjadi Presiden Republik Indonesia",
+      "2": "Membantu persekutuan para pemuda di daerah-daerah",
+      "3": "Mengakui bahasa Indonesia sebagai bahasa pemersatu",
+      "4": "Mengakui NKRI sebagai negara kepulauan"
+    }
+  },
+  "ALF-TWK-03-009": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      50
+    ],
+    "sourceExplanationPages": [
+      59
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Nasionalisme dalam beberapa kasus dapat menjadi alat untuk mempersatukan orang-orang dari berbagai latar belakang budaya, agama, dan etnis dalam suatu negara. Hal ini terjadi ketika seseorang merasa bangga dengan negaranya, mereka cenderung berusaha untuk mempertahankan integritas dan keamanan negara tersebut. Namun, nasionalisme juga dapat memperburuk konflik dan perbedaan di antara orang-orang. Di bawah ini yang tidak termasuk bentuk yang memperburuk nasionalisme adalah ...",
+    "explanationOverride": "Nasionalisme yang bersifat inklusif cenderung memperkuat persatuan dan kesatuan, sehingga tidak termasuk bentuk yang memperburuk nasionalisme. Nasionalisme yang inklusif dapat menghargai keragaman budaya dan etnis serta menghormati hak asasi manusia semua warga negara, sehingga dapat memperkuat persatuan di antara orang-orang dari berbagai latar belakang budaya, agama, dan etnis dalam suatu negara.\nJAWABAN: D",
+    "optionOverrides": {
+      "0": "Ketakutan atau kebencian terhadap orang asing atau orang yang berbeda latar belakang budaya dan etnisnya",
+      "1": "Nasionalisme yang berlebihan dapat digunakan sebagai alat untuk membenarkan diskriminasi terhadap kelompok minoritas",
+      "2": "Nasionalisme yang berlebihan dapat mendorong pemikiran bahwa negara atau kelompok tertentu lebih superior dibanding kelompok lainnya",
+      "3": "Nasionalisme yang bersifat inklusif cenderung memperkuat persatuan dan kesatuan",
+      "4": "Nasionalisme yang tidak inklusif menghambat pengakuan hak asasi manusia semua warga negara terutama hak-hak minoritas"
+    }
   }
 });
 
@@ -5295,7 +5367,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TWK-02-020": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-02-021": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-02-022": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
-  "ALF-TWK-03-007": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
   "ALF-TWK-03-011": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
   "ALF-TWK-03-012": "Ditahan: penjelasan tidak membahas pertanyaan nasionalisme/patriotisme yang ditampilkan; terindikasi tertukar dengan butir lain.",
   "ALF-TWK-03-015": "Ditahan: penjelasan tidak membahas pertanyaan nasionalisme/patriotisme yang ditampilkan; terindikasi tertukar dengan butir lain.",
@@ -5390,8 +5461,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:11,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:43,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:12,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:47,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
