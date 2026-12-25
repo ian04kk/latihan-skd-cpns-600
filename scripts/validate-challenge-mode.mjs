@@ -196,6 +196,31 @@ function verifyTiuProof(q){
     const arrows=['↑','→','↓','←'];
     const expected=count+' titik '+arrows[direction];
     if(count!==d.expectedCount||direction!==d.expectedDirection||expected!==d.answer||!correct.startsWith(expected))throw new Error(q.id+': aturan matriks dua sumbu tidak menghasilkan kunci yang dinyatakan.');
+  }else if(q.veryHardType==='TIU-ANALYTIC-STATEMENT-LOGIC'){
+    const variables=d.variables||{};
+    if(!['P','Q','R','S'].every(k=>typeof variables[k]==='string'&&variables[k].trim().length>8)){
+      throw new Error(q.id+': definisi variabel logika tidak lengkap.');
+    }
+    const states=[];
+    for(let mask=0;mask<16;mask++){
+      const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
+      const premises=[state.P||state.Q,!state.P||state.R,!state.Q||state.S,!state.R];
+      if(premises.every(Boolean))states.push(state);
+    }
+    const expectedForms=[
+      ['P','Q'],['P','notS'],['Q','S'],['R','S'],['Q','notS']
+    ];
+    const atom=(value,state)=>value==='notS'?!state.S:state[value];
+    const alwaysTrue=expectedForms.map(([left,right])=>states.every(state=>atom(left,state)&&atom(right,state)));
+    if(states.length!==1||alwaysTrue.filter(Boolean).length!==1||alwaysTrue[2]!==true||
+      JSON.stringify(d.satisfyingAssignments)!==JSON.stringify(states)||
+      q.correctIndex!==2||!correct.includes(variables.Q)||!correct.includes(variables.S)){
+      throw new Error(q.id+': simpulan logika pernyataan gagal dihitung ulang melalui tabel kebenaran.');
+    }
+    if(!q.question.includes(variables.P)||!q.question.includes(variables.Q)||
+      !q.question.includes(variables.R)||!q.question.includes(variables.S)){
+      throw new Error(q.id+': konteks variabel tidak konsisten dengan redaksi soal.');
+    }
   }else if(q.veryHardType==='TIU-INDUCTIVE'){
     if(!['memperkuat','melemahkan'].includes(d.mode)||![d.pilotBefore,d.pilotAfter,d.controlBefore,d.controlAfter].every(Number.isFinite))throw new Error(q.id+': bukti induktif tidak lengkap.');
     if(d.mode==='memperkuat'&&!correct.includes('relatif sama'))throw new Error(q.id+': penguat argumen tidak mengendalikan faktor perancu.');
@@ -264,7 +289,16 @@ function verifyTiuProof(q){
       const x=(d.sum+d.difference)/2,y=(d.sum-d.difference)/2;
       if(x!==d.x||y!==d.y||x<=0||y<=0||!correct.startsWith(standard)||!q.question.includes(d.statementOne)||!q.question.includes(d.statementTwo))throw new Error(q.id+': kecukupan data aljabar tidak terverifikasi.');
     }else if(d.variant==='number'){
-      if(d.divisor!==6||d.statementOne!=='Bilangan bulat positif n merupakan bilangan genap.'||d.statementTwo!=='Bilangan bulat positif n habis dibagi 3.'||!correct.startsWith(standard)||!q.question.includes('habis dibagi 6'))throw new Error(q.id+': kecukupan data bilangan tidak memenuhi syarat faktor 2 dan 3.');
+      const factorOne=Number(d.factorOne),factorTwo=Number(d.factorTwo),divisor=Number(d.divisor);
+      const expectedOne='Bilangan bulat positif n habis dibagi '+factorOne+'.';
+      const expectedTwo='Bilangan bulat positif n habis dibagi '+factorTwo+'.';
+      if(!Number.isInteger(factorOne)||!Number.isInteger(factorTwo)||factorOne<2||factorTwo<2||
+        gcdBig(BigInt(factorOne),BigInt(factorTwo))!==1n||factorOne*factorTwo!==divisor||
+        d.statementOne!==expectedOne||d.statementTwo!==expectedTwo||
+        !correct.startsWith(standard)||!q.question.includes('habis dibagi '+divisor)||
+        !q.question.includes(expectedOne)||!q.question.includes(expectedTwo)){
+        throw new Error(q.id+': kecukupan data faktor relatif prima tidak lolos pembuktian independen.');
+      }
     }else if(d.variant==='story'){
       if(d.rate<=0||d.hours<=0||d.total!==d.rate*d.hours||!correct.startsWith(standard)||!q.question.includes(d.statementOne)||!q.question.includes(d.statementTwo)||!q.question.includes('tanpa waktu henti'))throw new Error(q.id+': kecukupan data soal cerita laju-waktu tidak konsisten.');
     }else throw new Error(q.id+': varian kecukupan data tidak dikenal.');
