@@ -2819,7 +2819,58 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Uji setiap petunjuk sebagai batasan penempatan, lalu eliminasi kombinasi yang melanggar ketentuan. Enumerasi seluruh 4! = 24 kemungkinan menghasilkan tepat satu susunan yang memenuhi semua petunjuk, yaitu '+answer+'.';
     return veryHardMake(q,stem,answer,alternatives,explanation,'Buat matriks petugas × kategori. Tandai penempatan yang dilarang lebih dahulu, tetapkan petunjuk positif, lalu eliminasi seluruh kombinasi yang membuat satu kategori diisi lebih dari satu petugas.','TIU-ANALYTIC-DISTRIBUTION','Penalaran analitis: distribusi petugas ke kategori',undefined,{people,categories,solution,clues:selected,uniqueSolutionCount:matches.length});
   }
-  if(topic.includes('penalaran analitis')&&pick('analytic-argument-variant',3)!==2){
+  if(topic.includes('penalaran analitis')&&pick('analytic-statement-logic',4)===0){
+    const variables={
+      P:'dokumen melewati verifikasi fisik',
+      Q:'dokumen memiliki tanda tangan elektronik yang sah',
+      R:'dokumen memperoleh otorisasi pembayaran',
+      S:'dokumen masuk ke arsip final'
+    };
+    const premises=[
+      'Setidaknya salah satu dari P atau Q benar.',
+      'Jika P benar, maka R benar.',
+      'Jika Q benar, maka S benar.',
+      'R tidak benar.'
+    ];
+    const options=[
+      'P dan Q benar.',
+      'P benar dan S salah.',
+      'Q dan S benar.',
+      'R dan S benar.',
+      'Q benar, tetapi S salah.'
+    ];
+    const forms=[
+      {op:'and',left:'P',right:'Q'},
+      {op:'and',left:'P',right:'notS'},
+      {op:'and',left:'Q',right:'S'},
+      {op:'and',left:'R',right:'S'},
+      {op:'and',left:'Q',right:'notS'}
+    ];
+    const truth=(op,a,b)=>{
+      if(op==='or')return a||b;
+      if(op==='implies')return !a||b;
+      if(op==='and')return a&&b;
+      if(op==='not')return !a;
+      return false;
+    };
+    const states=[];
+    for(let mask=0;mask<16;mask++){
+      const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
+      const premiseTruth=[state.P||state.Q,!state.P||state.R,!state.Q||state.S,!state.R];
+      if(premiseTruth.every(Boolean))states.push(state);
+    }
+    const alwaysTrue=forms.map(form=>states.every(state=>{
+      const left=form.left==='notS'?!state.S:state[form.left];
+      const right=state[form.right];
+      return left&&right;
+    }));
+    const correctIndex=alwaysTrue.findIndex(Boolean);
+    if(states.length===0||correctIndex!==2||alwaysTrue.filter(Boolean).length!==1)throw new Error('Logika pernyataan tidak memiliki satu simpulan unik untuk '+q.id);
+    const explanation='Dari premis (2) dan (4), karena R tidak benar, P juga tidak benar (modus tollens). Premis (1) menyatakan P atau Q benar; karena P salah, Q harus benar. Dengan premis (3), Q mengakibatkan S. Jadi Q dan S benar. Pemeriksaan seluruh 16 kombinasi nilai P, Q, R, dan S menunjukkan hanya opsi tersebut yang selalu benar.';
+    const stem='Dalam proses validasi dokumen, gunakan simbol berikut: P = '+variables.P+'; Q = '+variables.Q+'; R = '+variables.R+'; S = '+variables.S+'. Diketahui empat pernyataan: '+premises.map((p,i)=>'('+ (i+1) +') '+p).join(' ')+' Simpulan yang selalu benar adalah ...';
+    return veryHardMake(q,stem,options[correctIndex],options.filter((x,i)=>i!==correctIndex),explanation,'Gunakan modus tollens pada implikasi yang konsekuennya dinyatakan salah. Setelah memperoleh negasi P, gunakan disjungsi P atau Q untuk menetapkan Q, lalu teruskan implikasi Q ke S.','TIU-ANALYTIC-STATEMENT-LOGIC','Logika pernyataan: disjungsi, implikasi, dan negasi',undefined,{variables,premises,forms,correctIndex,satisfyingAssignments:states});
+  }
+  if(topic.includes('penalaran analitis')&&pick('analytic-argument-variant',2)===0){
     const mode=pick('analytic-argument-mode',2)===0?'memperkuat':'melemahkan';
     const pilotBefore=70+(seed%61),pilotAfter=20+(Math.floor(seed/61)%31);
     const controlBefore=65+(Math.floor(seed/1891)%61),controlAfter=mode==='memperkuat'?controlBefore+(Math.floor(seed/117943)%7):35+(Math.floor(seed/117943)%31);
