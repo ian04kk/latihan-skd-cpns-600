@@ -2712,6 +2712,36 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,answer,wrong,explanation,'Tentukan sifat geometris yang menjadi dasar pengelompokan, lalu periksa setiap gambar satu per satu. Abaikan perubahan orientasi jika sifat bentuknya tetap sama; bedakan poligon beraturan dari objek yang bukan poligon atau poligon tak beraturan.','TIU-FIGURAL-ODD','Penalaran figural: identifikasi perbedaan bentuk berdasarkan ciri geometri',undefined,{oddIndex,items:reordered,oddToken,oddShape,oddAngle,correctPosition:oddIndex+1,figureData:{type:'sequence',title:'Klasifikasi figural: perbedaan bentuk dan orientasi',items:reordered}});
     }
   }
+  if(topic.includes('silogisme')&&pick('syllogism-narrative-three',4)===0){
+    const code=String(100+(seed%9900));
+    const cases=[
+      {a:'perubahan parameter mesin pada lini produksi '+code,b:'perubahan yang memengaruhi keselamatan',c:'perubahan yang wajib melalui kajian risiko',d:'perubahan yang harus dicatat dalam register pengendalian',premises:[
+        'Semua perubahan yang memengaruhi keselamatan wajib melalui kajian risiko',
+        'Semua perubahan yang wajib melalui kajian risiko harus dicatat dalam register pengendalian',
+        'Perubahan parameter mesin pada lini produksi '+code+' memengaruhi keselamatan'
+      ],conclusion:'Perubahan parameter mesin pada lini produksi '+code+' harus dicatat dalam register pengendalian'},
+      {a:'dokumen pengadaan paket '+code,b:'dokumen yang mengalami perubahan setelah evaluasi',c:'dokumen yang wajib diverifikasi ulang',d:'dokumen yang hanya dapat disahkan setelah verifikasi',premises:[
+        'Semua dokumen yang mengalami perubahan setelah evaluasi wajib diverifikasi ulang',
+        'Semua dokumen yang wajib diverifikasi ulang hanya dapat disahkan setelah verifikasi',
+        'Dokumen pengadaan paket '+code+' mengalami perubahan setelah evaluasi'
+      ],conclusion:'Dokumen pengadaan paket '+code+' hanya dapat disahkan setelah verifikasi'},
+      {a:'permohonan layanan nomor '+code,b:'permohonan yang memiliki ketidaksesuaian identitas',c:'permohonan yang wajib diperiksa secara manual',d:'permohonan yang penetapannya harus ditunda sampai pemeriksaan selesai',premises:[
+        'Semua permohonan yang memiliki ketidaksesuaian identitas wajib diperiksa secara manual',
+        'Semua permohonan yang wajib diperiksa secara manual harus ditunda penetapannya sampai pemeriksaan selesai',
+        'Permohonan layanan nomor '+code+' memiliki ketidaksesuaian identitas'
+      ],conclusion:'Penetapan permohonan layanan nomor '+code+' harus ditunda sampai pemeriksaan selesai'}
+    ];
+    const c=cases[pick('syllogism-narrative-three-case',cases.length)];
+    const wrong=[
+      'Semua '+c.c+' merupakan '+c.b+'.',
+      'Tidak ada '+c.a+' yang memenuhi konsekuensi premis kedua.',
+      'Sebagian '+c.a+' dapat dikecualikan tanpa informasi tambahan.',
+      c.premises[1].replace(/^Semua /,'Tidak satu pun ')
+    ];
+    const stem='Dalam penelaahan kasus, berlaku tiga premis berikut.\\n'+c.premises.map((p,i)=>'Premis '+(i+1)+': '+p+'.').join('\\n')+'\\nSimpulan yang secara logis harus benar adalah ...';
+    const explanation='Premis pertama menetapkan hubungan A → B, sedangkan premis kedua menetapkan B → C. Premis ketiga menyatakan bahwa objek pada kasus memenuhi A. Dengan menerapkan rantai implikasi tanpa membalik arah hubungan, objek tersebut harus memenuhi C: '+c.conclusion+'.';
+    return veryHardMake(q,stem,c.conclusion+'.',wrong,explanation,'Rangkai premis secara berurutan: A mengakibatkan B, B mengakibatkan C, lalu uji apakah objek pada premis ketiga memenuhi A. Hindari membalik implikasi atau mengubah satu objek menjadi pernyataan universal.','TIU-SILOGISME-NARRATIVE-3','Silogisme naratif tiga premis: rantai implikasi',undefined,{premises:c.premises,conclusion:c.conclusion+'.',premiseCount:3,schema:'A-to-B-to-C'});
+  }
   if(topic.includes('silogisme')&&pick('syllogism-narrative',3)===0){
     const cases=[
       {subject:'penyesuaian parameter mesin pada lini produksi',classA:'perubahan yang memengaruhi keselamatan',classB:'perubahan yang wajib melalui kajian risiko',premises:[
@@ -2810,9 +2840,39 @@ function veryHardTiuExpanded(q,seed,topic){
     const explanation='Diskon dihitung terlebih dahulu: '+fmt(base)+' × '+(100-discount)+'% = '+fmt(discounted)+'. Pajak dihitung atas harga setelah diskon, yaitu '+fmt(taxAmount)+'. Setelah ditambah biaya pengiriman '+fmt(shipping)+', total pembayaran menjadi '+fmt(total)+'.';
     return veryHardMake(q,stem,correct,wrong,explanation,'Jangan langsung menjumlahkan persentase. Terapkan diskon pada harga awal, hitung pajak dari basis yang dinyatakan soal, lalu tambahkan biaya tetap di akhir.','TIU-ARITHMETIC-SOCIAL','Aritmetika sosial: diskon, pajak, dan biaya tetap',undefined,{base,discount,tax,shipping,discounted,taxAmount,total});
   }
-  if(topic.includes('hubungan x')&&pick('data-sufficiency',2)===0){
-    const x=60+(seed%71),y=5+(Math.floor(seed/71)%37),sum=x+y,difference=x-y;
-    const stem='Tentukan apakah nilai x dapat ditentukan secara tunggal.\n(1) x + y = '+sum+'.\n(2) x − y = '+difference+'.\nPernyataan (1) dan (2) dinilai secara terpisah, kemudian secara bersama-sama.';
+  if(topic.includes('hubungan x')){
+    const variant=pick('data-sufficiency-2026',3);
+    if(variant===0){
+      const x=60+(seed%71),y=5+(Math.floor(seed/71)%37),sum=x+y,difference=x-y;
+      const stem='Tentukan apakah nilai x dapat ditentukan secara tunggal.\\n(1) x + y = '+sum+'.\\n(2) x − y = '+difference+'.\\nPernyataan (1) dan (2) dinilai secara terpisah, kemudian secara bersama-sama.';
+      const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
+      const wrong=[
+        'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
+        'Pernyataan (2) saja cukup, sedangkan pernyataan (1) saja tidak cukup.',
+        'Masing-masing pernyataan secara terpisah sudah cukup.',
+        'Kedua pernyataan bersama-sama tetap tidak cukup.'
+      ];
+      const explanation='Pernyataan (1) hanya menentukan jumlah x dan y, sedangkan pernyataan (2) hanya menentukan selisihnya. Jika digabung, 2x = '+sum+' + '+difference+' = '+(2*x), ' sehingga x = '+x+'.';
+      return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: aljabar dua variabel',undefined,{variant:'algebra',sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
+    }
+    if(variant===1){
+      const n=120+(seed%80)*6,divisor=6,even=n%2===0,multipleThree=n%3===0;
+      const statementOne='Bilangan bulat positif n merupakan bilangan genap.';
+      const statementTwo='Bilangan bulat positif n habis dibagi 3.';
+      const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
+      const wrong=[
+        'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
+        'Pernyataan (2) saja cukup, sedangkan pernyataan (1) saja tidak cukup.',
+        'Masing-masing pernyataan secara terpisah sudah cukup.',
+        'Kedua pernyataan bersama-sama tetap tidak cukup.'
+      ];
+      const stem='Tentukan apakah bilangan bulat positif n habis dibagi 6.\\n(1) '+statementOne+'\\n(2) '+statementTwo+'\\nNilai n tidak diketahui dan setiap pernyataan harus diuji sendiri sebelum digabung.';
+      const explanation='Pernyataan (1) saja hanya menjamin faktor 2, sedangkan pernyataan (2) saja hanya menjamin faktor 3; masing-masing belum menjamin keterbagian oleh 6. Jika keduanya berlaku, n habis dibagi 2 dan 3 sekaligus. Karena 2 dan 3 relatif prima, n pasti habis dibagi 6.';
+      return veryHardMake(q,stem,correct,wrong,explanation,'Uji setiap syarat secara terpisah. Untuk keterbagian oleh 6, pastikan faktor 2 dan faktor 3 sama-sama terpenuhi; satu syarat saja belum cukup.','TIU-DATA-SUFFICIENCY','Kecukupan data: bilangan dan keterbagian',undefined,{variant:'number',n,divisor,statementOne,statementTwo,even,multipleThree});
+    }
+    const rate=35+(seed%26),hours=8+(Math.floor(seed/26)%13),total=rate*hours;
+    const statementOne='Laju produksi mesin konstan sebesar '+rate+' unit per jam.';
+    const statementTwo='Mesin beroperasi selama '+hours+' jam tanpa waktu henti.';
     const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
     const wrong=[
       'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
@@ -2820,11 +2880,12 @@ function veryHardTiuExpanded(q,seed,topic){
       'Masing-masing pernyataan secara terpisah sudah cukup.',
       'Kedua pernyataan bersama-sama tetap tidak cukup.'
     ];
-    const explanation='Pernyataan (1) hanya menentukan jumlah x dan y, sehingga masih ada beberapa pasangan yang mungkin. Pernyataan (2) hanya menentukan selisihnya. Jika digabung, 2x = '+sum+' + '+difference+' = '+(2*x)+', sehingga x = '+x+'.';
-    return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: dua variabel dan dua pernyataan',undefined,{sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
+    const stem='Tentukan jumlah unit yang dihasilkan oleh satu mesin dalam satu giliran.\\n(1) '+statementOne+'\\n(2) '+statementTwo+'\\nAnggap tidak ada produk gagal dan tidak ada waktu henti di luar yang dinyatakan.';
+    const explanation='Pernyataan (1) saja memberikan laju, tetapi tidak memberikan durasi. Pernyataan (2) saja memberikan durasi, tetapi tidak memberikan laju. Jika digabung, jumlah produksi = '+rate+' × '+hours+' = '+total+' unit; dengan asumsi yang dinyatakan, hasilnya dapat ditentukan secara tunggal.';
+    return veryHardMake(q,stem,correct,wrong,explanation,'Untuk soal cerita kecukupan data, pisahkan variabel laju dan waktu. Keduanya harus tersedia untuk memperoleh jumlah produksi; jangan menganggap salah satu nilai dapat disimpulkan dari konteks.','TIU-DATA-SUFFICIENCY','Kecukupan data: soal cerita laju dan waktu',undefined,{variant:'story',rate,hours,total,statementOne,statementTwo});
   }
   if(topic.includes('pola bilangan')){
-    const mode=pick('number-series-variant',3);
+    const mode=pick('number-series-variant',6);
     if(mode===0){
       const a=2+(seed%19),b=3+(Math.floor(seed/19)%17);
       const sequence=[a,b];while(sequence.length<7)sequence.push(sequence[sequence.length-1]+sequence[sequence.length-2]);
@@ -3464,7 +3525,7 @@ function veryHardTiu(q,seed){
     const exp='Analisis setiap atribut secara terpisah. Bentuk bergeser '+rightStep+' posisi ke kanan dan '+downStep+' posisi ke bawah pada siklus tujuh bentuk. Orientasi bertambah '+(rightRotation*90)+'° per kolom dan '+(downRotation*90)+'° per baris pada siklus 360°. Arsiran berubah menurut paritas baris dan kolom (toggle baris '+rowToggle+', toggle kolom '+columnToggle+', fase '+phase+'). Karena itu, sel kanan bawah harus memuat '+answer+'.';
     const quick='Gunakan tiga lapis pemeriksaan: (1) bentuk—hitung indeks secara modulo 7; (2) orientasi—jumlahkan rotasi baris dan kolom modulo 360°; (3) arsiran—gunakan paritas baris/kolom. Cocokkan ketiganya pada setiap opsi; satu atribut salah sudah menggugurkan opsi.';
     const figureData={type:'matrix',title:'Matriks figural 3 × 3: bentuk, orientasi, dan arsiran',rows,caption:'Setiap sel menampilkan satu bentuk geometris. Rotasi dibaca dari arah bentuk; arsiran penuh dan kosong dibedakan melalui isi bentuk. Sel kanan bawah sengaja dikosongkan.',reconstructed:true};
-    return veryHardMake(q,stem,answer,wrong,exp,quick,'TIU-FIGURAL','Penalaran figural: transformasi independen tiga atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:rows,expectedCell:answer,figureData,figureChoiceTokens:choices});
+    return veryHardMake(q,stem,answer,wrong,exp,quick,'TIU-FIGURAL-MATRIX','Penalaran figural: transformasi independen tiga atribut',undefined,{rightStep,downStep,rightRotation,downRotation,rowToggle,columnToggle,phase,baseShapeIndex,baseRotationIndex,shapeCycle:shapes,visibleCells:rows,expectedCell:answer,figureData,figureChoiceTokens:choices});
   }
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
     const namePool=['Alya','Bima','Citra','Damar','Eka','Faris','Gita','Hana','Indra','Jihan','Kamil','Laras','Mira','Nadia','Omar','Putri','Raka','Sinta','Tegar','Umar','Vina','Wahyu','Yasmin','Zaki','Aditya','Bella','Cakra','Dinda','Elang','Fauzan'];
