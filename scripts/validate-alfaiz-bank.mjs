@@ -128,8 +128,8 @@ check(questions.filter(q => quarantinedIds.has(q.id)).length === 93,
   "All 93 quarantined IDs must exist in the Al Faiz source archive.");
 check([...quarantinedIds].every(id => ids.has(id)),
   "Every quarantined ID must resolve to a source record.");
-check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 61,
-  "All 61 verified IDs must resolve to source archive records.");
+check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 62,
+  "All 62 verified IDs must resolve to source archive records.");
 check([...sourceVerifiedIds].every(id => ids.has(id)),
   "Every source-verified ID must resolve to a source record.");
 check(questions.length - quarantinedIds.size - sourceVerifiedIds.size === 285 && pendingCount === 285,
