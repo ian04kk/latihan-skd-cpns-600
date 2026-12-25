@@ -830,9 +830,9 @@ body[data-theme="dark"] .math-operator{color:#c0ceff}
 </section>
 <section id="setup" class="card">
   <h2>Konfigurasi sesi latihan</h2>
-  <p class="muted small">Seluruh butir aktif dalam cakupan SKD 2026 disajikan dalam versi Advance dengan lima opsi, pembahasan langkah demi langkah, dan cara cepat. Delapan belas record dari tipe yang dicoret tetap tersimpan sebagai data sumber, tetapi tidak disertakan dalam latihan maupun simulasi CAT 2026.</p>
+  <p class="muted small">Mode Advance dan simulasi CAT 2026 tetap terpisah dari bank sumber Al Faiz. Mode Al Faiz mempertahankan urutan soal, redaksi, opsi, dan kunci sumber yang lolos validasi; record yang ditahan tidak dicampurkan ke sesi.</p>
   <div class="grid" style="margin-top:18px">
-    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan Advance — seluruh bank aktif</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
+    <div class="field"><label for="modeSelect">Mode pengerjaan</label><select id="modeSelect"><option value="practice">Latihan Advance — seluruh bank aktif</option><option value="alfaiz">Latihan Sumber Al Faiz 2024 — bank asli</option><option value="simulation">Simulasi SKD CAT BKN — 110 soal / 100 menit</option></select></div>
     <div class="field"><label for="sectionSelect">Subtes</label><select id="sectionSelect"><option value="ALL">Semua subtes — memuat database aktif…</option></select></div>
   </div>
   <div class="grid" style="margin-top:18px">
@@ -1054,7 +1054,8 @@ function restoreProgress(){
   if(saved.version===3&&saved.lastConfig?.mode!=='simulation')saved.version=4;
   if(saved.version!==4){clearProgress();toast('Progres simulasi CAT lama telah dibersihkan karena urutan dan navigasi ujian diperbarui. Mulai sesi CAT baru agar mengikuti format terbaru.');return;}
   const validIds=new Set([...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK,...ALFAIZ_BANK].map(q=>q.id));
-  const validSession=saved.session.every(q=>q&&q.veryHardVersion===true&&q.level==='Sangat Sulit'&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5);
+  const isSavedAlfaiz=saved.lastConfig?.mode==='alfaiz';
+  const validSession=saved.session.every(q=>q&&validIds.has(q.id)&&Array.isArray(q.displayOptions)&&q.displayOptions.length===5&&Number.isInteger(q.correctDisplayIndex)&&q.correctDisplayIndex>=0&&q.correctDisplayIndex<5&&(isSavedAlfaiz?(q.id.startsWith('ALF-')&&q.level==='Al Faiz 2024'):q.veryHardVersion===true&&q.level==='Sangat Sulit'));
   if(!validSession){clearProgress();toast('Progres lama tidak cocok dengan struktur soal terbaru dan telah dibersihkan.');return;}
   session=saved.session;
   const sessionIds=new Set(session.map(q=>q.id));
@@ -1115,13 +1116,13 @@ function resumeSession(){
 function start(){
   if(session.length&&!submitted&&!confirm('Sesi sebelumnya belum selesai. Mulai sesi baru akan mengganti progres tersebut. Lanjutkan?'))return;
   if(session.length&&!submitted){clearInterval(timerHandle);clearProgress();}
-  const mode=$('modeSelect').value,section=mode==='simulation'?'ALL':$('sectionSelect').value,needType=$('needTypeSelect')?.value||'general';
+  const mode=$('modeSelect').value,section=mode==='simulation'?'ALL':$('sectionSelect').value,needType=$('needTypeSelect')?.value||'general',isAlfaiz=mode==='alfaiz';
   const duration=mode==='simulation'&&needType==='disability-papua'&&$('timeAccommodationSelect')?.value==='netra'?CAT_DURATION_NETRA_MINUTES:CAT_DURATION_MINUTES;
-  const bank=getActiveQuestionBank();
-  const difficultyMode=$('difficultySelect')?.value||'challenge';
-  const selectedBank=difficultyMode==='challenge'?getChallengeQuestionBank(bank):bank;
-  lastConfig={section,mode,duration,needType,difficultyMode,questionCount:mode==='simulation'?CAT_TOTAL_QUESTIONS:$('questionCountSelect').value,shuffleQ:true,shuffleO:true};
-  const pool=selectedBank.filter(q=>section==='ALL'||q.section===section);if(!pool.length){toast('Belum ada soal aktif pada tingkat kesulitan ini. Pilih semua tingkat atau subtes lain.');return;}
+  const bank=isAlfaiz?getAlfaizQuestionBank():getActiveQuestionBank();
+  const difficultyMode=isAlfaiz?'source':($('difficultySelect')?.value||'challenge');
+  const selectedBank=isAlfaiz?bank:(difficultyMode==='challenge'?getChallengeQuestionBank(bank):bank);
+  lastConfig={section,mode,duration,needType,difficultyMode,questionCount:mode==='simulation'?CAT_TOTAL_QUESTIONS:$('questionCountSelect').value,shuffleQ:!isAlfaiz,shuffleO:!isAlfaiz};
+  const pool=selectedBank.filter(q=>section==='ALL'||q.section===section);if(!pool.length){toast(isAlfaiz?'Belum ada soal Al Faiz yang lolos validasi sumber.':'Belum ada soal aktif pada tingkat kesulitan ini. Pilih semua tingkat atau subtes lain.');return;}
   if(mode==='simulation'){
     const built=buildCatSimulationSession(pool);
     if(built.shortages.length){toast(built.shortages.map(x=>'Soal '+x.section+' belum mencukupi: perlu '+x.required+', tersedia '+x.available+'.').join(' '));return;}
@@ -1129,16 +1130,17 @@ function start(){
     if(!isValidCatSimulationSequence(session)){toast('Komposisi atau urutan soal simulasi CAT tidak valid. Sesi tidak dapat dimulai.');return;}
   }else{
     const raw=$('questionCountSelect').value,amount=raw==='ALL'?pool.length:Math.min(pool.length,Number(raw)||40);
-    session=shuffle(pool.slice()).slice(0,amount);
+    session=(isAlfaiz?pool.slice():shuffle(pool.slice())).slice(0,amount);
   }
   session=session.map(q=>{
     const opts=q.options.map((text,index)=>({text,sourceIndex:index,visualToken:(q.figureChoices||[])[index]||(!q.veryHardVersion?((CHOICE_VISUALS[q.id]||[])[index]||null):null)}));
-    shuffle(opts);return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
+    if(!isAlfaiz)shuffle(opts);
+    return {...q,displayOptions:opts,correctDisplayIndex:opts.findIndex(o=>o.sourceIndex===q.correctIndex)};
   });
   answers=new Map();flagged=new Set();current=0;submitted=false;deadline=mode==='simulation'?Date.now()+duration*60000:null;pausedRemainingMs=null;elapsedMsBase=0;elapsedStartedAt=Date.now();
   $('setup').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');
-  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CAT BKN 2026':'Latihan '+(section==='ALL'?'Semua Subtes':section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
-  $('examTag').textContent=mode==='simulation'?'110 SOAL • '+duration+' MENIT':'ADVANCE • '+session.length+' SOAL';$('qLevel').textContent=mode==='simulation'?'CAT':'Advance';
+  $('examTitle').textContent=mode==='simulation'?'Simulasi SKD CAT BKN 2026':isAlfaiz?'Latihan Sumber Al Faiz 2024 — '+(section==='ALL'?'Semua Subtes':section)+' • '+session.length.toLocaleString('id-ID')+' Soal':'Latihan '+(section==='ALL'?'Semua Subtes':section)+' • '+session.length.toLocaleString('id-ID')+' Soal';
+  $('examTag').textContent=mode==='simulation'?'110 SOAL • '+duration+' MENIT':isAlfaiz?'SUMBER AL FAIZ 2024 • '+session.length+' SOAL':'ADVANCE • '+session.length+' SOAL';$('qLevel').textContent=mode==='simulation'?'CAT':isAlfaiz?'Sumber Al Faiz 2024':'Advance';
   setExamInterfaceMode(mode==='simulation');
   if(deadline){$('timerWrap').classList.remove('hidden');$('timerText').textContent=String(duration).padStart(2,'0')+':00';}else{$('timerWrap').classList.add('hidden');}
   $('resumeBtn').classList.add('hidden');startTimer();renderGrid();renderQuestion();updateProgress();saveProgress();window.scrollTo({top:0,behavior:'smooth'});
@@ -1255,8 +1257,8 @@ function appendReadableText(node,value){
 
 function renderQuestion(){
   const q=session[current];if(!q)return;
-  const isCat=lastConfig.mode==='simulation';
-  $('qSection').textContent=q.section;$('qLevel').textContent=isCat?'CAT':'Advance';$('qNumber').textContent=isCat?`Nomor ${current+1} dari ${CAT_TOTAL_QUESTIONS}`:`Soal ${current+1} dari ${session.length}`;
+  const isCat=lastConfig.mode==='simulation',isAlfaiz=lastConfig.mode==='alfaiz';
+  $('qSection').textContent=q.section;$('qLevel').textContent=isCat?'CAT':isAlfaiz?'Sumber Al Faiz 2024':'Advance';$('qNumber').textContent=isCat?`Nomor ${current+1} dari ${CAT_TOTAL_QUESTIONS}`:`Soal ${current+1} dari ${session.length}`;
   $('qText').replaceChildren();appendReadableText($('qText'),q.question);$('topicText').textContent=q.topic;renderQuestionExtras(q,$('qSupplement'));
   const warning=getQuestionQualityWarning(q);
   $('qQuality').textContent=warning||'';$('qQuality').classList.toggle('hidden',!warning);
@@ -1333,10 +1335,10 @@ function renderResults(){
     return {...q,selected,ok,score,maxScore:5};
   });
   const pct=maxPoints?totalPoints/maxPoints*100:0;
-  const isSim=lastConfig.mode==='simulation';
-  $('resultsTag').textContent=isSim?'HASIL SIMULASI CAT':'HASIL LATIHAN';
-  $('resultsTitle').textContent=isSim?'Simulasi CAT selesai':'Sesi latihan selesai';
-  $('resultsIntro').textContent=isSim?'Simulasi telah berakhir. Tinjau skor per subtes dan evaluasi setiap jawaban untuk melihat materi yang perlu ditingkatkan.':'Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.';
+  const isSim=lastConfig.mode==='simulation',isAlfaiz=lastConfig.mode==='alfaiz';
+  $('resultsTag').textContent=isSim?'HASIL SIMULASI CAT':isAlfaiz?'HASIL LATIHAN AL FAIZ 2024':'HASIL LATIHAN';
+  $('resultsTitle').textContent=isSim?'Simulasi CAT selesai':isAlfaiz?'Latihan Al Faiz 2024 selesai':'Sesi latihan selesai';
+  $('resultsIntro').textContent=isSim?'Simulasi telah berakhir. Tinjau skor per subtes dan evaluasi setiap jawaban untuk melihat materi yang perlu ditingkatkan.':isAlfaiz?'Hasil sesi bersumber dari bank soal Al Faiz CPNS & Kedinasan 2024. Kunci dan pembahasan ditampilkan sesuai data sumber yang dimuat.':'Hasil latihan ditampilkan setelah jawaban dikumpulkan. Gunakan ringkasan dan evaluasi berikut untuk mengidentifikasi materi yang masih perlu dipelajari.';
   $('scoreHero').innerHTML=`<div class="bigscore">${pct.toFixed(1).replace('.',',')}%</div><div><b style="font-size:18px">${totalPoints} dari ${maxPoints} poin ${isSim?'simulasi':'latihan'}</b><div class="muted small">${perfect} opsi paling optimal • ${unanswered} belum dijawab</div>${isSim?'<div class="muted small">Komposisi dan rentang bobot disesuaikan dengan SKD 2026. Skor ini tetap merupakan hasil simulasi pembelajaran, bukan hasil resmi CAT BKN.</div>':''}</div>`;
   $('metrics').innerHTML=`<div class="metric"><strong>${total}</strong><span>Total soal</span></div><div class="metric"><strong>${totalPoints}</strong><span>${isSim?'Poin simulasi':'Poin latihan'}</span></div><div class="metric"><strong>${maxPoints}</strong><span>Poin maksimum</span></div><div class="metric"><strong>${perfect}</strong><span>Opsi paling optimal</span></div><div class="metric"><strong>${formatDuration(elapsedMilliseconds())}</strong><span>Durasi pengerjaan</span></div>`;
   const shown=['TWK','TIU','TKP'].filter(s=>stats[s].total>0).map(s=>{const x=stats[s],p=x.max?x.points/x.max*100:0;return `<div class="barrow"><b>${s}</b><div class="bar"><i style="width:${p}%"></i></div><b>${x.points}/${x.max}</b></div>`;}).join('');
@@ -3935,7 +3937,7 @@ function isValidCatSimulationSequence(items){
 }
 const SKD_2026_REMOVED_TIU_SYLLABUS_IDS=new Set([...BANK.filter(q=>q&&q.section==='TIU'&&q.topic==='Analogi Kata dan Kalimat'),...BANK.filter(q=>q&&q.section==='TIU'&&createVeryHardVersion(q).veryHardType==='TIU-FIGURAL-ODD')].map(q=>q.id));
 function getActiveQuestionBank(){
-  const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK,ALFAIZ_BANK],seen=new Set(),active=[];
+  const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK],seen=new Set(),active=[];
   for(const source of sources)for(const q of source){
     if(!q||typeof q.id!=='string'||seen.has(q.id)||SKD_2026_REMOVED_TIU_SYLLABUS_IDS.has(q.id)||!['TWK','TIU','TKP'].includes(q.section))continue;
     if(!Array.isArray(q.options)||q.options.length!==5||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4)continue;
@@ -3943,6 +3945,9 @@ function getActiveQuestionBank(){
     seen.add(q.id);active.push(createVeryHardVersion(q));
   }
   return active;
+}
+function getAlfaizQuestionBank(){
+  return ALFAIZ_BANK.filter(q=>q&&q.id?.startsWith('ALF-')&&['TWK','TIU','TKP'].includes(q.section)).slice();
 }
 function getActiveSectionCounts(items=getActiveQuestionBank()){
   return {TWK:items.filter(q=>q.section==='TWK').length,TIU:items.filter(q=>q.section==='TIU').length,TKP:items.filter(q=>q.section==='TKP').length};
@@ -3968,14 +3973,14 @@ function updateDatabaseStats(){
   set('databaseCoreCount',totals.core);set('databaseEnrichmentCount',totals.enrichment);set('databaseOnlineCount',totals.online);set('databaseAlfaizCount',totals.alfaiz);
   const footer=$('footerQuestionCount');if(footer)footer.textContent=totals.all.toLocaleString('id-ID')+' soal aktif';
   updateSectionOptions({TWK:totals.TWK,TIU:totals.TIU,TKP:totals.TKP});
-  const quarantinedCount=typeof ALFAIZ_ARCHIVE_COUNT!=='undefined'?ALFAIZ_ARCHIVE_COUNT:0;
-  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'.'+(quarantinedCount?' Seluruh '+quarantinedCount+' record Al Faiz tetap diarsipkan dan tidak disajikan sampai PDF sumber diverifikasi; '+ALFAIZ_KNOWN_DEFECT_COUNT+' record memiliki temuan ekstraksi yang terdokumentasi.':'')+' '+SKD_2026_REMOVED_TIU_SYLLABUS_IDS.size+' soal dari tipe yang dicoret pada daftar 2026 (analogi verbal dan ketidaksamaan figural) dikecualikan dari pool aktif.';
+  const state=$('databaseSyncState');if(state)state.textContent='Database aktif: '+totals.all.toLocaleString('id-ID')+' soal • TWK '+totals.TWK+' • TIU '+totals.TIU+' • TKP '+totals.TKP+'. Bank Al Faiz: '+totals.alfaiz+' aktif dari '+ALFAIZ_ARCHIVE_COUNT+' hasil ekstraksi; '+ALFAIZ_KNOWN_DEFECT_COUNT+' ditahan dan '+ALFAIZ_REVIEW_QUEUE_COUNT+' masih dalam antrean rekonstruksi. '+SKD_2026_REMOVED_TIU_SYLLABUS_IDS.size+' soal dari tipe yang dicoret pada daftar 2026 dikecualikan dari latihan Advance dan CAT.';
 }
 function updateSetupPreview(){
   updateDatabaseStats();
-  const mode=$('modeSelect').value,section=$('sectionSelect').value,bank=getActiveQuestionBank(),isSimulation=mode==='simulation';
+  const mode=$('modeSelect').value,section=$('sectionSelect').value,isSimulation=mode==='simulation',isAlfaiz=mode==='alfaiz';
+  const bank=isAlfaiz?getAlfaizQuestionBank():getActiveQuestionBank();
   const difficultyMode=$('difficultySelect')?.value||'challenge';
-  const selectedBank=difficultyMode==='challenge'?getChallengeQuestionBank(bank):bank;
+  const selectedBank=isAlfaiz?bank:(difficultyMode==='challenge'?getChallengeQuestionBank(bank):bank);
   const eligible=selectedBank.filter(q=>section==='ALL'||q.section===section);
   const counts=getActiveSectionCounts(eligible);
   const display=isSimulation?{TWK:30,TIU:35,TKP:45}:{TWK:section==='ALL'||section==='TWK'?counts.TWK:0,TIU:section==='ALL'||section==='TIU'?counts.TIU:0,TKP:section==='ALL'||section==='TKP'?counts.TKP:0};
@@ -3984,10 +3989,12 @@ function updateSetupPreview(){
   const needType=$('needTypeSelect')?.value||'general';
   const catDuration=needType==='disability-papua'&&$('timeAccommodationSelect')?.value==='netra'?CAT_DURATION_NETRA_MINUTES:CAT_DURATION_MINUTES;
   const needLabel=needType==='general'?'kebutuhan umum':needType==='cumlaude-diaspora'?'cum laude/diaspora':needType==='disability-papua'?'disabilitas/putra-putri Papua':'olahragawan berprestasi';
-  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • '+catDuration+' menit • '+needLabel:('Seluruh bank • versi Advance • '+(section==='ALL'?'Semua subtes':section)+' • urutan dan opsi diacak');
-  $('previewDistributionLabel').textContent=isSimulation?'KOMPOSISI SIMULASI CAT':'SOAL AKTIF TERSEDIA';
+  $('previewSub').textContent=isSimulation?'Simulasi SKD 2026 • 30 TWK / 35 TIU / 45 TKP • '+catDuration+' menit • '+needLabel:isAlfaiz?'Sumber Al Faiz 2024 • '+(section==='ALL'?'urutan sumber':section)+' • urutan dan lima opsi asli dipertahankan':('Seluruh bank • versi Advance • '+(section==='ALL'?'Semua subtes':section)+' • urutan dan opsi diacak');
+  $('previewDistributionLabel').textContent=isSimulation?'KOMPOSISI SIMULASI CAT':isAlfaiz?'BANK SUMBER AL FAIZ 2024':'SOAL AKTIF TERSEDIA';
+  updateSectionOptions(isAlfaiz?getActiveSectionCounts(eligible):getActiveSectionCounts());
   ['Twk','Tiu','Tkp'].forEach((name,i)=>{const key=['TWK','TIU','TKP'][i],value=display[key],sum=display.TWK+display.TIU+display.TKP;$('preview'+name+'Count').textContent=value.toLocaleString('id-ID');$('preview'+name).style.width=(sum?value/sum*100:0)+'%';});
   $('sectionSelect').disabled=isSimulation;$('questionCountSelect').disabled=isSimulation;
+  $('difficultySelect').disabled=isAlfaiz;
 }
 function applyTheme(theme){
   const dark=theme==='dark';document.body.dataset.theme=dark?'dark':'light';
@@ -4005,6 +4012,8 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
+const ALFAIZ_ACTIVE_COUNT=347;
+const ALFAIZ_REVIEW_QUEUE_COUNT=110;
 const ALFAIZ_KNOWN_DEFECT_COUNT=93;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
@@ -4205,8 +4214,6 @@ async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
  try{
   if(typeof DecompressionStream!=='function')throw new Error('Browser tidak mendukung dekompresi gzip.');
-  // Semua 440 record sumber dipertahankan sebagai arsip nonaktif sampai stem,
-  // opsi, kunci, pembahasan, dan gambar dicocokkan ulang dengan PDF asli.
   const bankResponse=await fetch('./alfaiz_bank.json.gz?fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'});
   if(!bankResponse.ok)throw new Error('Database HTTP '+bankResponse.status);
   if(!bankResponse.body)throw new Error('Respons database tidak memiliki stream data.');
@@ -4214,7 +4221,8 @@ async function loadAlfaizBank(){
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
   const expected={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0},ids=new Set(),accepted=[],quarantined=[];
-  const quarantineIds=new Set(payload.questions.map(item=>item&&item.id).filter(Boolean));
+  const quarantineIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
+  if(quarantineIds.size!==ALFAIZ_KNOWN_DEFECT_COUNT)throw new Error('Jumlah ID karantina tidak sesuai manifest.');
   for(const item of payload.questions){
    if(!item||typeof item.id!=='string'||!/^ALF-[A-Z0-9-]+$/.test(item.id)||ids.has(item.id))throw new Error('ID soal kosong, tidak valid, atau duplikat.');
    if(!['TWK','TIU','TKP'].includes(item.section))throw new Error('Subtes tidak dikenal pada '+item.id+'.');
@@ -4230,18 +4238,16 @@ async function loadAlfaizBank(){
    const editorial=ALFAIZ_EDITORIAL_OVERRIDES[item.id]||{};
    accepted.push({...item,...editorial,sourceOriginalCorrectIndex:item.correctIndex,level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'});
   }
-  if(payload.questions.length!==ALFAIZ_ARCHIVE_COUNT||accepted.length!==0||quarantined.length!==ALFAIZ_ARCHIVE_COUNT||quarantined.some(id=>!quarantineIds.has(id))||Object.keys(expected).some(k=>observed[k]!==expected[k])||Object.keys(ALFAIZ_QUARANTINE).length!==ALFAIZ_KNOWN_DEFECT_COUNT)throw new Error('Jumlah arsip, jumlah nonaktif, manifest temuan, atau distribusi sumber Al Faiz tidak sesuai.');
-  // Commit atomik: sumber tidak pernah masuk bank aktif sebelum rekonsiliasi dengan PDF asli selesai.
-  ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length);
-  status.textContent='Arsip Al Faiz: 440 record tersimpan, 0 aktif, 440 ditahan sampai verifikasi sumber asli. '+ALFAIZ_DEFAULT_QUARANTINE_REASON+' Dari jumlah itu, 93 memiliki temuan ekstraksi terdokumentasi dan 347 belum dapat disahkan secara individual. 38 record terhubung ke atlas figural.';
+  if(payload.questions.length!==ALFAIZ_ARCHIVE_COUNT||accepted.length!==ALFAIZ_ACTIVE_COUNT||quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT||Object.keys(expected).some(k=>observed[k]!==expected[k])||[...quarantineIds].some(id=>!ids.has(id)))throw new Error('Jumlah arsip, soal aktif, karantina, atau distribusi sumber Al Faiz tidak sesuai.');
+  ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted);
+  status.textContent='Bank Al Faiz 2024 dimuat: '+ALFAIZ_BANK.length+' soal aktif dari 440 record ekstraksi. '+quarantined.length+' record tetap ditahan berdasarkan manifest cacat; 110 soal tambahan masih berada pada antrean rekonstruksi dari PDF.';
  }catch(error){
+  ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length);
   status.textContent='Bank Al Faiz gagal dimuat: '+(error&&error.message?error.message:'kesalahan pemuatan')+'. Data sumber tidak dihapus; bank lain tetap tersedia.';
-  const state=$('databaseSyncState');
-  if(state)state.textContent=status.textContent;
+  const state=$('databaseSyncState');if(state)state.textContent=status.textContent;
  }
  updateDatabaseStats();
 }
-
 function validateQuestionBank(){
  const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...ONLINE_UPDATE_BANK,...ALFAIZ_BANK],errors=[],seen=new Set();
  if(BANK.length!==600)errors.push('Bank inti bukan 600 butir.');
@@ -4268,7 +4274,7 @@ function validateQuestionBank(){
 }
 
 $('startBtn').addEventListener('click',start);
-$('modeSelect').addEventListener('change',()=>{const sim=$('modeSelect').value==='simulation';if(sim)$('sectionSelect').value='ALL';$('sectionSelect').disabled=sim;$('questionCountSelect').disabled=sim;updateCatAccommodationControls();updateSetupPreview();});
+$('modeSelect').addEventListener('change',()=>{const mode=$('modeSelect').value,sim=mode==='simulation',alfaiz=mode==='alfaiz';if(sim)$('sectionSelect').value='ALL';$('sectionSelect').disabled=sim;$('questionCountSelect').disabled=sim;$('difficultySelect').disabled=alfaiz;updateCatAccommodationControls();updateSetupPreview();});
 $('needTypeSelect').addEventListener('change',()=>{updateCatAccommodationControls();});
 $('timeAccommodationSelect').addEventListener('change',updateSetupPreview);
 ['sectionSelect','questionCountSelect','difficultySelect'].forEach(id=>$(id).addEventListener('change',updateSetupPreview));
