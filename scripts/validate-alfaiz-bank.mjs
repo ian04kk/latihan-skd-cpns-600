@@ -105,7 +105,7 @@ for (const token of [
   "new Set(Object.keys(ALFAIZ_QUARANTINE))",
   "async function loadAlfaizBank",
   "function getAlfaizQuestionBank",
-  "value=\\\"alfaiz\\\"",
+  'value="alfaiz"',
   "Sumber Al Faiz 2024",
   "databaseAlfaizCount",
   "figureImageIndex",
