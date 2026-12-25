@@ -8,7 +8,7 @@
 Jawaban: C","","visual-source-repair","Verifikasi visual terhadap halaman PDF sumber.","5"
 "ALF-TWK-06-001","TWK","2","C","105","111","","","","","visual-source-repair","Nomor cetak 1: soal 105, kunci C dan pembahasan 111.","1"
 "ALF-TWK-06-002","TWK","0","A","105","111","","Salah satu tantangan terhadap keutuhan NKRI adalah munculnya gerakan-gerakan yang ingin menggantikan ideologi Pancasila. Berikut ini adalah bentuk perwujudan kekuatan bangsa di bidang ideologi...","","","visual-source-repair","Nomor cetak 2: hyphen gerakan-gerakan dipulihkan; kunci A halaman 111.","2"
-"ALF-TWK-06-003","TWK","0","A","105","111","","","","","visual-source-repair","Nomor cetak 3: teks OCR sudah identik dengan stem PDF halaman 105; kunci A dan pembahasan halaman 111 dicocokkan tanpa override stem.","3"
+"ALF-TWK-06-003","TWK","0","A","105","111","","Di bawah ini yang termasuk ke dalam bentuk membina persatuan dan kesatuan Indonesia adalah ...","","{""0"":""Menjalin persahabatan antar suku bangsa""}","visual-source-repair","PDF halaman 105: opsi A dipulihkan dari salah OCR 'persahababatan' menjadi 'persahabatan'; tanda spasi sebelum elipsis pada stem diselaraskan dengan sumber. Arsip OCR mentah dipertahankan.","3"
 "ALF-TWK-06-007","TWK","1","B","106","112","","","","","visual-source-repair","Nomor cetak 7: kunci B halaman 112.","7"
 "ALF-TWK-06-010","TWK","1","B","107","113","","","","","visual-source-repair","Nomor cetak 10: kunci B halaman 113.","10"
 "ALF-TWK-06-011","TWK","2","C","107","113","","","","","visual-source-repair","Nomor cetak 11: kunci C halaman 113.","11"
