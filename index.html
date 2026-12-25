@@ -2960,6 +2960,50 @@ function veryHardTiuExpanded(q,seed,topic){
       const explanation='Pola horizontal bertambah '+right+' pada setiap kolom, sedangkan pola vertikal bertambah '+down+' pada setiap baris. Nilai kanan bawah = '+base+' + 2('+right+') + 2('+down+') = '+answer+'.';
       return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Baca perubahan secara terpisah: selisih antarkolom dan selisih antarbaris. Terapkan kedua perubahan dua kali dari sel kiri atas.','TIU-SERIES-MATRIX','Deret numerik: pola bilangan dalam matriks tabel',undefined,{base,right,down,rows,answer});
     }
+    if(mode===2){
+      const first=8+(seed%13),firstDifference=3+(Math.floor(seed/13)%7),secondDifference=2+(Math.floor(seed/91)%4);
+      const terms=[first];let difference=firstDifference;
+      while(terms.length<7){terms.push(terms[terms.length-1]+difference);difference+=secondDifference;}
+      const answer=terms[6]+difference;
+      const wrong=[answer+secondDifference,answer-firstDifference,terms[6]+firstDifference,answer+firstDifference].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+20+wrong.length);
+      const stem='Satu menara angka disusun dari atas ke bawah sebagai berikut:\n'+terms.join('\n')+'\nNilai yang tepat untuk tingkat berikutnya adalah ...';
+      const explanation='Selisih berurutan adalah '+terms.slice(1).map((x,i)=>x-terms[i]).join(', ')+'. Selisih tingkat kedua tetap '+secondDifference+'. Selisih berikutnya = '+difference+', sehingga suku berikutnya = '+terms[6]+' + '+difference+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Hitung selisih berturut-turut, lalu periksa apakah selisih tersebut membentuk pola tetap. Jangan menganggap selisih pertama berlaku untuk seluruh tingkat.','TIU-SERIES-TOWER-1','Deret angka: pola satu menara',undefined,{variant:'tower-1',terms,firstDifference,secondDifference,nextDifference:difference,answer});
+    }
+    if(mode===3){
+      const baseA=12+(seed%19),stepA=2+(Math.floor(seed/19)%8),baseB=9+(Math.floor(seed/152)%23),stepB=3+(Math.floor(seed/437)%9);
+      const towerA=Array.from({length:5},(_,i)=>baseA+i*stepA),towerB=Array.from({length:5},(_,i)=>baseB+i*stepB),answer=baseB+5*stepB;
+      const wrong=[answer+stepB,answer-stepB,baseA+5*stepA,answer+stepA].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+13+wrong.length);
+      const stem='Dua menara angka memiliki pola masing-masing.\nMenara 1: '+towerA.join(' → ')+'\nMenara 2: '+towerB.join(' → ')+' → ?\nNilai yang tepat untuk melanjutkan Menara 2 adalah ...';
+      const explanation='Menara 1 bertambah '+stepA+' pada setiap tingkat. Menara 2 bertambah '+stepB+' pada setiap tingkat; karena itu suku berikutnya adalah '+towerB[4]+' + '+stepB+' = '+answer+'. Pola kedua menara harus dibaca secara terpisah.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Pisahkan pola setiap menara. Cari selisih pada satu menara tanpa mencampurkannya dengan deret menara lain.','TIU-SERIES-TOWER-2','Deret angka: dua menara dengan pola terpisah',undefined,{variant:'tower-2',towerA,towerB,stepA,stepB,answer});
+    }
+    if(mode===4){
+      const bases=[7+(seed%13),11+(Math.floor(seed/13)%17),5+(Math.floor(seed/221)%19)];
+      const steps=[2+(Math.floor(seed/4199)%7),3+(Math.floor(seed/29393)%8),4+(Math.floor(seed/235144)%9)];
+      if(new Set(steps).size!==3){steps[1]=steps[1]%7+9;steps[2]=steps[2]%8+18;}
+      const towers=bases.map((base,i)=>Array.from({length:5},(_,j)=>base+j*steps[i]));
+      const answer=towers[2][4]+steps[2];
+      const wrong=[answer+steps[2],answer-steps[2],towers[1][4]+steps[1],towers[0][4]+steps[0]].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+17+wrong.length);
+      const stem='Tiga menara angka disusun dengan pola berbeda.\nMenara A: '+towers[0].join(' → ')+'\nMenara B: '+towers[1].join(' → ')+'\nMenara C: '+towers[2].join(' → ')+' → ?\nNilai berikutnya pada Menara C adalah ...';
+      const explanation='Selisih Menara A adalah '+steps[0]+', Menara B adalah '+steps[1]+', dan Menara C adalah '+steps[2]+'. Untuk Menara C, nilai berikutnya = '+towers[2][4]+' + '+steps[2]+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Identifikasi selisih pada masing-masing menara secara independen. Terapkan hanya pola menara yang ditanyakan.','TIU-SERIES-TOWER-3','Deret angka: tiga menara dengan pola berbeda',undefined,{variant:'tower-3',towers,steps,answer});
+    }
+    if(mode===5){
+      const first=3+(seed%9),multiplier=2+(Math.floor(seed/9)%3),addition=3+(Math.floor(seed/27)%8);
+      const terms=[first];
+      for(let i=0;i<7;i++)terms.push(i%2===0?terms[terms.length-1]*multiplier:terms[terms.length-1]+addition);
+      const answer=terms[7]+addition;
+      const wrong=[terms[7]*multiplier,terms[7]*multiplier+addition,terms[7]+multiplier,terms[7]*2].filter((x,i,a)=>x!==answer&&a.indexOf(x)===i).slice(0,4);
+      while(wrong.length<4)wrong.push(answer+19+wrong.length);
+      const operations=terms.slice(1).map((x,i)=>i%2===0?'× '+multiplier:'+ '+addition);
+      const stem='Deret angka berikut menggunakan pola operasi campuran yang berulang: '+terms.join(', ')+', ... Suku berikutnya adalah ...';
+      const explanation='Operasi antarsuku bergantian: '+operations.join(', ')+'. Setelah suku terakhir '+terms[7]+', operasi berikutnya adalah penambahan '+addition+' sehingga diperoleh '+terms[7]+' + '+addition+' = '+answer+'.';
+      return veryHardMake(q,stem,String(answer),wrong.map(String),explanation,'Catat operasi di antara setiap pasangan suku, bukan hanya selisihnya. Periksa apakah pola operasi bergantian secara konsisten sebelum menentukan langkah berikutnya.','TIU-SERIES-MIXED','Deret angka: operasi campuran berulang',undefined,{variant:'mixed',terms,multiplier,addition,operations,answer});
+    }
   }
   if(topic.includes('perbandingan')&&pick('equivalent-ratio-variant',4)<2){
     const mode=pick('equivalent-ratio-operation',2);
