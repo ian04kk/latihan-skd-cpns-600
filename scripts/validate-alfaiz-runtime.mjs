@@ -205,13 +205,16 @@ assert.ok(t3q6&&t3q6.correctIndex===3&&t3q6.sourceRecordType==="reconstructed-fr
 assert.deepEqual(t3q6.sourcePages,{questions:[49,50],explanations:[58]});
 const t3q7=active.find(q=>q.id==="ALF-TWK-03-007");
 assert.ok(t3q7&&t3q7.correctIndex===4&&t3q7.question.includes("memasyarakatkan Pancasila")&&t3q7.options[4].includes("rasa cinta tanah air")&&t3q7.explanation.includes("JAWABAN: E"));
-assert.deepEqual(t3q7.sourcePages,{questions:[50],explanations:[58]});
+assert.deepEqual(t3q7.sourceQuestionPages,[50]);
+assert.deepEqual(t3q7.sourceExplanationPages,[58]);
 const t3q8=active.find(q=>q.id==="ALF-TWK-03-008");
 assert.ok(t3q8&&t3q8.correctIndex===3&&t3q8.question.includes("Sumpah Pemuda")&&t3q8.options[3].includes("bahasa pemersatu")&&t3q8.explanation.includes("JAWABAN: D"));
-assert.deepEqual(t3q8.sourcePages,{questions:[50],explanations:[58]});
+assert.deepEqual(t3q8.sourceQuestionPages,[50]);
+assert.deepEqual(t3q8.sourceExplanationPages,[58]);
 const t3q9=active.find(q=>q.id==="ALF-TWK-03-009");
 assert.ok(t3q9&&t3q9.correctIndex===3&&t3q9.question.includes("tidak termasuk bentuk yang memperburuk")&&t3q9.options[3].includes("memperkuat persatuan")&&t3q9.explanation.includes("JAWABAN: D"));
-assert.deepEqual(t3q9.sourcePages,{questions:[50],explanations:[59]});
+assert.deepEqual(t3q9.sourceQuestionPages,[50]);
+assert.deepEqual(t3q9.sourceExplanationPages,[59]);
 
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
