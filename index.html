@@ -5678,9 +5678,10 @@ async function loadAlfaizBank(){
   if(verifiedIds.size!==ALFAIZ_ACTIVE_COUNT)throw new Error('Jumlah ID yang diverifikasi terhadap PDF tidak sesuai manifest.');
   for(const id of verifiedIds)if(knownDefectIds.has(id))throw new Error('ID '+id+' tercatat sebagai terverifikasi sekaligus dikarantina.');
   const sourceRecords=payload.questions.slice();
+  const sourceQuestionNumber=item=>Number(ALFAIZ_SOURCE_VERIFIED_RECORDS[item.id]?.sourceQuestionNumber??item.num);
   for(const reconstructed of reconstructedPayload.questions){
    if(!reconstructed||reconstructed.sourceRecordType!=='reconstructed-from-pdf-queue')throw new Error('Record rekonstruksi tanpa penanda provenance.');
-   const target=sourceRecords.findIndex(item=>item.section===reconstructed.section&&item.topic===reconstructed.topic&&Number(item.num)>Number(reconstructed.num));
+   const target=sourceRecords.findIndex(item=>item.section===reconstructed.section&&item.topic===reconstructed.topic&&sourceQuestionNumber(item)>Number(reconstructed.num));
    if(target>=0)sourceRecords.splice(target,0,reconstructed);
    else{
     const topicIndexes=sourceRecords.map((item,index)=>item.section===reconstructed.section&&item.topic===reconstructed.topic?index:-1).filter(index=>index>=0);

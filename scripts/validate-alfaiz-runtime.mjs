@@ -116,10 +116,16 @@ for(const q of active)sectionCounts[q.section]++;
 assert.deepEqual(sectionCounts,{TWK:63,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
+const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
 for(const reconstructed of reconstructedQuestions){
-  const target=sourceQuestions.findIndex(item=>item.section===reconstructed.section&&item.topic===reconstructed.topic&&Number(item.num)>Number(reconstructed.num));
+  const target=sourceQuestions.findIndex(item=>item.section===reconstructed.section&&item.topic===reconstructed.topic&&sourceQuestionNumber(item)>Number(reconstructed.num));
   if(target>=0)sourceQuestions.splice(target,0,reconstructed);
-  else sourceQuestions.push(reconstructed);
+  else{
+    const topicIndexes=sourceQuestions.map((item,index)=>item.section===reconstructed.section&&item.topic===reconstructed.topic?index:-1).filter(index=>index>=0);
+    const sectionIndexes=sourceQuestions.map((item,index)=>item.section===reconstructed.section?index:-1).filter(index=>index>=0);
+    const insertAt=topicIndexes.length?topicIndexes[topicIndexes.length-1]+1:sectionIndexes.length?sectionIndexes[sectionIndexes.length-1]+1:sourceQuestions.length;
+    sourceQuestions.splice(insertAt,0,reconstructed);
+  }
 }
 const expectedIds=sourceQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
 assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
