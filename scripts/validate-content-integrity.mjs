@@ -140,17 +140,22 @@ for (const q of activeCore) {
 
 const archivePath = new URL("../alfaiz_bank.json.gz", import.meta.url);
 const archive = JSON.parse(gunzipSync(fs.readFileSync(archivePath)).toString("utf8"));
-const archived = archive.questions || [];
+const extractedArchived = archive.questions || [];
+const reconstructedPayload = JSON.parse(fs.readFileSync(new URL("../alfaiz_reconstructed_items.json", import.meta.url), "utf8"));
+const reconstructedArchived = reconstructedPayload.questions || [];
+const archived = [...extractedArchived, ...reconstructedArchived];
 const knownDefectIds = new Set(Object.keys(quarantine));
 const verifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 const expectedArchive = 440;
+const expectedReconstructed = 1;
 const expectedKnownDefects = 93;
-const expectedVerified = 63;
+const expectedVerified = 64;
 const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifiedIds.has(q.id));
 const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
-check(archived.length === expectedArchive, "Expected 440 Al Faiz records in the source archive, got " + archived.length + ".");
+check(extractedArchived.length === expectedArchive, "Expected 440 extracted Al Faiz records, got " + extractedArchived.length + ".");
+check(reconstructedArchived.length === expectedReconstructed && reconstructedArchived.every(q => q.sourceRecordType === "reconstructed-from-pdf-queue"), "Expected exactly one separately reconstructed Al Faiz queue record.");
 check(knownDefectIds.size === expectedKnownDefects, "Expected 93 explicit quarantine records, got " + knownDefectIds.size + ".");
-check(verifiedIds.size === expectedVerified, "Expected 63 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
+check(verifiedIds.size === expectedVerified, "Expected 64 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
 check(pendingAlfaiz.length === 284, "Expected 284 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
 check(![...verifiedIds].some(id => knownDefectIds.has(id)), "A source-verified record overlaps the known-defect quarantine.");
 const archiveById = new Map(archived.map(q => [q.id, q]));
@@ -203,12 +208,12 @@ for (const q of activeAlfaiz) {
       q.id + ": TKP score table is malformed or the keyed option does not score 5.");
   }
 }
-check(activeAlfaiz.length === 63, "Exactly 63 Al Faiz records must be active in the source-practice mode.");
-check(sectionCounts.TWK === 32 && sectionCounts.TIU === 15 && sectionCounts.TKP === 16,
-  "Al Faiz source-mode counts must be TWK 32, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
+check(activeAlfaiz.length === 64, "Exactly 64 Al Faiz records must be active in the source-practice mode.");
+check(sectionCounts.TWK === 33 && sectionCounts.TIU === 15 && sectionCounts.TKP === 16,
+  "Al Faiz source-mode counts must be TWK 33, TIU 15, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
 check(tkpRubricCount === 16, "All 16 verified TKP records must include PDF-derived option-score tables.");
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_ACTIVE_COUNT=63") &&
-  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=284") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=1") && html.includes("ALFAIZ_ACTIVE_COUNT=64") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=284") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=109") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=93") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
   html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
   html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&
@@ -225,4 +230,4 @@ if (errors.length) {
   for (const error of errors) console.error(" - " + error);
   process.exit(1);
 }
-console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz archive ${archived.length}, visually verified active ${activeAlfaiz.length}, pending ${pendingAlfaiz.length}, known-defect holds ${knownDefectIds.size}.`);
+console.log(`Content integrity passed: ${activeCore.length} core/enrichment items; ${requiredParagraphIds.length} paragraph prompts restored; Al Faiz extracted ${extractedArchived.length}, reconstructed ${reconstructedArchived.length}, visually verified active ${activeAlfaiz.length}, pending ${pendingAlfaiz.length}, known-defect holds ${knownDefectIds.size}.`);
