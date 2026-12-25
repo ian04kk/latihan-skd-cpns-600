@@ -8,9 +8,9 @@ Sumber: `AL FAIZ CPNS 2024 TWK TIU TKP.pdf` (434 halaman, dokumen pindai).
 | Status sumber | TWK | TIU | TKP | Total |
 |---|---:|---:|---:|---:|
 | Arsip hasil ekstraksi OCR | 147 | 237 | 56 | **440** |
-| Rekonstruksi manual terverifikasi | 13 | 0 | 0 | **13** |
-| **Record dalam runtime archive** | **160** | **237** | **56** | **453** |
-| Antrean rekonstruksi tersisa | 25 | 38 | 34 | **97** |
+| Rekonstruksi manual terverifikasi | 22 | 0 | 0 | **22** |
+| **Record dalam runtime archive** | **169** | **237** | **56** | **462** |
+| Antrean rekonstruksi tersisa | 16 | 38 | 34 | **88** |
 | **Cakupan PDF** | **185** | **275** | **90** | **550** |
 
 Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris lama berasal dari tiga tema TWK terakhir yang sebelumnya masing-masing dihitung 25, sedangkan inventaris terkoreksi menetapkan 20.
@@ -19,18 +19,18 @@ Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris
 
 | Status | Jumlah | Perlakuan |
 |---|---:|---|
-| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **82** | Ditampilkan |
+| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **94** | Ditampilkan |
 | Temuan ekstraksi yang sudah dikarantina | **91** | Ditahan |
-| Arsip OCR yang belum diverifikasi per halaman | **280** | Tidak ditampilkan |
-| Soal yang masih berada dalam antrean rekonstruksi | **97** | Belum dimuat |
+| Arsip OCR yang belum diverifikasi per halaman | **277** | Tidak ditampilkan |
+| Soal yang masih berada dalam antrean rekonstruksi | **88** | Belum dimuat |
 | **Total** | **550** | Seluruh sumber memiliki status |
 
-Distribusi 82 soal aktif: **TWK 51, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
+Distribusi 94 soal aktif: **TWK 63, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
 
 Rekonsiliasi:
-`82 + 91 + 280 + 97 = 550`.
+`94 + 91 + 277 + 88 = 550`.
 
-Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Tiga belas record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
+Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Dua puluh dua record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
 
 ## Rekonstruksi antrean
 
@@ -109,6 +109,27 @@ Verifikasi visual halaman 49–52 dan 58–59 membuktikan bahwa nomor urut pada 
 | 13 | `ALF-TWK-03-015` | C |
 
 ID 007 dikembalikan ke karantina karena mencampur tail soal nomor 5 dan stem nomor 6. ID 012 dan 015 dikeluarkan dari karantina setelah stem, opsi, pembahasan, dan kunci dicocokkan. Nomor cetak disimpan terpisah dari ID OCR melalui `sourceQuestionNumber`.
+
+### Batch 7 — TWK Tema 3 nomor 14–25
+
+Verifikasi visual dilakukan pada halaman soal 52–56 serta halaman pembahasan 60–62. Nomor cetak dan ID OCR dipetakan terpisah karena tidak berurutan.
+
+| Nomor cetak | ID yang digunakan | Halaman soal | Halaman pembahasan | Kunci | Perlakuan |
+|---:|---|---:|---:|:---:|---|
+| 14 | `ALF-TWK-03-026` | 52 | 60 | C | Rekonstruksi |
+| 15 | `ALF-TWK-03-027` | 52–53 | 60 | B | Rekonstruksi |
+| 16 | `ALF-TWK-03-028` | 53 | 60 | D | Rekonstruksi |
+| 17 | `ALF-TWK-03-021` | 53 | 60 | E | Koreksi kunci A→E dan ejaan opsi B |
+| 18 | `ALF-TWK-03-029` | 53–54 | 60–61 | E | Rekonstruksi |
+| 19 | `ALF-TWK-03-024` | 54 | 61 | D | Koreksi pembahasan |
+| 20 | `ALF-TWK-03-025` | 54–55 | 61 | B | Koreksi kunci C→B dan pemulihan opsi E |
+| 21 | `ALF-TWK-03-030` | 55 | 61 | A | Rekonstruksi |
+| 22 | `ALF-TWK-03-031` | 55 | 61 | B | Rekonstruksi |
+| 23 | `ALF-TWK-03-032` | 55 | 62 | C | Rekonstruksi |
+| 24 | `ALF-TWK-03-033` | 55–56 | 62 | D | Rekonstruksi |
+| 25 | `ALF-TWK-03-034` | 56 | 62 | C | Rekonstruksi |
+
+Sembilan rekonstruksi baru mengisi nomor yang tidak memiliki record OCR lengkap. Record 011 tetap dikarantina karena hanya memuat fragmen akhir soal lain dan tidak dipakai sebagai nomor 22. Record OCR 021, 024, 025 masing-masing dicocokkan ke soal cetak nomor 17, 19, dan 20.
 
 ## Penahanan yang tetap berlaku
 

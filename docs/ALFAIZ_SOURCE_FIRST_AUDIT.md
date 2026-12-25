@@ -11,6 +11,6 @@ Dokumen ini merekam screening heuristik awal sebelum seluruh hasil ekstraksi dir
 
 ## Acuan status terkini
 
-Gunakan [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan manifest aktif [alfaiz_82_visual_spotcheck_manifest.csv](alfaiz_82_visual_spotcheck_manifest.csv). Tiga belas record hasil rekonstruksi tersimpan terpisah di `alfaiz_reconstructed_items.json` (TWK 01-004, 01-009, 01-018, 01-019, 01-024, 02-003, 02-004, 02-005, 02-008, 02-023, 03-005, 03-006, dan 03-010); **97 nomor antrean lainnya** masih memerlukan rekonstruksi. Manifest harus sejalan dengan allowlist di `index.html` dan validasi otomatis di `scripts/validate-alfaiz-bank.mjs`.
+Gunakan [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan manifest aktif [alfaiz_94_visual_spotcheck_manifest.csv](alfaiz_82_visual_spotcheck_manifest.csv). Dua puluh dua record hasil rekonstruksi tersimpan terpisah di `alfaiz_reconstructed_items.json` (TWK 01-004, 01-009, 01-018, 01-019, 01-024, 02-003, 02-004, 02-005, 02-008, 02-023, 03-005, 03-006, dan 03-010); **88 nomor antrean lainnya** masih memerlukan rekonstruksi. Manifest harus sejalan dengan allowlist di `index.html` dan validasi otomatis di `scripts/validate-alfaiz-bank.mjs`.
 
 **Batas rilis:** status aplikasi dan CI yang hijau tidak membuktikan seluruh 550 soal telah selesai. Record yang belum diverifikasi, temuan karantina, antrean rekonstruksi, pemetaan ID, pembahasan, serta aset figural tetap tidak boleh disajikan sebagai soal aktif.
