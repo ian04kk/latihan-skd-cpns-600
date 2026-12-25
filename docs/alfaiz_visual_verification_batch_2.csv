@@ -12,5 +12,5 @@ ALF-TKP-03-010,TKP,10,375-382,383-388,A,0,1.0,True,VISUALLY_VERIFIED,ACTIVE,"[5,
 ALF-TKP-04-006,TKP,6,390-397,398-403,C,2,1.0,True,VISUALLY_VERIFIED,ACTIVE,"[4,2,5,3,1]",False,True,PDF-derived option scores A4 B2 C5 D3 E1.
 ALF-TKP-04-010,TKP,10,390-397,398-403,E,4,1.0,True,VISUALLY_VERIFIED,ACTIVE,"[3,2,4,1,5]",False,True,PDF-derived option scores A3 B2 C4 D1 E5.
 ALF-TIU-07-013,TIU,13,246-251,252-260,D,3,1.0,True,HELD,PENDING,,False,False,Associated explanation OCR discusses garden/hose rather than pool/pump; correct explanation block not established.
-ALF-TKP-04-007,TKP,7,390-397,398-403,E,4,1.0,True,HELD,PENDING,,False,False,Option E is contaminated/merged in extraction; requires source transcription.
-ALF-TKP-04-011,TKP,11,390-397,398-403,E,4,1.0,True,HELD,PENDING,,False,False,Option A is truncated/merged with fragments; cannot activate on key/explanation alone.
+ALF-TKP-04-007,TKP,7,392-393,400-401,E,4,1.0,True,VISUALLY_VERIFIED,ACTIVE,"[1,3,4,2,5]",True,True,Recovered by visual transcription from complete question options on pages 392-393 and answer/explanation pages 400-401.
+ALF-TKP-04-011,TKP,11,395,402,E,4,1.0,True,VISUALLY_VERIFIED,ACTIVE,"[1,2,3,4,5]",True,True,Recovered by visual transcription from complete question options on page 395 and answer/explanation table on page 402.
