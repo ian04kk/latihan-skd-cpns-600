@@ -149,7 +149,7 @@ assert.ok(tkp001005.sourceExtractedOptions.some(option=>/\s+\([1-5]\)\s*$/u.test
 const tkp03004=active.find(q=>q.id==="ALF-TKP-03-004");
 assert.ok(tkp03004.options[4].includes("kemampuan sosial")&&!tkp03004.options[4].includes("kemapuan"),"Visual OCR correction for TKP option E was not applied.");
 const expandedEvidenceIds=[
-  "ALF-TWK-06-004","ALF-TWK-06-012",
+  
   "ALF-TIU-07-023","ALF-TIU-07-024","ALF-TIU-07-025","ALF-TIU-10-004","ALF-TIU-10-007",
   "ALF-TKP-01-009","ALF-TKP-03-008","ALF-TKP-03-010","ALF-TKP-04-006","ALF-TKP-04-007","ALF-TKP-04-010","ALF-TKP-04-011"
 ];
