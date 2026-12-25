@@ -2789,12 +2789,9 @@ function veryHardTiuExpanded(q,seed,topic){
   if(topic.includes('penalaran analitis')||topic.includes('analitis')){
     const analyticFamily=pick('analytic-routing-family',3);
     if(analyticFamily===0){
-      const cases=[
-        {P:'Pemeriksaan kelengkapan berkas',R:'Verifikasi substantif',Q:'Persetujuan keputusan',S:'Publikasi hasil'},
-        {P:'Validasi identitas',R:'Uji kelengkapan',Q:'Penetapan layanan',S:'Pengarsipan dokumen'},
-        {P:'Pengumpulan data',R:'Analisis temuan',Q:'Penyusunan rekomendasi',S:'Persetujuan akhir'}
-      ];
-      const c=cases[pick('analytic-schedule-case',cases.length)];
+      const labelPool=['Pemeriksaan kelengkapan berkas','Verifikasi substantif','Persetujuan keputusan','Publikasi hasil','Validasi identitas','Uji kelengkapan','Penetapan layanan','Pengarsipan dokumen','Pengumpulan data','Analisis temuan','Penyusunan rekomendasi','Persetujuan akhir','Audit pemasok','Uji material','Persetujuan mutu','Penerbitan sertifikat','Rekonsiliasi biaya','Evaluasi risiko','Serah terima pekerjaan','Konfirmasi penerimaan'];
+      const labels=veryHardShuffle(labelPool,seed^0x582d1).slice(0,4);
+      const c={P:labels[0],R:labels[1],Q:labels[2],S:labels[3]};
       const solution=[c.P,c.R,c.Q,c.S];
       const constraints=[c.R+' tepat sebelum '+c.Q,c.P+' sebelum '+c.Q,c.S+' setelah '+c.Q];
       const options=[
@@ -2872,12 +2869,17 @@ function veryHardTiuExpanded(q,seed,topic){
     return veryHardMake(q,stem,answer,alternatives,explanation,'Buat matriks petugas × kategori. Tandai penempatan yang dilarang lebih dahulu, tetapkan petunjuk positif, lalu eliminasi seluruh kombinasi yang membuat satu kategori diisi lebih dari satu petugas.','TIU-ANALYTIC-DISTRIBUTION','Penalaran analitis: distribusi petugas ke kategori',undefined,{people,categories,solution,clues:selected,uniqueSolutionCount:matches.length});
   }
   if(topic.includes('penalaran analitis')&&pick('analytic-statement-logic',2)===0){
-    const variables={
-      P:'dokumen melewati verifikasi fisik',
-      Q:'dokumen memiliki tanda tangan elektronik yang sah',
-      R:'dokumen memperoleh otorisasi pembayaran',
-      S:'dokumen masuk ke arsip final'
-    };
+    const contexts=[
+      {P:'dokumen melewati verifikasi fisik',Q:'dokumen memiliki tanda tangan elektronik yang sah',R:'dokumen memperoleh otorisasi pembayaran',S:'dokumen masuk ke arsip final'},
+      {P:'pemasok memenuhi evaluasi teknis',Q:'sertifikat pajak pemasok masih berlaku',R:'pemasok memenuhi syarat penetapan',S:'kontrak dapat ditandatangani'},
+      {P:'pemohon memenuhi kriteria identitas',Q:'dokumen pendukung telah diverifikasi',R:'permohonan layak disetujui',S:'manfaat dapat disalurkan'},
+      {P:'mesin menyelesaikan pemeriksaan keselamatan',Q:'hasil kalibrasi masih berlaku',R:'mesin diizinkan beroperasi',S:'produk dapat dilepas ke proses berikutnya'},
+      {P:'tagihan cocok dengan pesanan',Q:'bukti penerimaan telah disahkan',R:'pembayaran dapat diotorisasi',S:'transaksi masuk ke arsip keuangan'},
+      {P:'data penerima lolos pencocokan identitas',Q:'dokumen pendukung dinyatakan lengkap',R:'penerima memenuhi kriteria program',S:'bantuan dapat ditetapkan'},
+      {P:'sampel memenuhi pemeriksaan visual',Q:'hasil uji laboratorium memenuhi spesifikasi',R:'lot dinyatakan sesuai',S:'lot memperoleh izin pengiriman'}
+    ];
+    const numericId=Number(String(q.id).match(/(\d+)$/)?.[1]||0);
+    const variables=contexts[numericId%contexts.length];
     const premises=[
       'Setidaknya salah satu dari P atau Q benar.',
       'Jika P benar, maka R benar.',
@@ -2885,11 +2887,11 @@ function veryHardTiuExpanded(q,seed,topic){
       'R tidak benar.'
     ];
     const options=[
-      'P dan Q benar.',
-      'P benar dan S salah.',
-      'Q dan S benar.',
-      'R dan S benar.',
-      'Q benar, tetapi S salah.'
+      variables.P+' dan '+variables.Q+' benar.',
+      variables.P+' benar, tetapi '+variables.S+' salah.',
+      variables.Q+' dan '+variables.S+' benar.',
+      variables.R+' dan '+variables.S+' benar.',
+      variables.Q+' benar, tetapi '+variables.S+' salah.'
     ];
     const forms=[
       {op:'and',left:'P',right:'Q'},
@@ -2898,13 +2900,6 @@ function veryHardTiuExpanded(q,seed,topic){
       {op:'and',left:'R',right:'S'},
       {op:'and',left:'Q',right:'notS'}
     ];
-    const truth=(op,a,b)=>{
-      if(op==='or')return a||b;
-      if(op==='implies')return !a||b;
-      if(op==='and')return a&&b;
-      if(op==='not')return !a;
-      return false;
-    };
     const states=[];
     for(let mask=0;mask<16;mask++){
       const state={P:!!(mask&1),Q:!!(mask&2),R:!!(mask&4),S:!!(mask&8)};
@@ -2915,9 +2910,10 @@ function veryHardTiuExpanded(q,seed,topic){
     const alwaysTrue=forms.map(form=>states.every(state=>atom(form.left,state)&&atom(form.right,state)));
     const correctIndex=alwaysTrue.findIndex(Boolean);
     if(states.length===0||correctIndex!==2||alwaysTrue.filter(Boolean).length!==1)throw new Error('Logika pernyataan tidak memiliki satu simpulan unik untuk '+q.id);
-    const explanation='Dari premis (2) dan (4), karena R tidak benar, P juga tidak benar (modus tollens). Premis (1) menyatakan P atau Q benar; karena P salah, Q harus benar. Dengan premis (3), Q mengakibatkan S. Jadi Q dan S benar. Pemeriksaan seluruh 16 kombinasi nilai P, Q, R, dan S menunjukkan hanya opsi tersebut yang selalu benar.';
-    const stem='Dalam proses validasi dokumen, gunakan simbol berikut: P = '+variables.P+'; Q = '+variables.Q+'; R = '+variables.R+'; S = '+variables.S+'. Diketahui empat pernyataan: '+premises.map((p,i)=>'('+ (i+1) +') '+p).join(' ')+' Simpulan yang selalu benar adalah ...';
-    return veryHardMake(q,stem,options[correctIndex],options.filter((x,i)=>i!==correctIndex),explanation,'Gunakan modus tollens pada implikasi yang konsekuennya dinyatakan salah. Setelah memperoleh negasi P, gunakan disjungsi P atau Q untuk menetapkan Q, lalu teruskan implikasi Q ke S.','TIU-ANALYTIC-STATEMENT-LOGIC','Logika pernyataan: disjungsi, implikasi, dan negasi',undefined,{variables,premises,forms,correctIndex,satisfyingAssignments:states});
+    const explanation='Premis (2) menyatakan bahwa '+variables.P+' mengakibatkan '+variables.R+'. Karena premis (4) menyatakan '+variables.R+' tidak benar, '+variables.P+' harus tidak benar berdasarkan modus tollens. Premis (1) kemudian memaksa '+variables.Q+' benar; dari premis (3), '+variables.S+' juga benar. Pemeriksaan seluruh 16 kombinasi nilai P, Q, R, dan S menunjukkan hanya simpulan tersebut yang selalu benar.';
+    const quick='Gunakan modus tollens: negasi konsekuen '+variables.R+' meniadakan '+variables.P+'. Karena sekurang-kurangnya P atau Q benar, Q harus benar; teruskan implikasi Q menuju '+variables.S+'.';
+    const stem='Dalam evaluasi proses, gunakan simbol berikut: P = '+variables.P+'; Q = '+variables.Q+'; R = '+variables.R+'; S = '+variables.S+'. Diketahui empat pernyataan: '+premises.map((p,i)=>'('+ (i+1) +') '+p).join(' ')+' Simpulan yang selalu benar adalah ...';
+    return veryHardMake(q,stem,options[correctIndex],options.filter((x,i)=>i!==correctIndex),explanation,quick,'TIU-ANALYTIC-STATEMENT-LOGIC','Logika pernyataan: disjungsi, implikasi, dan negasi',undefined,{variables,premises,forms,correctIndex,satisfyingAssignments:states});
   }
   if(topic.includes('penalaran analitis')&&pick('analytic-argument-variant',2)===0){
     const mode=pick('analytic-argument-mode',2)===0?'memperkuat':'melemahkan';
@@ -2940,8 +2936,13 @@ function veryHardTiuExpanded(q,seed,topic){
         'Kelompok pembanding memiliki kondisi awal dan tren perubahan yang serupa dengan kelompok uji sebelum penerapan prosedur baru.'
       ];
     const stem='Sebuah unit menguji prosedur verifikasi baru. Rata-rata berkas tertunda pada kelompok uji turun dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi. Pada kelompok pembanding, angka berubah dari '+controlBefore+' menjadi '+controlAfter+' per 100 transaksi. Tim menyimpulkan bahwa prosedur baru menyebabkan penurunan berkas tertunda. Informasi tambahan yang paling tepat untuk '+mode+' argumen tersebut adalah ...';
-    const explanation='Perubahan kelompok uji harus dibandingkan dengan perubahan kelompok pembanding. Informasi bahwa faktor lain relatif setara akan memperkuat atribusi perubahan pada prosedur baru; sebaliknya, tambahan petugas dan penurunan beban permohonan yang hanya terjadi pada kelompok uji merupakan faktor perancu yang melemahkan atribusi sebab-akibat.';
-    return veryHardMake(q,stem,target,wrong,explanation,'Pisahkan korelasi dari sebab-akibat. Untuk memperkuat argumen, cari kesetaraan kondisi dan pembanding yang layak; untuk melemahkan, cari faktor perancu atau perubahan lain yang dapat menjelaskan hasil.','TIU-ANALYTIC-ARGUMENT','Penalaran analitis: memperkuat dan memperlemah argumen',undefined,{mode,pilotBefore,pilotAfter,controlBefore,controlAfter});
+    const pilotReduction=pilotBefore-pilotAfter,controlReduction=controlBefore-controlAfter;
+    const comparison='Pada kelompok uji, angka berubah dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi (penurunan '+pilotReduction+'); pada kelompok pembanding, angka berubah dari '+controlBefore+' menjadi '+controlAfter+' (perubahan bersih '+controlReduction+').';
+    const explanation=comparison+' '+(mode==='memperkuat'
+      ?'Pola pada kelompok pembanding yang tidak menunjukkan penurunan sebanding membuat bukti lebih konsisten dengan kemungkinan kontribusi prosedur baru. Namun, atribusi kausal tetap mensyaratkan kesetaraan faktor lain dan rancangan evaluasi yang memadai.'
+      :'Penurunan pada kelompok uji tidak dapat langsung diatribusikan kepada prosedur baru karena tambahan petugas dan penurunan volume permohonan merupakan faktor perancu yang terjadi bersamaan. Perubahan kelompok pembanding tetap harus dihitung sebagai pembanding tren.');
+    const quick='Hitung perubahan masing-masing kelompok terlebih dahulu: kelompok uji '+pilotBefore+' − '+pilotAfter+' = '+pilotReduction+', sedangkan pembanding '+controlBefore+' − '+controlAfter+' = '+controlReduction+'. Setelah itu periksa kesetaraan beban, jumlah petugas, definisi indikator, dan periode pengukuran; selisih angka saja belum membuktikan sebab-akibat.';
+    return veryHardMake(q,stem,target,wrong,explanation,quick,'TIU-ANALYTIC-ARGUMENT','Penalaran analitis: memperkuat dan memperlemah argumen',undefined,{mode,pilotBefore,pilotAfter,controlBefore,controlAfter,pilotReduction,controlReduction});
   }
   if(topic.includes('penalaran analitis')){
     const mode=pick('analytic-variant',3);
@@ -3013,9 +3014,12 @@ function veryHardTiuExpanded(q,seed,topic){
       return veryHardMake(q,stem,correct,wrong,explanation,'Uji kecukupan setiap pernyataan secara independen. Jangan memakai informasi pernyataan (2) saat menilai pernyataan (1); gabungkan keduanya hanya pada tahap akhir.','TIU-DATA-SUFFICIENCY','Kecukupan data: aljabar dua variabel',undefined,{variant:'algebra',sum,difference,x,y,statementOne:'x + y = '+sum,statementTwo:'x − y = '+difference});
     }
     if(variant===1){
-      const divisor=6;
-      const statementOne='Bilangan bulat positif n merupakan bilangan genap.';
-      const statementTwo='Bilangan bulat positif n habis dibagi 3.';
+      const factorPairs=[[2,3],[2,5],[3,5],[2,7],[3,7],[2,11],[3,11],[5,7],[2,13],[5,11],[7,11],[2,17],[3,13]];
+      const numericId=Number(String(q.id).match(/(\d+)$/)?.[1]||0);
+      const [factorOne,factorTwo]=factorPairs[numericId%factorPairs.length];
+      const divisor=factorOne*factorTwo;
+      const statementOne='Bilangan bulat positif n habis dibagi '+factorOne+'.';
+      const statementTwo='Bilangan bulat positif n habis dibagi '+factorTwo+'.';
       const correct='Pernyataan (1) dan (2) bersama-sama cukup, tetapi masing-masing tidak cukup.';
       const wrong=[
         'Pernyataan (1) saja cukup, sedangkan pernyataan (2) saja tidak cukup.',
@@ -3023,9 +3027,10 @@ function veryHardTiuExpanded(q,seed,topic){
         'Masing-masing pernyataan secara terpisah sudah cukup.',
         'Kedua pernyataan bersama-sama tetap tidak cukup.'
       ];
-      const stem='Tentukan apakah bilangan bulat positif n habis dibagi 6.\n(1) '+statementOne+'\n(2) '+statementTwo+'\nNilai n tidak diketahui dan setiap pernyataan harus diuji sendiri sebelum digabung.';
-      const explanation='Pernyataan (1) saja hanya menjamin faktor 2, sedangkan pernyataan (2) saja hanya menjamin faktor 3; masing-masing belum menjamin keterbagian oleh 6. Jika keduanya berlaku, n habis dibagi 2 dan 3 sekaligus. Karena 2 dan 3 relatif prima, n pasti habis dibagi 6.';
-      return veryHardMake(q,stem,correct,wrong,explanation,'Uji setiap syarat secara terpisah. Untuk keterbagian oleh 6, pastikan faktor 2 dan faktor 3 sama-sama terpenuhi; satu syarat saja belum cukup.','TIU-DATA-SUFFICIENCY','Kecukupan data: bilangan dan keterbagian',undefined,{variant:'number',divisor,statementOne,statementTwo});
+      const stem='Tentukan apakah bilangan bulat positif n habis dibagi '+divisor+'.\n(1) '+statementOne+'\n(2) '+statementTwo+'\nNilai n tidak diketahui dan setiap pernyataan harus diuji sendiri sebelum digabung.';
+      const explanation='Pernyataan (1) hanya menjamin faktor '+factorOne+', sedangkan pernyataan (2) hanya menjamin faktor '+factorTwo+'; masing-masing belum menjamin keterbagian oleh '+divisor+'. Karena faktor '+factorOne+' dan '+factorTwo+' relatif prima, jika keduanya berlaku n pasti habis dibagi hasil kali '+factorOne+' × '+factorTwo+' = '+divisor+'.';
+      const quick='Uji setiap syarat secara terpisah. Periksa apakah kedua faktor '+factorOne+' dan '+factorTwo+' relatif prima; masing-masing saja belum cukup, sedangkan gabungannya menjamin keterbagian oleh '+divisor+'.';
+      return veryHardMake(q,stem,correct,wrong,explanation,quick,'TIU-DATA-SUFFICIENCY','Kecukupan data: faktor prima dan keterbagian',undefined,{variant:'number',divisor,factorOne,factorTwo,statementOne,statementTwo});
     }
     const rate=35+(seed%26),hours=8+(Math.floor(seed/26)%13),total=rate*hours;
     const statementOne='Laju produksi mesin konstan sebesar '+rate+' unit per jam.';
