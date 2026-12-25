@@ -336,6 +336,33 @@
           58
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-03-010",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 9,
+      "level": "Sumber 2024",
+      "topic": "Nasionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Nasionalisme dalam beberapa kasus dapat menjadi alat untuk mempersatukan orang-orang dari berbagai latar belakang budaya, agama, dan etnis dalam suatu negara. Hal ini terjadi ketika seseorang merasa bangga dengan negaranya, mereka cenderung berusaha untuk mempertahankan integritas dan keamanan negara tersebut. Namun, nasionalisme juga dapat memperburuk konflik dan perbedaan di antara orang-orang. Di bawah ini yang tidak termasuk bentuk yang memperburuk nasionalisme adalah ...",
+      "options": [
+        "Ketakutan atau kebencian terhadap orang asing atau orang yang berbeda latar belakang budaya dan etnisnya",
+        "Nasionalisme yang berlebihan dapat digunakan sebagai alat untuk membenarkan diskriminasi terhadap kelompok minoritas",
+        "Nasionalisme yang berlebihan dapat mendorong pemikiran bahwa negara atau kelompok tertentu lebih superior dibanding kelompok lainnya",
+        "Nasionalisme yang bersifat inklusif cenderung memperkuat persatuan dan kesatuan",
+        "Nasionalisme yang tidak inklusif menghambat pengakuan hak asasi manusia semua warga negara terutama hak-hak minoritas"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nasionalisme yang bersifat inklusif cenderung memperkuat persatuan dan kesatuan, sehingga tidak termasuk bentuk yang memperburuk nasionalisme. Nasionalisme yang inklusif dapat menghargai keragaman budaya dan etnis serta menghormati hak asasi manusia semua warga negara, sehingga dapat memperkuat persatuan di antara orang-orang dari berbagai latar belakang budaya, agama, dan etnis dalam suatu negara.\nJAWABAN: D",
+      "sourcePages": {
+        "questions": [
+          50
+        ],
+        "explanations": [
+          59
+        ]
+      }
     }
   ]
 }

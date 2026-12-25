@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,12,"Exactly twelve queue items should be reconstructed in this batch.");
+assert.equal(reconstructedQuestions.length,13,"Exactly thirteen queue items should be reconstructed in this batch.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,78,"Runtime loader did not load exactly 78 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,78,"Source-mode getter did not return 78 verified questions.");
+assert.equal(active.length,82,"Runtime loader did not load exactly 82 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,82,"Source-mode getter did not return 82 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,78,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,82,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:47,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:51,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 for(const reconstructed of reconstructedQuestions){
@@ -203,18 +203,33 @@ assert.ok(p1q24.options[1].includes("tekad dan semangat")&&p1q24.explanation.inc
 const t3q6=active.find(q=>q.id==="ALF-TWK-03-006");
 assert.ok(t3q6&&t3q6.correctIndex===3&&t3q6.sourceRecordType==="reconstructed-from-pdf-queue");
 assert.deepEqual(t3q6.sourcePages,{questions:[49,50],explanations:[58]});
-const t3q7=active.find(q=>q.id==="ALF-TWK-03-007");
-assert.ok(t3q7&&t3q7.correctIndex===4&&t3q7.question.includes("memasyarakatkan Pancasila")&&t3q7.options[4].includes("rasa cinta tanah air")&&t3q7.explanation.includes("JAWABAN: E"));
+const t3q7=active.find(q=>q.id==="ALF-TWK-03-008");
+assert.ok(t3q7&&t3q7.num===7&&t3q7.correctIndex===4&&t3q7.question.includes("memasyarakatkan Pancasila")&&t3q7.options[4].includes("rasa cinta tanah air")&&t3q7.explanation.includes("JAWABAN: E"));
 assert.deepEqual(t3q7.sourceQuestionPages,[50]);
 assert.deepEqual(t3q7.sourceExplanationPages,[58]);
-const t3q8=active.find(q=>q.id==="ALF-TWK-03-008");
-assert.ok(t3q8&&t3q8.correctIndex===3&&t3q8.question.includes("Sumpah Pemuda")&&t3q8.options[3].includes("bahasa pemersatu")&&t3q8.explanation.includes("JAWABAN: D"));
+const t3q8=active.find(q=>q.id==="ALF-TWK-03-009");
+assert.ok(t3q8&&t3q8.num===8&&t3q8.correctIndex===3&&t3q8.question.includes("Sumpah Pemuda")&&t3q8.options[3].includes("bahasa pemersatu")&&t3q8.explanation.includes("JAWABAN: D"));
 assert.deepEqual(t3q8.sourceQuestionPages,[50]);
 assert.deepEqual(t3q8.sourceExplanationPages,[58]);
-const t3q9=active.find(q=>q.id==="ALF-TWK-03-009");
-assert.ok(t3q9&&t3q9.correctIndex===3&&t3q9.question.includes("tidak termasuk bentuk yang memperburuk")&&t3q9.options[3].includes("memperkuat persatuan")&&t3q9.explanation.includes("JAWABAN: D"));
-assert.deepEqual(t3q9.sourceQuestionPages,[50]);
-assert.deepEqual(t3q9.sourceExplanationPages,[59]);
+const t3q9=active.find(q=>q.id==="ALF-TWK-03-010");
+assert.ok(t3q9&&t3q9.num===9&&t3q9.correctIndex===3&&t3q9.sourceRecordType==="reconstructed-from-pdf-queue"&&t3q9.question.includes("tidak termasuk bentuk yang memperburuk")&&t3q9.options[3].includes("memperkuat persatuan")&&t3q9.explanation.includes("JAWABAN: D"));
+assert.deepEqual(t3q9.sourcePages,{questions:[50],explanations:[59]});
+const t3q10=active.find(q=>q.id==="ALF-TWK-03-012");
+assert.ok(t3q10&&t3q10.num===10&&t3q10.correctIndex===2&&t3q10.question.includes("Semangat nasionalisme dan patriotisme")&&t3q10.options[1]==="Kemanusiaan yang adil dan beradab Persatuan Indonesia"&&t3q10.explanation.includes("sila ke-3"));
+assert.deepEqual(t3q10.sourceQuestionPages,[50,51]);
+assert.deepEqual(t3q10.sourceExplanationPages,[59]);
+const t3q11=active.find(q=>q.id==="ALF-TWK-03-013");
+assert.ok(t3q11&&t3q11.num===11&&t3q11.correctIndex===1&&t3q11.question.includes("pisau bermata dua")&&t3q11.options[1].includes("tidak memilih-milih")&&t3q11.explanation.includes("membaur dimanapun"));
+assert.deepEqual(t3q11.sourceQuestionPages,[51]);
+assert.deepEqual(t3q11.sourceExplanationPages,[59]);
+const t3q12=active.find(q=>q.id==="ALF-TWK-03-014");
+assert.ok(t3q12&&t3q12.num===12&&t3q12.correctIndex===1&&t3q12.question.includes("aspek ekonomi")&&t3q12.options[1].includes("kewirausahaan dan inovasi teknologi")&&t3q12.explanation.includes("daya saing ekonomi"));
+assert.deepEqual(t3q12.sourceQuestionPages,[51]);
+assert.deepEqual(t3q12.sourceExplanationPages,[59]);
+const t3q13=active.find(q=>q.id==="ALF-TWK-03-015");
+assert.ok(t3q13&&t3q13.num===13&&t3q13.correctIndex===2&&t3q13.question.includes("tidak sesuai")&&t3q13.options[2].includes("nasionalisme sendiri")&&t3q13.explanation.includes("tujuan-tujuan strategis"));
+assert.deepEqual(t3q13.sourceQuestionPages,[51,52]);
+assert.deepEqual(t3q13.sourceExplanationPages,[59]);
 
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
@@ -314,10 +329,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/78 soal terverifikasi/);
-assert.match(status,/92 (?:record )?ditahan/);
-assert.match(status,/282 (?:record )?pending/);
-assert.match(status,/98 nomor antrean tersisa/);
+assert.match(status,/82 soal terverifikasi/);
+assert.match(status,/91 (?:record )?ditahan/);
+assert.match(status,/280 (?:record )?pending/);
+assert.match(status,/97 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
