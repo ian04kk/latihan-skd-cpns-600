@@ -31,7 +31,7 @@ function extractObject(declaration){
   throw new Error("Unclosed object "+declaration);
 }
 function constantNumber(name){
-  const match=html.match(new RegExp("const "+name+"=(\\\\d+);"));
+  const match=html.match(new RegExp("const "+name+"=(\\d+);"));
   assert.ok(match,"Missing numeric constant "+name);
   return Number(match[1]);
 }
@@ -78,7 +78,7 @@ const sandbox={
   Response,
   Date,
   fetch:async url=>{
-    assert.match(String(url),/^\\.\\/alfaiz_bank\\.json\\.gz\\?fresh=/,"Unexpected fetch URL.");
+    assert.match(String(url),/^\.\/alfaiz_bank\.json\.gz\?fresh=/,"Unexpected fetch URL.");
     return {ok:true,status:200,body:new Response(gzipBytes).body};
   },
   $:id=>statusNodes.get(id)||null,
@@ -97,7 +97,7 @@ for(const q of active)sectionCounts[q.section]++;
 assert.deepEqual(sectionCounts,{TWK:22,TIU:6,TKP:7},"Runtime source-mode section counts are incorrect.");
 
 const expectedIds=archiveQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
-assert.deepEqual(active.map(q=>q.id),expectedIds,"Runtime loader changed the source record order.");
+assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
 for(const q of active){
   assert.ok(Array.isArray(q.options)&&q.options.length===5,"A runtime source item has an invalid option count: "+q.id);
   assert.ok(Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<5,"A runtime source item has an invalid answer key: "+q.id);
