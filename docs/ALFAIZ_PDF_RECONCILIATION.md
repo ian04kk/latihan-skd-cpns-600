@@ -286,6 +286,12 @@ Pemeriksaan visual dilakukan pada halaman soal 132–136 dan pembahasan 137–13
 
 Kunci nomor 1–20: **C, B, D, C, B, B, A, C, B, E, D, A, C, A, B, D, D, A, A, C**. Nomor cetak dicatat terpisah dari ID OCR melalui `sourceQuestionNumber`.
 
+### Batch 12 — TIU Tema 1: Pecahan dan Desimal — triage OCR, belum verifikasi visual
+
+Inventaris menunjuk halaman soal PDF 146–150 dan pembahasan 151–157, sebanyak 30 nomor. Artefak OCR/reconciliation menunjukkan 7 stem tidak ditemukan, 24/30 jumlah opsi ter-parse tidak sama dengan lima, 23/30 kunci kandidat berbeda dari pembacaan urutan OCR, 30/30 blok pembahasan tidak terekstrak, 19/30 pemetaan ID berbeda, dan 12/30 kemiripan stem di bawah 0,80. Hanya 29/30 baris kunci urutan OCR tersedia; tidak satu pun dianggap sebagai konfirmasi visual heading kunci.
+
+**Disposition:** tidak ada butir yang diaktifkan. Detail tiap nomor ada di `alfaiz_tiu01_ocr_triage.csv`; ringkasan gate ada di `alfaiz_tiu01_ocr_triage.md`. Audit ini bukan verifikasi halaman PDF. Tidak ada nilai kunci atau redaksi yang dipromosikan menjadi verified, dan status inventaris aktif tidak berubah.
+
 ## Penahanan yang tetap berlaku
 
 - **78 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
