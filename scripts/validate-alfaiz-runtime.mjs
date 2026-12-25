@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,28,"Exactly twenty-eight queue items should be reconstructed after Theme 4 verification.");
+assert.equal(reconstructedQuestions.length,30,"Exactly thirty queue items should be reconstructed after Theme 5 source review.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,115,"Runtime loader did not load exactly 115 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,115,"Source-mode getter did not return 115 verified questions.");
+assert.equal(active.length,136,"Runtime loader did not load exactly 136 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,136,"Source-mode getter did not return 136 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,115,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,136,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:84,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:105,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -290,6 +290,30 @@ for(const [num,qp,ep] of [[7,[71,72],[79]],[18,[74,75],[81]],[20,[75],[82]],[21,
  assert.deepEqual(theme4Questions[num-1].sourcePages,{questions:qp,explanations:ep},"Tema 4 source pages mismatch at question "+num);
 }
 
+
+const theme5Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Integritas").sort((a,b)=>a.num-b.num);
+assert.deepEqual(theme5Questions.map(q=>q.num),[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],"Theme 5 items must be in printed PDF order, with mismatched q10 excluded.");
+assert.deepEqual(theme5Questions.map(q=>q.correctIndex),[2,2,0,3,2,1,2,2,3,0,3,1,3,1,2,0,2,3,4,4,3,1,3,0],"Theme 5 active answer keys must follow explanation pages 97-101.");
+assert.deepEqual(theme5Questions.map(q=>q.id),["ALF-TWK-05-001","ALF-TWK-05-002","ALF-TWK-05-003","ALF-TWK-05-004","ALF-TWK-05-005","ALF-TWK-05-006","ALF-TWK-05-007","ALF-TWK-05-008","ALF-TWK-05-009","ALF-TWK-05-012","ALF-TWK-05-013","ALF-TWK-05-014","ALF-TWK-05-015","ALF-TWK-05-016","ALF-TWK-05-017","ALF-TWK-05-018","ALF-TWK-05-019","ALF-TWK-05-020","ALF-TWK-05-021","ALF-TWK-05-022","ALF-TWK-05-023","ALF-TWK-05-024","ALF-TWK-05-025","ALF-TWK-05-027"],"Theme 5 active source IDs must map to printed q1-9 and q11-25.");
+const theme5q7=theme5Questions.find(q=>q.num===7);
+assert.ok(theme5q7.options[1].includes("warga sekitar perusahaan")&&!theme5q7.options[1].includes("Integritas TEMA 5"));
+const theme5q8=theme5Questions.find(q=>q.num===8);
+assert.deepEqual(theme5q8.options,["Berani mengambil keputusan membangun Pendidikan bagi pribumi meski di bawah tekanan pemerintah Belanda","Memiliki rasa tanggung jawab terhadap Pendidikan di tanah air bagi masyarakat pribumi","Memiliki rasa kepedulian terhadap Pendidikan bagi masyarakat pribumi","Menunjukkan kerja keras dalam upaya membangun Pendidikan bagi masyarakat pribumi","Memiliki jiwa kemandirian dalam membangun Pendidikan bagi masyarakat pribumi"]);
+const theme5q11=theme5Questions.find(q=>q.num===11);
+assert.ok(theme5q11.correctIndex===0&&theme5q11.question.includes("jarum penunjuk bahan bakar")&&theme5q11.explanation.includes("Jawaban: A"));
+const theme5q13=theme5Questions.find(q=>q.num===13);
+assert.ok(theme5q13.correctIndex===1&&theme5q13.options[0].includes("tekanan dari berbagai pihak")&&!theme5q13.options[0].includes("Integritas TEMA 5"));
+const theme5q15=theme5Questions.find(q=>q.num===15);
+assert.ok(theme5q15.correctIndex===1&&theme5q15.options[1].includes("melakukan penipuan.")&&!theme5q15.options[1].includes("Ae cae"));
+const theme5q21=theme5Questions.find(q=>q.num===21);
+assert.deepEqual(theme5q21.options,["Bergaul dengan orang-orang yang mempunyai perilaku kerja keras","Menghindari bergaul dengan mereka yang memiliki perilaku pemalas dan penghayal berat","Bersikap terbuka akan masukan, kritik, teguran atau nasihat dari pihak manapun yang tujuannya baik","Menjaga diri dari sikap perilaku tercela, baik ketika bekerja maupun di luar waktu bekerja","Tidak bersedia mengingatkan orang lain yang sedang lupa atau salah melanggar aturan bekerja karena membuang waktu"]);
+assert.equal(theme5q21.correctIndex,4);
+const theme5q25=theme5Questions.find(q=>q.num===25);
+assert.ok(theme5q25&&theme5q25.sourceRecordType==="reconstructed-from-pdf-queue"&&theme5q25.correctIndex===0&&theme5q25.question.includes("Pak Nadi adalah RT")&&theme5q25.options[0].includes("perkataan dan perbuatan"));
+assert.deepEqual(theme5q25.sourcePages,{questions:[96],explanations:[101]});
+const theme5q10hold=reconstructedQuestions.find(q=>q.id==="ALF-TWK-05-026");
+assert.ok(theme5q10hold&&theme5q10hold.num===10&&theme5q10hold.correctIndex===3&&quarantine["ALF-TWK-05-026"]&&!verifiedManifest["ALF-TWK-05-026"],"Theme 5 q10 must remain a quarantined reconstruction due explanation mismatch.");
+
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
 assert.notEqual(tiu10004.question,tiu10004.sourceExtractedQuestion,"TIU 10-004 original OCR stem was not preserved separately.");
@@ -390,10 +414,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/115 soal terverifikasi/);
-assert.match(status,/87 (?:record )?ditahan/);
-assert.match(status,/266 (?:record )?pending/);
-assert.match(status,/82 nomor antrean tersisa/);
+assert.match(status,/136 soal terverifikasi/);
+assert.match(status,/86 (?:record )?ditahan/);
+assert.match(status,/248 (?:record )?pending/);
+assert.match(status,/80 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);

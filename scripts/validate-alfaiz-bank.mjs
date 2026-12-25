@@ -25,11 +25,11 @@ const reconstructedQuestions = Array.isArray(reconstructedPayload.questions) ? r
 const questions = [...extractedQuestions, ...reconstructedQuestions];
 const archiveExpected = { TWK: 147, TIU: 237, TKP: 56 };
 const reconstructedExpected = { TWK: 28, TIU: 0, TKP: 0 };
-const activeExpected = { TWK: 84, TIU: 15, TKP: 16 };
+const activeExpected = { TWK: 105, TIU: 15, TKP: 16 };
 const archiveCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const reconstructedCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const activeCounts = { TWK: 0, TIU: 0, TKP: 0 };
-const knownDefectIds = new Set(["ALF-TIU-06-001","ALF-TIU-06-004","ALF-TIU-06-018","ALF-TWK-01-008","ALF-TWK-01-012","ALF-TWK-02-009","ALF-TWK-02-013","ALF-TWK-02-014","ALF-TWK-02-015","ALF-TWK-02-016","ALF-TWK-02-019","ALF-TWK-02-020","ALF-TWK-02-021","ALF-TWK-02-022","ALF-TWK-03-011","ALF-TWK-05-007","ALF-TWK-07-019","ALF-TWK-08-010","ALF-TWK-08-020","ALF-TIU-01-008","ALF-TIU-01-014","ALF-TIU-01-022","ALF-TIU-01-023","ALF-TIU-01-026","ALF-TIU-01-028","ALF-TIU-01-029","ALF-TIU-01-030","ALF-TIU-02-003","ALF-TIU-02-004","ALF-TIU-02-026","ALF-TIU-02-027","ALF-TIU-03-006","ALF-TIU-03-007","ALF-TIU-03-008","ALF-TIU-03-009","ALF-TIU-03-010","ALF-TIU-03-011","ALF-TIU-05-001","ALF-TIU-05-010","ALF-TIU-05-020","ALF-TIU-06-005","ALF-TIU-06-006","ALF-TIU-06-007","ALF-TIU-06-008","ALF-TIU-06-009","ALF-TIU-06-010","ALF-TIU-06-011","ALF-TIU-06-014","ALF-TIU-06-016","ALF-TIU-06-017","ALF-TIU-06-019","ALF-TIU-07-009","ALF-TIU-07-017","ALF-TIU-10-021","ALF-TIU-10-023","ALF-TIU-11-003","ALF-TIU-11-007","ALF-TKP-01-004","ALF-TKP-01-010","ALF-TKP-02-010","ALF-TKP-02-014","ALF-TKP-03-007","ALF-TKP-03-009","ALF-TKP-03-011","ALF-TKP-04-005","ALF-TKP-04-008","ALF-TKP-04-012","ALF-TKP-05-004","ALF-TKP-05-007","ALF-TKP-06-004","ALF-TKP-06-009","ALF-TWK-05-014","ALF-TWK-06-013","ALF-TWK-06-017","ALF-TWK-06-020","ALF-TWK-07-010","ALF-TWK-07-017","ALF-TIU-02-008","ALF-TIU-02-017","ALF-TIU-03-018","ALF-TIU-04-010","ALF-TIU-04-014","ALF-TIU-05-022","ALF-TIU-07-005","ALF-TIU-07-012","ALF-TIU-07-022","ALF-TWK-03-007"]);
+const knownDefectIds = new Set(["ALF-TIU-06-001","ALF-TIU-06-004","ALF-TIU-06-018","ALF-TWK-01-008","ALF-TWK-01-012","ALF-TWK-02-009","ALF-TWK-02-013","ALF-TWK-02-014","ALF-TWK-02-015","ALF-TWK-02-016","ALF-TWK-02-019","ALF-TWK-02-020","ALF-TWK-02-021","ALF-TWK-02-022","ALF-TWK-03-011","ALF-TWK-07-019","ALF-TWK-08-010","ALF-TWK-08-020","ALF-TIU-01-008","ALF-TIU-01-014","ALF-TIU-01-022","ALF-TIU-01-023","ALF-TIU-01-026","ALF-TIU-01-028","ALF-TIU-01-029","ALF-TIU-01-030","ALF-TIU-02-003","ALF-TIU-02-004","ALF-TIU-02-026","ALF-TIU-02-027","ALF-TIU-03-006","ALF-TIU-03-007","ALF-TIU-03-008","ALF-TIU-03-009","ALF-TIU-03-010","ALF-TIU-03-011","ALF-TIU-05-001","ALF-TIU-05-010","ALF-TIU-05-020","ALF-TIU-06-005","ALF-TIU-06-006","ALF-TIU-06-007","ALF-TIU-06-008","ALF-TIU-06-009","ALF-TIU-06-010","ALF-TIU-06-011","ALF-TIU-06-014","ALF-TIU-06-016","ALF-TIU-06-017","ALF-TIU-06-019","ALF-TIU-07-009","ALF-TIU-07-017","ALF-TIU-10-021","ALF-TIU-10-023","ALF-TIU-11-003","ALF-TIU-11-007","ALF-TKP-01-004","ALF-TKP-01-010","ALF-TKP-02-010","ALF-TKP-02-014","ALF-TKP-03-007","ALF-TKP-03-009","ALF-TKP-03-011","ALF-TKP-04-005","ALF-TKP-04-008","ALF-TKP-04-012","ALF-TKP-05-004","ALF-TKP-05-007","ALF-TKP-06-004","ALF-TKP-06-009","ALF-TWK-06-013","ALF-TWK-06-017","ALF-TWK-06-020","ALF-TWK-07-010","ALF-TWK-07-017","ALF-TIU-02-008","ALF-TIU-02-017","ALF-TIU-03-018","ALF-TIU-04-010","ALF-TIU-04-014","ALF-TIU-05-022","ALF-TIU-07-005","ALF-TIU-07-012","ALF-TIU-07-022","ALF-TWK-03-007","ALF-TWK-05-026"]);
 const quarantinedIds = knownDefectIds;
 const quarantineReasons = Object.fromEntries([...knownDefectIds].map(id => [
   id,
@@ -59,7 +59,7 @@ function extractFrozenObject(source, declaration) {
 }
 const sourceVerifiedRecords = extractFrozenObject(html, "const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(");
 const sourceReviewHolds = extractFrozenObject(html, "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(");
-const sourceManifestPath = new URL("../docs/alfaiz_115_visual_spotcheck_manifest.csv", import.meta.url);
+const sourceManifestPath = new URL("../docs/alfaiz_136_visual_spotcheck_manifest.csv", import.meta.url);
 function parseCsvRows(source) {
   const rows = [];
   let row = [], field = "", quoted = false;
@@ -126,7 +126,7 @@ check([...sourceVerifiedIds].every(sourceId => sourceManifestRecords.has(sourceI
   "Every active source-verified ID must exist in the current visual-verification manifest.");
 check([...sourceManifestRecords.keys()].every(sourceId => sourceVerifiedIds.has(sourceId)),
   "The visual-verification manifest contains an ID that is not active in the source allowlist.");
-if (sourceVerifiedIds.size !== 115) throw new Error("Expected 115 source-verified Al Faiz records.");
+if (sourceVerifiedIds.size !== 136) throw new Error("Expected 136 source-verified Al Faiz records.");
 if (Object.keys(sourceReviewHolds).length !== 2) throw new Error("Expected two explicit academic/source review holds.");
 if ([...sourceVerifiedIds].some(id => Object.hasOwn(sourceReviewHolds, id))) throw new Error("A held Al Faiz ID must not also be source-verified.");
 if ([...sourceVerifiedIds].some(id => knownDefectIds.has(id))) throw new Error("Source-verified IDs overlap the known-defect quarantine.");
@@ -137,9 +137,9 @@ let figureCount = 0;
 
 check(payload.schemaVersion === 1, "Unexpected Al Faiz schemaVersion.");
 check(extractedQuestions.length === 440, `Expected 440 extracted source questions; received ${extractedQuestions.length}.`);
-check(reconstructedQuestions.length === 28 && reconstructedQuestions.every(q => q.sourceRecordType === "reconstructed-from-pdf-queue"), `Expected twenty-eight separately reconstructed source records; received ${reconstructedQuestions.length}.`);
-check(knownDefectIds.size === 87 && Object.keys(quarantineReasons).length === 87, "The 87 known extraction defects must remain documented separately.");
-check(quarantinedIds.size === 87, `Expected 87 source records in the explicit defect manifest; received ${quarantinedIds.size}.`);
+check(reconstructedQuestions.length === 30 && reconstructedQuestions.every(q => q.sourceRecordType === "reconstructed-from-pdf-queue"), `Expected thirty separately reconstructed source records; received ${reconstructedQuestions.length}.`);
+check(knownDefectIds.size === 86 && Object.keys(quarantineReasons).length === 86, "The 86 known extraction defects must remain documented separately.");
+check(quarantinedIds.size === 86, `Expected 86 source records in the explicit defect manifest; received ${quarantinedIds.size}.`);
 
 for (const [index, q] of questions.entries()) {
   const label = q?.id || `row ${index + 1}`;
@@ -201,16 +201,16 @@ for (const section of Object.keys(archiveExpected)) {
   check(reconstructedCounts[section] === reconstructedExpected[section], `${section}: reconstructed source expected ${reconstructedExpected[section]}, received ${reconstructedCounts[section]}.`);
   check(activeCounts[section] === activeExpected[section], `${section}: active bank expected ${activeExpected[section]}, received ${activeCounts[section]}.`);
 }
-check(questions.filter(q => quarantinedIds.has(q.id)).length === 87,
-  "All 87 quarantined IDs must exist in the Al Faiz source archive.");
+check(questions.filter(q => quarantinedIds.has(q.id)).length === 86,
+  "All 86 quarantined IDs must exist in the Al Faiz source archive.");
 check([...quarantinedIds].every(id => ids.has(id)),
   "Every quarantined ID must resolve to a source record.");
-check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 115,
-  "All 115 verified IDs must resolve to source archive or reconstruction records.");
+check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 136,
+  "All 136 verified IDs must resolve to source archive or reconstruction records.");
 check([...sourceVerifiedIds].every(id => ids.has(id)),
   "Every source-verified ID must resolve to a source record.");
-check(extractedQuestions.length - quarantinedIds.size - (sourceVerifiedIds.size - reconstructedQuestions.length) === 266 && pendingCount === 266,
-  "Exactly 266 extracted records must remain pending source verification.");
+check(extractedQuestions.length - quarantinedIds.size - (sourceVerifiedIds.size - reconstructedQuestions.length) === 248 && pendingCount === 248,
+  "Exactly 248 extracted records must remain pending source verification.");
 check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
 
 for (const [sourceId, evidence] of Object.entries(sourceVerifiedRecords)) {
@@ -266,14 +266,14 @@ for (const token of [
   "ALF-TWK-01-008",
   "ALF-TIU-11-007",
   "ALFAIZ_ARCHIVE_COUNT=440",
-  "ALFAIZ_ACTIVE_COUNT=115",
-  "ALFAIZ_RECONSTRUCTED_COUNT=28",
+  "ALFAIZ_ACTIVE_COUNT=136",
+  "ALFAIZ_RECONSTRUCTED_COUNT=30",
   "alfaiz_reconstructed_items.json",
-  "ALFAIZ_PENDING_VERIFICATION_COUNT=266",
+  "ALFAIZ_PENDING_VERIFICATION_COUNT=248",
   "ALFAIZ_SOURCE_VERIFIED_RECORDS",
   "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(",
   "sourceVerified:true",
-  "ALFAIZ_KNOWN_DEFECT_COUNT=87",
+  "ALFAIZ_KNOWN_DEFECT_COUNT=86",
   "accepted.length!==ALFAIZ_ACTIVE_COUNT",
   "quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT",
   "pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT",
