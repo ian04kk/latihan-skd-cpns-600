@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "AL FAIZ CPNS 2024 TWK TIU TKP.pdf",
+    "pageCount": 434,
+    "reconstructedFromQueue": true
+  },
+  "questions": [
+    {
+      "id": "ALF-TWK-02-003",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 3,
+      "level": "Sumber 2024",
+      "topic": "Implementasi UUD 1945",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dalam praktik pengawasan kewenangan konstitusional, MK memainkan peran penting dalam sistem peradilan Indonesia. Pernyataan mana yang paling tepat mencerminkan aspek penting dari peran MK sebagai lembaga pengawas kewenangan konstitusional? (TWK CPNS 2023)",
+      "options": [
+        "MK berperan dalam menjaga keseimbangan kekuasaan antara lembaga-lembaga negara.",
+        "MK memiliki wewenang untuk mengesahkan undang-undang yang diusulkan oleh lembaga legislatif.",
+        "MK bertugas menyusun peraturan perundang-undangan terkait pelaksanaan konstitusi.",
+        "MK bertanggung jawab dalam mengawasi pelaksanaan hukum pidana di Indonesia.",
+        "MK dapat membatalkan undang-undang yang bertentangan dengan konstitusi."
+      ],
+      "correctIndex": 4,
+      "explanation": "Mahkamah Konstitusi (MK) memiliki peran penting dalam sistem peradilan Indonesia sebagai lembaga pengawas kewenangan konstitusional. Salah satu aspek penting dari peran MK adalah kemampuannya untuk membatalkan undang-undang yang bertentangan dengan konstitusi. MK berfungsi sebagai penjaga konstitusi dan memiliki wewenang untuk menguji kekonstitusionalan undang-undang yang telah disahkan oleh lembaga legislatif. Apabila MK menemukan bahwa suatu undang-undang melanggar ketentuan konstitusi, MK dapat memutuskan untuk membatalkan undang-undang tersebut. Tindakan ini merupakan bentuk perlindungan terhadap konstitusi sebagai hukum dasar negara dan memastikan kesesuaian setiap undang-undang dengan prinsip-prinsip dan nilai-nilai yang terkandung dalam konstitusi. Dengan demikian, MK berperan sebagai lembaga yang menjaga keberlakuan konstitusi dan melindungi hak-hak serta kepentingan konstitusional masyarakat Indonesia.",
+      "sourcePages": {
+        "questions": [
+          33,
+          34
+        ],
+        "explanations": [
+          41,
+          42
+        ]
+      }
+    }
+  ]
+}
