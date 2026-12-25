@@ -26,4 +26,4 @@ number,source_id,matched_record_id,stem_similarity,ocr_stem_found,ocr_option_cou
 25,ALF-TIU-02-025,ALF-TIU-02-025,0.3026,True,1.0,C,C,False,False,True
 26,ALF-TIU-02-026,ALF-TIU-02-027,0.8918,True,2.0,D,A,True,False,True
 27,ALF-TIU-02-027,ALF-TIU-02-010,0.8571,True,2.0,D,D,False,False,True
-28,ALF-TIU-02-028,ALF-TIU-02-028,0.9577,True,3.0,,,,True
+28,ALF-TIU-02-028,ALF-TIU-02-028,0.9577,True,3.0,,,False,True,True
