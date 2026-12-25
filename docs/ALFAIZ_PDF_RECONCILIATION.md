@@ -292,6 +292,12 @@ Inventaris menunjuk halaman soal PDF 146–150 dan pembahasan 151–157, sebanya
 
 **Disposition:** tidak ada butir yang diaktifkan. Detail tiap nomor ada di `alfaiz_tiu01_ocr_triage.csv`; ringkasan gate ada di `alfaiz_tiu01_ocr_triage.md`. Audit ini bukan verifikasi halaman PDF. Tidak ada nilai kunci atau redaksi yang dipromosikan menjadi verified, dan status inventaris aktif tidak berubah.
 
+### Batch 13 — TIU Tema 2: Hubungan X dan Y — triage OCR, belum verifikasi visual
+
+Inventaris menunjuk halaman soal PDF 160–166 dan pembahasan 167–175, sebanyak 28 nomor. Artefak OCR/reconciliation menunjukkan 1 stem tidak ditemukan, 23/28 jumlah opsi ter-parse tidak sama dengan lima, 6/27 kunci kandidat berbeda dari hasil OCR berurutan, 1 kunci tidak terekstrak, 28/28 blok pembahasan tidak terekstrak, 10/28 pemetaan ID berbeda, dan 7/28 kemiripan stem di bawah 0,80.
+
+**Disposition:** tidak ada butir yang diaktifkan. Rincian item: `alfaiz_tiu02_ocr_triage.csv`; penjelasan audit: `alfaiz_tiu02_ocr_triage.md`. Triage OCR tidak menggantikan pemeriksaan visual halaman sumber.
+
 ## Penahanan yang tetap berlaku
 
 - **78 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
