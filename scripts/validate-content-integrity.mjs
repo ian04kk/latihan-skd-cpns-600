@@ -172,9 +172,10 @@ for (const q of activeAlfaiz) {
   check(evidence?.visualVerified === true && evidence?.verificationMethod === "visual-pdf-page-review",
     q.id + ": visual source-verification evidence is missing.");
   check((evidence?.originalExtractedCorrectIndex ?? evidence?.correctIndex) === q.correctIndex, q.id + ": verified PDF key differs from extracted source key.");
-  check(Array.isArray(evidence?.sourceQuestionPages) && evidence.sourceQuestionPages.length === 2 &&
-    Array.isArray(evidence?.sourceExplanationPages) && evidence.sourceExplanationPages.length === 2,
-    q.id + ": question/explanation page locators are incomplete.");
+  const validPageLocator = pages => Array.isArray(pages) && pages.length >= 1 && pages.length <= 2 &&
+    pages.every(page => Number.isInteger(page) && page >= 1);
+  check(validPageLocator(evidence?.sourceQuestionPages) && validPageLocator(evidence?.sourceExplanationPages),
+    q.id + ": question/explanation page locators must contain one or two valid PDF page numbers.");
   if (sectionCounts[q.section] !== undefined) sectionCounts[q.section]++;
   const options = q.options.slice();
   if (evidence.stripOptionScoreSuffixes) {
