@@ -1,57 +1,18 @@
-# Audit prioritas sumber Al Faiz 2024
+# Audit awal Al Faiz 2024 — status superseded
 
-Tanggal audit: 25 Desember 2026
+Dokumen ini merekam screening heuristik awal sebelum PDF asli diunggah. Angka kandidat 347 dalam audit lama **bukan** jumlah soal yang aman untuk ditayangkan. Setelah PDF 434 halaman diterima dan diperiksa, keputusan rilis diperketat menjadi 35 soal yang diverifikasi per halaman.
 
-## Rekonsiliasi jumlah
+Lihat dokumen yang menjadi acuan status sekarang: [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan [alfaiz_35_visual_spotcheck_manifest.csv](alfaiz_35_visual_spotcheck_manifest.csv).
 
-| Komponen | Jumlah |
-|---|---:|
-| TWK | 185 |
-| TIU | 275 |
-| TKP | 90 |
-| **Total sumber terkoreksi** | **550** |
-| Record hasil ekstraksi | 440 |
-| Antrean koreksi | 110 |
+## Hasil screening awal (historis)
 
-Inventaris lama menyebut 565 karena tiga tema TWK terakhir masing-masing dihitung 25. Inventaris terkoreksi menetapkan 20 untuk Bela Negara, Gagasan Utama, dan Kalimat Efektif. Selisih 15 menghasilkan total 550. Distribusi 440 record hasil ekstraksi: TWK 147, TIU 237, TKP 56.
+- Paket ekstraksi lama berisi 440 record dan 110 soal antrean.
+- Pemeriksaan heuristik menemukan 93 ID dengan alasan karantina, 87 kandidat berindikator anomali tambahan, dan 260 record tanpa flag heuristik. Ketiganya bukan putusan akurasi sumber.
+- Ditemukan 17 kelompok duplikasi stem nonfigural pada 347 kandidat non-karantina awal.
+- Temuan tersebut mengharuskan pencocokan per nomor terhadap PDF, bukan aktivasi otomatis.
 
-## Audit 440 record hasil ekstraksi
+## Status terkini
 
-| Status screening | Jumlah | Makna |
-|---|---:|---|
-| ID dengan alasan karantina spesifik | 93 | Tetap ditahan |
-| Kandidat dengan indikator anomali tambahan | 87 | Perlu tinjauan per ID; indikator dapat false positive |
-| Kandidat tanpa indikator otomatis | 260 | Lolos screening heuristik saja; belum disahkan secara akademis |
-| **Total** | **440** | Pemeriksaan struktural |
+Dari 440 record ekstraksi, 35 sudah dicocokkan secara visual dengan halaman soal, opsi, kunci, dan blok pembahasan PDF, lalu diaktifkan hanya dalam mode Sumber Al Faiz. Sebanyak 93 tetap ditahan karena temuan ekstraksi dan 312 masih menunggu verifikasi. Sebanyak 110 nomor lain belum direkonstruksi ke arsip aplikasi.
 
-Indikator tambahan dapat tumpang tindih: 3 record memiliki istilah OCR mencurigakan; 34 record berada dalam kelompok stem nonfigural duplikat; 6 record memiliki opsi yang diawali tanda baca; 73 record memuat token tata letak/tema; 49 stem sangat pendek; 37 penjelasan pendek; dan 4 record memiliki kemungkinan artefak footer.
-
-Ditemukan 17 kelompok stem nonfigural duplikat yang mencakup 34 record. Contoh yang ditelaah:
-- ALF-TWK-01-005 dan ALF-TWK-01-006 mempunyai stem dan opsi identik, tetapi pembahasan membahas kasus/topik berbeda.
-- ALF-TWK-01-013 dan ALF-TWK-01-014 mempunyai stem dan opsi identik, tetapi kunci serta pembahasan tidak konsisten dengan stem.
-- ALF-TIU-03-021 dan ALF-TIU-03-022 mempunyai stem dan opsi identik, tetapi pembahasan merujuk soal lain dan kunci berbeda.
-- ALF-TIU-05-012 dan ALF-TIU-05-016 mempunyai stem identik, tetapi pembahasan dan kunci mengacu pada penalaran berbeda.
-
-## Keterbatasan sumber
-
-Library berisi bank hasil OCR, atlas figural, inventaris terkoreksi, dan antrean koreksi 110 record. PDF pindai asli 434 halaman yang disebut dalam laporan paket tidak ditemukan di Library pada saat audit ini. Maka, redaksi, opsi, nomor soal, kunci, pembahasan, dan crop gambar belum dapat dicocokkan dengan halaman sumber.
-
-Seluruh 440 record memenuhi pemeriksaan struktur dasar (lima opsi, indeks kunci dalam rentang, pembahasan tidak kosong). Pemeriksaan tersebut tidak membuktikan akurasi OCR, kesesuaian opsi, kebenaran kunci, atau kecocokan pembahasan.
-
-## Keputusan integrasi
-
-1. Jangan mengaktifkan 440 record secara massal.
-2. Pertahankan 93 ID yang telah mempunyai alasan karantina spesifik.
-3. Tinjau 87 kandidat dengan indikator anomali berdasarkan halaman PDF, bukan dugaan OCR.
-4. Kandidat tanpa indikator otomatis tetap berstatus belum diverifikasi.
-5. Selesaikan 110 antrean koreksi setelah PDF tersedia.
-6. Buat mode Al Faiz terpisah dari generator Advance 2026 dan simulasi CAT. Pertahankan stem, opsi, urutan, visual, kunci, serta pembahasan sumber; jangan menulis ulang dengan generator.
-
-## Status
-
-Rekonsiliasi jumlah dan screening awal selesai. Integrasi source-faithful belum boleh dinyatakan selesai sampai PDF asli tersedia dan tinjauan per record diselesaikan.
-
-File audit pendamping yang dihasilkan dalam pekerjaan ini:
-- alfaiz_440_item_audit.csv — seluruh 440 record beserta indikator.
-- alfaiz_source_review_worklist.csv — record yang memerlukan tindak lanjut.
-- alfaiz_duplicate_stems.csv — kelompok stem nonfigural duplikat.
+**Jangan gunakan angka 347 sebagai active inventory.** Angka itu hanya jumlah non-karantina dalam screening struktural awal; tidak membuktikan kebenaran stem, opsi, kunci, pembahasan, atau gambar.
