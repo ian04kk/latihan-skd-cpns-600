@@ -21,7 +21,7 @@ try {
 
 const questions = Array.isArray(payload.questions) ? payload.questions : [];
 const archiveExpected = { TWK: 147, TIU: 237, TKP: 56 };
-const activeExpected = { TWK: 118, TIU: 187, TKP: 42 };
+const activeExpected = { TWK: 22, TIU: 6, TKP: 7 };
 const archiveCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const activeCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const knownDefectIds = new Set(["ALF-TIU-06-001","ALF-TIU-06-004","ALF-TIU-06-018","ALF-TWK-01-008","ALF-TWK-01-012","ALF-TWK-02-009","ALF-TWK-02-013","ALF-TWK-02-014","ALF-TWK-02-015","ALF-TWK-02-016","ALF-TWK-02-019","ALF-TWK-02-020","ALF-TWK-02-021","ALF-TWK-02-022","ALF-TWK-03-007","ALF-TWK-03-011","ALF-TWK-03-012","ALF-TWK-03-015","ALF-TWK-04-003","ALF-TWK-04-010","ALF-TWK-04-013","ALF-TWK-04-016","ALF-TWK-05-007","ALF-TWK-07-019","ALF-TWK-08-010","ALF-TWK-08-020","ALF-TIU-01-008","ALF-TIU-01-014","ALF-TIU-01-022","ALF-TIU-01-023","ALF-TIU-01-026","ALF-TIU-01-028","ALF-TIU-01-029","ALF-TIU-01-030","ALF-TIU-02-003","ALF-TIU-02-004","ALF-TIU-02-026","ALF-TIU-02-027","ALF-TIU-03-006","ALF-TIU-03-007","ALF-TIU-03-008","ALF-TIU-03-009","ALF-TIU-03-010","ALF-TIU-03-011","ALF-TIU-05-001","ALF-TIU-05-010","ALF-TIU-05-020","ALF-TIU-06-005","ALF-TIU-06-006","ALF-TIU-06-007","ALF-TIU-06-008","ALF-TIU-06-009","ALF-TIU-06-010","ALF-TIU-06-011","ALF-TIU-06-014","ALF-TIU-06-016","ALF-TIU-06-017","ALF-TIU-06-019","ALF-TIU-07-009","ALF-TIU-07-017","ALF-TIU-10-021","ALF-TIU-10-023","ALF-TIU-11-003","ALF-TIU-11-007","ALF-TKP-01-004","ALF-TKP-01-010","ALF-TKP-02-010","ALF-TKP-02-014","ALF-TKP-03-007","ALF-TKP-03-009","ALF-TKP-03-011","ALF-TKP-04-005","ALF-TKP-04-008","ALF-TKP-04-012","ALF-TKP-05-004","ALF-TKP-05-007","ALF-TKP-06-004","ALF-TKP-06-009","ALF-TWK-05-014","ALF-TWK-06-013","ALF-TWK-06-017","ALF-TWK-06-020","ALF-TWK-07-010","ALF-TWK-07-017","ALF-TIU-02-008","ALF-TIU-02-017","ALF-TIU-03-018","ALF-TIU-04-010","ALF-TIU-04-014","ALF-TIU-05-022","ALF-TIU-07-005","ALF-TIU-07-012","ALF-TIU-07-022"]);
@@ -30,6 +30,33 @@ const quarantineReasons = Object.fromEntries([...knownDefectIds].map(id => [
   id,
   "Stem, opsi, data visual/angka, atau pembahasan tidak dapat dipertanggungjawabkan akibat OCR/cross-contamination; lihat index.html untuk alasan spesifik."
 ]));
+
+const html = fs.readFileSync(htmlPath, "utf8");
+function extractFrozenObject(source, declaration) {
+  const markerAt = source.indexOf(declaration);
+  if (markerAt < 0) throw new Error("Missing declaration: " + declaration);
+  const start = source.indexOf("{", markerAt + declaration.length);
+  if (start < 0) throw new Error("Missing object literal: " + declaration);
+  let depth = 0, quote = null, escaped = false;
+  for (let index = start; index < source.length; index++) {
+    const char = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "'") { quote = char; continue; }
+    if (char === "{") depth++;
+    else if (char === "}" && --depth === 0) return JSON.parse(source.slice(start, index + 1));
+  }
+  throw new Error("Unclosed object literal: " + declaration);
+}
+const sourceVerifiedRecords = extractFrozenObject(html, "const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(");
+const sourceVerifiedIds = new Set(Object.keys(sourceVerifiedRecords));
+if (sourceVerifiedIds.size !== 35) throw new Error("Expected 35 source-verified Al Faiz records.");
+if ([...sourceVerifiedIds].some(id => knownDefectIds.has(id))) throw new Error("Source-verified IDs overlap the known-defect quarantine.");
+let pendingCount = 0;
 
 const ids = new Set();
 let figureCount = 0;
@@ -53,15 +80,36 @@ for (const [index, q] of questions.entries()) {
   check(Number.isInteger(q?.correctIndex) && q.correctIndex >= 0 && q.correctIndex <= 4, `${label}: invalid correctIndex.`);
   check(typeof q?.explanation === "string" && q.explanation.trim().length > 0, `${label}: missing explanation.`);
   if (quarantinedIds.has(q?.id)) {
-    const reason = knownDefectIds.has(q.id)
-      ? quarantineReasons[q.id]
-      : "Belum diverifikasi satu per satu terhadap PDF sumber asli.";
-    check(typeof reason === "string" && reason.length > 20,
-      `${label}: archive hold reason is undocumented.`);
-  } else {
-    const normalized = q.options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu," ").trim());
-    check(new Set(normalized).size === 5, `${label}: active options are not distinct after case/space normalization.`);
+    const reason = knownDefectIds.has(q.id) ? quarantineReasons[q.id] : "Known defect hold.";
+    check(typeof reason === "string" && reason.length > 20, label + ": archive hold reason is undocumented.");
+  } else if (sourceVerifiedIds.has(q?.id)) {
+    const evidence = sourceVerifiedRecords[q.id];
+    check(evidence && evidence.visualVerified === true &&
+      evidence.verificationMethod === "visual-pdf-page-review" &&
+      evidence.correctIndex === q.correctIndex &&
+      Array.isArray(evidence.sourceQuestionPages) && evidence.sourceQuestionPages.length === 2 &&
+      Array.isArray(evidence.sourceExplanationPages) && evidence.sourceExplanationPages.length === 2,
+      label + ": source-verification evidence or PDF answer key mismatch.");
+    const options = q.options.slice();
+    if (evidence.stripOptionScoreSuffixes) {
+      for (let i = 0; i < options.length; i++) options[i] = options[i].replace(/\s+\([1-5]\)\s*$/u, "");
+    }
+    if (evidence.optionOverrides) {
+      for (const [index, value] of Object.entries(evidence.optionOverrides)) options[Number(index)] = value;
+    }
+    const normalized = options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim());
+    check(new Set(normalized).size === 5, label + ": five source-reconciled options must be distinct.");
+    if (evidence.optionScores) {
+      check(Array.isArray(evidence.optionScores) && evidence.optionScores.length === 5 &&
+        evidence.optionScores.every(value => Number.isInteger(value) && value >= 1 && value <= 5) &&
+        evidence.optionScores[evidence.correctIndex] === 5,
+        label + ": TKP source scoring rubric is invalid.");
+    } else if (q.section === "TKP") {
+      errors.push(label + ": source-verified TKP item has no optionScores.");
+    }
     if (activeCounts[q.section] !== undefined) activeCounts[q.section]++;
+  } else {
+    pendingCount++;
   }
   if (q?.figureImageIndex !== undefined && q.figureImageIndex !== null) {
     figureCount++;
@@ -77,8 +125,12 @@ check(questions.filter(q => quarantinedIds.has(q.id)).length === 93,
   "All 93 quarantined IDs must exist in the Al Faiz source archive.");
 check([...quarantinedIds].every(id => ids.has(id)),
   "Every quarantined ID must resolve to a source record.");
-check(questions.length - quarantinedIds.size === 347,
-  "Exactly 347 structurally eligible records must remain available to the separate Al Faiz practice mode.");
+check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 35,
+  "All 35 verified IDs must resolve to source archive records.");
+check([...sourceVerifiedIds].every(id => ids.has(id)),
+  "Every source-verified ID must resolve to a source record.");
+check(questions.length - quarantinedIds.size - sourceVerifiedIds.size === 312 && pendingCount === 312,
+  "Exactly 312 extracted records must remain pending source verification.");
 check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
 
 try {
@@ -89,7 +141,6 @@ try {
   errors.push("Unable to read alfaiz_figural_atlas.webp: " + error.message);
 }
 
-const html = fs.readFileSync(htmlPath, "utf8");
 for (const token of [
   "const ALFAIZ_QUARANTINE=Object.freeze({",
   "ALF-TIU-06-001",
@@ -98,13 +149,18 @@ for (const token of [
   "ALF-TWK-01-008",
   "ALF-TIU-11-007",
   "ALFAIZ_ARCHIVE_COUNT=440",
-  "ALFAIZ_ACTIVE_COUNT=347",
+  "ALFAIZ_ACTIVE_COUNT=35",
+  "ALFAIZ_PENDING_VERIFICATION_COUNT=312",
+  "ALFAIZ_SOURCE_VERIFIED_RECORDS",
+  "sourceVerified:true",
   "ALFAIZ_KNOWN_DEFECT_COUNT=93",
   "accepted.length!==ALFAIZ_ACTIVE_COUNT",
   "quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT",
+  "pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT",
   "new Set(Object.keys(ALFAIZ_QUARANTINE))",
   "async function loadAlfaizBank",
   "function getAlfaizQuestionBank",
+  "q.sourceVerified===true",
   'value="alfaiz"',
   "Sumber Al Faiz 2024",
   "databaseAlfaizCount",
@@ -135,6 +191,6 @@ if (errors.length) {
 }
 
 console.log("AL FAIZ VALIDATION PASSED");
-console.log(`Al Faiz source archive: ${questions.length}; separate-mode eligible: ${questions.length-quarantinedIds.size}; held by known-defect manifest: ${quarantinedIds.size}.`);
+console.log(`Al Faiz archive: ${questions.length}; source-verified active: ${sourceVerifiedIds.size}; known-defect holds: ${quarantinedIds.size}; pending source verification: ${pendingCount}.`);
 console.log(`Questions linked to source figural atlas: ${figureCount}`);
 console.log("Gzip archive structure, IDs, section counts, active-vs-held counts, five unique options, answer-key bounds, explanations, quarantine manifest, atlas indices, WebP asset, and separate source-practice integration checked.");
