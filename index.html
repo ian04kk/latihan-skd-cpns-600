@@ -2872,20 +2872,20 @@ function veryHardTiuExpanded(q,seed,topic){
     const pilotBefore=70+(seed%61),pilotAfter=20+(Math.floor(seed/61)%31);
     const controlBefore=65+(Math.floor(seed/1891)%61),controlAfter=mode==='memperkuat'?controlBefore+(Math.floor(seed/117943)%7):35+(Math.floor(seed/117943)%31);
     const target=mode==='memperkuat'
-      ?'Jumlah petugas, beban permohonan, jam layanan, definisi indikator, dan prosedur lain pada kedua kelompok relatif setara; perbedaan utamanya hanya penerapan prosedur baru pada kelompok uji.'
-      :'Pada periode yang sama, kelompok uji memperoleh tambahan petugas dan penurunan jumlah permohonan, sedangkan kelompok pembanding tidak mengalami perubahan tersebut.';
+      ?'Jumlah petugas, beban permohonan, jam layanan, indikator, dan tren awal kedua kelompok setara; pembeda utamanya hanya penerapan prosedur baru.'
+      :'Pada periode yang sama, kelompok uji mendapat tambahan petugas dan volume permohonan turun, sedangkan kelompok pembanding tidak mengalami kedua perubahan tersebut.';
     const wrong=mode==='memperkuat'
       ?[
-        'Kelompok uji menerima tambahan petugas dan jumlah permohonannya lebih rendah daripada kelompok pembanding.',
-        'Data hanya tersedia setelah prosedur baru diterapkan sehingga kondisi awal tidak dapat dibandingkan.',
-        'Kelompok pembanding menggunakan definisi indikator dan periode pencatatan yang berbeda.',
-        'Prosedur lama tetap digunakan pada sebagian unit uji tanpa pencatatan unit yang terdampak.'
+        'Kelompok uji memperoleh tambahan petugas dan beban permohonan lebih rendah selama evaluasi dibandingkan kelompok pembanding yang tidak mendapat perubahan tersebut.',
+        'Data hanya dikumpulkan setelah prosedur baru diterapkan sehingga kondisi awal dan tren perubahan kedua kelompok tidak dapat dibandingkan secara langsung.',
+        'Kelompok pembanding memakai definisi berkas tertunda dan periode pencatatan berbeda sehingga angka kedua kelompok tidak sebanding.',
+        'Sebagian unit kelompok uji masih memakai prosedur lama tanpa pencatatan jumlah unit dan lama penggunaan sehingga dampaknya tidak dapat dipisahkan.'
       ]
       :[
-        'Jumlah petugas, beban permohonan, jam layanan, dan prosedur lain pada kedua kelompok relatif setara.',
-        'Kelompok pembanding menggunakan prosedur baru pada periode dan unit yang sama.',
-        'Definisi indikator dan periode pengukuran disamakan sebelum kedua kelompok dibandingkan.',
-        'Penurunan yang sama juga terjadi pada kelompok pembanding sebelum prosedur baru diterapkan.'
+        'Jumlah petugas, beban permohonan, jam layanan, indikator, dan karakteristik kedua kelompok setara selama periode pengukuran sehingga tidak ada faktor perancu.',
+        'Kedua kelompok menggunakan definisi indikator dan periode pencatatan yang sama sehingga angka keduanya dapat dibandingkan secara langsung.',
+        'Penurunan berkas tertunda tidak muncul pada kelompok pembanding, sementara kelompok uji menunjukkan penurunan setelah prosedur baru diterapkan.',
+        'Kelompok pembanding memiliki kondisi awal dan tren perubahan yang serupa dengan kelompok uji sebelum penerapan prosedur baru.'
       ];
     const stem='Sebuah unit menguji prosedur verifikasi baru. Rata-rata berkas tertunda pada kelompok uji turun dari '+pilotBefore+' menjadi '+pilotAfter+' per 100 transaksi. Pada kelompok pembanding, angka berubah dari '+controlBefore+' menjadi '+controlAfter+' per 100 transaksi. Tim menyimpulkan bahwa prosedur baru menyebabkan penurunan berkas tertunda. Informasi tambahan yang paling tepat untuk '+mode+' argumen tersebut adalah ...';
     const explanation='Perubahan kelompok uji harus dibandingkan dengan perubahan kelompok pembanding. Informasi bahwa faktor lain relatif setara akan memperkuat atribusi perubahan pada prosedur baru; sebaliknya, tambahan petugas dan penurunan beban permohonan yang hanya terjadi pada kelompok uji merupakan faktor perancu yang melemahkan atribusi sebab-akibat.';
