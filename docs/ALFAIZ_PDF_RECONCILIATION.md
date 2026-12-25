@@ -288,8 +288,8 @@ Kunci nomor 1–20: **C, B, D, C, B, B, A, C, B, E, D, A, C, A, B, D, D, A, A, C
 
 ## Penahanan yang tetap berlaku
 
-- **87 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
-- **266 record** dari arsip OCR belum diverifikasi individual.
+- **78 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
+- **225 record** dari arsip OCR belum diverifikasi individual.
 - `ALF-TWK-02-002` tetap ditahan secara akademis karena pembahasan yang mengaitkan pertanggungjawaban menteri kepada Pasal 1 ayat (1) UUD 1945 tidak sesuai.
 - `ALF-TIU-07-013` tetap ditahan karena blok pembahasan membahas kebun/selang, bukan kolam/pompa.
 - `ALF-TWK-02-007`, `ALF-TWK-04-014`, dan `ALF-TIU-03-027` tetap ditahan akibat pergeseran nomor cetak terhadap ID arsip.
