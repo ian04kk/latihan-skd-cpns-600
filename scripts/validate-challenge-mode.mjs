@@ -37,22 +37,43 @@ const ENRICHMENT_BANK=extractLiteral('ENRICHMENT_BANK','[',']');
 const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
 const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
 const ALFAIZ_QUARANTINE=extractLiteral('ALFAIZ_QUARANTINE','{','}',true);
+const ALFAIZ_SOURCE_VERIFIED_RECORDS=extractLiteral('ALFAIZ_SOURCE_VERIFIED_RECORDS','{','}',true);
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
 const alfaizArchive=alfaiz.questions||[];
 const ALFAIZ_QUARANTINED_IDS=new Set(Object.keys(ALFAIZ_QUARANTINE));
+const ALFAIZ_VERIFIED_IDS=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
 const quarantinedAlfaiz=alfaizArchive.filter(q=>ALFAIZ_QUARANTINED_IDS.has(q.id));
-const alfaizItems=alfaizArchive.filter(q=>!ALFAIZ_QUARANTINED_IDS.has(q.id)).map(q=>({...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'}));
-if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93||alfaizItems.length!==347)throw new Error('Inventaris Al Faiz harus memuat 440 arsip, 93 ID karantina, dan 347 item di mode sumber terpisah.');
+const pendingAlfaiz=alfaizArchive.filter(q=>!ALFAIZ_QUARANTINED_IDS.has(q.id)&&!ALFAIZ_VERIFIED_IDS.has(q.id));
+const alfaizItems=alfaizArchive.filter(q=>ALFAIZ_VERIFIED_IDS.has(q.id)).map(q=>{
+  const evidence=ALFAIZ_SOURCE_VERIFIED_RECORDS[q.id];
+  const options=q.options.slice();
+  if(evidence.stripOptionScoreSuffixes)for(let i=0;i<options.length;i++)options[i]=options[i].replace(/\s+\([1-5]\)\s*$/u,'');
+  if(evidence.optionOverrides)for(const [index,value] of Object.entries(evidence.optionOverrides))options[Number(index)]=value;
+  return {...q,...(ALFAIZ_EDITORIAL_OVERRIDES[q.id]||{}),options,correctIndex:evidence.correctIndex,sourceVerified:true,sourceQuestionPages:evidence.sourceQuestionPages.slice(),sourceExplanationPages:evidence.sourceExplanationPages.slice(),...(evidence.optionScores?{optionScores:evidence.optionScores.slice()}:{}),level:'Al Faiz 2024',difficultyLabel:'Al Faiz 2024'};
+});
+if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93||alfaizItems.length!==35||pendingAlfaiz.length!==312||ALFAIZ_VERIFIED_IDS.size!==35)throw new Error('Inventaris Al Faiz harus memuat 440 arsip, 35 verified, 93 quarantined, dan 312 pending.');
+if([...ALFAIZ_VERIFIED_IDS].some(id=>ALFAIZ_QUARANTINED_IDS.has(id)))throw new Error('ID Al Faiz tidak boleh sekaligus verified dan quarantined.');
 const alfaizCounts={TWK:0,TIU:0,TKP:0};
+let tkpRubricCount=0;
+const activeSourceStems=new Set();
 for(const q of alfaizItems){
+  const evidence=ALFAIZ_SOURCE_VERIFIED_RECORDS[q.id];
   if(!alfaizCounts.hasOwnProperty(q.section))throw new Error(q.id+': subtes Al Faiz tidak dikenal.');
   alfaizCounts[q.section]++;
-  if(!Array.isArray(q.options)||q.options.length!==5||new Set(q.options.map(value=>String(value).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\\s+/gu,' ').trim())).size!==5)throw new Error(q.id+': lima opsi sumber tidak valid atau duplikat.');
+  if(!Array.isArray(q.options)||q.options.length!==5||new Set(q.options.map(value=>String(value).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim())).size!==5)throw new Error(q.id+': lima opsi sumber tidak valid atau duplikat.');
   if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4||!q.question?.trim()||!q.explanation?.trim())throw new Error(q.id+': stem, kunci, atau pembahasan kosong/tidak valid.');
+  if(q.sourceVerified!==true||evidence.visualVerified!==true||evidence.verificationMethod!=='visual-pdf-page-review'||evidence.correctIndex!==q.correctIndex||!Array.isArray(q.sourceQuestionPages)||!Array.isArray(q.sourceExplanationPages))throw new Error(q.id+': bukti rekonsiliasi PDF tidak lengkap.');
+  const stem=String(q.question).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim();
+  if(activeSourceStems.has(stem))throw new Error(q.id+': duplikasi stem pada soal sumber yang aktif.');
+  activeSourceStems.add(stem);
+  if(q.optionScores){
+    tkpRubricCount++;
+    if(q.section!=='TKP'||q.optionScores.length!==5||q.optionScores.some(value=>!Number.isInteger(value)||value<1||value>5)||q.optionScores[q.correctIndex]!==5)throw new Error(q.id+': rubrik skor TKP sumber tidak valid.');
+  }else if(q.section==='TKP')throw new Error(q.id+': tabel skor TKP dari PDF belum dimasukkan.');
 }
-if(alfaizCounts.TWK!==118||alfaizCounts.TIU!==187||alfaizCounts.TKP!==42)throw new Error('Distribusi mode Al Faiz salah: '+JSON.stringify(alfaizCounts));
-if([...ALFAIZ_QUARANTINED_IDS].some(id=>!alfaizArchive.some(q=>q.id===id)))throw new Error('ID karantina Al Faiz tidak ditemukan pada arsip.');
-if(!html.includes('function getAlfaizQuestionBank')||!html.includes('value="alfaiz"')||!html.slice(html.indexOf('function getActiveQuestionBank'),html.indexOf('function getActiveSectionCounts')).includes('const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK]'))throw new Error('Mode Al Faiz harus berdiri terpisah dari Advance/CAT.');
+if(alfaizCounts.TWK!==22||alfaizCounts.TIU!==6||alfaizCounts.TKP!==7||tkpRubricCount!==7)throw new Error('Distribusi mode Al Faiz atau rubrik TKP salah: '+JSON.stringify({alfaizCounts,tkpRubricCount}));
+if([...ALFAIZ_QUARANTINED_IDS,...ALFAIZ_VERIFIED_IDS].some(id=>!alfaizArchive.some(q=>q.id===id)))throw new Error('ID Al Faiz terverifikasi/karantina tidak ditemukan pada arsip.');
+if(!html.includes('function getAlfaizQuestionBank')||!html.includes('value="alfaiz"')||!html.slice(html.indexOf('function getActiveQuestionBank'),html.indexOf('function getAlfaizQuestionBank')).includes('const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK]')||!html.includes('q.sourceVerified===true'))throw new Error('Mode Al Faiz harus berdiri terpisah dari Advance/CAT dan memfilter verified saja.');
 
 const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online];
 const removedTiuAnalogy=BANK.filter(q=>q.section==='TIU'&&q.topic==='Analogi Kata dan Kalimat');
@@ -68,9 +89,10 @@ const inventory={
   alfaiz:alfaizItems.length,
   alfaizArchive:alfaizArchive.length,
   alfaizQuarantined:quarantinedAlfaiz.length,
+  alfaizPending:pendingAlfaiz.length,
   total:all.length
 };
-const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:347,alfaizArchive:440,alfaizQuarantined:93,total:685};
+const expected={core:600,tiuEnrichment:24,twkEnrichment:40,online:21,alfaiz:35,alfaizArchive:440,alfaizQuarantined:93,alfaizPending:312,total:685};
 for(const k of Object.keys(expected))if(inventory[k]!==expected[k])throw new Error('Inventaris '+k+' berubah: '+inventory[k]+' bukan '+expected[k]);
 
 const sourceIds=new Set();
@@ -575,16 +597,24 @@ if(!html.includes("version:4,session,answers:"))throw new Error('Penyimpanan pro
 if(!html.includes("saved.version!==4")||!html.includes("saved.version===3&&saved.lastConfig?.mode!=='simulation'"))throw new Error('Pemulihan progres belum membedakan sesi CAT campuran lama dari sesi latihan yang masih kompatibel.');
 const archivedFigureCount=alfaizArchive.filter(q=>q.figureImageIndex!==undefined&&q.figureImageIndex!==null).length;
 if(archivedFigureCount!==38)throw new Error('Arsip visual sumber harus mencakup tepat 38 butir bergambar.');
-const sourceStemMap=new Map();
-let duplicateSourceStemGroups=0;
+const activeSourceStemMap=new Map();
 for(const q of alfaizItems){
   if(q.section==='TKP'||q.figureImageIndex!==undefined&&q.figureImageIndex!==null)continue;
   const stem=String(q.question||'').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim();
-  if(sourceStemMap.has(stem))sourceStemMap.get(stem).push(q.id);
-  else sourceStemMap.set(stem,[q.id]);
+  if(activeSourceStemMap.has(stem))activeSourceStemMap.get(stem).push(q.id);
+  else activeSourceStemMap.set(stem,[q.id]);
 }
-duplicateSourceStemGroups=[...sourceStemMap.values()].filter(ids=>ids.length>1).length;
-if(duplicateSourceStemGroups!==17)throw new Error('Ekspektasi audit duplikasi stem Al Faiz berubah; temukan '+duplicateSourceStemGroups+' kelompok duplikasi nonfigural untuk ditinjau.');
+const activeDuplicateSourceStemGroups=[...activeSourceStemMap.values()].filter(ids=>ids.length>1).length;
+if(activeDuplicateSourceStemGroups!==0)throw new Error('Mode aktif Al Faiz tidak boleh memiliki duplikasi stem; ditemukan '+activeDuplicateSourceStemGroups+' kelompok.');
+const pendingSourceStemMap=new Map();
+for(const q of pendingAlfaiz){
+  if(q.section==='TKP'||q.figureImageIndex!==undefined&&q.figureImageIndex!==null)continue;
+  const stem=String(q.question||'').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim();
+  if(pendingSourceStemMap.has(stem))pendingSourceStemMap.get(stem).push(q.id);
+  else pendingSourceStemMap.set(stem,[q.id]);
+}
+const duplicateSourceStemGroups=[...pendingSourceStemMap.values()].filter(ids=>ids.length>1).length;
+if(duplicateSourceStemGroups!==17)throw new Error('Audit harus mempertahankan 17 kelompok stem duplikat pada item pending; temukan '+duplicateSourceStemGroups+'.');
 
 const figuralItems=hard.filter(q=>String(q.veryHardType).startsWith('TIU-FIGURAL'));
 for(const q of figuralItems){
