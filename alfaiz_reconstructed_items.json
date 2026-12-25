@@ -940,6 +940,114 @@
           129
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-08-021",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 4,
+      "level": "Sumber 2024",
+      "topic": "Kalimat Efektif",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "(1) Tahun ini, Susi mulai memasuki perkuliahan semester awal. (2) Susi diterima di salah satu perguruan tinggi negeri yang ada di Lampung. (3) Lampung merupakan salah satu penghasil kopi terbesar di Indonesia. (4) Susi mengambil jurusan Pendidikan Bahasa Inggris. (5) Dia masuk ke perguruan tinggi itu melalui jalur SNBP. Kalimat yang tidak koheren ditunjukkan dengan nomor ...",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kalimat nomor 3 (\"Lampung merupakan salah satu penghasil kopi terbesar di Indonesia.\") tidak terkait langsung dengan Susi atau proses perkuliahannya. Informasi ini tidak menambah pemahaman tentang cerita utama yang berfokus pada Susi dan aktivitas kuliahnya. Oleh karena itu, kalimat ini dianggap tidak koheren dalam konteks paragraf tersebut.\nKUNCI JAWABAN: C. 3",
+      "sourcePages": {
+        "questions": [
+          132
+        ],
+        "explanations": [
+          137
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-08-022",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 7,
+      "level": "Sumber 2024",
+      "topic": "Kalimat Efektif",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "“Pembuangan tempat sampah di pinggir kota dilakukan untuk menjaga kebersihan lingkungan.” Kalimat di atas menjadi logis apabila kalimat tersebut menjadi ...",
+      "options": [
+        "Penyediaan tempat sampah di pinggir kota dilakukan untuk menjaga kebersihan lingkungan.",
+        "Pembuangan sampah di pinggir kota dilakukan untuk menjaga kebersihan lingkungan.",
+        "Pembuangan tempat sampah dilakukan untuk menjaga kebersihan lingkungan.",
+        "Untuk menjaga kebersihan lingkungan, pembuangan sampah di pinggir kota dilakukan.",
+        "Untuk menjaga kebersihan lingkungan, pembuangan sampah dilakukan."
+      ],
+      "correctIndex": 0,
+      "explanation": "Opsi A adalah yang paling logis karena menyediakan tempat sampah di pinggir kota adalah tindakan konkret yang mendukung kebersihan lingkungan. Ini memberi sarana bagi masyarakat untuk membuang sampah mereka dengan benar, yang secara langsung berkontribusi pada kebersihan. Ini membuat kalimat tersebut masuk akal dan efektif.\nKUNCI JAWABAN: A. Penyediaan tempat sampah di pinggir kota dilakukan untuk menjaga kebersihan lingkungan.",
+      "sourcePages": {
+        "questions": [
+          133
+        ],
+        "explanations": [
+          138
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-08-023",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 19,
+      "level": "Sumber 2024",
+      "topic": "Kalimat Efektif",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Peristiwa ini menunjukkan ketidakcermatan, ketergesa-gesaan, dan tidak hati-hati dalam penyusunan RUU. Kalimat di atas menjadi lebih efektif apabila ...",
+      "options": [
+        "Peristiwa ini menunjukkan ketidakcermatan, ketergesa-gesaan, dan ketidakhati-hatian dalam penyusunan RUU.",
+        "Peristiwa ini menunjukkan ketidakcermatan, ketergesa-gesaan, dan tidak hati-hati dalam penyusunan RUU.",
+        "Peristiwa ini menunjukkan tidak cermat, ketergesa-gesaan, dan tidak hati-hati dalam penyusunan RUU.",
+        "Menunjukkan ketidakcermatan, ketergesa-gesaan, dan ketidakhati-hatian dalam penyusunan RUU.",
+        "Semua benar."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kata tidak hati-hati seharusnya diubah menjadi ketidakhati-hatian agar paralel dengan imbuhan dari kata sebelumnya.\nKUNCI JAWABAN: A. Peristiwa ini menunjukkan ketidakcermatan, ketergesa-gesaan, dan ketidakhati-hatian dalam penyusunan RUU.",
+      "sourcePages": {
+        "questions": [
+          136
+        ],
+        "explanations": [
+          139
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-08-024",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 20,
+      "level": "Sumber 2024",
+      "topic": "Kalimat Efektif",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Manakah di bawah ini yang merupakan kalimat tidak mubazir ...",
+      "options": [
+        "Semua siswa-siswi Privat Al Faiz cantik-cantik dan ganteng-ganteng.",
+        "Banyak anak-anak kecil yang berenang di Bengawan Solo.",
+        "Utami tidak makan sambal karena punya penyakit lambung.",
+        "Annisa suka memakai jilbab warna merah muda.",
+        "Retnowati tidak suka buah durian."
+      ],
+      "correctIndex": 2,
+      "explanation": "Kalimat ini tidak mubazir. Ini menjelaskan alasan mengapa Utami tidak makan sambal.\nKUNCI JAWABAN: C. Utami tidak makan sambal karena punya penyakit lambung.",
+      "sourcePages": {
+        "questions": [
+          136
+        ],
+        "explanations": [
+          139
+        ]
+      }
     }
   ]
 }

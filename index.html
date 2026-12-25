@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=159;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=235;
-const ALFAIZ_REVIEW_QUEUE_COUNT=76;
-const ALFAIZ_RECONSTRUCTED_COUNT=34;
-const ALFAIZ_KNOWN_DEFECT_COUNT=80;
+const ALFAIZ_ACTIVE_COUNT=175;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=225;
+const ALFAIZ_REVIEW_QUEUE_COUNT=72;
+const ALFAIZ_RECONSTRUCTED_COUNT=38;
+const ALFAIZ_KNOWN_DEFECT_COUNT=78;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -4272,54 +4272,54 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-08-001": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      132,
-      136
+      132
     ],
     "sourceExplanationPages": [
-      137,
-      141
+      137
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 1,
+    "explanationOverride": "Menambahkan subjek setelah \"di samping rumput\" menjadikan kalimat lebih jelas dan lengkap. Hal ini membantu pembaca memahami siapa yang melakukan tindakan memberikan leguminosa, sehingga meningkatkan efektivitas kalimat.\nKUNCI JAWABAN: C. Menambahkan subjek setelah kata di samping rumput"
   },
   "ALF-TWK-08-002": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      132,
-      136
+      132
     ],
     "sourceExplanationPages": [
-      137,
-      141
+      137
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 2,
+    "explanationOverride": "Menghilangkan kata yang pada kalimat dapat menjadikan kalimat tersebut lebih jelas dan efektif dikarenakan predikat pada kalimat menjadi ada.\nKUNCI JAWABAN: B. Dihilangkan kata yang."
   },
   "ALF-TWK-08-003": {
     "correctIndex": 3,
     "sourceQuestionPages": [
-      132,
-      136
+      132
     ],
     "sourceExplanationPages": [
-      137,
-      141
+      137
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 3,
+    "explanationOverride": "Mengganti \"sebab\" dengan \"karena\". Kalimat tersebut menjadi lebih efektif dengan menggunakan \"karena\" untuk menunjukkan hubungan sebab-akibat yang lebih jelas dan alami dalam percakapan sehari-hari.\nKUNCI JAWABAN: D. Mengganti kata sebab dengan karena."
   },
   "ALF-TWK-08-006": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      132,
-      136
+      133
     ],
     "sourceExplanationPages": [
-      137,
-      141
+      137
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 6,
+    "explanationOverride": "Kalimat \"Anak-anak sedang mengantri makanan di ruang makan pagi ini.\" menjadi lebih efektif dan jelas tanpa kata \"banyak,\" karena \"anak-anak\" sudah menunjukkan pluralitas. Menghilangkan redundansi membuat kalimat lebih singkat dan langsung pada intinya, sesuai dengan prinsip kalimat efektif.\nKUNCI JAWABAN: B. Menghilangkan kata banyak."
   },
   "ALF-TIU-05-004": {
     "correctIndex": 3,
@@ -6471,6 +6471,237 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-08-005": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      132,
+      133
+    ],
+    "sourceExplanationPages": [
+      137
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 5,
+    "questionOverride": "“Untuk menghindari penyebaran COVID-19, petugas kesehatan melakukan penyuntikan vaksin dan menyemprotkan disinfektan terhadap kendaraan, fasilitas, dan tempat umum.” Kalimat di atas menjadi efektif sehingga memenuhi syarat kesejajaran jika menjadi ...",
+    "explanationOverride": "Pada opsi B menggunakan bentuk kata benda berimbuhan yang konsisten dan paralel, yaitu \"penyuntikan\" dan \"penyemprotan\". Ini membuat kalimat menjadi lebih efektif dan jelas, sesuai dengan prinsip kesejajaran.\nKUNCI JAWABAN: B. Untuk menghindari penyebaran COVID-19, petugas kesehatan melakukan penyuntikan vaksin dan penyemprotan disinfektan terhadap kendaraan, fasilitas, dan tempat umum.",
+    "optionOverrides": {
+      "0": "Untuk menghindari penyebaran COVID-19, petugas kesehatan melakukan suntik vaksin dan menyemprotkan disinfektan terhadap kendaraan, fasilitas, dan tempat umum.",
+      "1": "Untuk menghindari penyebaran COVID-19, petugas kesehatan melakukan penyuntikan vaksin dan penyemprotan disinfektan terhadap kendaraan, fasilitas, dan tempat umum.",
+      "2": "Untuk menghindari penyebaran COVID-19, petugas kesehatan suntik vaksin dan semprot disinfektan terhadap kendaraan, fasilitas, dan tempat umum.",
+      "3": "Petugas kesehatan melakukan penyuntikan vaksin dan menyemprotkan disinfektan terhadap kendaraan, fasilitas, dan tempat umum untuk menghindari penyebaran COVID-19.",
+      "4": "Penyuntikan vaksin dan menyemprotkan disinfektan terhadap kendaraan, fasilitas, dan tempat umum untuk menghindari penyebaran COVID-19."
+    }
+  },
+  "ALF-TWK-08-010": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      133
+    ],
+    "sourceExplanationPages": [
+      138
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 8,
+    "originalExtractedCorrectIndex": 4,
+    "explanationOverride": "Dalam konteks sebuah jurnal kesehatan, lebih tepat menggunakan kata kerja yang mengindikasikan informasi yang tertulis, seperti \"menyebutkan\" atau \"menyatakan.\" Benda mati seperti jurnal tidak bisa \"mengatakan\" sesuatu, karena \"mengatakan\" mengimplikasikan tindakan berbicara yang dilakukan oleh makhluk hidup.\nKUNCI JAWABAN: C. Mengatakan."
+  },
+  "ALF-TWK-08-011": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      134
+    ],
+    "sourceExplanationPages": [
+      138
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 9,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Menggantikan \"4\" menjadi \"empat\" adalah perubahan yang tepat karena itu adalah penulisan yang lebih formal dan sesuai dengan kaidah ejaan yang benar. Perubahan ini tidak hanya membuat kalimat lebih efektif tetapi juga membuatnya lebih formal dan standar secara bahasa.\nKUNCI JAWABAN: B. Mengganti 4 menjadi empat."
+  },
+  "ALF-TWK-08-012": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      134
+    ],
+    "sourceExplanationPages": [
+      138
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 10,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Menggunakan kata \"memperjuangkan\" akan membuat kalimat lebih tepat secara gramatikal dan baku secara bahasa.\nKUNCI JAWABAN: E. Menjuangkan, seharusnya memperjuangkan"
+  },
+  "ALF-TWK-08-013": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      134
+    ],
+    "sourceExplanationPages": [
+      138
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 11,
+    "originalExtractedCorrectIndex": 2,
+    "explanationOverride": "Kalimat tersebut memiliki banyak pengulangan kata yang tidak perlu seperti kata sangat dengan sekali.\nKUNCI JAWABAN: D. (4)"
+  },
+  "ALF-TWK-08-014": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      134
+    ],
+    "sourceExplanationPages": [
+      138
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 12,
+    "explanationOverride": "Kata yang dituliskan miring adalah \"mempikat.\" Ini adalah bentuk yang tidak benar.\nKUNCI JAWABAN: A. Memikat"
+  },
+  "ALF-TWK-08-015": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      134,
+      135
+    ],
+    "sourceExplanationPages": [
+      138,
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 13,
+    "originalExtractedCorrectIndex": 1,
+    "explanationOverride": "Kata \"menambah\" adalah bentuk yang tepat untuk mengisi kekosongan dalam kalimat tersebut karena kata ini adalah bentuk kerja yang tepat dengan imbuhan \"men-\" untuk menyatakan tindakan menambahkan sesuatu.\nKUNCI JAWABAN: C. Menambah"
+  },
+  "ALF-TWK-08-016": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      135
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 14,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Menghilangkan kata \"sekali\" dan \"seluruh\" akan membuat kalimat menjadi lebih ringkas dan langsung pada intinya tanpa mengorbankan makna atau kejelasan. Ini akan meningkatkan efektivitas kalimat.\nKUNCI JAWABAN: A. Sekali, seluruh.",
+    "optionOverrides": {
+      "2": "Banyak, manusia"
+    }
+  },
+  "ALF-TWK-08-017": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      135
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 15,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Kesalahan yang benar-benar ditemukan adalah pemisahan kata \"di lakukan\" seharusnya \"dilakukan\", kemudian kata \"dimalam\" menjadi dua kata terpisah seharusnya menjadi \"di malam.\"\nKUNCI JAWABAN: B. Penulisan awalan di pada \"di lakukan\" seharusnya digabung dan \"dimalam\" semestinya dipisah"
+  },
+  "ALF-TWK-08-018": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      135
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 16,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Kalimat tersebut seharusnya diakhiri dengan tanda titik bukan dengan tanda seru.\nKUNCI JAWABAN: D. Setelah kata \"tertolong\" seharusnya diberi tanda titik (.) bukan tanda seru (!).",
+    "optionOverrides": {
+      "0": "Pada awal kalimat dan akhir kalimat seharusnya diberi tanda petik (“ ”)."
+    }
+  },
+  "ALF-TWK-08-019": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      135
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 17,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Kalimat ini efektif dalam menyatakan bahwa saran akan dipertimbangkan.\nKUNCI JAWABAN: D. Saran yang dikemukakannya akan kami pertimbangkan."
+  },
+  "ALF-TWK-08-020": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      135,
+      136
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 18,
+    "originalExtractedCorrectIndex": 2,
+    "explanationOverride": "Kalimat ini efektif dalam menyampaikan urutan peristiwa yang jelas.\nKUNCI JAWABAN: A. Setelah bekerja seharian, Putri beristirahat.",
+    "optionOverrides": {
+      "0": "Setelah bekerja seharian, Putri beristirahat."
+    }
+  },
+  "ALF-TWK-08-021": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      132
+    ],
+    "sourceExplanationPages": [
+      137
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-08-022": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      133
+    ],
+    "sourceExplanationPages": [
+      138
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-08-023": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      136
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-08-024": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      136
+    ],
+    "sourceExplanationPages": [
+      139
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
   }
 });
 
@@ -6579,8 +6810,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TWK-02-021": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-02-022": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-03-011": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
-  "ALF-TWK-08-010": "Ditahan: pembahasan tidak menjelaskan persoalan kalimat tidak logis tentang kangkung.",
-  "ALF-TWK-08-020": "Ditahan: pembahasan menyebut contoh 'Utami tidak makan sambal' yang tidak sesuai dengan stem/pilihan soal.",
   "ALF-TIU-01-008": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
   "ALF-TIU-01-014": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
   "ALF-TIU-01-022": "Ditahan: ekspresi numerik/opsi mengalami OCR rusak, tercampur soal lain, atau pembahasan tidak menyelesaikan ekspresi yang tampil.",
@@ -6660,8 +6889,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:34,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:128,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:38,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:144,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));

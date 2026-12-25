@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,34,"Exactly thirty-four queue items should be reconstructed after Theme 7 source review.");
+assert.equal(reconstructedQuestions.length,38,"Exactly thirty-eight queue items should be reconstructed after Theme 8 source review.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,159,"Runtime loader did not load exactly 159 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,159,"Source-mode getter did not return 159 verified questions.");
+assert.equal(active.length,175,"Runtime loader did not load exactly 175 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,175,"Source-mode getter did not return 175 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,159,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,175,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:128,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:144,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -292,6 +292,31 @@ for(const [num,qp,ep] of [[7,[71,72],[79]],[18,[74,75],[81]],[20,[75],[82]],[21,
 
 
 
+
+const theme8Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Kalimat Efektif").sort((a,b)=>a.num-b.num);
+assert.deepEqual(theme8Questions.map(q=>q.num),Array.from({length:20},(_,i)=>i+1),"Tema 8 must follow the 20 printed questions in PDF order.");
+assert.deepEqual(theme8Questions.map(q=>q.correctIndex),[2,1,3,2,1,1,0,2,1,4,3,0,2,0,1,3,3,0,0,2],"Tema 8 keys must match the printed explanations on pages 137–139.");
+assert.deepEqual(theme8Questions.map(q=>q.id),["ALF-TWK-08-001","ALF-TWK-08-002","ALF-TWK-08-003","ALF-TWK-08-021","ALF-TWK-08-005","ALF-TWK-08-006","ALF-TWK-08-022","ALF-TWK-08-010","ALF-TWK-08-011","ALF-TWK-08-012","ALF-TWK-08-013","ALF-TWK-08-014","ALF-TWK-08-015","ALF-TWK-08-016","ALF-TWK-08-017","ALF-TWK-08-018","ALF-TWK-08-019","ALF-TWK-08-020","ALF-TWK-08-023","ALF-TWK-08-024"]);
+assert.deepEqual(theme8Questions[0].sourceQuestionPages,[132]);assert.deepEqual(theme8Questions[0].sourceExplanationPages,[137]);
+assert.deepEqual(theme8Questions[3].sourcePages,{questions:[132],explanations:[137]});
+assert.deepEqual(theme8Questions[4].sourceQuestionPages,[132,133]);assert.deepEqual(theme8Questions[4].sourceExplanationPages,[137]);
+assert.deepEqual(theme8Questions[6].sourcePages,{questions:[133],explanations:[138]});
+assert.deepEqual(theme8Questions[7].sourceQuestionPages,[133]);assert.deepEqual(theme8Questions[7].sourceExplanationPages,[138]);
+assert.deepEqual(theme8Questions[8].sourceQuestionPages,[134]);assert.deepEqual(theme8Questions[8].sourceExplanationPages,[138]);
+assert.deepEqual(theme8Questions[12].sourceQuestionPages,[134,135]);assert.deepEqual(theme8Questions[12].sourceExplanationPages,[138,139]);
+assert.deepEqual(theme8Questions[18].sourcePages,{questions:[136],explanations:[139]});
+assert.deepEqual(theme8Questions[19].sourcePages,{questions:[136],explanations:[139]});
+assert.equal(theme8Questions[1].options[1],"Dihilangkan kata yang.");
+assert.ok(theme8Questions[4].question.includes("penyuntikan vaksin")&&theme8Questions[4].options[1].includes("penyemprotan disinfektan"));
+assert.equal(theme8Questions[9].correctIndex,4);
+assert.ok(theme8Questions[11].options[0]==="Memikat"&&theme8Questions[12].options[2]==="Menambah");
+assert.ok(theme8Questions[13].correctIndex===0&&theme8Questions[14].correctIndex===1&&theme8Questions[15].correctIndex===3);
+assert.ok(theme8Questions[16].options[3].includes("Saran yang dikemukakannya")&&theme8Questions[16].correctIndex===3);
+assert.ok(theme8Questions[17].options[0]==="Setelah bekerja seharian, Putri beristirahat."&&theme8Questions[17].correctIndex===0);
+assert.ok(theme8Questions[18].question.includes("ketidakcermatan")&&theme8Questions[18].options[0].includes("ketidakhati-hatian"));
+assert.ok(theme8Questions[19].options[2].includes("Utami tidak makan sambal")&&theme8Questions[19].correctIndex===2);
+assert.ok(!quarantine["ALF-TWK-08-010"]&&!quarantine["ALF-TWK-08-020"]);
+
 const theme7Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Gagasan Utama").sort((a,b)=>a.num-b.num);
 assert.deepEqual(theme7Questions.map(q=>q.num),Array.from({length:20},(_,i)=>i+1),"Tema 7 must follow the 20 printed questions in PDF order.");
 assert.deepEqual(theme7Questions.map(q=>q.correctIndex),[2,0,4,4,2,2,2,2,3,0,2,0,1,3,0,3,0,0,0,2],"Tema 7 keys must match printed explanations on pages 126–129.");
@@ -463,10 +488,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/159 soal terverifikasi/);
-assert.match(status,/80 (?:record )?ditahan/);
-assert.match(status,/235 (?:record )?pending/);
-assert.match(status,/76 nomor antrean tersisa/);
+assert.match(status,/175 soal terverifikasi/);
+assert.match(status,/78 (?:record )?ditahan/);
+assert.match(status,/225 (?:record )?pending/);
+assert.match(status,/72 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
