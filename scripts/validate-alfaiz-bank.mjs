@@ -109,7 +109,7 @@ for (const token of [
   "30,TIU:35,TKP:45",
   "100 menit",
   "130 menit",
-  "ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length,...accepted)",
+  "ALFAIZ_BANK.splice(0,ALFAIZ_BANK.length)",
   "function getQuickStudyGuide"
 ]) {
   check(html.includes(token), `index.html is missing practice/simulation integration token: ${token}.`);
