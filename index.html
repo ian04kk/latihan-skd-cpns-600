@@ -4014,8 +4014,8 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=49;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=298;
+const ALFAIZ_ACTIVE_COUNT=59;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=288;
 const ALFAIZ_REVIEW_QUEUE_COUNT=110;
 const ALFAIZ_KNOWN_DEFECT_COUNT=93;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
@@ -4764,38 +4764,167 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "editorialCorrectionType": "ocr-punctuation-normalization",
     "editorialCorrectionNote": "Tanda baca pada opsi E diperbaiki mengikuti ejaan pada halaman soal; makna jawaban tidak diubah."
   },
-  "ALF-TKP-04-007": {
-    "correctIndex": 4,
+  "ALF-TWK-01-001": {
+    "correctIndex": 2,
     "sourceQuestionPages": [
-      390,
-      397
+      16,
+      24
     ],
     "sourceExplanationPages": [
-      398,
-      403
+      25,
+      30
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "optionScores": [
-      1,
-      3,
-      4,
-      2,
-      5
-    ],
-    "optionOverrides": {
-      "0": "Anda akan mengikuti seminar atau workshop yang membahas tentang teknologi ini. Anda akan memperhatikan penjelasan dan demonstrasi yang diberikan oleh para ahli atau pengguna teknologi ini. Anda akan mengajukan pertanyaan dan diskusi yang relevan dengan teknologi ini.",
-      "1": "Anda akan mencari literatur ilmiah atau artikel yang membahas tentang teknologi ini. Anda akan membaca dan mempelajari secara mendalam tentang prinsip kerja, manfaat, dan tantangan yang terkait dengan teknologi ini. Anda akan mencari referensi yang terpercaya dan terbaru tentang teknologi ini.",
-      "2": "Anda akan mengunjungi rumah sakit atau lembaga lain yang sudah menggunakan teknologi ini. Anda akan melihat langsung bagaimana teknologi ini digunakan dalam operasi. Anda akan berbicara dengan dokter atau staf yang menggunakan teknologi ini dan meminta pendapat dan pengalaman mereka.",
-      "3": "Anda akan mengajukan permohonan untuk mendapatkan akses ke teknologi ini. Anda akan mencoba menggunakan teknologi ini dalam operasi yang sederhana dan tidak berbahaya. Anda akan meminta bantuan atau supervisi dari dokter atau staf yang sudah berpengalaman menggunakan teknologi ini.",
-      "4": "Anda akan mengikuti kursus atau pelatihan yang mengajarkan Anda cara menggunakan teknologi ini. Anda akan mempelajari teori dan praktik yang berkaitan dengan teknologi ini. Anda akan melakukan latihan dan simulasi yang menggunakan teknologi ini."
-    },
-    "explanationOverride": "Opsi E paling tepat karena kursus atau pelatihan memberikan pembelajaran teori dan praktik, sekaligus latihan dan simulasi penggunaan teknologi. Bagi dokter spesialis bedah, pendekatan ini membangun pengetahuan, keterampilan, dan kepercayaan diri sebelum menghadapi situasi operasi yang sebenarnya.",
-    "editorialCorrectionType": "ocr-option-realignment-and-visual-transcription",
-    "editorialCorrectionNote": "OCR memecah akhir opsi B menjadi opsi C dan menggeser pilihan berikutnya. Kelima opsi dipulihkan sesuai urutan A–E pada halaman 392–393; rubrik skor dicocokkan dengan tabel pada halaman 401."
+    "explanationOverride": "Ancaman terhadap persatuan dan kesatuan bangsa tidak hanya berasal dari luar negeri, tetapi juga dari dalam negeri, seperti radikalisme, intoleransi, dan ekstremisme. Ancaman tersebut perlu dihadapi melalui tindakan nyata dalam lingkungan sosial. Membuka ruang diskusi dan dialog antarumat beragama untuk membahas isu sosial yang sensitif serta memperkuat toleransi merupakan tindakan yang sesuai. Kunci C."
   },
-  "ALF-TKP-04-011": {
+  "ALF-TWK-01-002": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      16,
+      24
+    ],
+    "sourceExplanationPages": [
+      25,
+      30
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "explanationOverride": "Pilihan B merupakan tindakan warga negara yang sesuai, yaitu menciptakan suasana demokratis dan berkeadilan dalam kehidupan sehari-hari. Dalam pembahasan sumber, opsi A, C, D, dan E dikategorikan sebagai tindakan pemerintah. Kunci B."
+  },
+  "ALF-TWK-02-002": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      33,
+      40
+    ],
+    "sourceExplanationPages": [
+      41,
+      45
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "explanationOverride": "Pasal 1 ayat (1) UUD NRI Tahun 1945 menyatakan bahwa Indonesia adalah negara kesatuan yang berbentuk republik. Dalam sistem pemerintahan tersebut, menteri-menteri negara bertanggung jawab kepada Presiden. Kunci C."
+  },
+  "ALF-TWK-03-003": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      48,
+      56
+    ],
+    "sourceExplanationPages": [
+      57,
+      62
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-05-003": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      88,
+      96
+    ],
+    "sourceExplanationPages": [
+      97,
+      101
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Seorang siswa bernama Siti selalu membuang sampah pada tempatnya dan sering mengajak teman-temannya untuk menjaga kebersihan lingkungan sekolah. Ia juga selalu mematuhi aturan-aturan yang berlaku di sekolah dan aktif dalam kegiatan kebersihan yang diadakan oleh sekolah. Berdasarkan narasi tersebut, upaya yang dilakukan Siti untuk mengembangkan rasa tanggung jawabnya adalah...",
+    "optionOverrides": {
+      "1": "Melakukan hal-hal yang memerlukan tanggung jawab secara terus-menerus"
+    },
+    "explanationOverride": "Jawaban yang tepat adalah A, yaitu membiasakan diri untuk mematuhi aturan-aturan sekolah. Siti membuang sampah pada tempatnya, mengajak teman-temannya menjaga kebersihan, mematuhi aturan sekolah, dan aktif dalam kegiatan kebersihan. Kebiasaan tersebut menunjukkan tanggung jawab yang dibangun melalui kepatuhan terhadap aturan. Kunci A."
+  },
+  "ALF-TWK-06-006": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      105,
+      110
+    ],
+    "sourceExplanationPages": [
+      111,
+      116
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Kasus tambang timah 271 T mencuat ke publik karena dugaan adanya pelanggaran dalam proses penambangan dan distribusi timah. Pemerintah memiliki kewenangan untuk menangani kasus ini melalui berbagai mekanisme hukum dan administratif. Salah satu langkah yang dapat dilakukan pemerintah untuk menangani kasus ini adalah..."
+  },
+  "ALF-TWK-06-008": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      105,
+      110
+    ],
+    "sourceExplanationPages": [
+      111,
+      116
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Dalam upaya menjaga persatuan dan kesatuan bangsa, setiap warga negara berhak dan wajib berpartisipasi dalam kegiatan bela negara. Salah satu bentuk tindakan bela negara dalam aspek sosial budaya adalah..."
+  },
+  "ALF-TWK-07-005": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      119,
+      125
+    ],
+    "sourceExplanationPages": [
+      126,
+      129
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "questionOverride": "Dari uji praklinik maupun klinik dapat disimpulkan bahwa pare sangat berpeluang dijadikan sumber fitofarmaka antidiabetes. Penelitian pare sebagai antidiabetes diawali dengan pembuktian secara alamiah mengenai kemampuannya menurunkan kadar glukosa darah pada hewan uji dalam kondisi normal maupun diabetes. Dilaporkan, ekstrak air buah pare menunjukkan efek hipoglikemik (menurunkan kadar glukosa darah) pada orang normal maupun diabetes yang diinduksi streptozotosin. Gagasan yang terkandung dalam penggalan wacana tersebut ialah...",
+    "explanationOverride": "Gagasan utama terdapat pada awal paragraf (deduktif), yaitu hasil uji praklinik dan klinik tentang pare. Kalimat-kalimat berikutnya menjelaskan hasil pengujian tersebut. Kunci C."
+  },
+  "ALF-TIU-07-004": {
     "correctIndex": 4,
+    "sourceQuestionPages": [
+      246,
+      251
+    ],
+    "sourceExplanationPages": [
+      252,
+      260
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "explanationOverride": "Gunakan perbandingan senilai karena jarak tempuh berbanding lurus dengan jumlah bensin. Dengan 30 liter untuk 450 km, maka untuk 3 liter diperoleh x = (450 × 3) ÷ 30 = 45 km. Jadi, jarak yang dapat ditempuh adalah 45 km. Kunci E."
+  },
+  "ALF-TIU-10-015": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      304,
+      311
+    ],
+    "sourceExplanationPages": [
+      312,
+      327
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "explanationOverride": "Tempatkan Qonita pada urutan kedua dan Ulfa pada urutan keenam. Karena Sania hanya dapat dikunjungi setelah Rendra dan Tomy, sedangkan Tomy harus dikunjungi setelah Putu, Putu harus berada pada urutan pertama. Rendra dan Tomy menempati urutan ketiga dan keempat. Dengan demikian, rumah pada urutan pertama dan ketiga adalah Putu dan Rendra. Kunci C."
+  },
+  "ALF-TIU-10-018": {
+    "correctIndex": 3,
+    "originalExtractedCorrectIndex": 2,
+    "sourceQuestionPages": [
+      304,
+      311
+    ],
+    "sourceExplanationPages": [
+      312,
+      327
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "explanationOverride": "Shalza menempati ruang O karena alergi asap rokok. Rifki, Flandy, dan Ma'ruf adalah perokok, sehingga ketiganya ditempatkan pada ruang K, L, dan M. Pingkan memiliki suara keras, sedangkan Ma'ruf tidak menyukai suara yang mengganggu pekerjaannya; karena itu Pingkan tidak ditempatkan di ruang N. Susunan pada pembahasan sumber menempatkan Pingkan di ruang P dan Gilang di ruang N. Dengan demikian, pernyataan yang salah adalah 'Pingkan menempati ruang N'. Kunci D."
+  },
+  "ALF-TKP-04-009": {
+    "correctIndex": 1,
     "sourceQuestionPages": [
       390,
       397
@@ -4807,22 +4936,13 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
     "optionScores": [
-      1,
-      2,
-      3,
       4,
-      5
+      5,
+      3,
+      2,
+      1
     ],
-    "optionOverrides": {
-      "0": "Menyusun materi atau topik yang sesuai dengan latar belakang, minat, atau tujuan dari peserta diskusi dan sharing session tersebut.",
-      "1": "Menyajikan materi atau topik yang berisi tentang konsep-konsep, teori-teori, atau metode-metode dasar dari data science.",
-      "2": "Menyampaikan materi atau topik yang berisi tentang pengalaman-pengalaman, proyek-proyek, atau hasil-hasil penelitian dari data science.",
-      "3": "Membahas materi atau topik yang berisi tentang tantangan-tantangan, isu-isu, atau perkembangan-perkembangan terkini dari data science.",
-      "4": "Menggabungkan materi atau topik yang berisi tentang aspek-aspek teoritis, praktis, dan aktual dari data science."
-    },
-    "explanationOverride": "Opsi E paling tepat karena menggabungkan aspek teoritis, praktis, dan aktual dalam materi data science. Kombinasi tersebut membantu Tia menyampaikan pengetahuan, keterampilan, dan pengalaman secara luas serta memberikan wawasan yang relevan dan bermanfaat bagi peserta diskusi.",
-    "editorialCorrectionType": "ocr-contamination-cleanup-and-visual-transcription",
-    "editorialCorrectionNote": "Opsi A–E dipulihkan dari halaman 395 PDF karena OCR kehilangan huruf/tanda baca dan menyambungkan fragmen teks ke opsi E; kunci dan rubrik mengikuti tabel skor halaman 402."
+    "explanationOverride": "Opsi B merupakan pilihan terbaik karena menunjukkan sikap profesional dan etis dalam menjaga integritas serta kualitas data dan informasi. Penggunaan metode yang sesuai, standar, dan teruji dalam mengolah serta menganalisis data membantu memastikan hasil analisis akurat, valid, reliabel, dan relevan dengan tujuan analisis. Rubrik skor sumber: A=4, B=5, C=3, D=2, E=1."
   }
 });
 
@@ -5040,7 +5160,7 @@ async function loadAlfaizBank(){
    if(knownDefectIds.has(item.id)){quarantined.push(item.id);continue;}
    if(!verifiedIds.has(item.id)){pending.push(item.id);continue;}
    const evidence=ALFAIZ_SOURCE_VERIFIED_RECORDS[item.id];
-   if(!evidence||evidence.visualVerified!==true||evidence.verificationMethod!=='visual-pdf-page-review'||evidence.correctIndex!==item.correctIndex||!Array.isArray(evidence.sourceQuestionPages)||evidence.sourceQuestionPages.length!==2||!Array.isArray(evidence.sourceExplanationPages)||evidence.sourceExplanationPages.length!==2||[...evidence.sourceQuestionPages,...evidence.sourceExplanationPages].some(v=>!Number.isInteger(v)||v<1))throw new Error('Bukti verifikasi stem/kunci/pembahasan tidak valid pada '+item.id+'.');
+   if(!evidence||evidence.visualVerified!==true||evidence.verificationMethod!=='visual-pdf-page-review'||(evidence.correctIndex!==item.correctIndex&&evidence.originalExtractedCorrectIndex!==item.correctIndex)||!Array.isArray(evidence.sourceQuestionPages)||evidence.sourceQuestionPages.length!==2||!Array.isArray(evidence.sourceExplanationPages)||evidence.sourceExplanationPages.length!==2||[...evidence.sourceQuestionPages,...evidence.sourceExplanationPages].some(v=>!Number.isInteger(v)||v<1))throw new Error('Bukti verifikasi stem/kunci/pembahasan tidak valid pada '+item.id+'.');
    let sourceOptions=item.options.slice();
    if(evidence.stripOptionScoreSuffixes)sourceOptions=sourceOptions.map(value=>value.replace(/\s+\([1-5]\)\s*$/u,''));
    if(evidence.optionOverrides)for(const [index,value] of Object.entries(evidence.optionOverrides)){const optionIndex=Number(index);if(!Number.isInteger(optionIndex)||optionIndex<0||optionIndex>=5||typeof value!=='string'||!value.trim())throw new Error('Koreksi opsi sumber tidak valid pada '+item.id+'.');sourceOptions[optionIndex]=value;}
