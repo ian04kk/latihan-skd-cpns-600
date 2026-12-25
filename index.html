@@ -3067,16 +3067,16 @@ function veryHardTiuExpanded(q,seed,topic){
       const candidates=[answer+first,Math.max(1,answer-first),answer+factor,Math.max(1,answer-factor*2)].map(String);
       const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
       let distractorOffset=1;while(wrong.length<4){const candidate=String(answer+factor*10+first+distractorOffset++);if(candidate!==String(answer)&&!wrong.includes(candidate))wrong.push(candidate);}
-      const stem='Perbandingan dua komponen adalah '+first+' : '+second+'. Kedua suku dikalikan dengan bilangan bulat positif yang sama sehingga suku kedua menjadi '+targetSecond+'. Nilai suku pertama pada perbandingan yang setara adalah ...';
-      const explanation='Faktor pengali = '+targetSecond+' ÷ '+second+' = '+factor+'. Faktor yang sama harus diterapkan pada suku pertama: '+first+' × '+factor+' = '+answer+'. Perbandingan setaranya adalah '+answer+' : '+targetSecond+'.';
+      const stem='Perbandingan dua komponen adalah '+first+':'+second+'.' Kedua suku dikalikan dengan bilangan bulat positif yang sama sehingga suku kedua menjadi '+targetSecond+'. Nilai suku pertama pada perbandingan yang setara adalah ...';
+      const explanation='Faktor pengali = '+targetSecond+' ÷ '+second+' = '+factor+'. Faktor yang sama harus diterapkan pada suku pertama: '+first+' × '+factor+' = '+answer+'. Perbandingan setaranya adalah '+answer+':'+targetSecond+'.'';
       return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pengali dari suku yang diketahui, kemudian kalikan suku lainnya dengan faktor identik. Jangan mengubah hanya satu suku karena perbandingan harus tetap setara.','TIU-RATIO-MULTIPLICATION','Perbandingan kuantitatif: perkalian setara',undefined,{first,second,factor,targetSecond,answer});
     }
     const factor=3+(seed%8),first=5+(Math.floor(seed/8)%9),second=7+(Math.floor(seed/72)%11);
     const sourceFirst=first*factor,sourceSecond=second*factor,answer=second;
     const candidates=[answer+1,Math.max(1,answer-1),answer+factor,Math.max(1,answer-factor)].map(String);
     const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
-    const stem='Perbandingan dua besaran adalah '+sourceFirst+' : '+sourceSecond+'. Kedua suku dibagi dengan bilangan bulat positif yang sama sehingga suku pertama menjadi '+first+'. Nilai suku kedua pada perbandingan setara yang telah disederhanakan adalah ...';
-    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor+'. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Perbandingan sederhananya adalah '+first+' : '+answer+'.';
+    const stem='Perbandingan dua besaran adalah '+sourceFirst+':'+sourceSecond+'.' Kedua suku dibagi dengan bilangan bulat positif yang sama sehingga suku pertama menjadi '+first+'. Nilai suku kedua pada perbandingan setara yang telah disederhanakan adalah ...';
+    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor+'. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Perbandingan sederhananya adalah '+first+':'+answer+'.'';
     return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pembagi dari suku pertama, lalu bagi suku kedua dengan faktor yang sama. Perbandingan tetap setara karena kedua suku diubah secara proporsional.','TIU-RATIO-DIVISION','Perbandingan kuantitatif: pembagian setara',undefined,{sourceFirst,sourceSecond,factor,first,second:answer,answer});
   }
   if(topic.includes('perbandingan')&&pick('ratio-rate-variant',3)!==2){
