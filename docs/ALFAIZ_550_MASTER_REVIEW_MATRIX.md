@@ -1,0 +1,74 @@
+# Al Faiz 2024 — canonical 550-source-item status matrix
+
+This matrix resolves runtime record IDs to the **printed source question number**, using `sourceQuestionNumber` overrides for shifted OCR IDs and the `num` field for independent reconstructions. It is not a new verification pass; existing visual verification provenance is carried through.
+
+## Unique source-question status
+
+| Status | Unique source items |
+|---|---:|
+| Active and visually verified | **175** |
+| Known-defect quarantine | **76** |
+| Pending OCR/source verification | **227** |
+| Reconstruction queue (TIU/TKP) | **72** |
+| **Total** | **550** |
+
+The runtime still has **78 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (78 quarantine IDs / 225 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
+
+## Runtime-to-source ID aliases
+
+The 38 independent reconstruction records are not 38 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
+
+## By section
+
+| Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
+|---|---:|---:|---:|---:|---:|
+| TIU | 275 | 15 | 50 | 172 | 38 |
+| TKP | 90 | 16 | 14 | 26 | 34 |
+| TWK | 185 | 144 | 12 | 29 | 0 |
+
+## By theme
+
+| Section | Theme | Total | Active | Quarantine | Pending OCR | Reconstruction |
+|---|---:|---:|---:|---:|---:|---:|
+| TIU | 1 | 30 | 0 | 8 | 7 | 15 |
+| TIU | 2 | 28 | 0 | 6 | 17 | 5 |
+| TIU | 3 | 30 | 0 | 7 | 22 | 1 |
+| TIU | 4 | 20 | 0 | 2 | 17 | 1 |
+| TIU | 5 | 30 | 1 | 4 | 23 | 2 |
+| TIU | 6 | 27 | 0 | 14 | 6 | 7 |
+| TIU | 7 | 25 | 5 | 5 | 13 | 2 |
+| TIU | 8 | 20 | 0 | 0 | 20 | 0 |
+| TIU | 9 | 20 | 0 | 0 | 18 | 2 |
+| TIU | 10 | 30 | 9 | 2 | 18 | 1 |
+| TIU | 11 | 15 | 0 | 2 | 11 | 2 |
+| TKP | 1 | 15 | 4 | 2 | 1 | 8 |
+| TKP | 2 | 15 | 0 | 2 | 8 | 5 |
+| TKP | 3 | 15 | 5 | 3 | 4 | 3 |
+| TKP | 4 | 15 | 7 | 3 | 3 | 2 |
+| TKP | 5 | 15 | 0 | 2 | 4 | 9 |
+| TKP | 6 | 15 | 0 | 2 | 6 | 7 |
+| TWK | 1 | 25 | 7 | 2 | 16 | 0 |
+| TWK | 2 | 25 | 6 | 9 | 10 | 0 |
+| TWK | 3 | 25 | 22 | 0 | 3 | 0 |
+| TWK | 4 | 25 | 25 | 0 | 0 | 0 |
+| TWK | 5 | 25 | 24 | 1 | 0 | 0 |
+| TWK | 6 | 20 | 20 | 0 | 0 | 0 |
+| TWK | 7 | 20 | 20 | 0 | 0 | 0 |
+| TWK | 8 | 20 | 20 | 0 | 0 | 0 |
+
+## Per-item matrix
+
+`alfaiz_550_master_review_matrix.csv` has 550 unique rows with:
+- printed question number and PDF page locators for question/explanation;
+- unique source status, active runtime record ID and key index;
+- raw quarantined alias IDs, reasons and whether a corrected active record supersedes them;
+- OCR match ID, similarity, parsed option count, candidate key and extraction method;
+- flags for missing stems, non-five option parses, missing/sequential keys, key mismatch, missing explanation and low stem similarity;
+- next required source-review action.
+
+## Interpretation
+
+- Status is assigned at the **unique printed source question** level, not by counting runtime IDs.
+- An active runtime record with a source-number override is mapped to the printed question number rather than its trailing ID digits.
+- `sequential-ocr` is only an OCR sequence candidate, not visual confirmation of a key.
+- This is a source-review control matrix, not a substitute for PDF inspection and not permission to activate OCR-only candidates.
