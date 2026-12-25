@@ -47,7 +47,7 @@ const all=[...BANK,...ENRICHMENT_BANK,...TWK_ENRICHMENT_BANK,...online,...alfaiz
 const removedTiuAnalogy=BANK.filter(q=>q.section==='TIU'&&q.topic==='Analogi Kata dan Kalimat');
 const removedTiuAnalogyIds=new Set(removedTiuAnalogy.map(q=>q.id));
 if(removedTiuAnalogy.length!==17||removedTiuAnalogyIds.size!==17)throw new Error('Jumlah soal Analogi Kata dan Kalimat yang dicoret dari kurikulum harus tepat 17 record.');
-const activeAll=all.filter(q=>!removedTiuAnalogyIds.has(q.id));
+
 
 const inventory={
   core:BANK.length,
@@ -83,8 +83,13 @@ if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemuk
 const sandbox={shuffle:items=>items.slice()};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
 const api=sandbox.__api;
+const removedFiguralOdd=BANK.filter(q=>q.section==='TIU'&&api.createVeryHardVersion(q).veryHardType==='TIU-FIGURAL-ODD');
+if(removedFiguralOdd.length!==1)throw new Error('Harus ada tepat satu record tipe Ketidaksamaan figural lama yang dicoret.');
+const removedSyllabusIds=new Set([...removedTiuAnalogyIds,...removedFiguralOdd.map(q=>q.id)]);
+if(removedSyllabusIds.size!==18)throw new Error('Jumlah butir submateri yang dicoret tidak sesuai inventaris.');
+const activeAll=all.filter(q=>!removedSyllabusIds.has(q.id));
 const hard=activeAll.map(q=>api.createVeryHardVersion(q));
-if(hard.length!==668||activeAll.some(q=>removedTiuAnalogyIds.has(q.id)))throw new Error('Jumlah pool aktif SKD 2026 harus 668; 17 soal Analogi Kata dan Kalimat yang dicoret tidak boleh masuk latihan atau CAT.');
+if(hard.length!==667||activeAll.some(q=>removedSyllabusIds.has(q.id)))throw new Error('Jumlah pool aktif SKD 2026 harus 667; 17 soal analogi verbal dan satu soal ketidaksamaan figural yang dicoret tidak boleh masuk latihan atau CAT.');
 if(api.CAT_SECTION_COUNTS.TWK!==30||api.CAT_SECTION_COUNTS.TIU!==35||api.CAT_SECTION_COUNTS.TKP!==45||api.CAT_TOTAL_QUESTIONS!==110)throw new Error('Konfigurasi CAT 2026 tidak sama dengan komposisi 30/35/45 atau total 110.');
 if(api.CAT_DURATION_MINUTES!==100||api.CAT_DURATION_NETRA_MINUTES!==130)throw new Error('Durasi CAT umum/netra tidak sesuai ketentuan 2026.');
 if(api.CAT_PASSING_THRESHOLDS.general.TWK!==65||api.CAT_PASSING_THRESHOLDS.general.TIU!==80||api.CAT_PASSING_THRESHOLDS.general.TKP!==166||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].total!==311||api.CAT_PASSING_THRESHOLDS['cumlaude-diaspora'].TIU!==85||api.CAT_PASSING_THRESHOLDS['disability-papua'].total!==286||api.CAT_PASSING_THRESHOLDS['disability-papua'].TIU!==60)throw new Error('Acuan ambang batas kebutuhan umum/khusus SKD 2026 tidak sesuai.');
@@ -475,7 +480,7 @@ if(optionLengthErrors.length)throw new Error('Keseimbangan opsi gagal pada '+opt
 const selected=api.getChallengeQuestionBank(hard);
 if(selected.length!==hard.length)throw new Error('Mode semua Sangat Sulit tidak menyertakan seluruh bank.');
 if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Error('Ada soal non-Sangat-Sulit dalam bank aktif.');
-if(sections.TWK!==245||sections.TIU!==217||sections.TKP!==206)throw new Error('Distribusi pool aktif SKD 2026 berubah setelah pengecualian submateri yang dicoret.');
+if(sections.TWK!==245||sections.TIU!==216||sections.TKP!==206)throw new Error('Distribusi pool aktif SKD 2026 berubah setelah pengecualian submateri yang dicoret.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
