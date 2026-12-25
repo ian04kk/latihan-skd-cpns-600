@@ -24,7 +24,8 @@ KUNCI JAWABAN: C. Bencana banjir lumpur menimbulkan berbagai penyakit.","","visu
 "ALF-TWK-08-001","TWK","2","C","132","137","","","","","visual-source-repair","Cetak no.1: kunci C dan pembahasan halaman 137 dipasangkan ke soal halaman 132.","1"
 "ALF-TWK-08-002","TWK","1","B","132","137","","","","","visual-source-repair","Cetak no.2: kunci B dan pembahasan halaman 137.","2"
 "ALF-TWK-08-003","TWK","3","D","132","137","","","","","visual-source-repair","Cetak no.3: kunci D dan pembahasan halaman 137.","3"
-"ALF-TWK-08-006","TWK","1","B","133","137","","","","","visual-source-repair","Cetak no.6: pengulangan 'banyak anak-anak' dan kunci B dikonfirmasi.","6"
+"ALF-TWK-08-006","TWK","1","B","133","137","","","Kalimat ""Anak-anak sedang mengantri makanan di ruang makan pagi ini."" menjadi lebih efektif dan jelas tanpa kata ""banyak,"" karena ""anak-anak"" sudah menunjukkan pluralitas. Menghilangkan redundansi membuat kalimat lebih singkat dan langsung pada intinya, sesuai dengan prinsip kalimat efektif.
+KUNCI JAWABAN: B. Menghilangkan kata banyak.","","visual-source-repair","Cetak no.6: pengulangan 'banyak anak-anak' dan kunci B dikonfirmasi.","6"
 "ALF-TIU-05-004","TIU","3","D","207-213","214-230","","","","","visual-source-review","Verifikasi visual terhadap halaman PDF sumber.",""
 "ALF-TIU-07-021","TIU","0","A","246-251","252-260","","","","","visual-source-review","Verifikasi visual terhadap halaman PDF sumber.",""
 "ALF-TIU-10-001","TIU","2","C","304-311","312-327","","","","","visual-source-review","Verifikasi visual terhadap halaman PDF sumber.",""
@@ -250,7 +251,7 @@ KUNCI JAWABAN: A. Sekali, seluruh.","{""2"":""Banyak, manusia""}","visual-source
 "ALF-TWK-08-017","TWK","1","B","135","139","","","Kesalahan yang benar-benar ditemukan adalah pemisahan kata ""di lakukan"" seharusnya ""dilakukan"", kemudian kata ""dimalam"" menjadi dua kata terpisah seharusnya menjadi ""di malam.""
 KUNCI JAWABAN: B. Penulisan awalan di pada ""di lakukan"" seharusnya digabung dan ""dimalam"" semestinya dipisah","","visual-source-repair","Cetak no.15: key D→B; ejaan 'dilakukan' dan 'di malam'.","15"
 "ALF-TWK-08-018","TWK","3","D","135","139","","","Kalimat tersebut seharusnya diakhiri dengan tanda titik bukan dengan tanda seru.
-KUNCI JAWABAN: D. Setelah kata ""tertolong"" seharusnya diberi tanda titik (.) bukan tanda seru (!).","","visual-source-repair","Cetak no.16: key A→D; gunakan tanda titik setelah 'tertolong'.","16"
+KUNCI JAWABAN: D. Setelah kata ""tertolong"" seharusnya diberi tanda titik (.) bukan tanda seru (!).","{""0"":""Pada awal kalimat dan akhir kalimat seharusnya diberi tanda petik (“ ”).""}","visual-source-repair","Cetak no.16: key A→D; gunakan tanda titik setelah 'tertolong'.","16"
 "ALF-TWK-08-019","TWK","3","D","135","139","","","Kalimat ini efektif dalam menyatakan bahwa saran akan dipertimbangkan.
 KUNCI JAWABAN: D. Saran yang dikemukakannya akan kami pertimbangkan.","","visual-source-repair","Cetak no.17: key A→D; kalimat saran dipertimbangkan adalah efektif.","17"
 "ALF-TWK-08-020","TWK","0","A","135-136","139","","","Kalimat ini efektif dalam menyampaikan urutan peristiwa yang jelas.
