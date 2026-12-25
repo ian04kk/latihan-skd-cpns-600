@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=94;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=277;
-const ALFAIZ_REVIEW_QUEUE_COUNT=88;
-const ALFAIZ_RECONSTRUCTED_COUNT=22;
-const ALFAIZ_KNOWN_DEFECT_COUNT=91;
+const ALFAIZ_ACTIVE_COUNT=115;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=266;
+const ALFAIZ_REVIEW_QUEUE_COUNT=82;
+const ALFAIZ_RECONSTRUCTED_COUNT=28;
+const ALFAIZ_KNOWN_DEFECT_COUNT=87;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -4051,54 +4051,50 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-04-002": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      70,
-      77
+      70
     ],
     "sourceExplanationPages": [
-      78,
-      83
+      78
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 2
   },
   "ALF-TWK-04-004": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      70,
-      77
+      71
     ],
     "sourceExplanationPages": [
-      78,
-      83
+      78
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 4
   },
   "ALF-TWK-04-005": {
     "correctIndex": 1,
     "sourceQuestionPages": [
-      70,
-      77
+      71
     ],
     "sourceExplanationPages": [
-      78,
-      83
+      78
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 5
   },
   "ALF-TWK-04-006": {
     "correctIndex": 3,
     "sourceQuestionPages": [
-      70,
-      77
+      71
     ],
     "sourceExplanationPages": [
-      79,
-      83
+      79
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 6
   },
   "ALF-TWK-05-005": {
     "correctIndex": 2,
@@ -5469,6 +5465,302 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "optionOverrides": {
       "4": "Warisan budaya Indonesia hanya merupakan bagian dari tradisi budaya Indonesia dan tidak memiliki peran dalam membangun identitas nasional Indonesia"
     }
+  },
+  "ALF-TWK-04-001": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      70
+    ],
+    "sourceExplanationPages": [
+      78
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 1,
+    "questionOverride": "Keragaman budaya merupakan kekayaan yang dimiliki oleh suatu bangsa, setiap daerah di Indonesia memiliki budaya yang berbeda-beda. Hal ini termasuk adat istiadat, tata cara, makanan, pakaian, bahasa dan sebagainya. Namun bagaimana keragaman budaya dapat mempengaruhi nasionalisme di Indonesia...",
+    "explanationOverride": "Budaya mengajarkan nilai-nilai luhur yang memiliki keunikan dan kegunaannya masing-masing. Hal ini yang meningkatkan rasa bangga bangsa Indonesia yang kemudian menumbuhkan rasa cinta tanah air dan tentunya menyadarkan masyarakat untuk membangun rasa toleransi terhadap perbedaan dan memperkuat persatuan nasional.\nJAWABAN: C"
+  },
+  "ALF-TWK-04-003": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      70
+    ],
+    "sourceExplanationPages": [
+      78
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 3,
+    "questionOverride": "Di masyarakat yang multikultur seperti Indonesia, keberadaan golongan atau kelompok dengan latar belakang kepentingan yang berbeda-beda merupakan hal yang biasa terjadi. Keberagaman kepentingan tersebut dapat menjadi salah satu faktor yang dapat memperkokoh persatuan NKRI karena... (TWK CPNS 2023)",
+    "explanationOverride": "Keberagaman kepentingan dan tujuan dalam masyarakat multikultur dapat memperkuat prinsip-prinsip demokrasi. Dalam demokrasi, berbagai kepentingan diakomodasi melalui dialog, diskusi, dan kompromi. Proses ini memerlukan penghargaan terhadap perbedaan dan kesediaan untuk bekerja sama demi kepentingan bersama. Dengan demikian, keberagaman tersebut dapat memperkokoh persatuan dan kesatuan NKRI karena semua golongan merasa didengar dan dihargai, yang pada akhirnya memperkuat kohesi sosial.\nJAWABAN: D",
+    "optionOverrides": {
+      "2": "Persatuan dan kesatuan bangsa merupakan hal mustahil yang akan terjadi di negara yang multikultur",
+      "3": "Keberagaman kepentingan dan tujuan akan makin menguatkan prinsip-prinsip demokrasi",
+      "4": "Perbedaan kepentingan dan golongan menjadi penyebab utama sulitnya pencapaian persatuan"
+    }
+  },
+  "ALF-TWK-04-009": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      72
+    ],
+    "sourceExplanationPages": [
+      79
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 8,
+    "originalExtractedCorrectIndex": 0,
+    "questionOverride": "Ketika Indonesia memproklamasikan kemerdekaannya pada tahun 1945, banyak pihak meragukan kemampuan bangsa Indonesia untuk mempertahankan kemerdekaan tersebut. Namun, faktanya Indonesia berhasil mempertahankan kemerdekaannya dari berbagai tantangan dan ancaman yang datang dari dalam dan luar negeri. Apa yang menjadi faktor kunci dalam mempertahankan kemerdekaan Indonesia...",
+    "explanationOverride": "Dengan kita mempertahankan kemerdekaan yang artinya kita turut mewujudkan cita-cita, visi dan tujuan bangsa yang dulu telah diperjuangkan oleh para pahlawan. Tujuan kita sekarang adalah menjaga martabat bangsa dimata dunia dan tentunya memiliki rasa yang kuat untuk menjaga kesatuan dan persatuan bangsa Indonesia.\nJAWABAN: C"
+  },
+  "ALF-TWK-04-010": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      72
+    ],
+    "sourceExplanationPages": [
+      79
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 9,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Kata kunci pada soal ini adalah Bagaimanakah Tuan-tuan? Untuk penyelesaiannya saya minta dengan hormat yang setuju yang menerima, berdiri. Maka hal ini menunjukkan sikap demokratis.\nJAWABAN: A",
+    "optionOverrides": {
+      "1": "Patriotik",
+      "2": "Religius",
+      "3": "Nasionalis",
+      "4": "Kharismatik"
+    }
+  },
+  "ALF-TWK-04-011": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      72
+    ],
+    "sourceExplanationPages": [
+      79
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 10,
+    "explanationOverride": "Pada masa Orde Baru, Pancasila digunakan sebagai alat kekuasaan dan tidak sebagai landasan pemikiran dan pedoman hidup bagi masyarakat. Hal ini membatasi kebebasan warga negara dalam menjalani kehidupannya dan tidak sejalan dengan konsep demokrasi. Untuk mengatasi masalah ini, penting bagi masyarakat untuk memahami Pancasila sebagai landasan pemikiran dan pedoman yang sesuai dengan kehidupan bangsa, bukan sebagai alat kekuasaan yang membatasi kebebasan warga negara. Jika masyarakat memahami Pancasila sebagai landasan pemikiran dan pedoman hidup yang sesuai dengan kehidupan bangsa, Pancasila akan berfungsi sebagai dasar dalam membangun kepribadian bangsa yang kuat dan membantu mengatasi permasalahan di masyarakat melalui musyawarah dan konsensus.\nJAWABAN: D"
+  },
+  "ALF-TWK-04-012": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      72
+    ],
+    "sourceExplanationPages": [
+      80
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 11,
+    "originalExtractedCorrectIndex": 2,
+    "explanationOverride": "Kehidupan masyarakat yang menekankan pada toleransi yang kuat. Dalam kebudayaan Indonesia, toleransi merupakan hal yang sangat penting dan diterapkan dalam kehidupan masyarakat. Dengan adanya toleransi, maka akan tercipta suasana yang damai dan harmoni antar masyarakat yang berbeda latar belakang dan budaya. Oleh karena itu, toleransi menjadi ciri khas kebudayaan Indonesia yang perlu diterapkan dalam kehidupan bersama.\nJAWABAN: D"
+  },
+  "ALF-TWK-04-013": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      72,
+      73
+    ],
+    "sourceExplanationPages": [
+      80
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 12,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Melestarikan budaya adalah proses untuk menjaga dan mempertahankan budaya yang dimiliki oleh suatu masyarakat agar tidak hilang dan tetap eksis pada generasi berikutnya. Ini sangat penting karena budaya merupakan bagian integral dari identitas suatu masyarakat dan memainkan peran penting dalam membentuk jati diri dan memperkuat rasa kebersamaan. Oleh karena itu, melestarikan budaya yang dimiliki pada generasi penerus sangat penting untuk memastikan bahwa budaya tersebut tetap diteruskan dan diakui oleh generasi berikutnya.\nJAWABAN: C"
+  },
+  "ALF-TWK-04-014": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      73
+    ],
+    "sourceExplanationPages": [
+      80
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 13,
+    "originalExtractedCorrectIndex": 2,
+    "explanationOverride": "Kelompok separatisme adalah kelompok yang memiliki pandangan bahwa suatu wilayah atau daerah harus memisahkan diri dari negara atau pemerintahan yang saat ini menguasainya dan membentuk pemerintahan atau negara baru yang merdeka. Kelompok ini sering menuntut pemisahan wilayah melalui cara yang bersifat radikal atau konfrontatif. Kelompok separatisme dapat muncul karena berbagai alasan, seperti perbedaan etnis, agama, bahasa, dan kebudayaan. Kelompok ini dapat menimbulkan ancaman bagi kedaulatan dan kestabilan negara, karena dapat mengarah pada perpecahan dan konflik dalam masyarakat. Oleh karena itu, pemerintah harus berhati-hati dan memperlakukan isu ini dengan bijak dan solusi yang tepat.\nJAWABAN: D"
+  },
+  "ALF-TWK-04-015": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      73
+    ],
+    "sourceExplanationPages": [
+      80
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 14,
+    "explanationOverride": "Upaya untuk menghindari pengaruh asing yang dapat mengikis keragaman budaya masyarakat Indonesia adalah memantapkan budaya nasional dan mengaktualisasi budaya daerah dalam berbagai kesempatan. Ini membantu untuk memperkuat identitas budaya dan mempertahankan kekayaan budaya setempat.\nJAWABAN: C"
+  },
+  "ALF-TWK-04-016": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      73,
+      74
+    ],
+    "sourceExplanationPages": [
+      80
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 15,
+    "explanationOverride": "Nilai Integritas yang ditunjukkan oleh Ki Hajar Dewantara adalah memiliki rasa Kepedulian terhadap Pendidikan bagi masyarakat pribumi. Kepedulian sendiri termasuk dalam aspek SIKAP INTEGRITAS (ABEPE) yang terdiri dari Adil, Berani, dan Peduli.\nJAWABAN: C",
+    "optionOverrides": {
+      "3": "Menunjukkan kerja keras dalam upaya membangun Pendidikan bagi masyarakat pribumi"
+    }
+  },
+  "ALF-TWK-04-017": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      74
+    ],
+    "sourceExplanationPages": [
+      81
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 16,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Adapun tujuan dari Budi Utomo ialah Kemajuan Jawa dan Madura. Beberapa usaha yang ditempuh untuk mewujudkan tujuan tersebut adalah: Memajukan pengajaran sesuai dengan apa yang dicita-citakan Wahidin Soedirohusodo. Ini merupakan usaha pertama untuk mencapai kemajuan bangsa. Memajukan pertanian, peternakan, perdagangan.\nJAWABAN: C",
+    "questionOverride": "Budi Utomo didirikan oleh Dr. Soetomo pada tanggal 20 Mei 1908. Pendirian Budi Utomo tidak terlepas dari penggagas atau pendorong lahirnya Budi Utomo yaitu Wahidin Soedirohusodo. Budi Utomo merupakan organisasi pertama di Indonesia yang bersifat nasionalisme berbentuk modern, yaitu organisasi dengan pengurus tetap, memiliki anggota, tujuan dan program kerja. Tujuan didirikannya organisasi Budi Utomo adalah..."
+  },
+  "ALF-TWK-04-018": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      74
+    ],
+    "sourceExplanationPages": [
+      81
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 17,
+    "originalExtractedCorrectIndex": 1,
+    "explanationOverride": "Dilansir dari Jurnal Sarekat Dagang Islam dalam Pergerakan Nasional Indonesia (1912-1927) (2009) Karya Yasmis, Sarekat dagang Islam yang kemudian berkembang menjadi Sarikat Islam memiliki beberapa tujuan. Antara lain:\n• Mengembangkan jiwa dagang dan kesejahteraan masyarakat pribumi\n• Mengembangkan Pendidikan dan pengajaran bagi masyarakat pribumi\n• Memperbaiki citra Islam di kalangan masyarakat luas\n• Membantu kesulitan yang dialami anggota dalam sektor ekonomi\n• Mengembangkan eksistensi agama Islam di Indonesia\nJAWABAN: D",
+    "questionOverride": "Serikat Dagang Islam merupakan organisasi ekonomi yang berdasarkan pada agama Islam dan perekonomian rakyat sebagai dasar penggeraknya. Di bawah pimpinan H. Samanhudi, perkumpulan ini berkembang pesat hingga menjadi perkumpulan yang berpengaruh. R. M. Tirtoadisuryo pada tahun 1909 mendirikan Sarekat Dagang Islamiah di Batavia. Di bawah ini yang menjadi tujuan berdirinya Sarekat Dagang Islam adalah..."
+  },
+  "ALF-TWK-04-020": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      75
+    ],
+    "sourceExplanationPages": [
+      82
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 19,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Sumpah Pemuda memberikan pedoman bagi pemuda Indonesia untuk mencintai Indonesia dari tiga aspek utama, yaitu mencintai Tanah Air Indonesia, Bangsa Indonesia dan Bahasa Indonesia. Sumpah Pemuda adalah sebuah bentuk dari tonggak utama yang dimana ada di dalam sejarah pergerakan daripada kemerdekaan yang ada di Indonesia. Kemudian dari ikrar tersebut akan memiliki sebuah anggapan sebagai sebuah bentuk kristalisasi terhadap semangat untuk dapat menegaskan terbentuknya sebuah cita-cita dari berdirinya Negara Kesatuan Republik Indonesia.\nDampak negatif apabila nilai sumpah pemuda tidak diimplementasikan adalah:\n• Negara akan menjadi terpecah belah dikarenakan para pemuda tidak bersatu dalam sebuah bangsa Indonesia.\n• Negara akan menjadi terpecah belah dikarenakan para pemuda memiliki tanah airnya sendiri dan bukan tanah air Indonesia.\n• Bahasa Indonesia tidak akan digunakan dikarenakan Bahasa Indonesia adalah sebuah bangsa yang diakui di dalam sumpah pemuda.\nJAWABAN: B"
+  },
+  "ALF-TWK-04-024": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      76
+    ],
+    "sourceExplanationPages": [
+      82,
+      83
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 22,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Dalam hal ini, lebih baik menggunakan istilah \"memastikan ketersediaan dan keamanan sumber daya energi yang digunakan oleh masyarakat secara adil dan merata\". Dengan demikian, tujuan Kewaspadaan Nasional adalah untuk memastikan bahwa sumber daya energi yang dibutuhkan oleh masyarakat tersedia dan terjaga secara aman, sehingga dapat digunakan dengan adil dan merata oleh seluruh masyarakat.\nJAWABAN: E"
+  },
+  "ALF-TWK-04-025": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      76
+    ],
+    "sourceExplanationPages": [
+      83
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 23,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Fakta yang paling tepat sesuai dengan soal ini adalah perjuangan harus dilandasi semangat persatuan dan kesatuan.\nJAWABAN: B"
+  },
+  "ALF-TWK-04-026": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      71,
+      72
+    ],
+    "sourceExplanationPages": [
+      79
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-04-027": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      74,
+      75
+    ],
+    "sourceExplanationPages": [
+      81
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-04-028": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      75
+    ],
+    "sourceExplanationPages": [
+      82
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-04-029": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      76
+    ],
+    "sourceExplanationPages": [
+      82
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-04-030": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      76,
+      77
+    ],
+    "sourceExplanationPages": [
+      83
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-04-031": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      77
+    ],
+    "sourceExplanationPages": [
+      83
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
   }
 });
 
@@ -5577,10 +5869,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TWK-02-021": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-02-022": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-03-011": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
-  "ALF-TWK-04-003": "Ditahan: opsi jawaban tercampur fragmen teks dan dua pilihan tidak terpisah secara utuh.",
-  "ALF-TWK-04-010": "Ditahan: pembahasan tidak membahas tokoh/pernyataan/topik pada stem; terdapat indikasi perpindahan pembahasan antarbutir.",
-  "ALF-TWK-04-013": "Ditahan: pembahasan tidak membahas tokoh/pernyataan/topik pada stem; terdapat indikasi perpindahan pembahasan antarbutir.",
-  "ALF-TWK-04-016": "Ditahan: pembahasan tidak membahas tokoh/pernyataan/topik pada stem; terdapat indikasi perpindahan pembahasan antarbutir.",
   "ALF-TWK-05-007": "Ditahan: salah satu opsi tercampur footer halaman sehingga lima opsi tidak lagi dapat dibaca sebagai pilihan yang bersih.",
   "ALF-TWK-07-019": "Ditahan: pembahasan membahas COVID-19, sedangkan stem membahas sampah plastik.",
   "ALF-TWK-08-010": "Ditahan: pembahasan tidak menjelaskan persoalan kalimat tidak logis tentang kangkung.",
@@ -5669,8 +5957,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:22,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:63,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:28,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:84,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));

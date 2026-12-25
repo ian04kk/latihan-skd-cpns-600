@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,22,"Exactly twenty-two queue items should be reconstructed after this source review.");
+assert.equal(reconstructedQuestions.length,28,"Exactly twenty-eight queue items should be reconstructed after Theme 4 verification.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,94,"Runtime loader did not load exactly 94 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,94,"Source-mode getter did not return 94 verified questions.");
+assert.equal(active.length,115,"Runtime loader did not load exactly 115 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,115,"Source-mode getter did not return 115 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,94,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,115,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:63,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:84,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -278,6 +278,18 @@ const t3q25=active.find(q=>q.id==="ALF-TWK-03-034");
 assert.ok(t3q25&&t3q25.num===25&&t3q25.correctIndex===2&&t3q25.question.includes("Setiap bangsa harus memiliki kedaulatan")&&t3q25.options[2].includes("penggunaan Bahasa Indonesia")&&t3q25.explanation.includes("JAWABAN: C"));
 assert.deepEqual(t3q25.sourcePages,{questions:[56],explanations:[62]});
 
+
+const theme4Questions=active.filter(q=>q.section==="TWK"&&q.topic==="Pilar NKRI").sort((a,b)=>a.num-b.num);
+assert.deepEqual(theme4Questions.map(q=>q.num),Array.from({length:25},(_,i)=>i+1),"Tema 4 source questions must appear in printed PDF order 1–25.");
+assert.deepEqual(theme4Questions.map(q=>q.correctIndex),[2,0,3,0,1,3,3,2,0,3,3,2,3,2,2,2,3,0,1,1,3,4,1,0,0],"Tema 4 answer keys must match PDF explanation pages 78–83.");
+assert.deepEqual(theme4Questions.map(q=>q.id),["ALF-TWK-04-001","ALF-TWK-04-002","ALF-TWK-04-003","ALF-TWK-04-004","ALF-TWK-04-005","ALF-TWK-04-006","ALF-TWK-04-026","ALF-TWK-04-009","ALF-TWK-04-010","ALF-TWK-04-011","ALF-TWK-04-012","ALF-TWK-04-013","ALF-TWK-04-014","ALF-TWK-04-015","ALF-TWK-04-016","ALF-TWK-04-017","ALF-TWK-04-018","ALF-TWK-04-027","ALF-TWK-04-020","ALF-TWK-04-028","ALF-TWK-04-029","ALF-TWK-04-024","ALF-TWK-04-025","ALF-TWK-04-030","ALF-TWK-04-031"],"Tema 4 source record IDs must match printed question order.");
+assert.ok(theme4Questions[2].options[2].includes("negara yang multikultur")&&theme4Questions[2].options[3].includes("prinsip-prinsip demokrasi")&&theme4Questions[2].options[4].includes("sulitnya pencapaian persatuan"));
+assert.ok(theme4Questions[8].options[1]==="Patriotik"&&theme4Questions[8].options[2]==="Religius"&&theme4Questions[8].correctIndex===0);
+assert.ok(theme4Questions[14].options[3].includes("kerja keras")&&!theme4Questions[14].options[3].includes("Pilar NKRI"));
+for(const [num,qp,ep] of [[7,[71,72],[79]],[18,[74,75],[81]],[20,[75],[82]],[21,[76],[82]],[24,[76,77],[83]],[25,[77],[83]]]){
+ assert.deepEqual(theme4Questions[num-1].sourcePages,{questions:qp,explanations:ep},"Tema 4 source pages mismatch at question "+num);
+}
+
 const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
 assert.ok(tiu10004.question.includes("Ajeng lebih berat daripada Bilqis")&&!tiu10004.question.includes("Manakah pernyataan berikut"),"TIU 10-004 question override was not applied cleanly.");
 assert.notEqual(tiu10004.question,tiu10004.sourceExtractedQuestion,"TIU 10-004 original OCR stem was not preserved separately.");
@@ -376,10 +388,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/94 soal terverifikasi/);
-assert.match(status,/91 (?:record )?ditahan/);
-assert.match(status,/277 (?:record )?pending/);
-assert.match(status,/88 nomor antrean tersisa/);
+assert.match(status,/115 soal terverifikasi/);
+assert.match(status,/87 (?:record )?ditahan/);
+assert.match(status,/266 (?:record )?pending/);
+assert.match(status,/82 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);

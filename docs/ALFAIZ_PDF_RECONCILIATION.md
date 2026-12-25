@@ -8,9 +8,9 @@ Sumber: `AL FAIZ CPNS 2024 TWK TIU TKP.pdf` (434 halaman, dokumen pindai).
 | Status sumber | TWK | TIU | TKP | Total |
 |---|---:|---:|---:|---:|
 | Arsip hasil ekstraksi OCR | 147 | 237 | 56 | **440** |
-| Rekonstruksi manual terverifikasi | 22 | 0 | 0 | **22** |
-| **Record dalam runtime archive** | **169** | **237** | **56** | **462** |
-| Antrean rekonstruksi tersisa | 16 | 38 | 34 | **88** |
+| Rekonstruksi manual terverifikasi | 28 | 0 | 0 | **28** |
+| **Record dalam runtime archive** | **175** | **237** | **56** | **468** |
+| Antrean rekonstruksi tersisa | 10 | 38 | 34 | **82** |
 | **Cakupan PDF** | **185** | **275** | **90** | **550** |
 
 Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris lama berasal dari tiga tema TWK terakhir yang sebelumnya masing-masing dihitung 25, sedangkan inventaris terkoreksi menetapkan 20.
@@ -19,18 +19,18 @@ Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris
 
 | Status | Jumlah | Perlakuan |
 |---|---:|---|
-| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **94** | Ditampilkan |
-| Temuan ekstraksi yang sudah dikarantina | **91** | Ditahan |
-| Arsip OCR yang belum diverifikasi per halaman | **277** | Tidak ditampilkan |
-| Soal yang masih berada dalam antrean rekonstruksi | **88** | Belum dimuat |
+| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **115** | Ditampilkan |
+| Temuan ekstraksi yang sudah dikarantina | **87** | Ditahan |
+| Arsip OCR yang belum diverifikasi per halaman | **266** | Tidak ditampilkan |
+| Soal yang masih berada dalam antrean rekonstruksi | **82** | Belum dimuat |
 | **Total** | **550** | Seluruh sumber memiliki status |
 
-Distribusi 94 soal aktif: **TWK 63, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
+Distribusi 115 soal aktif: **TWK 84, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
 
 Rekonsiliasi:
-`94 + 91 + 277 + 88 = 550`.
+`115 + 87 + 266 + 82 = 550`.
 
-Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Dua puluh dua record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
+Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Dua puluh delapan record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
 
 ## Rekonstruksi antrean
 
@@ -131,10 +131,44 @@ Verifikasi visual dilakukan pada halaman soal 52–56 serta halaman pembahasan 6
 
 Sembilan rekonstruksi baru mengisi nomor yang tidak memiliki record OCR lengkap. Record 011 tetap dikarantina karena hanya memuat fragmen akhir soal lain dan tidak dipakai sebagai nomor 22. Record OCR 021, 024, 025 masing-masing dicocokkan ke soal cetak nomor 17, 19, dan 20.
 
+### Batch 8 — Tema 4: Pilar NKRI, nomor cetak 1–25
+
+Pencocokan visual dilakukan pada halaman soal 70–77 dan halaman pembahasan 78–83. Nomor ID OCR tidak selalu sama dengan nomor cetak PDF.
+
+| Nomor cetak | ID runtime | Halaman soal | Halaman pembahasan | Kunci |
+|---:|---|---:|---:|:---:|
+| 1 | `ALF-TWK-04-001` | 70 | 78 | C |
+| 2 | `ALF-TWK-04-002` | 70 | 78 | A |
+| 3 | `ALF-TWK-04-003` | 70 | 78 | D |
+| 4 | `ALF-TWK-04-004` | 71 | 78 | A |
+| 5 | `ALF-TWK-04-005` | 71 | 78 | B |
+| 6 | `ALF-TWK-04-006` | 71 | 79 | D |
+| 7 | `ALF-TWK-04-026` (rekonstruksi) | 71–72 | 79 | D |
+| 8 | `ALF-TWK-04-009` | 72 | 79 | C |
+| 9 | `ALF-TWK-04-010` | 72 | 79 | A |
+| 10 | `ALF-TWK-04-011` | 72 | 79 | D |
+| 11 | `ALF-TWK-04-012` | 72 | 80 | D |
+| 12 | `ALF-TWK-04-013` | 72–73 | 80 | C |
+| 13 | `ALF-TWK-04-014` | 73 | 80 | D |
+| 14 | `ALF-TWK-04-015` | 73 | 80 | C |
+| 15 | `ALF-TWK-04-016` | 73–74 | 80 | C |
+| 16 | `ALF-TWK-04-017` | 74 | 81 | C |
+| 17 | `ALF-TWK-04-018` | 74 | 81 | D |
+| 18 | `ALF-TWK-04-027` (rekonstruksi) | 74–75 | 81 | A |
+| 19 | `ALF-TWK-04-020` | 75 | 82 | B |
+| 20 | `ALF-TWK-04-028` (rekonstruksi) | 75 | 82 | B |
+| 21 | `ALF-TWK-04-029` (rekonstruksi) | 76 | 82 | D |
+| 22 | `ALF-TWK-04-024` | 76 | 82–83 | E |
+| 23 | `ALF-TWK-04-025` | 76 | 83 | B |
+| 24 | `ALF-TWK-04-030` (rekonstruksi) | 76–77 | 83 | A |
+| 25 | `ALF-TWK-04-031` (rekonstruksi) | 77 | 83 | A |
+
+Enam soal (nomor 7, 18, 20, 21, 24, dan 25) direkonstruksi dengan lima opsi dan pembahasan. Record OCR 009–018 dipetakan ke nomor cetak 8–17; ID 020 ke nomor 19; ID 024–025 ke nomor 22–23. Kunci dan pembahasan pada record terkait dicocokkan dengan halaman pembahasan. ID 003, 010, 013, dan 016 dilepas dari karantina setelah perbaikan opsi/kunci/pembahasan.
+
 ## Penahanan yang tetap berlaku
 
-- **91 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
-- **280 record** dari arsip OCR belum diverifikasi individual.
+- **87 record** dengan alasan cacat OCR/opsi/kunci/pembahasan spesifik tetap dikarantina.
+- **266 record** dari arsip OCR belum diverifikasi individual.
 - `ALF-TWK-02-002` tetap ditahan secara akademis karena pembahasan yang mengaitkan pertanggungjawaban menteri kepada Pasal 1 ayat (1) UUD 1945 tidak sesuai.
 - `ALF-TIU-07-013` tetap ditahan karena blok pembahasan membahas kebun/selang, bukan kolam/pompa.
 - `ALF-TWK-02-007`, `ALF-TWK-04-014`, dan `ALF-TIU-03-027` tetap ditahan akibat pergeseran nomor cetak terhadap ID arsip.
@@ -150,4 +184,4 @@ Sembilan rekonstruksi baru mengisi nomor yang tidak memiliki record OCR lengkap.
 
 ## Batas rilis
 
-CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **82 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 91 hold, 280 pending, dan 97 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
+CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **115 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** 87 hold, 266 pending, dan 82 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan.
