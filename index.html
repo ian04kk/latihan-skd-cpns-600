@@ -4014,8 +4014,8 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=47;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=300;
+const ALFAIZ_ACTIVE_COUNT=49;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=298;
 const ALFAIZ_REVIEW_QUEUE_COUNT=110;
 const ALFAIZ_KNOWN_DEFECT_COUNT=93;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
@@ -4550,7 +4550,12 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Dalam konteks bela negara, terutama pada aspek politik, tindakan yang mendukung kestabilan, keadilan, dan integritas sistem politik merupakan bentuk nyata bela negara. Mengajak masyarakat memilih partai politik yang bebas dari korupsi, kolusi, dan nepotisme (KKN) memperkuat integritas politik serta mendukung demokrasi yang sehat. Tidak menyebarkan hoaks lebih relevan pada aspek sosial dan hukum karena bertujuan menjaga kedamaian dan ketertiban masyarakat, bukan secara khusus dalam ranah politik."
+    "explanationOverride": "Dalam konteks bela negara, terutama pada aspek politik, tindakan yang mendukung kestabilan, keadilan, dan integritas sistem politik merupakan bentuk nyata bela negara. Mengajak masyarakat memilih partai politik yang bebas dari korupsi, kolusi, dan nepotisme (KKN) memperkuat integritas politik serta mendukung demokrasi yang sehat. Tidak menyebarkan hoaks lebih relevan pada aspek sosial dan hukum karena bertujuan menjaga kedamaian dan ketertiban masyarakat, bukan secara khusus dalam ranah politik.",
+    "optionOverrides": {
+      "3": "Mengajak masyarakat untuk memilih partai politik yang bebas dari segala bentuk KKN"
+    },
+    "editorialCorrectionType": "source-wording-reconciliation",
+    "editorialCorrectionNote": "PDF mencetak 'berasal dari segala bentuk KKN', sedangkan pembahasan sumber menjelaskan partai politik yang 'bebas dari' KKN. Teks opsi dirapikan agar konsisten dengan pembahasan yang menjelaskan kunci D."
   },
   "ALF-TWK-06-012": {
     "correctIndex": 0,
@@ -4578,7 +4583,10 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Dengan satu ekor ayam, satu karung beras habis dalam 6 hari. Untuk menghabiskan 8 karung dengan satu ekor ayam, diperlukan 8 × 6 = 48 hari. Jika jumlah ayam menjadi dua ekor, waktu pengerjaan menjadi setengahnya, yaitu 48 ÷ 2 = 24 hari. Kunci B."
+    "explanationOverride": "Dengan satu ekor ayam, satu karung beras habis dalam 6 hari. Untuk menghabiskan 8 karung dengan satu ekor ayam, diperlukan 8 × 6 = 48 hari. Jika jumlah ayam menjadi dua ekor, waktu pengerjaan menjadi setengahnya, yaitu 48 ÷ 2 = 24 hari. Kunci B.",
+    "questionOverride": "Jika 1 ekor ayam menghabiskan 1 karung beras dalam 6 hari, maka 2 ekor ayam menghabiskan 8 karung beras dalam waktu ...",
+    "editorialCorrectionType": "ocr-spelling-normalization",
+    "editorialCorrectionNote": "Ejaan 'mengabiskan' pada hasil OCR dinormalisasi menjadi 'menghabiskan'; relasi dan angka sumber tidak berubah."
   },
   "ALF-TIU-07-024": {
     "correctIndex": 3,
@@ -4592,7 +4600,10 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "explanationOverride": "Dengan dua ekor sapi, satu karung rumput habis dalam 3 hari. Untuk 10 karung dengan dua ekor sapi diperlukan 30 hari. Jika jumlah sapi menjadi enam ekor, waktu pengerjaan berbanding terbalik dengan jumlah sapi: 30 × 2 ÷ 6 = 10 hari. Kunci D."
+    "explanationOverride": "Dengan dua ekor sapi, satu karung rumput habis dalam 3 hari. Untuk 10 karung dengan dua ekor sapi diperlukan 30 hari. Jika jumlah sapi menjadi enam ekor, waktu pengerjaan berbanding terbalik dengan jumlah sapi: 30 × 2 ÷ 6 = 10 hari. Kunci D.",
+    "questionOverride": "Jika 2 ekor sapi mampu menghabiskan 1 karung rumput dalam waktu 3 hari, maka 6 ekor sapi mampu menghabiskan 10 karung rumput dalam waktu ...",
+    "editorialCorrectionType": "ocr-spelling-normalization",
+    "editorialCorrectionNote": "Ejaan 'mengabiskan' pada hasil OCR dinormalisasi menjadi 'menghabiskan'; relasi dan angka sumber tidak berubah."
   },
   "ALF-TIU-07-025": {
     "correctIndex": 1,
@@ -4621,7 +4632,13 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
     "questionOverride": "Untuk mengecek kesehatan enam orang anak dilakukan penimbangan berat badan. Ajeng lebih berat daripada Bilqis. Berat Cendikia sama dengan berat Ebiet. Fortuna lebih berat daripada Desfira. Hanya ada dua orang anak yang berat badannya sama. Pernyataan berikut yang pasti salah adalah...",
-    "explanationOverride": "Misalkan A = Ajeng, B = Bilqis, C = Cendikia, D = Desfira, E = Ebiet, dan F = Fortuna. Informasi yang diketahui adalah A lebih berat daripada B, C memiliki berat yang sama dengan E, dan F lebih berat daripada D. Karena hanya ada satu pasangan anak yang memiliki berat sama, yaitu C dan E, pernyataan bahwa berat Ajeng sama dengan Ebiet pasti salah. Kunci C."
+    "explanationOverride": "Misalkan A = Ajeng, B = Bilqis, C = Cendikia, D = Desfira, E = Ebiet, dan F = Fortuna. Informasi yang diketahui adalah A lebih berat daripada B, C memiliki berat yang sama dengan E, dan F lebih berat daripada D. Karena hanya ada satu pasangan anak yang memiliki berat sama, yaitu C dan E, pernyataan bahwa berat Ajeng sama dengan Ebiet pasti salah. Kunci C.",
+    "optionOverrides": {
+      "0": "Bilqis lebih berat daripada Desfira",
+      "4": "Desfira lebih ringan daripada Fortuna"
+    },
+    "editorialCorrectionType": "ocr-fragment-removal-and-name-normalization",
+    "editorialCorrectionNote": "Nama 'Bilqis' dan opsi E dipulihkan dari halaman soal; arsip OCR mencampur 'Bilgis' dan menggabungkan ekor stem ke opsi E."
   },
   "ALF-TIU-10-007": {
     "correctIndex": 3,
@@ -4740,7 +4757,72 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       1,
       5
     ],
-    "explanationOverride": "Opsi E merupakan pilihan terbaik karena menunjukkan sikap bijaksana dan bertanggung jawab dalam melindungi data pribadi dari ancaman keamanan online. Kewaspadaan saat beraktivitas online, termasuk menghindari tautan, unduhan, atau permintaan data yang mencurigakan dan tidak tepercaya, dapat mencegah atau mengurangi risiko phishing, spam, ransomware, dan pencurian identitas. Rubrik skor sumber: A=3, B=2, C=4, D=1, E=5."
+    "explanationOverride": "Opsi E merupakan pilihan terbaik karena menunjukkan sikap bijaksana dan bertanggung jawab dalam melindungi data pribadi dari ancaman keamanan online. Kewaspadaan saat beraktivitas online, termasuk menghindari tautan, unduhan, atau permintaan data yang mencurigakan dan tidak tepercaya, dapat mencegah atau mengurangi risiko phishing, spam, ransomware, dan pencurian identitas. Rubrik skor sumber: A=3, B=2, C=4, D=1, E=5.",
+    "optionOverrides": {
+      "4": "Menggunakan akal sehat, kewaspadaan, atau kehati-hatian dalam beraktivitas online, serta menghindari klik link, download file, atau memberikan data atau informasi yang mencurigakan, tidak jelas, atau tidak terpercaya."
+    },
+    "editorialCorrectionType": "ocr-punctuation-normalization",
+    "editorialCorrectionNote": "Tanda baca pada opsi E diperbaiki mengikuti ejaan pada halaman soal; makna jawaban tidak diubah."
+  },
+  "ALF-TKP-04-007": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      390,
+      397
+    ],
+    "sourceExplanationPages": [
+      398,
+      403
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "optionScores": [
+      1,
+      3,
+      4,
+      2,
+      5
+    ],
+    "optionOverrides": {
+      "0": "Anda akan mengikuti seminar atau workshop yang membahas tentang teknologi ini. Anda akan memperhatikan penjelasan dan demonstrasi yang diberikan oleh para ahli atau pengguna teknologi ini. Anda akan mengajukan pertanyaan dan diskusi yang relevan dengan teknologi ini.",
+      "1": "Anda akan mencari literatur ilmiah atau artikel yang membahas tentang teknologi ini. Anda akan membaca dan mempelajari secara mendalam tentang prinsip kerja, manfaat, dan tantangan yang terkait dengan teknologi ini. Anda akan mencari referensi yang terpercaya dan terbaru tentang teknologi ini.",
+      "2": "Anda akan mengunjungi rumah sakit atau lembaga lain yang sudah menggunakan teknologi ini. Anda akan melihat langsung bagaimana teknologi ini digunakan dalam operasi. Anda akan berbicara dengan dokter atau staf yang menggunakan teknologi ini dan meminta pendapat dan pengalaman mereka.",
+      "3": "Anda akan mengajukan permohonan untuk mendapatkan akses ke teknologi ini. Anda akan mencoba menggunakan teknologi ini dalam operasi yang sederhana dan tidak berbahaya. Anda akan meminta bantuan atau supervisi dari dokter atau staf yang sudah berpengalaman menggunakan teknologi ini.",
+      "4": "Anda akan mengikuti kursus atau pelatihan yang mengajarkan Anda cara menggunakan teknologi ini. Anda akan mempelajari teori dan praktik yang berkaitan dengan teknologi ini. Anda akan melakukan latihan dan simulasi yang menggunakan teknologi ini."
+    },
+    "explanationOverride": "Opsi E paling tepat karena kursus atau pelatihan memberikan pembelajaran teori dan praktik, sekaligus latihan dan simulasi penggunaan teknologi. Bagi dokter spesialis bedah, pendekatan ini membangun pengetahuan, keterampilan, dan kepercayaan diri sebelum menghadapi situasi operasi yang sebenarnya.",
+    "editorialCorrectionType": "ocr-option-realignment-and-visual-transcription",
+    "editorialCorrectionNote": "OCR memecah akhir opsi B menjadi opsi C dan menggeser pilihan berikutnya. Kelima opsi dipulihkan sesuai urutan A–E pada halaman 392–393; rubrik skor dicocokkan dengan tabel pada halaman 401."
+  },
+  "ALF-TKP-04-011": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      390,
+      397
+    ],
+    "sourceExplanationPages": [
+      398,
+      403
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "optionScores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "optionOverrides": {
+      "0": "Menyusun materi atau topik yang sesuai dengan latar belakang, minat, atau tujuan dari peserta diskusi dan sharing session tersebut.",
+      "1": "Menyajikan materi atau topik yang berisi tentang konsep-konsep, teori-teori, atau metode-metode dasar dari data science.",
+      "2": "Menyampaikan materi atau topik yang berisi tentang pengalaman-pengalaman, proyek-proyek, atau hasil-hasil penelitian dari data science.",
+      "3": "Membahas materi atau topik yang berisi tentang tantangan-tantangan, isu-isu, atau perkembangan-perkembangan terkini dari data science.",
+      "4": "Menggabungkan materi atau topik yang berisi tentang aspek-aspek teoritis, praktis, dan aktual dari data science."
+    },
+    "explanationOverride": "Opsi E paling tepat karena menggabungkan aspek teoritis, praktis, dan aktual dalam materi data science. Kombinasi tersebut membantu Tia menyampaikan pengetahuan, keterampilan, dan pengalaman secara luas serta memberikan wawasan yang relevan dan bermanfaat bagi peserta diskusi.",
+    "editorialCorrectionType": "ocr-contamination-cleanup-and-visual-transcription",
+    "editorialCorrectionNote": "Opsi A–E dipulihkan dari halaman 395 PDF karena OCR kehilangan huruf/tanda baca dan menyambungkan fragmen teks ke opsi E; kunci dan rubrik mengikuti tabel skor halaman 402."
   }
 });
 
@@ -4939,7 +5021,7 @@ async function loadAlfaizBank(){
   const payload=JSON.parse(await new Response(decompressed).text());
   if(!payload||!Array.isArray(payload.questions))throw new Error('Struktur database tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:24,TIU:11,TKP:12},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:24,TIU:11,TKP:14},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
