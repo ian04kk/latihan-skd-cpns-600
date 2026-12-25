@@ -78,7 +78,7 @@ for(const q of all){
 }
 
 const engineStart=html.indexOf('function veryHardHash');
-const engineEnd=html.indexOf('function getActiveQuestionBank',engineStart);
+const engineEnd=html.indexOf('const SKD_2026_REMOVED_TIU_SYLLABUS_IDS',engineStart);
 if(engineStart<0||engineEnd<0)throw new Error('Engine Sangat Sulit tidak ditemukan.');
 const sandbox={shuffle:items=>items.slice()};
 vm.runInNewContext(html.slice(engineStart,engineEnd)+';this.__api={createVeryHardVersion,getChallengeQuestionBank,getVeryHardDistractorAnalysisIndex,buildCatSimulationSession,isValidCatSimulationSequence,CAT_SECTION_COUNTS,CAT_TOTAL_QUESTIONS,CAT_DURATION_MINUTES,CAT_DURATION_NETRA_MINUTES,CAT_PASSING_THRESHOLDS,getCatPassingSummary};',sandbox);
