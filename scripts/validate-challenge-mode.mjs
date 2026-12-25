@@ -285,11 +285,11 @@ function verifyTiuProof(q){
     if(expectedPremises.some((p,i)=>!q.question.includes('('+(i+1)+') '+p)))throw new Error(q.id+': premis logika pernyataan tidak tampil sesuai bukti.');
   }else if(q.veryHardType==='TIU-ANALYTIC-ARGUMENT'){
     const expected=d.mode==='memperkuat'
-      ?'Jumlah petugas, beban permohonan, jam layanan, definisi indikator, dan prosedur lain pada kedua kelompok relatif setara; perbedaan utamanya hanya penerapan prosedur baru pada kelompok uji.'
-      :'Pada periode yang sama, kelompok uji memperoleh tambahan petugas dan penurunan jumlah permohonan, sedangkan kelompok pembanding tidak mengalami perubahan tersebut.';
+      ?'Jumlah petugas, beban permohonan, jam layanan, indikator, dan tren awal kedua kelompok setara; pembeda utamanya hanya penerapan prosedur baru.'
+      :'Pada periode yang sama, kelompok uji mendapat tambahan petugas dan volume permohonan turun, sedangkan kelompok pembanding tidak mengalami kedua perubahan tersebut.';
     if(!['memperkuat','melemahkan'].includes(d.mode)||![d.pilotBefore,d.pilotAfter,d.controlBefore,d.controlAfter].every(Number.isFinite)||d.pilotAfter>=d.pilotBefore||correct!==expected)throw new Error(q.id+': uji kekuatan argumen tidak konsisten dengan mode atau data pembanding.');
     if(d.mode==='memperkuat'&&d.controlAfter<d.controlBefore)throw new Error(q.id+': data pembanding justru membaik pada varian memperkuat.');
-    if(d.mode==='melemahkan'&&(!correct.includes('tambahan petugas')||!correct.includes('penurunan jumlah permohonan')))throw new Error(q.id+': varian melemahkan tidak menunjukkan faktor perancu.');
+    if(d.mode==='melemahkan'&&(!correct.includes('tambahan petugas')||!correct.includes('volume permohonan turun')))throw new Error(q.id+': varian melemahkan tidak menunjukkan faktor perancu.');
   }else if(q.veryHardType==='TIU-ANALYTIC-DISTRIBUTION'){
     const people=d.people,categories=d.categories,solution=d.solution,clues=d.clues;
     if(!Array.isArray(people)||people.length!==4||new Set(people).size!==4||!Array.isArray(categories)||categories.length!==4||new Set(categories).size!==4||!Array.isArray(solution)||solution.length!==4||new Set(solution).size!==4||!Array.isArray(clues)||!clues.length||d.uniqueSolutionCount!==1)throw new Error(q.id+': data distribusi kategori tidak lengkap.');
