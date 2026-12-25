@@ -775,6 +775,60 @@
           83
         ]
       }
+    },
+    {
+      "id": "ALF-TWK-05-026",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 10,
+      "level": "Sumber 2024",
+      "topic": "Integritas",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "17 Agustus 1945 menjadi hari bersejarah bagi bangsa Indonesia. Bangsa Indonesia menyatakan kemerdekaan sehingga lepas dari belenggu penjajahan bangsa asing. Ir. Soekarno membacakan proklamasi kemerdekaan Indonesia meski di lokasi banyak tentara Jepang yang bersenjata lengkap. Sikap integritas yang ditunjukkan Soekarno adalah ... (TWK CPNS 2023)",
+      "options": [
+        "Kerja keras untuk mewujudkan kemerdekaan bagi bangsa Indonesia",
+        "Kedisiplinan yang membuahkan hasil yaitu tercapainya Indonesia merdeka",
+        "Tanggung jawab sebagai tokoh pergerakan yang mewujudkan kemerdekaan Indonesia",
+        "Keberanian sebagai seorang pemimpin yang menjalankan amanat rakyat yang besar",
+        "Kepedulian untuk memerdekakan Indonesia walau di tengah tekanan penguasa Jepang"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pemimpin dengan jiwa berani adalah pemimpin yang mampu meminta umpan balik atau feedback terhadap lawan bicaranya. Selain itu, mereka akan membiarkan publik mengetahui bahwa gaya bicara mereka meningkat dibanding sebelumnya. Oleh karena itu, jawaban yang tepat berdasarkan pertanyaan di atas adalah D.\nJawaban: D",
+      "sourcePages": {
+        "questions": [
+          90
+        ],
+        "explanations": [
+          98
+        ]
+      }
+    },
+    {
+      "id": "ALF-TWK-05-027",
+      "section": "TWK",
+      "sectionTitle": "Tes Wawasan Kebangsaan",
+      "num": 25,
+      "level": "Sumber 2024",
+      "topic": "Integritas",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Pak Nadi adalah RT di suatu perumahan. Ia selalu menyuruh warganya untuk membuang sampah pada tempatnya. Namun, pada suatu hari Heri melihat Pak Nadi membuang sampah ke sungai lalu Heri pun menegurnya. Perbuatan Pak Nadi tidak berintegritas ...",
+      "options": [
+        "Karena Pak Nadi tidak menyesuaikan antara perkataan dan perbuatan",
+        "Karena Pak Nadi melakukan suatu perbuatan yang tidak terhormat",
+        "Karena Pak Nadi membuang sampah sembarangan dan itu melanggar aturan",
+        "Karena hal yang Pak Nadi lakukan dapat berdampak banjir",
+        "Karena Pak Nadi adalah RT di tempat itu, jadi dia harus bisa menjadi contoh bagi warganya"
+      ],
+      "correctIndex": 0,
+      "explanation": "Integritas merupakan sikap yang mencerminkan hal-hal positif seperti kejujuran, kedisiplinan, mandiri, tanggung jawab, sederhana, bekerja keras, empati, simpati dan kepedulian. Integritas juga erat kaitannya dengan kejujuran karena jujur adalah kesamaan antara pikiran, hati, ucapan, dan perbuatan. Maka jawaban yang paling tepat adalah karena Pak Nadi tidak menyesuaikan antara perkataan dan perbuatan. Dengan begitu perilaku Pak Nadi tidak berintegritas karena tidak sesuai dengan perkataan dan perbuatan atau berbohong.\nJawaban: A",
+      "sourcePages": {
+        "questions": [
+          96
+        ],
+        "explanations": [
+          101
+        ]
+      }
     }
   ]
 }

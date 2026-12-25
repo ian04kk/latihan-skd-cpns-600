@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=115;
-const ALFAIZ_PENDING_VERIFICATION_COUNT=266;
-const ALFAIZ_REVIEW_QUEUE_COUNT=82;
-const ALFAIZ_RECONSTRUCTED_COUNT=28;
-const ALFAIZ_KNOWN_DEFECT_COUNT=87;
+const ALFAIZ_ACTIVE_COUNT=136;
+const ALFAIZ_PENDING_VERIFICATION_COUNT=248;
+const ALFAIZ_REVIEW_QUEUE_COUNT=80;
+const ALFAIZ_RECONSTRUCTED_COUNT=30;
+const ALFAIZ_KNOWN_DEFECT_COUNT=86;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -4099,15 +4099,15 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-05-005": {
     "correctIndex": 2,
     "sourceQuestionPages": [
-      88,
-      96
+      89
     ],
     "sourceExplanationPages": [
-      97,
-      101
+      97
     ],
     "visualVerified": true,
-    "verificationMethod": "visual-pdf-page-review"
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 5,
+    "explanationOverride": "Serah terima pekerjaan (handover) adalah proses transfer informasi dari satu orang ke orang lain. Tanggung jawab profesional mencakup kewajiban moral dan hukum yang harus dipatuhi oleh seorang profesional. Ini termasuk kepatuhan terhadap aturan dan regulasi yang mengatur praktik profesional, serta tanggung jawab terhadap rekan kerja, perusahaan, dan tugas pekerjaan secara umum.\nJawaban: C"
   },
   "ALF-TWK-06-001": {
     "correctIndex": 2,
@@ -4814,20 +4814,16 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
   "ALF-TWK-05-003": {
     "correctIndex": 0,
     "sourceQuestionPages": [
-      88,
-      96
+      88
     ],
     "sourceExplanationPages": [
-      97,
-      101
+      97
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 3,
     "questionOverride": "Seorang siswa bernama Siti selalu membuang sampah pada tempatnya dan sering mengajak teman-temannya untuk menjaga kebersihan lingkungan sekolah. Ia juga selalu mematuhi aturan-aturan yang berlaku di sekolah dan aktif dalam kegiatan kebersihan yang diadakan oleh sekolah. Berdasarkan narasi tersebut, upaya yang dilakukan Siti untuk mengembangkan rasa tanggung jawabnya adalah...",
-    "optionOverrides": {
-      "1": "Melakukan hal-hal yang memerlukan tanggung jawab secara terus-menerus"
-    },
-    "explanationOverride": "Jawaban yang tepat adalah A, yaitu membiasakan diri untuk mematuhi aturan-aturan sekolah. Siti membuang sampah pada tempatnya, mengajak teman-temannya menjaga kebersihan, mematuhi aturan sekolah, dan aktif dalam kegiatan kebersihan. Kebiasaan tersebut menunjukkan tanggung jawab yang dibangun melalui kepatuhan terhadap aturan. Kunci A."
+    "explanationOverride": "Jawaban yang tepat adalah A, yaitu membiasakan diri untuk mematuhi aturan-aturan sekolah. Hal ini karena Siti selalu membuang sampah pada tempatnya dan sering mengajak teman-temannya untuk menjaga kebersihan lingkungan sekolah. Ia juga selalu mematuhi aturan-aturan yang berlaku di sekolah dan aktif dalam kegiatan kebersihan yang diadakan oleh sekolah. Kebiasaan-kebiasaan tersebut menunjukkan bahwa Siti telah terbiasa untuk mematuhi aturan-aturan yang memerlukan tanggung jawab.\nJawaban: A"
   },
   "ALF-TWK-06-006": {
     "correctIndex": 1,
@@ -4999,18 +4995,16 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     "correctIndex": 3,
     "sourceQuestionPages": [
       88,
-      96
+      89
     ],
     "sourceExplanationPages": [
-      97,
-      101
+      97
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review",
-    "questionOverride": "Seorang karyawan bernama Budi memiliki etos kerja yang tinggi. Ia selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya. Berdasarkan narasi tersebut, sikap Budi menunjukkan bahwa Budi memiliki sikap ... (TWK CPNS 2023)",
-    "explanationOverride": "Jawaban yang tepat adalah D, yaitu kerja keras. Hal ini karena Budi selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya. Jawaban D.",
-    "editorialCorrectionType": "ocr-layout-header-contamination-removal",
-    "editorialCorrectionNote": "Fragmen tata letak 'TEMA 5 Integritasi81' di dalam stem OCR dihapus setelah dicocokkan dengan halaman 88–89. Opsi D dan pembahasan nomor 4 halaman 97 cocok."
+    "sourceQuestionNumber": 4,
+    "questionOverride": "Seorang karyawan bernama Budi memiliki etos kerja yang tinggi. Ia selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya. Berdasarkan narasi tersebut, sikap Budi menunjukkan bahwa Budi memiliki sikap... (TWK CPNS 2023)",
+    "explanationOverride": "Jawaban yang tepat adalah D, yaitu kerja keras. Hal ini karena Budi selalu bekerja dengan giat dan tekun, bahkan di luar jam kerja. Budi juga selalu berusaha untuk meningkatkan keterampilan dan kemampuannya.\nJawaban: D"
   },
   "ALF-TKP-01-002": {
     "correctIndex": 1,
@@ -5760,6 +5754,335 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TWK-05-001": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      88
+    ],
+    "sourceExplanationPages": [
+      97
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 1,
+    "explanationOverride": "Salah satu butir dalam sila kelima adalah suka menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama. Sofyan telah menerapkan Pancasila butir ke-5 dan sikap bertanggung jawab serta berkeadilan.\nJawaban: C"
+  },
+  "ALF-TWK-05-002": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      88
+    ],
+    "sourceExplanationPages": [
+      97
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 2,
+    "explanationOverride": "Adil yaitu tindakan yang memperlakukan sama atau tidak membedakan antara yang satu dengan yang lain; menyangkut persamaan hak perlindungan dan hak dasar seseorang serta tidak tebang pilih dan tidak pandang bulu sehingga jawaban yang sesuai dengan opsi di atas adalah adil dalam bertindak.\nJawaban: C",
+    "optionOverrides": {
+      "4": "Peduli terhadap berbagai pelanggaran lalu lintas"
+    }
+  },
+  "ALF-TWK-05-006": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      89
+    ],
+    "sourceExplanationPages": [
+      97
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 6,
+    "explanationOverride": "Walaupun dua pria yang sedang bersaing menjadi kepala desa itu masih satu keluarga, tetapi mereka tetap menunjukkan sikap profesionalisme.\nJawaban: B",
+    "optionOverrides": {
+      "0": "Sikap tanggung jawab sebagai bakal calon kepala desa yang mewakili rakyatnya",
+      "1": "Sikap profesionalisme sebagai bakal calon kepala desa tanpa melihat latar belakang hubungan kekeluargaan",
+      "2": "Sikap konsisten yang ditunjukkan kedua bakal calon kepala desa kepada masyarakat yang akan memilih",
+      "3": "Sikap komitmen sebagai calon kepala desa yang memperhatikan hak pemilih untuk menegakkan demokrasi",
+      "4": "Sikap solidaritas dan keterbukaan di antara kedua calon bakal kepala desa untuk mengajak masyarakat berpartisipasi dalam pemilihan kepala desa"
+    }
+  },
+  "ALF-TWK-05-007": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      89,
+      90
+    ],
+    "sourceExplanationPages": [
+      98
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 7,
+    "questionOverride": "Muhammad Habiburokhim atau biasa dipanggil Bapak Habib adalah pengusaha percetakan terkenal di kotanya. Seiring dengan ramainya program berbagi yang biasa dikenal dengan Jumat Berkah, Bapak Habib tak ingin melewatkan kesempatan berharga untuk terus berbagi kasih dan rezeki. Mengingat besarnya kepercayaan yang selama ini masyarakat berikan kepada Bapak Habib, maka kontribusi yang seluas-luasnya pula akan tulus diberi oleh perusahaannya untuk masyarakat sekitar. Tindakan yang dilakukan oleh Bapak Habib merupakan...",
+    "explanationOverride": "Kata kunci di soal adalah “Mengingat besarnya kepercayaan yang selama ini masyarakat berikan kepada Bapak Habib, maka kontribusi yang seluas-luasnya pula akan tulus diberi oleh perusahaannya untuk masyarakat sekitar.” Tindakan yang dilakukan Pak Habib adalah bentuk kepedulian dan rasa tanggung jawab kepada masyarakat sekitar sebagai ungkapan rasa terima kasih dengan ketulusan.\nJawaban: C",
+    "optionOverrides": {
+      "1": "Bentuk jiwa simpati untuk memberikan segala kebutuhan yang dibutuhkan oleh warga sekitar perusahaan"
+    }
+  },
+  "ALF-TWK-05-008": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      90
+    ],
+    "sourceExplanationPages": [
+      98
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 8,
+    "questionOverride": "Raden Mas Suwardi Suryaningrat atau sering dikenal dengan nama Ki Hajar Dewantara adalah seorang tokoh pelopor pendidikan bagi kaum pribumi Indonesia dari zaman penjajahan Belanda. Meski demikian ia dikenal hingga saat ini karena jasanya mendirikan Taman Siswa sebagai cikal bakal pendidikan di Indonesia. Nilai integritas Ki Hajar Dewantara dalam upaya pendirian Taman Siswa adalah...",
+    "explanationOverride": "Ki Hajar Dewantara adalah seorang tokoh pelopor pendidikan bagi kaum pribumi Indonesia dari zaman penjajahan Belanda karena ia memiliki rasa kepedulian terhadap pendidikan bagi masyarakat pribumi.\nJawaban: C",
+    "optionOverrides": {
+      "0": "Berani mengambil keputusan membangun Pendidikan bagi pribumi meski di bawah tekanan pemerintah Belanda",
+      "1": "Memiliki rasa tanggung jawab terhadap Pendidikan di tanah air bagi masyarakat pribumi",
+      "2": "Memiliki rasa kepedulian terhadap Pendidikan bagi masyarakat pribumi",
+      "3": "Menunjukkan kerja keras dalam upaya membangun Pendidikan bagi masyarakat pribumi",
+      "4": "Memiliki jiwa kemandirian dalam membangun Pendidikan bagi masyarakat pribumi"
+    }
+  },
+  "ALF-TWK-05-009": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      90
+    ],
+    "sourceExplanationPages": [
+      98
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 9,
+    "questionOverride": "Pak Anies adalah salah satu petugas pembuatan E-KTP di Disdukcapil. Suatu hari ada anak walikota yang datang meminta untuk didahulukan dan menyerobot antrean, padahal saat itu antrean sedang ramai bahkan beberapa warga ada yang sudah mengantre sejak beberapa jam yang lalu. Sikap Pak Anies sebagai seseorang yang memiliki integritas adalah...",
+    "explanationOverride": "Pengertian adil menurut KBBI adalah sama berat, tidak berat sebelah; tidak memihak; tidak sewenang-wenang; berpihak kepada yang benar, berpegang teguh pada kebenaran. Jadi jawaban yang tepat sesuai pertanyaan di atas adalah D, berbuat adil dan tetap menjalankan tugas seperti biasanya tanpa membedakan.\nJawaban: D"
+  },
+  "ALF-TWK-05-012": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      91
+    ],
+    "sourceExplanationPages": [
+      98
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 11,
+    "originalExtractedCorrectIndex": 3,
+    "questionOverride": "Sesaat setelah Anda selesai melakukan dinas luar untuk bertemu salah satu pejabat, Anda mendapati jarum penunjuk bahan bakar mobil dinas yang sedang Anda gunakan berada di atas. Padahal Anda tahu bahwa bensin mobil dinas tersebut tinggal sedikit. Ternyata pejabat yang baru saja Anda datangi yang memberi bensin, sehingga Anda memutuskan untuk kembali putar arah dan menemui lagi pejabat tersebut untuk menyedot kembali bensin yang dimasukkannya, persis sejumlah yang dia masukkan. Bagi Anda, uang jalan yang didapatkannya harus dipergunakan sesuai kebutuhan, sesuai peruntukannya. Pada kasus ini, nilai integritas yang dimiliki yaitu...",
+    "explanationOverride": "Inti dari soalnya di atas adalah: “Ternyata pejabat yang baru saja Anda datangi yang memberi bensin, sehingga Anda memutuskan untuk kembali putar arah dan menemui lagi pejabat tersebut untuk menyedot kembali bensin yang dimasukkannya. Persis sejumlah yang dia masukkan. Bagi Anda, uang jalan yang didapatkannya harus dipergunakan sesuai kebutuhan, sesuai peruntukannya.” Maka nilai integritas dari kejadian di atas adalah kejujuran.\nJawaban: A"
+  },
+  "ALF-TWK-05-013": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      91
+    ],
+    "sourceExplanationPages": [
+      98
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 12,
+    "originalExtractedCorrectIndex": 1,
+    "explanationOverride": "Sebagai seorang kepala perusahaan seharusnya Samsul memiliki integritas yang baik, yaitu salah satunya profesionalisme. Karena sedang ada permasalahan pada perusahaannya dan mengharuskan dia untuk dimutasi, seharusnya dia bersikap profesional dengan keputusan yang diberikan.\nJawaban: D"
+  },
+  "ALF-TWK-05-014": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      91,
+      92
+    ],
+    "sourceExplanationPages": [
+      99
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 13,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Dalam situasi ini, seorang pegawai negeri yang bertugas di bagian pengadaan barang dan jasa dihadapkan pada tawaran suap dari seorang kontraktor untuk memenangkan tender proyek. Pelayan publik tersebut menyadari bahwa menerima suap melanggar prinsip integritas dan bertentangan dengan etika pelayanan publik. Meskipun menghadapi tekanan dari berbagai pihak, pilihan terbaik adalah menolak tawaran suap dan melaporkan kontraktor tersebut kepada atasan atau lembaga yang berwenang.\nJawaban: B",
+    "optionOverrides": {
+      "0": "Pelayan publik tersebut seharusnya menerima tawaran suap dan memenangkan tender proyek untuk menguntungkan dirinya sendiri, mengingat tekanan dari berbagai pihak yang sangat sulit dihindari"
+    }
+  },
+  "ALF-TWK-05-015": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      92
+    ],
+    "sourceExplanationPages": [
+      99
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 14,
+    "explanationOverride": "Integritas dapat membantu pemerintah membangun transparansi dan akuntabilitas dalam pengambilan keputusan serta pelaksanaan kebijakan publik adalah pilihan yang paling tepat. Dalam konteks kegagalan sistem pemerintahan yang disebabkan oleh korupsi dan penyalahgunaan kekuasaan, membangun transparansi dan akuntabilitas adalah langkah penting untuk memulihkan kepercayaan masyarakat.\nJawaban: D"
+  },
+  "ALF-TWK-05-016": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      92,
+      93
+    ],
+    "sourceExplanationPages": [
+      99
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 15,
+    "originalExtractedCorrectIndex": 2,
+    "explanationOverride": "Tindakan mahasiswa yang membuat salinan palsu dari jawaban ujian temannya dan menggantinya dengan jawabannya sendiri merupakan tindakan penipuan. Tindakan ini melanggar prinsip integritas karena melibatkan ketidakjujuran, kecurangan, dan pelanggaran kode etik akademik. Integritas akademik mengharuskan mahasiswa untuk melakukan pekerjaan mereka sendiri dan tidak mencoba menipu atau merugikan teman-teman mereka.\nJawaban: B",
+    "optionOverrides": {
+      "1": "Tindakan mahasiswa tersebut tidak mencerminkan integritas karena dia melakukan penipuan."
+    }
+  },
+  "ALF-TWK-05-017": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      93
+    ],
+    "sourceExplanationPages": [
+      99
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 16,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Tindakan pejabat tinggi pemerintahan yang menggunakan dana program kesejahteraan rakyat untuk kepentingan pribadinya adalah tindakan yang melanggar hukum dan etika. Dalam konteks integritas dan keberadaban bangsa, penting bagi masyarakat untuk merespons tindakan ini dengan menyuarakan ketidakpuasan mereka. Menuntut penegakan hukum yang adil adalah langkah yang tepat untuk memastikan bahwa pelanggaran tersebut ditindaklanjuti secara hukum dan pejabat tersebut bertanggung jawab atas tindakannya.\nJawaban: C"
+  },
+  "ALF-TWK-05-018": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      93
+    ],
+    "sourceExplanationPages": [
+      99
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 17,
+    "originalExtractedCorrectIndex": 2,
+    "explanationOverride": "Dalam situasi ini, pegawai negeri telah menemukan bukti praktik korupsi yang merugikan negara oleh beberapa pejabat tinggi di departemennya. Tindakan yang sesuai dengan prinsip berintegritas dan kejujuran adalah segera melaporkan praktik korupsi tersebut kepada atasan dan pihak berwenang yang menangani kasus ini.\nJawaban: A"
+  },
+  "ALF-TWK-05-019": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      93,
+      94
+    ],
+    "sourceExplanationPages": [
+      100
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 18,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Banyak orang setuju bahwa hidup sederhana itu baik untuk dilakukan. Pola hidup sederhana akan menjadikan Anda pribadi yang matang dalam berpikir dan lebih berhati-hati dalam bertindak atau mengambil keputusan. Pola hidup sederhana juga akan mengajarkan Anda untuk lebih bijak dalam mengatur serta mengelola keuangan. Termasuk Anda terjauh dari rencana kejahatan pencurian yang bisa terjadi pada diri Anda dan keluarga karena Anda terlihat tidak memiliki harta kekayaan yang mewah dan berharga di mata pelaku kejahatan.\nJawaban: C"
+  },
+  "ALF-TWK-05-020": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      94
+    ],
+    "sourceExplanationPages": [
+      100
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 19,
+    "originalExtractedCorrectIndex": 4,
+    "explanationOverride": "Dalam konteks kekinian, di zaman sekarang iri hati banyak terjadi karena penggunaan media sosial tidak siap menyaring setiap informasi yang didapatkan di media sosial. Walaupun media sosial mempermudah manusia untuk berinteraksi dan mengetahui kabar satu sama lain, ternyata juga memiliki pengaruh negatif. Oleh karena itu, membatasi diri dari penggunaan media sosial sangat diperlukan.\nJawaban: D"
+  },
+  "ALF-TWK-05-021": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      94
+    ],
+    "sourceExplanationPages": [
+      100
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 20,
+    "explanationOverride": "Menghilangkan perilaku perfeksionis bukan menjadi alasan yang membuat disiplin kerja harus dijaga dengan baik. Perfeksionis itu bagus. Namun menjadi terlalu perfeksionis dapat melibatkan perilaku disiplin. Jika bersikeras untuk menyempurnakan satu pekerjaan 100% dan harus terjebak dengan hal tersebut, perfeksionis bisa mengarahkan ke dalam ketidakberhasilan mengerjakan pekerjaan lain tepat waktu. Sebaiknya, meski ingin hasil terbaik, tetaplah bekerja berdasarkan jadwal kerja yang telah dibuat.\nJawaban: E"
+  },
+  "ALF-TWK-05-022": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      94,
+      95
+    ],
+    "sourceExplanationPages": [
+      100
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 21,
+    "originalExtractedCorrectIndex": 3,
+    "questionOverride": "Hidup adalah sebuah perjuangan. Tanpa adanya usaha untuk berjuang maka manusia tidak akan bisa bertahan untuk hidup. Untuk itu manusia haruslah berjuang sekuat tenaga untuk memenuhi segala kebutuhannya sendiri. Dengan bekerja keras dan tekun akan muncul sikap optimis dalam diri seseorang untuk menggapai cita-citanya. Dengan adanya sifat kerja keras, manusia tidak akan mudah goyah dan putus asa dalam mengerjakan apa yang ia lakukan. Tidak mudah putus semangat apabila dalam melakukan pekerjaannya mengalami hambatan atau bahkan kegagalan. Tindakan di bawah ini yang tidak termasuk ke dalam upaya untuk membiasakan perilaku dalam kerja keras yaitu...",
+    "explanationOverride": "Tidak mengingatkan orang lain yang sedang lupa atau salah karena melanggar aturan bekerja bukan termasuk ke dalam tindakan positif dan melanggar nilai-nilai kerja keras. Dalam bekerja keras apabila saat bekerja sendiri atau dengan orang lain terjadi kesalahan atau kekurangan harus bisa segera dicarikan solusinya, sehingga ada perubahan dan tujuan dari suatu pekerjaan dapat terlaksana dengan baik.\nJawaban: E",
+    "optionOverrides": {
+      "0": "Bergaul dengan orang-orang yang mempunyai perilaku kerja keras",
+      "1": "Menghindari bergaul dengan mereka yang memiliki perilaku pemalas dan penghayal berat",
+      "2": "Bersikap terbuka akan masukan, kritik, teguran atau nasihat dari pihak manapun yang tujuannya baik",
+      "3": "Menjaga diri dari sikap perilaku tercela, baik ketika bekerja maupun di luar waktu bekerja",
+      "4": "Tidak bersedia mengingatkan orang lain yang sedang lupa atau salah melanggar aturan bekerja karena membuang waktu"
+    }
+  },
+  "ALF-TWK-05-023": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      95
+    ],
+    "sourceExplanationPages": [
+      100
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 22,
+    "originalExtractedCorrectIndex": 1,
+    "explanationOverride": "Mengembangkan sikap sadar hukum dalam kehidupan dengan menerapkan prinsip dasar kejujuran merupakan sikap yang bisa dilakukan oleh warga negara. Sedangkan opsi lain merupakan tugas pemerintah lewat lembaga penegak hukumnya.\nJawaban: D"
+  },
+  "ALF-TWK-05-024": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      95
+    ],
+    "sourceExplanationPages": [
+      101
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 23,
+    "originalExtractedCorrectIndex": 3,
+    "explanationOverride": "Integritas merupakan sikap yang mencerminkan hal-hal positif seperti kejujuran, kedisiplinan, mandiri, tanggung jawab, sederhana, bekerja keras, empati, simpati dan kepedulian. Contoh perilaku yang mencerminkan sikap integritas adalah menepati janji dengan segala apa yang pernah diucapkan, karena integritas sangat erat kaitannya dengan kejujuran, yaitu kesamaan antara pikiran, hati, ucapan, dan perbuatan.\nJawaban: B"
+  },
+  "ALF-TWK-05-025": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      95,
+      96
+    ],
+    "sourceExplanationPages": [
+      101
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 24,
+    "originalExtractedCorrectIndex": 0,
+    "explanationOverride": "Integritas merupakan sikap yang mencerminkan hal-hal positif seperti kejujuran, kedisiplinan, mandiri, tanggung jawab, sederhana, bekerja keras, empati, simpati dan kepedulian. Maka sikap yang tidak sesuai dengan perilaku integritas adalah menyontek ketika ulangan, karena menyontek berarti tidak jujur dalam mengerjakan ujian. Perilaku tidak jujur tersebut tidak mencerminkan sikap integritas.\nJawaban: D"
+  },
+  "ALF-TWK-05-027": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      96
+    ],
+    "sourceExplanationPages": [
+      101
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "sourceQuestionNumber": 25,
+    "explanationOverride": "Integritas merupakan sikap yang mencerminkan hal-hal positif seperti kejujuran, kedisiplinan, mandiri, tanggung jawab, sederhana, bekerja keras, empati, simpati dan kepedulian. Integritas juga erat kaitannya dengan kejujuran karena jujur adalah kesamaan antara pikiran, hati, ucapan, dan perbuatan. Maka jawaban yang paling tepat adalah karena Pak Nadi tidak menyesuaikan antara perkataan dan perbuatan. Dengan begitu perilaku Pak Nadi tidak berintegritas karena tidak sesuai dengan perkataan dan perbuatan atau berbohong.\nJawaban: A"
   }
 });
 
@@ -5868,7 +6191,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TWK-02-021": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-02-022": "Ditahan: stem/opsi atau pembahasan tidak konsisten dengan pasal UUD yang ditanyakan; terdapat salah sambung materi dan/atau artefak OCR.",
   "ALF-TWK-03-011": "Ditahan: stem terpotong dan tidak menyajikan konteks pertanyaan secara utuh.",
-  "ALF-TWK-05-007": "Ditahan: salah satu opsi tercampur footer halaman sehingga lima opsi tidak lagi dapat dibaca sebagai pilihan yang bersih.",
   "ALF-TWK-07-019": "Ditahan: pembahasan membahas COVID-19, sedangkan stem membahas sampah plastik.",
   "ALF-TWK-08-010": "Ditahan: pembahasan tidak menjelaskan persoalan kalimat tidak logis tentang kangkung.",
   "ALF-TWK-08-020": "Ditahan: pembahasan menyebut contoh 'Utami tidak makan sambal' yang tidak sesuai dengan stem/pilihan soal.",
@@ -5924,7 +6246,6 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TKP-05-007": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-004": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
   "ALF-TKP-06-009": "Ditahan: salah satu opsi mengandung footer/fragmen halaman atau pembahasan berasal dari skenario TKP lain; urutan opsi dan kunci tidak dapat dijamin.",
-  "ALF-TWK-05-014": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TWK-06-013": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TWK-06-017": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
   "ALF-TWK-06-020": "Ditahan: sekurang-kurangnya satu opsi tercampur footer halaman/nomor tema; seluruh opsi tidak lagi bersih untuk menguji kunci secara adil.",
@@ -5939,7 +6260,8 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TIU-07-005": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya.",
   "ALF-TIU-07-012": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya.",
   "ALF-TIU-07-022": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya.",
-  "ALF-TWK-03-007": "Ditahan: record OCR menggabungkan sisa opsi/kalimat soal nomor 5 dengan stem soal nomor 6 dalam satu ID. Soal nomor 6 direkonstruksi terpisah sebagai ALF-TWK-03-006; record campuran ini tidak ditampilkan."
+  "ALF-TWK-03-007": "Ditahan: record OCR menggabungkan sisa opsi/kalimat soal nomor 5 dengan stem soal nomor 6 dalam satu ID. Soal nomor 6 direkonstruksi terpisah sebagai ALF-TWK-03-006; record campuran ini tidak ditampilkan.",
+  "ALF-TWK-05-026": "Ditahan: stem dan lima opsi soal cetak nomor 10 direkonstruksi dari PDF halaman 90; kunci tercetak D pada halaman pembahasan 98. Namun pembahasan nomor 10 justru menjelaskan pemimpin yang meminta umpan balik dan peningkatan gaya bicara, bukan sikap Soekarno saat Proklamasi. Ketidakcocokan soal–pembahasan belum terselesaikan, sehingga butir tidak ditampilkan."
 });
 async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');
@@ -5956,8 +6278,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:28,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:84,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:30,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:105,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
