@@ -3013,7 +3013,7 @@ function veryHardTiuExpanded(q,seed,topic){
       const candidates=[answer+first,Math.max(1,answer-first),answer+factor,Math.max(1,answer-factor*2)].map(String);
       const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
       const stem='Perbandingan dua komponen adalah '+first+' : '+second+'. Kedua suku dikalikan dengan bilangan bulat positif yang sama sehingga suku kedua menjadi '+targetSecond+'. Nilai suku pertama pada perbandingan yang setara adalah ...';
-      const explanation='Faktor pengali = '+targetSecond+' ÷ '+second+' = '+factor. Faktor yang sama harus diterapkan pada suku pertama: '+first+' × '+factor+' = '+answer. Perbandingan setaranya adalah '+answer+' : '+targetSecond+'.';
+      const explanation='Faktor pengali = '+targetSecond+' ÷ '+second+' = '+factor+'. Faktor yang sama harus diterapkan pada suku pertama: '+first+' × '+factor+' = '+answer. Perbandingan setaranya adalah '+answer+' : '+targetSecond+'.';
       return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pengali dari suku yang diketahui, kemudian kalikan suku lainnya dengan faktor identik. Jangan mengubah hanya satu suku karena perbandingan harus tetap setara.','TIU-RATIO-MULTIPLICATION','Perbandingan kuantitatif: perkalian setara',undefined,{first,second,factor,targetSecond,answer});
     }
     const factor=3+(seed%8),first=5+(Math.floor(seed/8)%9),second=7+(Math.floor(seed/72)%11);
@@ -3021,7 +3021,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const candidates=[answer+1,Math.max(1,answer-1),answer+factor,Math.max(1,answer-factor)].map(String);
     const wrong=[];for(const item of candidates)if(item!==String(answer)&&!wrong.includes(item))wrong.push(item);
     const stem='Perbandingan dua besaran adalah '+sourceFirst+' : '+sourceSecond+'. Kedua suku dibagi dengan bilangan bulat positif yang sama sehingga suku pertama menjadi '+first+'. Nilai suku kedua pada perbandingan setara yang telah disederhanakan adalah ...';
-    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Perbandingan sederhananya adalah '+first+' : '+answer+'.';
+    const explanation='Faktor pembagi = '+sourceFirst+' ÷ '+first+' = '+factor+'. Bagi suku kedua dengan faktor yang sama: '+sourceSecond+' ÷ '+factor+' = '+answer+'. Perbandingan sederhananya adalah '+first+' : '+answer+'.';
     return veryHardMake(q,stem,String(answer),wrong,explanation,'Tentukan faktor pembagi dari suku pertama, lalu bagi suku kedua dengan faktor yang sama. Perbandingan tetap setara karena kedua suku diubah secara proporsional.','TIU-RATIO-DIVISION','Perbandingan kuantitatif: pembagian setara',undefined,{sourceFirst,sourceSecond,factor,first,second:answer,answer});
   }
   if(topic.includes('perbandingan')&&pick('ratio-rate-variant',3)!==2){
@@ -3075,8 +3075,8 @@ function veryHardTiuExpanded(q,seed,topic){
     const maskOrder=veryHardShuffle([0,1,2,3,4,5,6,7].filter(x=>x!==correctMask),seed^0x6f11).slice(0,4);
     const optionMasks=veryHardShuffle([correctMask,...maskOrder],seed^0x71f2);
     const options=optionMasks.map(mask=>labels[mask]);
-    const table=rows.map(x=>x.name+' | '+x.gross+' unit | '+x.defect+'% | '+x.hours+' jam').join('\\n');
-    const stem='Perhatikan data empat unit kerja berikut.\\nUnit | Produksi bruto | Cacat | Jam kerja\\n'+table+'\\nJumlah unit baik = produksi bruto × (100% − tingkat cacat). Produktivitas = jumlah unit baik ÷ jam kerja.\\nTentukan kebenaran tiga pernyataan berikut:\\n(1) '+statements[0]+'\\n(2) '+statements[1]+'\\n(3) '+statements[2]+'\\nKombinasi pernyataan yang benar adalah ...';
+    const table=rows.map(x=>x.name+' | '+x.gross+' unit | '+x.defect+'% | '+x.hours+' jam').join('\n');
+    const stem='Perhatikan data empat unit kerja berikut.\nUnit | Produksi bruto | Cacat | Jam kerja\n'+table+'\nJumlah unit baik = produksi bruto × (100% − tingkat cacat). Produktivitas = jumlah unit baik ÷ jam kerja.\nTentukan kebenaran tiga pernyataan berikut:\n(1) '+statements[0]+'\n(2) '+statements[1]+'\n(3) '+statements[2]+'\nKombinasi pernyataan yang benar adalah ...';
     const explanation=rows.map(x=>x.name+': '+x.gross+' × '+(100-x.defect)+'% ÷ '+x.hours+' = '+veryHardFormatDecimal(x.good/x.hours,3)+' unit baik/jam').join('; ')+'. Karena produktivitas tertinggi dimiliki Unit '+best.name+', pernyataan (1) benar. Produksi bruto tertinggi dimiliki Unit '+highestGross.name+', sedangkan cacat terendah dimiliki Unit '+lowestDefect.name+', sehingga pernyataan (2) '+(truth[1]?'benar':'salah')+'. Unit A+C menghasilkan '+veryHardFormatDecimal(rows[0].good+rows[2].good,2)+' unit baik, sedangkan B+D menghasilkan '+veryHardFormatDecimal(rows[1].good+rows[3].good,2)+' unit baik, sehingga pernyataan (3) '+(truth[2]?'benar':'salah')+'.';
     const correct=labels[correctMask],wrong=options.filter(x=>x!==correct);
     return veryHardMake(q,stem,correct,wrong,explanation,'Hitung unit baik dan produktivitas setiap baris terlebih dahulu. Setelah itu, uji setiap pernyataan secara independen; jangan menyimpulkan kombinasi hanya dari satu indikator tabel.','TIU-TABLE-STATEMENT','Tabel pernyataan: kombinasi kebenaran berdasarkan data',undefined,{rows,statements,truth,correctMask,optionMasks,bestUnit:best.name,highestGrossUnit:highestGross.name,lowestDefectUnit:lowestDefect.name});
