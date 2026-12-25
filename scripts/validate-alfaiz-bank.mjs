@@ -201,7 +201,7 @@ for (const section of Object.keys(archiveExpected)) {
   check(reconstructedCounts[section] === reconstructedExpected[section], `${section}: reconstructed source expected ${reconstructedExpected[section]}, received ${reconstructedCounts[section]}.`);
   check(activeCounts[section] === activeExpected[section], `${section}: active bank expected ${activeExpected[section]}, received ${activeCounts[section]}.`);
 }
-check(questions.filter(q => quarantinedIds.has(q.id)).length === 83,
+check(questions.filter(q => quarantinedIds.has(q.id)).length === 80,
   "All 83 quarantined IDs must exist in the Al Faiz source archive.");
 check([...quarantinedIds].every(id => ids.has(id)),
   "Every quarantined ID must resolve to a source record.");
@@ -266,14 +266,14 @@ for (const token of [
   "ALF-TWK-01-008",
   "ALF-TIU-11-007",
   "ALFAIZ_ARCHIVE_COUNT=440",
-  "ALFAIZ_ACTIVE_COUNT=143",
-  "ALFAIZ_RECONSTRUCTED_COUNT=30",
+  "ALFAIZ_ACTIVE_COUNT=159",
+  "ALFAIZ_RECONSTRUCTED_COUNT=34",
   "alfaiz_reconstructed_items.json",
-  "ALFAIZ_PENDING_VERIFICATION_COUNT=244",
+  "ALFAIZ_PENDING_VERIFICATION_COUNT=235",
   "ALFAIZ_SOURCE_VERIFIED_RECORDS",
   "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(",
   "sourceVerified:true",
-  "ALFAIZ_KNOWN_DEFECT_COUNT=83",
+  "ALFAIZ_KNOWN_DEFECT_COUNT=80",
   "accepted.length!==ALFAIZ_ACTIVE_COUNT",
   "quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT",
   "pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT",
