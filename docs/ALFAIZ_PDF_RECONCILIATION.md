@@ -19,18 +19,23 @@ Inventaris terkoreksi adalah **550 soal**, bukan 565. Selisih 15 pada inventaris
 
 | Status | Jumlah | Perlakuan |
 |---|---:|---|
-| Soal terverifikasi, aktif dalam mode Sumber Al Faiz | **175** | Ditampilkan |
-| Temuan ekstraksi yang sudah dikarantina | **78** | Ditahan |
-| Arsip OCR yang belum diverifikasi per halaman | **225** | Tidak ditampilkan |
-| Soal yang masih berada dalam antrean rekonstruksi | **72** | Belum dimuat |
-| **Total** | **550** | Seluruh sumber memiliki status |
+| Soal sumber unik terverifikasi dan aktif | **175** | Ditampilkan |
+| Soal sumber unik yang tetap dikarantina | **76** | Ditahan |
+| Soal sumber unik yang menunggu verifikasi OCR/halaman | **227** | Tidak ditampilkan |
+| Soal sumber unik dalam antrean rekonstruksi (TIU/TKP) | **72** | Belum dimuat |
+| **Total soal sumber unik** | **550** | Partisi tanpa duplikasi |
 
 Distribusi 175 soal aktif: **TWK 144, TIU 15, TKP 16**. Keenam belas soal TKP aktif masing-masing memiliki rubrik skor A–E yang dicocokkan dengan PDF.
 
 Rekonsiliasi:
-`175 + 78 + 225 + 72 = 550`.
+`175 + 76 + 227 + 72 = 550` (status pada tingkat soal sumber unik).
 
 Perlu dibedakan bahwa 440 record OCR tetap berada pada `alfaiz_bank.json.gz`. Tiga puluh delapan record yang direkonstruksi dari antrean disimpan terpisah pada `alfaiz_reconstructed_items.json`; arsip OCR awal tidak ditimpa.
+
+
+### Rekonsiliasi ID runtime versus nomor soal sumber
+
+Angka pada tabel di atas dihitung per **nomor soal cetak yang unik**, bukan jumlah ID runtime. Aplikasi masih memiliki 78 ID record karantina dan 225 record arsip pending. Dua ID karantina mentah, `ALF-TWK-03-007` dan `ALF-TWK-03-011`, merujuk soal cetak nomor 7 dan 11 yang sudah dipulihkan melalui record aktif `ALF-TWK-03-008` dan `ALF-TWK-03-013` (masing-masing memakai `sourceQuestionNumber` 7 dan 11). Karena itu, dua alias karantina tersebut tidak dihitung sebagai dua soal sumber tambahan yang masih ditahan. Record rekonstruksi `ALF-TWK-05-026` adalah nomor cetak 10 dan tetap ditahan. Pemetaan lengkap ID runtime ke 550 nomor sumber tersedia di `docs/alfaiz_550_master_review_matrix.csv`.
 
 ## Rekonstruksi antrean
 
