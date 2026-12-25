@@ -54,7 +54,67 @@ function extractFrozenObject(source, declaration) {
 }
 const sourceVerifiedRecords = extractFrozenObject(html, "const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(");
 const sourceReviewHolds = extractFrozenObject(html, "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(");
+const sourceManifestPath = new URL("../docs/alfaiz_63_visual_spotcheck_manifest.csv", import.meta.url);
+function parseCsvRows(source) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let index = 0; index < source.length; index++) {
+    const char = source[index];
+    if (quoted) {
+      if (char === '"' && source[index + 1] === '"') { field += '"'; index++; }
+      else if (char === '"') quoted = false;
+      else field += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ',') { row.push(field); field = ""; }
+    else if (char === '\n') {
+      row.push(field);
+      if (row.some(value => value.length)) rows.push(row);
+      row = []; field = "";
+    } else if (char !== '\r') field += char;
+  }
+  if (quoted) throw new Error("Unclosed quoted field in source-verification CSV.");
+  if (field.length || row.length) {
+    row.push(field);
+    if (row.some(value => value.length)) rows.push(row);
+  }
+  return rows;
+}
+let sourceManifestRecords = new Map();
+try {
+  const csvRows = parseCsvRows(fs.readFileSync(sourceManifestPath, "utf8"));
+  const headers = csvRows.shift() || [];
+  const requiredHeaders = [
+    "id", "section", "correct_index", "correct_letter", "question_pdf_pages",
+    "explanation_pdf_pages", "tkp_option_scores_A_to_E", "source_question_override",
+    "source_explanation_override", "source_option_overrides_json"
+  ];
+  if (!requiredHeaders.every(header => headers.includes(header))) {
+    throw new Error("Required audit columns are missing.");
+  }
+  for (const [rowIndex, values] of csvRows.entries()) {
+    if (values.length !== headers.length) throw new Error(`CSV row ${rowIndex + 2} has ${values.length} fields; expected ${headers.length}.`);
+    const record = Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]));
+    if (!record.id) continue;
+    if (sourceManifestRecords.has(record.id)) throw new Error("Duplicate manifest ID: " + record.id);
+    sourceManifestRecords.set(record.id, record);
+  }
+} catch (error) {
+  errors.push("Unable to validate source-verification manifest: " + error.message);
+}
+function parsePageRange(value) {
+  const match = /^(\d+)(?:-(\d+))?$/.exec(String(value ?? "").trim());
+  return match ? [Number(match[1]), Number(match[2] ?? match[1])] : null;
+}
+function stableObject(value) {
+  return JSON.stringify(Object.fromEntries(Object.entries(value ?? {}).sort(([a], [b]) => a.localeCompare(b))));
+}
 const sourceVerifiedIds = new Set(Object.keys(sourceVerifiedRecords));
+check(sourceManifestRecords.size === sourceVerifiedIds.size,
+  `The source-verification manifest must contain exactly ${sourceVerifiedIds.size} unique IDs; found ${sourceManifestRecords.size}.`);
+check([...sourceVerifiedIds].every(sourceId => sourceManifestRecords.has(sourceId)),
+  "Every active source-verified ID must exist in the current visual-verification manifest.");
+check([...sourceManifestRecords.keys()].every(sourceId => sourceVerifiedIds.has(sourceId)),
+  "The visual-verification manifest contains an ID that is not active in the source allowlist.");
 if (sourceVerifiedIds.size !== 63) throw new Error("Expected 63 source-verified Al Faiz records.");
 if (Object.keys(sourceReviewHolds).length !== 2) throw new Error("Expected two explicit academic/source review holds.");
 if ([...sourceVerifiedIds].some(id => Object.hasOwn(sourceReviewHolds, id))) throw new Error("A held Al Faiz ID must not also be source-verified.");
@@ -136,6 +196,39 @@ check(questions.length - quarantinedIds.size - sourceVerifiedIds.size === 284 &&
   "Exactly 284 extracted records must remain pending source verification.");
 check(figureCount === 38, `Expected 38 questions linked to the source figural atlas; received ${figureCount}.`);
 
+for (const [sourceId, evidence] of Object.entries(sourceVerifiedRecords)) {
+  const record = sourceManifestRecords.get(sourceId);
+  if (!record) continue;
+  const archiveRecord = questions.find(question => question.id === sourceId);
+  check(record.section === archiveRecord?.section, sourceId + ": manifest section differs from the archive.");
+  check(Number(record.correct_index) === evidence.correctIndex &&
+    record.correct_letter === "ABCDE"[evidence.correctIndex],
+    sourceId + ": manifest answer key differs from the source-verification allowlist.");
+  check(JSON.stringify(parsePageRange(record.question_pdf_pages)) === JSON.stringify(evidence.sourceQuestionPages),
+    sourceId + ": manifest question-page locator differs from the source-verification allowlist.");
+  check(JSON.stringify(parsePageRange(record.explanation_pdf_pages)) === JSON.stringify(evidence.sourceExplanationPages),
+    sourceId + ": manifest explanation-page locator differs from the source-verification allowlist.");
+  const manifestScores = record.tkp_option_scores_A_to_E
+    ? record.tkp_option_scores_A_to_E.split("|").map(Number)
+    : null;
+  check(JSON.stringify(manifestScores) === JSON.stringify(evidence.optionScores ?? null),
+    sourceId + ": manifest TKP scores differ from the source-verification allowlist.");
+  check(record.source_question_override === (evidence.questionOverride ?? ""),
+    sourceId + ": manifest question override differs from the source-verification allowlist.");
+  check(record.source_explanation_override === (evidence.explanationOverride ?? ""),
+    sourceId + ": manifest explanation override differs from the source-verification allowlist.");
+  let manifestOptionOverrides = {};
+  try {
+    manifestOptionOverrides = record.source_option_overrides_json
+      ? JSON.parse(record.source_option_overrides_json)
+      : {};
+  } catch {
+    check(false, sourceId + ": manifest option overrides contain invalid JSON.");
+  }
+  check(stableObject(manifestOptionOverrides) === stableObject(evidence.optionOverrides ?? {}),
+    sourceId + ": manifest option overrides differ from the source-verification allowlist.");
+}
+
 try {
   const atlas = fs.readFileSync(atlasPath);
   check(atlas.subarray(0, 4).toString("ascii") === "RIFF" && atlas.subarray(8, 12).toString("ascii") === "WEBP", "Figural atlas is missing or is not a WebP file.");
@@ -197,4 +290,4 @@ if (errors.length) {
 console.log("AL FAIZ VALIDATION PASSED");
 console.log(`Al Faiz archive: ${questions.length}; source-verified active: ${sourceVerifiedIds.size}; known-defect holds: ${quarantinedIds.size}; pending source verification: ${pendingCount}.`);
 console.log(`Questions linked to source figural atlas: ${figureCount}`);
-console.log("Gzip archive structure, IDs, section counts, active-vs-held counts, five unique options, answer-key bounds, explanations, quarantine manifest, atlas indices, WebP asset, and separate source-practice integration checked.");
+console.log("Gzip archive, source manifest-to-allowlist ID parity, per-item page/key/score/override parity, section counts, quarantine, atlas, WebP asset, and separate source-practice integration checked.");

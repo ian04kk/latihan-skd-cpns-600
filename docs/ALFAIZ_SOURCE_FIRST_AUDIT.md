@@ -1,18 +1,16 @@
-# Audit awal Al Faiz 2024 — status superseded
+# Audit awal Al Faiz 2024 — dokumen historis (superseded)
 
-Dokumen ini merekam screening heuristik awal sebelum PDF asli diunggah. Angka kandidat 347 dalam audit lama **bukan** jumlah soal yang aman untuk ditayangkan. Setelah PDF 434 halaman diterima dan diperiksa, keputusan rilis diperketat menjadi 35 soal yang diverifikasi per halaman.
+Dokumen ini merekam screening heuristik awal sebelum seluruh hasil ekstraksi direkonsiliasi per halaman. Angka 347 kandidat non-karantina, 87 indikator anomali, 260 kandidat tanpa flag, dan 35 soal pada spot-check awal adalah **catatan historis**, bukan angka rilis saat ini.
 
-Lihat dokumen yang menjadi acuan status sekarang: [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan [alfaiz_35_visual_spotcheck_manifest.csv](alfaiz_35_visual_spotcheck_manifest.csv).
+## Hasil screening historis
 
-## Hasil screening awal (historis)
+- Arsip ekstraksi awal berisi 440 record; 110 nomor lain berada dalam antrean rekonstruksi.
+- Screening heuristik awal mencatat 93 ID dengan alasan karantina, 87 kandidat berindikator tambahan, dan 260 tanpa flag otomatis. Ketiganya bukan penilaian akurasi akademis.
+- Ditemukan 17 kelompok stem nonfigural yang perlu ditinjau terhadap PDF.
+- Tidak ada kandidat yang boleh diaktifkan hanya berdasarkan lolos pemeriksaan struktur atau OCR.
 
-- Paket ekstraksi lama berisi 440 record dan 110 soal antrean.
-- Pemeriksaan heuristik menemukan 93 ID dengan alasan karantina, 87 kandidat berindikator anomali tambahan, dan 260 record tanpa flag heuristik. Ketiganya bukan putusan akurasi sumber.
-- Ditemukan 17 kelompok duplikasi stem nonfigural pada 347 kandidat non-karantina awal.
-- Temuan tersebut mengharuskan pencocokan per nomor terhadap PDF, bukan aktivasi otomatis.
+## Acuan status terkini
 
-## Status terkini
+Gunakan [ALFAIZ_PDF_RECONCILIATION.md](ALFAIZ_PDF_RECONCILIATION.md) dan manifest terkini [alfaiz_63_visual_spotcheck_manifest.csv](alfaiz_63_visual_spotcheck_manifest.csv). Kedua berkas tersebut harus sejalan dengan allowlist di `index.html` dan pemeriksaan otomatis di `scripts/validate-alfaiz-bank.mjs`.
 
-Dari 440 record ekstraksi, 35 sudah dicocokkan secara visual dengan halaman soal, opsi, kunci, dan blok pembahasan PDF, lalu diaktifkan hanya dalam mode Sumber Al Faiz. Sebanyak 93 tetap ditahan karena temuan ekstraksi dan 312 masih menunggu verifikasi. Sebanyak 110 nomor lain belum direkonstruksi ke arsip aplikasi.
-
-**Jangan gunakan angka 347 sebagai active inventory.** Angka itu hanya jumlah non-karantina dalam screening struktural awal; tidak membuktikan kebenaran stem, opsi, kunci, pembahasan, atau gambar.
+**Batas rilis:** status aplikasi dan CI yang hijau tidak membuktikan seluruh 550 soal telah selesai. Record yang belum diverifikasi, temuan karantina, antrean rekonstruksi, dan pemetaan visual figural tetap tidak boleh disajikan sebagai soal aktif.

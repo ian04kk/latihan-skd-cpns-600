@@ -17,13 +17,13 @@ Inventaris terkoreksi berjumlah 550, bukan 565. Selisih 15 berasal dari tiga tem
 
 | Status | Jumlah | Perlakuan aplikasi |
 |---|---:|---|
-| Dicocokkan visual dan lolos telaah konten | **62** | Aktif hanya dalam mode Sumber Al Faiz |
+| Dicocokkan visual dan lolos telaah konten | **63** | Aktif hanya dalam mode Sumber Al Faiz |
 | Temuan ekstraksi yang dikarantina | **93** | Ditahan |
-| Record arsip yang menunggu verifikasi per halaman | **285** | Tidak disajikan |
+| Record arsip yang menunggu verifikasi per halaman | **284** | Tidak disajikan |
 | Soal yang belum masuk arsip ekstraksi | **110** | Antrean rekonstruksi |
 | **Total sumber** | **550** | Seluruhnya memiliki status |
 
-Distribusi 62 soal aktif: **TWK 32, TIU 14, TKP 16**. Seluruh 16 soal TKP aktif memiliki rubrik opsi 1–5 yang dicocokkan dengan PDF. Locator, kunci, skor, dan koreksi redaksi untuk 62 butir tercatat pada `alfaiz_62_visual_spotcheck_manifest.csv`.
+Distribusi 63 soal aktif: **TWK 32, TIU 15, TKP 16**. Seluruh 16 soal TKP aktif memiliki rubrik opsi 1–5 yang dicocokkan dengan PDF. Locator, kunci, skor, dan koreksi redaksi untuk 62 butir tercatat pada `alfaiz_63_visual_spotcheck_manifest.csv`.
 
 ## Batch verifikasi terbaru
 
@@ -38,6 +38,8 @@ Batch ini memperluas bank aktif tanpa mengubah soal yang statusnya masih meraguk
 - `ALF-TKP-04-009`: rubrik PDF halaman 401 terverifikasi A=4, B=5, C=3, D=2, E=1.
 - `ALF-TKP-04-007` dan `ALF-TKP-04-011`: opsi yang terkontaminasi OCR dipulihkan dari layout PDF; tabel skor mengikuti urutan A–E pada halaman sumber.
 - `ALF-TWK-05-003`, `ALF-TWK-01-001`, `ALF-TWK-01-002`, `ALF-TWK-06-008`, `ALF-TIU-10-015`, `ALF-TKP-04-010` dan butir lain yang tercantum pada manifest juga memiliki locator halaman soal serta pembahasan.
+
+- `ALF-TIU-10-003`: stem dan pembahasan ditautkan ke halaman soal 304 dan pembahasan 314–315; kunci C. Override sumber ditampilkan tanpa menghapus teks OCR arsip.
 
 ## ID yang sengaja ditahan
 
@@ -54,10 +56,10 @@ ID lain yang tetap ditahan karena pergeseran record:
 
 - `ALFAIZ_SOURCE_VERIFIED_RECORDS` adalah allowlist tunggal bagi mode Sumber Al Faiz.
 - `ALFAIZ_SOURCE_REVIEW_HOLDS` mencatat dua penahanan akademis/kontekstual dan validator memastikan ID-nya tidak berada di allowlist.
-- Loader mensyaratkan 62 ID terverifikasi, 93 quarantine, dan 285 pending; distribusi aktif TWK 32 / TIU 14 / TKP 16.
+- Loader mensyaratkan 63 ID terverifikasi, 93 quarantine, dan 284 pending; distribusi aktif TWK 32 / TIU 14 / TKP 16.
 - Semua 16 soal TKP aktif wajib memiliki tabel skor opsi A–E dari PDF.
 - Teks hasil ekstraksi, kunci awal, dan hasil koreksi disimpan terpisah untuk audit.
 - Mode Al Faiz mempertahankan urutan sumber, tidak masuk bank Advance/CAT, dan tidak terkena generator kesulitan.
-- 285 record pending, 93 karantina, dan 110 antrean tidak disajikan.
+- 284 record pending, 93 karantina, dan 110 antrean tidak disajikan.
 
 PR tetap Draft sampai semua 550 nomor, termasuk pemetaan ulang ID yang bergeser dan seluruh visual figural, direkonsiliasi. CI hijau menguji implementasi dan runtime; itu tidak menggantikan verifikasi sumber per butir.
