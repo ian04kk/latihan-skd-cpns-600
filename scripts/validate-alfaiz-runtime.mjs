@@ -89,13 +89,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,47,"Runtime loader did not load exactly 47 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,47,"Source-mode getter did not return 47 verified questions.");
+assert.equal(active.length,49,"Runtime loader did not load exactly 47 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,49,"Source-mode getter did not return 47 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,47,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,49,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:24,TIU:11,TKP:12},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:24,TIU:11,TKP:14},"Runtime source-mode section counts are incorrect.");
 
 const expectedIds=archiveQuestions.filter(q=>Object.hasOwn(verifiedManifest,q.id)).map(q=>q.id);
 assert.deepEqual([...active.map(q=>q.id)],expectedIds,"Runtime loader changed the source record order.");
@@ -148,7 +148,7 @@ assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-008").optionScores,[4,5,2,3,1
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-010").optionScores,[5,4,2,1,4]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-006").optionScores,[4,2,5,3,1]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-010").optionScores,[3,2,4,1,5]);
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,12);
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,14);
 const tiu10007=active.find(q=>q.id==="ALF-TIU-10-007");
 assert.ok(tiu10007.explanation.includes("ditayangkan terakhir"),"TIU 10-007 explanation override missing.");
 const tiu07023=active.find(q=>q.id==="ALF-TIU-07-023");
@@ -158,11 +158,26 @@ assert.ok(tiu07024.explanation.includes("10 hari"),"TIU 07-024 explanation misma
 const tiu07025=active.find(q=>q.id==="ALF-TIU-07-025");
 assert.ok(tiu07025.explanation.includes("4 jam"),"TIU 07-025 explanation mismatch.");
 
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,12);
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,14);
+const tkp04007=active.find(q=>q.id==="ALF-TKP-04-007");
+const tkp04011=active.find(q=>q.id==="ALF-TKP-04-011");
+assert.deepEqual(tkp04007.optionScores,[1,3,4,2,5],"TKP 04-007 source scoring mismatch.");
+assert.deepEqual(tkp04011.optionScores,[1,2,3,4,5],"TKP 04-011 source scoring mismatch.");
+assert.ok(tkp04007.options[0].includes("seminar atau workshop")&&tkp04007.options[4].includes("kursus atau pelatihan"),"TKP 04-007 source option realignment missing.");
+assert.ok(tkp04011.options[0].startsWith("Menyusun materi")&&tkp04011.options[4].includes("teoritis, praktis, dan aktual"),"TKP 04-011 recovered options missing.");
+const twk06004=active.find(q=>q.id==="ALF-TWK-06-004");
+assert.ok(twk06004.options[3].includes("bebas dari segala bentuk KKN"),"TWK 06-004 option reconciliation missing.");
+const tiu07023=active.find(q=>q.id==="ALF-TIU-07-023");
+assert.ok(tiu07023.question.includes("menghabiskan")&&!tiu07023.question.includes("mengabiskan"),"TIU 07-023 stem correction missing.");
+const tiu10004=active.find(q=>q.id==="ALF-TIU-10-004");
+assert.ok(tiu10004.options[4].includes("Desfira lebih ringan")&&!tiu10004.options[4].includes("Manakah"),"TIU 10-004 OCR fragment cleanup missing.");
+assert.ok(tiu10004.sourceExtractedOptions[4]!==tiu10004.options[4],"TIU 10-004 extracted option was not preserved separately.");
+const tkpRubricValues=active.filter(q=>q.section==="TKP").flatMap(q=>q.optionScores||[]);
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,14,"Each active TKP must have a source score table.");
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/47 soal telah dicocokkan secara visual/);
+assert.match(status,/49 soal telah dicocokkan secara visual/);
 assert.match(status,/93 record ditahan/);
-assert.match(status,/300 record menunggu verifikasi/);
+assert.match(status,/298 record menunggu verifikasi/);
 assert.match(status,/110 soal tambahan/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
@@ -180,6 +195,6 @@ console.log(JSON.stringify({
   bySection:sectionCounts,
   sourceOrderPreserved:true,
   optionKeyMapping:"PASS",
-  tkpRubrics:"12/12 PASS",
+  tkpRubrics:"14/14 PASS",
   advanceCatIsolation:"PASS"
 },null,2));
