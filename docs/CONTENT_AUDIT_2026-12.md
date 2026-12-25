@@ -8,13 +8,23 @@ Audit lanjutan menemukan ketidaksesuaian semantik yang tidak terdeteksi oleh pem
 
 | Sumber | TWK | TIU | TKP | Total |
 |---|---:|---:|---:|---:|
-| Bank inti | 200 | 200 | 200 | 600 |
+| Bank inti sumber | 200 | 200 | 200 | 600 |
+| Dari bank inti yang dikecualikan (tipe dicoret) | 0 | 18 | 0 | 18 |
+| Bank inti yang masuk pool aktif | 200 | 182 | 200 | 582 |
 | Pengayaan | 40 | 24 | 0 | 64 |
 | Feed online editorial | 5 | 10 | 6 | 21 |
 | Al Faiz aktif | 0 | 0 | 0 | 0 |
-| **Total aktif** | **245** | **234** | **206** | **685** |
+| **Total pool aktif SKD 2026** | **245** | **216** | **206** | **667** |
 
-Komposisi aktif: 600 bank inti, 64 pengayaan, dan 21 feed online yang memiliki pemeriksaan akademis independen. Kapasitas tetap mencukupi komposisi simulasi CAT 30 TWK, 35 TIU, dan 45 TKP.
+Dari 600 record bank inti, 18 record yang masuk kategori tercoret pada daftar kurikulum—17 analogi verbal dan satu ketidaksamaan figural—disimpan sebagai sumber tetapi dikecualikan dari latihan dan CAT 2026. Komposisi pool aktif adalah 582 bank inti, 64 pengayaan, dan 21 feed online. Kapasitas tetap mencukupi komposisi simulasi CAT 30 TWK, 35 TIU, dan 45 TKP.
+
+## Elaborasi variasi SKD 2026
+
+Generator Advance telah diperluas agar jalur yang sebelumnya belum tersedia muncul secara terpisah: silogisme naratif tiga premis; analitis memperkuat/melemahkan argumen, distribusi/kategori, dan logika pernyataan; kecukupan data aljabar, bilangan, dan soal cerita; perkalian/pembagian setara; tabel pernyataan; serta deret tower satu/dua/tiga dan operasi campuran. Matriks deret numerik dan matriks figural juga dibedakan. Rincian pemetaan tipe, jumlah keluaran, dan batasan validasinya tersedia di `docs/TIU_2026_TYPE_COVERAGE.md`.
+
+Dua kategori bertanda merah pada daftar gambar sudah dikeluarkan dari pool aktif: analogi verbal (17 butir) dan ketidaksamaan figural (1 butir). Record sumbernya tetap tersimpan. Istilah “Hijab” dan “Template” belum direplikasi sebagai tipe khusus karena definisi polanya tidak dapat dipastikan tanpa halaman contoh Al Faiz. Beberapa pola perkalian/pembagian setara dan tower masih merupakan elaborasi orisinal sementara, bukan reproduksi terverifikasi standar Al Faiz.
+
+Pemeriksaan pada branch pengembangan mensimulasikan 667 keluaran Advance. Kelima opsi harus terisi dan berbeda; pembuktian ulang TIU dijalankan pada seluruh 216 keluaran TIU. Tipe wajib yang baru ditambahkan juga menjadi syarat lulus validator CI.
 
 ## Arsip Al Faiz dan antrean ekstraksi
 
@@ -29,7 +39,7 @@ Audit lokal terhadap kelompok 347 sebelumnya menemukan 59 pembahasan dengan nomo
 
 1. **17 soal TWK yang kehilangan bacaan** (`TWK-091`–`TWK-095`, `TWK-177`–`TWK-188`) kini memuat paragraf mandiri di dalam stem. Pembahasannya disesuaikan agar menjelaskan gagasan yang ditanyakan. Konteks tersebut merupakan rekonstruksi editorial, bukan transkripsi naskah PDF asli.
 2. **Seluruh Al Faiz dinonaktifkan**: loader memverifikasi integritas 440 record arsip, lalu memasukkan nol record ke bank aktif. Arsip dan atlas figural tetap disimpan.
-3. **Penghitung dan konfigurasi Advance** diselaraskan dengan 685 soal aktif dan distribusi TWK/TIU/TKP 245/234/206.
+3. **Penghitung dan konfigurasi Advance** diselaraskan dengan 667 soal aktif dan distribusi TWK/TIU/TKP 245/216/206; 18 record dari tipe yang dicoret disimpan di luar pool aktif.
 4. **Regresi CI** memeriksa konteks bacaan, ID, lima opsi, indeks kunci, pembahasan, inventaris arsip, jumlah nonaktif, dan keberadaan alasan bagi 93 defect ekstraksi yang sudah diketahui.
 
 ## Batas jaminan akademis
