@@ -53,8 +53,11 @@ function extractFrozenObject(source, declaration) {
   throw new Error("Unclosed object literal: " + declaration);
 }
 const sourceVerifiedRecords = extractFrozenObject(html, "const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(");
+const sourceReviewHolds = extractFrozenObject(html, "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(");
 const sourceVerifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 if (sourceVerifiedIds.size !== 61) throw new Error("Expected 61 source-verified Al Faiz records.");
+if (Object.keys(sourceReviewHolds).length !== 2) throw new Error("Expected two explicit academic/source review holds.");
+if ([...sourceVerifiedIds].some(id => Object.hasOwn(sourceReviewHolds, id))) throw new Error("A held Al Faiz ID must not also be source-verified.");
 if ([...sourceVerifiedIds].some(id => knownDefectIds.has(id))) throw new Error("Source-verified IDs overlap the known-defect quarantine.");
 let pendingCount = 0;
 
@@ -152,6 +155,7 @@ for (const token of [
   "ALFAIZ_ACTIVE_COUNT=61",
   "ALFAIZ_PENDING_VERIFICATION_COUNT=286",
   "ALFAIZ_SOURCE_VERIFIED_RECORDS",
+  "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(",
   "sourceVerified:true",
   "ALFAIZ_KNOWN_DEFECT_COUNT=93",
   "accepted.length!==ALFAIZ_ACTIVE_COUNT",
