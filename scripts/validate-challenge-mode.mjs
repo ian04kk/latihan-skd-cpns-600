@@ -38,6 +38,7 @@ const TWK_ENRICHMENT_BANK=extractLiteral('TWK_ENRICHMENT_BANK','[',']');
 const ALFAIZ_EDITORIAL_OVERRIDES=extractLiteral('ALFAIZ_EDITORIAL_OVERRIDES','{','}',false);
 const ALFAIZ_QUARANTINE=extractLiteral('ALFAIZ_QUARANTINE','{','}',true);
 const ALFAIZ_SOURCE_VERIFIED_RECORDS=extractLiteral('ALFAIZ_SOURCE_VERIFIED_RECORDS','{','}',true);
+const ALFAIZ_SOURCE_REVIEW_HOLDS=extractLiteral('ALFAIZ_SOURCE_REVIEW_HOLDS','{','}',true);
 const online=(updates.questions||[]).filter(q=>!(updates.retiredQuestionIds||[]).includes(q.id));
 const alfaizArchive=alfaiz.questions||[];
 const ALFAIZ_QUARANTINED_IDS=new Set(Object.keys(ALFAIZ_QUARANTINE));
@@ -53,6 +54,7 @@ const alfaizItems=alfaizArchive.filter(q=>ALFAIZ_VERIFIED_IDS.has(q.id)).map(q=>
 });
 if(alfaizArchive.length!==440||quarantinedAlfaiz.length!==93||ALFAIZ_QUARANTINED_IDS.size!==93||alfaizItems.length!==61||pendingAlfaiz.length!==286||ALFAIZ_VERIFIED_IDS.size!==61)throw new Error('Inventaris Al Faiz harus memuat 440 arsip, 61 verified, 93 quarantined, dan 286 pending.');
 if([...ALFAIZ_VERIFIED_IDS].some(id=>ALFAIZ_QUARANTINED_IDS.has(id)))throw new Error('ID Al Faiz tidak boleh sekaligus verified dan quarantined.');
+if(Object.keys(ALFAIZ_SOURCE_REVIEW_HOLDS).length!==2||['ALF-TWK-02-002','ALF-TIU-07-013'].some(id=>!ALFAIZ_SOURCE_REVIEW_HOLDS[id]||ALFAIZ_VERIFIED_IDS.has(id)))throw new Error('Academic/source review holds must stay outside the verified allowlist.');
 const alfaizCounts={TWK:0,TIU:0,TKP:0};
 let tkpRubricCount=0;
 const activeSourceStems=new Set();
