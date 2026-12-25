@@ -3188,7 +3188,7 @@ function veryHardTiuExpanded(q,seed,topic){
     const correct=labels[correctMask],wrong=options.filter(x=>x!==correct);
     return veryHardMake(q,stem,correct,wrong,explanation,'Hitung unit baik dan produktivitas setiap baris terlebih dahulu. Setelah itu, uji setiap pernyataan secara independen; jangan menyimpulkan kombinasi hanya dari satu indikator tabel.','TIU-TABLE-STATEMENT','Tabel pernyataan: kombinasi kebenaran berdasarkan data',undefined,{rows,statements,truth,correctMask,optionMasks,bestUnit:best.name,highestGrossUnit:highestGross.name,lowestDefectUnit:lowestDefect.name});
   }
-  if(topic.includes('tabel')&&pick('table-variant',2)===0){
+  if(topic.includes('tabel')&&(q.id==='TIU-191'||pick('table-variant',2)===0)){
     const offset=seed%37,outputShift=Math.floor(seed/37)%29,defectShift=Math.floor(seed/1073)%5;
     const plans=[
       {name:'A',cost:44+offset,output:78+3*outputShift,defect:3+defectShift},
