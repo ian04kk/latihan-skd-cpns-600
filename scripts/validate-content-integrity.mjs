@@ -128,7 +128,7 @@ const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifie
 const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
 check(archived.length === expectedArchive, "Expected 440 Al Faiz records in the source archive, got " + archived.length + ".");
 check(knownDefectIds.size === expectedKnownDefects, "Expected 93 explicit quarantine records, got " + knownDefectIds.size + ".");
-check(verifiedIds.size === expectedVerified, "Expected 35 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
+check(verifiedIds.size === expectedVerified, "Expected 47 visually source-verified Al Faiz records, got " + verifiedIds.size + ".");
 check(pendingAlfaiz.length === 300, "Expected 300 pending Al Faiz records, got " + pendingAlfaiz.length + ".");
 check(![...verifiedIds].some(id => knownDefectIds.has(id)), "A source-verified record overlaps the known-defect quarantine.");
 const archiveById = new Map(archived.map(q => [q.id, q]));
@@ -159,7 +159,18 @@ for (const q of activeAlfaiz) {
   const normalizedOptions = options.map(value => String(value).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim());
   check(options.length === 5 && options.every(value => value.trim()) && new Set(normalizedOptions).size === 5,
     q.id + ": five source-reconciled options must be complete and distinct.");
-  const stem = String(q.question).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim();
+  const resolvedQuestion = evidence.questionOverride || q.question;
+  if (evidence.questionOverride) {
+    check(typeof evidence.questionOverride === "string" && evidence.questionOverride.trim().length > 20,
+      q.id + ": invalid source-reconstructed question override.");
+    check(q.question !== evidence.questionOverride,
+      q.id + ": original OCR stem must remain separate from the corrected source stem.");
+  }
+  if (evidence.explanationOverride) {
+    check(typeof evidence.explanationOverride === "string" && evidence.explanationOverride.trim().length > 80,
+      q.id + ": invalid source-reconstructed explanation override.");
+  }
+  const stem = String(resolvedQuestion).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim();
   check(!activeStems.has(stem), q.id + ": duplicate active source stem.");
   activeStems.add(stem);
   if (evidence.optionScores) {
