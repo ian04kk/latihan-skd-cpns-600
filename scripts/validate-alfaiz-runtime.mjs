@@ -107,13 +107,13 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,280,"Runtime loader did not load exactly 280 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,280,"Source-mode getter did not return 280 verified questions.");
+assert.equal(active.length,296,"Runtime loader did not load exactly 280 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,296,"Source-mode getter did not return 296 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,280,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,296,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:144,TIU:86,TKP:50},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:144,TIU:86,TKP:66},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -488,9 +488,9 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/280 soal terverifikasi/);
+assert.match(status,/296 soal terverifikasi/);
 assert.match(status,/81 (?:record )?ditahan/);
-assert.match(status,/188 (?:record )?pending/);
+assert.match(status,/172 (?:record )?pending/);
 assert.match(status,/2 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");

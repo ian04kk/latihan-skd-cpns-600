@@ -90,9 +90,9 @@ try {
 }
 
 const expected = {
-  ACTIVE_VISUAL_VERIFIED: { TWK: 144, TIU: 86, TKP: 50 },
+  ACTIVE_VISUAL_VERIFIED: { TWK: 144, TIU: 86, TKP: 66 },
   KNOWN_DEFECT_QUARANTINE: { TWK: 12, TIU: 53, TKP: 14 },
-  PENDING_OCR_VERIFICATION: { TWK: 29, TIU: 134, TKP: 26 },
+  PENDING_OCR_VERIFICATION: { TWK: 29, TIU: 134, TKP: 10 },
   RECONSTRUCTION_QUEUE: { TWK: 0, TIU: 2, TKP: 0 }
 };
 const sections = ["TWK", "TIU", "TKP"];
@@ -148,9 +148,9 @@ for (const row of rows) {
 }
 
 check(sourceIds.size === 550, "Source ID uniqueness check did not resolve to 550 items.");
-check(activeRuntimeIds.size === 280, "Expected 280 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
+check(activeRuntimeIds.size === 296, "Expected 296 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
 check(heldRuntimeIds.size === 81, "Expected 81 unique quarantined runtime IDs (including superseded aliases); found " + heldRuntimeIds.size + ".");
-check(Object.keys(sourceVerifiedRecords).length === 280, "Expected 280 source-verification allowlist records.");
+check(Object.keys(sourceVerifiedRecords).length === 296, "Expected 296 source-verification allowlist records.");
 for (const id of activeRuntimeIds) {
   check(Object.hasOwn(sourceVerifiedRecords, id), "Active matrix ID missing from source-verification allowlist: " + id);
 }
@@ -213,7 +213,7 @@ if (errors.length) {
 }
 
 console.log("AL FAIZ SOURCE MATRIX VALIDATION PASSED");
-console.log("Unique source questions: 550; active: 280; unique holds: 79; pending OCR/source review: 189; reconstruction queue: 2.");
+console.log("Unique source questions: 550; active: 296; unique holds: 79; pending OCR/source review: 173; reconstruction queue: 2.");
 console.log("Runtime control IDs: 81 quarantine aliases; source allowlist and matrix active IDs are in exact parity.");
 console.log("Reconstructed records: 109 mapped to unique printed questions (105 active, 4 held); all stems, five options, keys, explanations, and page locators are structurally valid.");
 console.log("Section/status reconciliation: " + JSON.stringify(actual));

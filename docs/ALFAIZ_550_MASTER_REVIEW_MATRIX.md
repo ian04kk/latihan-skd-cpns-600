@@ -6,9 +6,9 @@ This matrix resolves runtime record IDs to the **printed source question number*
 
 | Status | Unique source items |
 |---|---:|
-| Active and visually verified | **280** |
+| Active and visually verified | **296** |
 | Known-defect quarantine | **79** |
-| Pending OCR/source verification | **189** |
+| Pending OCR/source verification | **173** |
 | Reconstruction queue (TIU only) | **2** |
 | **Total** | **550** |
 
@@ -23,7 +23,7 @@ The 109 independent reconstruction records are not 109 additional unique source 
 | Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|
 | TIU | 275 | 86 | 53 | 134 | 2 |
-| TKP | 90 | 50 | 14 | 26 | 0 |
+| TKP | 90 | 66 | 14 | 10 | 0 |
 | TWK | 185 | 144 | 12 | 29 | 0 |
 
 ## By theme
@@ -44,9 +44,9 @@ The 109 independent reconstruction records are not 109 additional unique source 
 | TKP | 1 | 15 | 4 | 2 | 1 | 8 |
 | TKP | 2 | 15 | 0 | 2 | 8 | 5 |
 | TKP | 3 | 15 | 5 | 3 | 4 | 3 |
-| TKP | 4 | 15 | 9 | 3 | 3 | 0 |
+| TKP | 4 | 15 | 6 | 3 | 0 | 0 |
 | TKP | 5 | 15 | 9 | 2 | 4 | 0 |
-| TKP | 6 | 15 | 7 | 2 | 6 | 0 |
+| TKP | 6 | 15 | 12 | 2 | 1 | 0 |
 | TWK | 1 | 25 | 7 | 2 | 16 | 0 |
 | TWK | 2 | 25 | 6 | 9 | 10 | 0 |
 | TWK | 3 | 25 | 22 | 0 | 3 | 0 |
@@ -112,3 +112,8 @@ Printed question 20 on PDF page 288 and its explanation on page 299 were checked
 ## Visual verification batch — TIU Figural Themes 8–9
 
 Twenty Tema 8 items were checked against PDF explanations 270–279 and the corresponding source figure atlas tiles. Seventeen Tema 9 archive items (1–8, 10–16, 18–19) were checked against explanations 289–299; the printed key was applied where OCR keys conflicted. Tema 9 item 17 remains pending because the source explanation accepts both B and C. Item 9 remains in reconstruction queue because its atlas crop is absent. Active TIU count is 86; total active 280.
+
+
+## Visual verification batch — TKP Themes 2–4 and 6
+
+Sixteen archive records were checked against printed A–E score tables and explanation paragraphs: Tema 2 items 3, 6, 8, 11, 12, 13; Tema 3 items 12, 13; Tema 4 items 3, 4, 13; Tema 6 items 3, 5, 6, 7, 8. The source rubric scores were added to the visual verification allowlist, including original OCR key provenance where the printed key overrides the archive key. Active TKP count is 66.
