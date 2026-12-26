@@ -108,7 +108,7 @@ await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
 assert.equal(active.length,242,"Runtime loader did not load exactly 242 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,226,"Source-mode getter did not return 192 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,242,"Source-mode getter did not return 242 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
 assert.equal(new Set(active.map(q=>q.id)).size,242,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
