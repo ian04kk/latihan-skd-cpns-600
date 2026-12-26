@@ -215,5 +215,5 @@ if (errors.length) {
 console.log("AL FAIZ SOURCE MATRIX VALIDATION PASSED");
 console.log("Unique source questions: 550; active: 242; unique holds: 79; pending OCR/source review: 227; reconstruction queue: 3.");
 console.log("Runtime control IDs: 81 quarantine aliases; source allowlist and matrix active IDs are in exact parity.");
-console.log("Reconstructed records: 74 mapped to unique printed questions (70 active, 4 held); all stems, five options, keys, explanations, and page locators are structurally valid.");
+console.log("Reconstructed records: 108 mapped to unique printed questions (104 active, 4 held); all stems, five options, keys, explanations, and page locators are structurally valid.");
 console.log("Section/status reconciliation: " + JSON.stringify(actual));
