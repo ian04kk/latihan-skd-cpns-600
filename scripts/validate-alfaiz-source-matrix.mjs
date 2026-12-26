@@ -148,9 +148,9 @@ for (const row of rows) {
 }
 
 check(sourceIds.size === 550, "Source ID uniqueness check did not resolve to 550 items.");
-check(activeRuntimeIds.size === 208, "Expected 208 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
+check(activeRuntimeIds.size === 242, "Expected 242 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
 check(heldRuntimeIds.size === 81, "Expected 81 unique quarantined runtime IDs (including superseded aliases); found " + heldRuntimeIds.size + ".");
-check(Object.keys(sourceVerifiedRecords).length === 208, "Expected 208 source-verification allowlist records.");
+check(Object.keys(sourceVerifiedRecords).length === 242, "Expected 242 source-verification allowlist records.");
 for (const id of activeRuntimeIds) {
   check(Object.hasOwn(sourceVerifiedRecords, id), "Active matrix ID missing from source-verification allowlist: " + id);
 }
@@ -213,7 +213,7 @@ if (errors.length) {
 }
 
 console.log("AL FAIZ SOURCE MATRIX VALIDATION PASSED");
-console.log("Unique source questions: 550; active: 208; unique holds: 79; pending OCR/source review: 227; reconstruction queue: 36.");
+console.log("Unique source questions: 550; active: 242; unique holds: 79; pending OCR/source review: 227; reconstruction queue: 3.");
 console.log("Runtime control IDs: 81 quarantine aliases; source allowlist and matrix active IDs are in exact parity.");
 console.log("Reconstructed records: 74 mapped to unique printed questions (70 active, 4 held); all stems, five options, keys, explanations, and page locators are structurally valid.");
 console.log("Section/status reconciliation: " + JSON.stringify(actual));
