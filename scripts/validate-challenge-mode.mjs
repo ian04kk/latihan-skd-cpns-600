@@ -519,6 +519,44 @@ if(selected.some(q=>!q.veryHardVersion||q.level!=='Sangat Sulit'))throw new Erro
 if(sections.TWK!==245||sections.TIU!==216||sections.TKP!==206)throw new Error('Distribusi pool aktif SKD 2026 berubah setelah pengecualian submateri yang dicoret.');
 if(sections.TWK<30||sections.TIU<35||sections.TKP<45)throw new Error('Kapasitas tidak cukup untuk simulasi 30/35/45.');
 if(tkpCount!==sections.TKP)throw new Error('Sebagian soal TKP tidak memiliki rubrik skor.');
+
+const twkItems=hard.filter(q=>q.section==='TWK');
+const twkCompetencies={
+  'TWK.NASIONALISME':{label:'Nasionalisme',minimum:50},
+  'TWK.INTEGRITAS':{label:'Integritas',minimum:25},
+  'TWK.BELA_NEGARA':{label:'Bela Negara',minimum:25},
+  'TWK.EMPAT_KONSENSUS':{label:'Empat Konsensus Negara',minimum:25},
+  'TWK.BAHASA_INDONESIA':{label:'Bahasa Indonesia',minimum:30}
+};
+const twkByCompetency={};
+for(const code of Object.keys(twkCompetencies))twkByCompetency[code]=[];
+for(const q of twkItems){
+  if(q.curriculumTaxonomyVersion!=='SKD-2026-TWK')throw new Error(q.id+': versi taksonomi TWK 2026 tidak tercatat.');
+  if(!Object.hasOwn(twkCompetencies,q.competencyCode))throw new Error(q.id+': kompetensi TWK di luar daftar wajib 2026: '+String(q.competencyCode));
+  if(typeof q.sourceTopic!=='string'||!q.sourceTopic.trim())throw new Error(q.id+': topik sumber TWK tidak dipertahankan.');
+  if(typeof q.competencyLabel!=='string'||q.topic!==q.competencyLabel)throw new Error(q.id+': label kompetensi TWK tidak konsisten.');
+  if(typeof q.questionFormat!=='string'||q.questionFormat.length<4)throw new Error(q.id+': bentuk soal TWK tidak dicatat.');
+  if(typeof q.twkArchetype!=='string'||q.twkArchetype.length<4)throw new Error(q.id+': arketipe penalaran TWK tidak dicatat.');
+  twkByCompetency[q.competencyCode].push(q);
+}
+for(const [code,rule] of Object.entries(twkCompetencies)){
+  const items=twkByCompetency[code]||[];
+  if(items.length<rule.minimum)throw new Error('Cakupan '+rule.label+' kurang: '+items.length+'; minimum desain '+rule.minimum+'.');
+  const formats=new Set(items.map(q=>q.questionFormat));
+  const archetypes=new Set(items.map(q=>q.twkArchetype));
+  if(formats.size<2)throw new Error(rule.label+': minimal dua bentuk soal berbeda wajib tersedia; ditemukan '+formats.size+'.');
+  if(archetypes.size<4)throw new Error(rule.label+': minimal empat arketipe penalaran wajib tersedia; ditemukan '+archetypes.size+'.');
+}
+const twkCoverage=Object.fromEntries(Object.entries(twkCompetencies).map(([code,rule])=>{
+  const items=twkByCompetency[code]||[];
+  return [rule.label,{
+    count:items.length,
+    questionFormats:[...new Set(items.map(q=>q.questionFormat))].sort(),
+    archetypes:[...new Set(items.map(q=>q.twkArchetype))].sort()
+  }];
+}));
+if(twkItems.length!==245)throw new Error('Total TWK 2026 harus tetap 245 soal.');
+
 if(hard.some(q=>String(q.veryHardType).endsWith('GENERAL')))throw new Error('Ada butir yang masih memakai generator umum dan belum memiliki jalur materi khusus.');
 for(const requiredType of ['TIU-CAPACITY','TIU-MATRIX','TIU-INDUCTIVE','TIU-FIGURAL-ANALOGY','TIU-FIGURAL-SERIAL','TIU-SILOGISME-NARRATIVE','TIU-ANALYTIC-SCHEDULE','TIU-ANALYTIC-ROUTE','TIU-ARITHMETIC-SOCIAL','TIU-DATA-SUFFICIENCY','TIU-SERIES-FIBONACCI','TIU-SERIES-MATRIX','TIU-RATIO-RATE','TIU-TABLE-OPTIMAL','TKP-TECH-ADAPTATION','TKP-ANTI-RADIKALISME'])if(!typeCounts[requiredType])throw new Error('Jenis soal variasi 2024–2025 belum terbentuk: '+requiredType+'.');
 
@@ -668,6 +706,7 @@ const requiredAdvanceTypes=[
 const missingAdvanceTypes=requiredAdvanceTypes.filter(type=>!typeCounts[type]);
 if(missingAdvanceTypes.length)throw new Error('Cakupan subtipe Advance SKD 2026 belum lengkap: '+missingAdvanceTypes.join(', '));
 console.log('SKD 2026 subtype coverage PASS — '+requiredAdvanceTypes.map(type=>type+': '+typeCounts[type]).join('; '));
+console.log('TWK 2026 competency/archetype coverage PASS — '+JSON.stringify(twkCoverage));
 const spellText=hard.flatMap(q=>[
   q.question,...q.options,q.explanation,q.quickMethod,
   ...(q.distractorAnalysis||[]),
