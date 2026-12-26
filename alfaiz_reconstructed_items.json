@@ -1590,6 +1590,383 @@
           175
         ]
       }
+    },
+    {
+      "id": "ALF-TKP-01-006",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 6,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dalam upaya meningkatkan kualitas pelayanan game online, Riza adalah seorang manajer layanan pelanggan yang ingin memahami kebutuhan dan keinginan pemain. Riza ingin mengetahui preferensi pemain terkait mode permainan yang diinginkan. Dalam situasi ini, tindakan mana yang paling tepat untuk Riza lakukan?",
+      "options": [
+        "Mengandalkan data statistik dari game untuk menentukan mode permainan yang paling populer.",
+        "Mengirimkan email kepada para pemain dengan pertanyaan terkait mode permainan yang mereka sukai.",
+        "Mengatur pertemuan dengan kelompok pemain terpilih untuk mendiskusikan preferensi mereka terkait mode permainan.",
+        "Mengembangkan berbagai mode permainan baru untuk memberikan variasi kepada pemain.",
+        "Mengadakan voting di media sosial untuk memungkinkan pemain memilih mode permainan favorit mereka."
+      ],
+      "correctIndex": 2,
+      "explanation": "Pertemuan dengan kelompok pemain terpilih memberi kesempatan untuk mendengar masukan secara langsung dan memahami kebutuhan pemain secara lebih mendalam. Diskusi terarah menghasilkan informasi kualitatif yang lebih kaya daripada sekadar melihat statistik.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-007",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 7,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Di sebuah sekolah dasar, terdapat seorang kepala sekolah bernama Bapak Adi, yang menghadapi tantangan kurangnya anggaran yang memadai untuk meningkatkan kualitas pendidikan bagi siswa-siswanya. Bapak Adi ingin mencari solusi yang dapat memberikan dampak positif bagi siswa-siswa tersebut. Dalam menghadapi masalah kurangnya anggaran untuk meningkatkan kualitas pendidikan, tindakan apa yang sebaiknya diambil oleh Bapak Adi?",
+      "options": [
+        "Mengurangi jumlah jam pelajaran dan kegiatan ekstrakurikuler demi menghemat anggaran.",
+        "Membatasi akses siswa terhadap fasilitas sekolah, seperti perpustakaan dan laboratorium, untuk menghemat anggaran.",
+        "Mengorganisir kerja sama dengan perusahaan dan lembaga lain untuk menyediakan sponsor dan donasi dalam bentuk bantuan pendidikan.",
+        "Membebankan biaya tambahan kepada siswa dan orang tua sebagai kompensasi atas kurangnya anggaran yang diberikan.",
+        "Mengabaikan masalah kurangnya anggaran dan tetap menjalankan pendidikan seperti biasa."
+      ],
+      "correctIndex": 2,
+      "explanation": "Mengorganisasi kerja sama dengan perusahaan dan lembaga lain membuka sumber dukungan untuk mengatasi keterbatasan anggaran tanpa mengurangi jam pelajaran atau membatasi akses siswa terhadap fasilitas.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-008",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 8,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Di sebuah perusahaan telekomunikasi, terdapat seorang manajer layanan pelanggan bernama Sarah, yang berusaha membangun sistem pengaduan dan penanganan keluhan yang cepat dan tepat. Dalam membangun sistem pengaduan dan penanganan keluhan yang cepat dan tepat, tindakan apa yang sebaiknya diambil oleh Sarah?",
+      "options": [
+        "Mengurangi jumlah personel yang bertanggung jawab atas penanganan keluhan agar dapat menghemat biaya operasional perusahaan.",
+        "Melakukan survei kepuasan pelanggan secara teratur dan menggunakan masukan tersebut untuk memperbaiki sistem pengaduan yang ada.",
+        "Menunda penanganan keluhan yang dianggap kurang penting untuk fokus pada peningkatan penjualan produk baru.",
+        "Mengenakan biaya tambahan kepada pelanggan yang mengajukan keluhan agar dapat mengimbangi biaya operasional sistem pengaduan.",
+        "Mengabaikan keluhan yang masuk dan fokus pada upaya meningkatkan keuntungan perusahaan."
+      ],
+      "correctIndex": 1,
+      "explanation": "Survei kepuasan berkala menghasilkan umpan balik untuk mengidentifikasi kelemahan sistem pengaduan dan menjadi dasar perbaikan berkelanjutan.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-011",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 11,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang kepala sekolah di sebuah SMP negeri. Anda ingin meningkatkan kualitas dan efektivitas pembelajaran di sekolah Anda. Anda mengetahui bahwa ada beberapa lembaga pelayanan publik lainnya yang dapat membantu Anda mencapai tujuan tersebut, seperti lembaga pendidikan, lembaga penelitian, lembaga kesehatan, dan lain-lain. Namun, Anda juga mengetahui bahwa untuk bekerja sama dengan lembaga-lembaga tersebut, Anda harus berbagi sumber daya, informasi, dan tanggung jawab dengan mereka. Apa yang akan Anda lakukan untuk menjalin kerja sama dengan lembaga-lembaga tersebut?",
+      "options": [
+        "Anda akan mengidentifikasi dan menganalisis kebutuhan dan masalah yang dihadapi oleh sekolah Anda dalam hal pembelajaran. Anda juga akan menentukan tujuan dan sasaran yang ingin Anda capai dengan bekerja sama dengan lembaga-lembaga tersebut.",
+        "Anda akan mencari dan memilih lembaga-lembaga yang memiliki kompetensi, kredibilitas, dan keterlibatan yang tinggi dalam bidang pembelajaran. Anda juga akan mengevaluasi dan membandingkan manfaat, risiko, dan biaya yang terkait dengan bekerja sama dengan lembaga-lembaga tersebut.",
+        "Anda akan menegosiasikan dan menetapkan kesepakatan atau perjanjian kerja sama dengan lembaga-lembaga yang Anda pilih. Anda juga akan menentukan peran, tugas, dan tanggung jawab masing-masing pihak dalam kerja sama tersebut.",
+        "Anda akan melaksanakan dan memonitor pelaksanaan kerja sama dengan lembaga-lembaga yang Anda pilih. Anda juga akan berkoordinasi dan berkolaborasi dengan mereka dalam hal penyediaan sumber daya, pertukaran informasi, dan penyelesaian masalah.",
+        "Anda akan menilai dan merevisi kerja sama dengan lembaga-lembaga yang Anda pilih. Anda juga akan memberikan umpan balik dan pengakuan kepada mereka atas kontribusi dan prestasi yang telah mereka berikan."
+      ],
+      "correctIndex": 0,
+      "explanation": "Tahap pertama membangun kerja sama adalah mengidentifikasi kebutuhan dan masalah sekolah serta menetapkan tujuan dan sasaran. Analisis ini menjadi dasar untuk memilih mitra, merumuskan peran, dan mengevaluasi hasil kolaborasi.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-012",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 12,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang kepala dinas kesehatan di sebuah kabupaten. Anda ingin meningkatkan akses dan kualitas pelayanan kesehatan bagi masyarakat, khususnya di daerah-daerah terpencil dan terisolir. Anda mengetahui bahwa salah satu kendala yang Anda hadapi adalah kurangnya tenaga kesehatan yang berkompeten dan bersertifikat, seperti dokter, perawat, atau bidan. Apa yang akan Anda lakukan untuk mengatasi keterbatasan tersebut?",
+      "options": [
+        "Anda akan merekrut dan menempatkan tenaga kesehatan yang berkompeten dan bersertifikat dari luar daerah Anda. Anda juga akan memberikan insentif dan fasilitas yang menarik dan memadai bagi mereka. Anda akan menjaga dan memperkuat loyalitas dan kinerja mereka.",
+        "Anda akan melatih dan mengembangkan tenaga kesehatan yang ada di daerah Anda. Anda juga akan memberikan bimbingan dan supervisi yang berkualitas dan berkelanjutan bagi mereka. Anda akan meningkatkan dan mengakui kompetensi dan prestasi mereka.",
+        "Anda akan bekerja sama dan berkoordinasi dengan lembaga kesehatan lainnya, seperti rumah sakit, puskesmas, atau klinik. Anda juga akan memanfaatkan dan mengoptimalkan sumber daya dan fasilitas yang mereka miliki. Anda akan menciptakan dan menjalin jejaring kerja yang efektif dan harmonis dengan mereka.",
+        "Anda akan memanfaatkan dan mengintegrasikan teknologi informasi dan komunikasi dalam pelayanan kesehatan. Anda juga akan menyediakan dan mendukung perangkat dan aplikasi yang dapat membantu tenaga kesehatan dalam melakukan tugas dan tanggung jawab mereka. Anda akan mengawasi dan mengevaluasi penggunaan dan dampak teknologi tersebut.",
+        "Anda akan melibatkan dan memberdayakan masyarakat dalam pelayanan kesehatan. Anda juga akan mengedukasi dan menginspirasi masyarakat untuk meningkatkan kesadaran dan perilaku hidup sehat. Anda akan mendengar dan merespons kebutuhan dan harapan masyarakat."
+      ],
+      "correctIndex": 1,
+      "explanation": "Melatih dan mengembangkan tenaga kesehatan lokal disertai bimbingan dan supervisi berkelanjutan meningkatkan kapasitas layanan di daerah terpencil serta menjaga mutu pelayanan.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-013",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 13,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dina adalah seorang manajer pemasaran dalam sebuah perusahaan. Perusahaan tersebut meluncurkan produk baru yang menuai beragam tanggapan dari masyarakat. Beberapa masyarakat memberikan umpan balik positif, sementara yang lain memiliki kritik dan kekhawatiran. Apa sikap terbaik yang seharusnya diambil oleh Dina dalam menjaga komunikasi yang baik dengan masyarakat terkait produk baru tersebut?",
+      "options": [
+        "Mengabaikan umpan balik negatif dan hanya memperhatikan umpan balik positif.",
+        "Menutup saluran komunikasi dengan masyarakat dan tidak memberikan kesempatan untuk memberikan umpan balik.",
+        "Mendengarkan dengan cermat umpan balik masyarakat, menanggapi kritik dengan solusi yang memadai, dan menjelaskan kekhawatiran yang ada.",
+        "Mengabaikan umpan balik dari masyarakat dan melanjutkan pemasaran produk tanpa melakukan perubahan.",
+        "Memberikan umpan balik yang tidak jujur dan menutup-nutupi kekurangan produk kepada masyarakat."
+      ],
+      "correctIndex": 2,
+      "explanation": "Mendengarkan masukan, merespons kritik dengan solusi, dan menjelaskan kekhawatiran secara terbuka menjaga komunikasi yang jujur serta kepercayaan publik.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-014",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 14,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda bekerja di sebuah rumah sakit yang ingin mempercepat dan mempermudah akses pelayanan kesehatan menggunakan teknologi informasi dan komunikasi. Pilihlah opsi tindakan yang paling sesuai dalam mencapai tujuan tersebut.",
+      "options": [
+        "Mengimplementasikan sistem pendaftaran dan janji temu online untuk mengurangi waktu tunggu pasien di rumah sakit.",
+        "Meluncurkan aplikasi seluler yang memungkinkan pasien berkonsultasi dengan dokter secara daring.",
+        "Memberikan pelatihan kepada tenaga medis tentang penggunaan teknologi informasi dan komunikasi dalam meningkatkan efisiensi pelayanan kesehatan.",
+        "Melakukan kampanye sosial untuk meningkatkan kesadaran masyarakat tentang manfaat dan cara menggunakan teknologi informasi dan komunikasi dalam akses pelayanan kesehatan.",
+        "Mengembangkan platform daring yang memungkinkan pasien mengakses riwayat kesehatan, membuat janji temu, dan memantau perkembangan pengobatan secara mandiri."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sistem pendaftaran dan janji temu daring langsung mengurangi waktu tunggu pasien dan mempermudah akses layanan rumah sakit.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-01-015",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Pelayanan Publik",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang pejabat pemerintahan yang bertanggung jawab dalam memberikan pelayanan kepada masyarakat. Anda dihadapkan pada situasi di mana Anda harus memilih antara mengambil keputusan yang menguntungkan sebagian besar masyarakat atau menguntungkan sekelompok kecil dengan kekuatan dan pengaruh politik yang besar. Opsi mana di bawah ini yang akan menjadi pilihan Anda?",
+      "options": [
+        "Mengutamakan kepentingan sekelompok kecil dengan kekuatan dan pengaruh politik yang besar untuk menjaga hubungan baik dengan mereka.",
+        "Memilih keputusan yang menguntungkan sebagian besar masyarakat meskipun bisa berdampak negatif pada hubungan dengan sekelompok kecil yang memiliki kekuatan politik.",
+        "Menghindari mengambil keputusan tersebut dan mencari jalan tengah yang bisa memberikan keuntungan bagi kedua pihak.",
+        "Mendelegasikan keputusan tersebut kepada tim atau panel yang independen untuk memastikan objektivitas dalam menentukan pilihan terbaik.",
+        "Membatalkan pengambilan keputusan tersebut dan mencari saran dari berbagai pihak untuk mencapai konsensus yang dapat menguntungkan semua pihak."
+      ],
+      "correctIndex": 1,
+      "explanation": "Pilihan B menempatkan kepentingan publik yang lebih luas di atas tekanan kelompok kecil yang memiliki pengaruh politik.",
+      "sourcePages": {
+        "questions": [
+          346,
+          352
+        ],
+        "explanations": [
+          353,
+          358
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-02-001",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 1,
+      "level": "Sumber 2024",
+      "topic": "Profesionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Rini adalah seorang guru di sekolah dasar yang juga aktif sebagai penulis lepas di akhir pekan. Suatu hari, ia memiliki deadline untuk menulis tiga cerita pendek dengan batas waktu saat hari sekolah. Apa yang perlu dilakukan oleh Rini? (TKP CPNS 2023)",
+      "options": [
+        "Menulis cerita pendek sampai selesai meski mengorbankan waktu luangnya sebagai guru.",
+        "Menulis cerita pendek yang disukai saja untuk mencapai target yang ditetapkan.",
+        "Merencanakan tema cerita pendek dan mencari bahan dengan tetap mengatur waktu dengan baik.",
+        "Menulis cerita pendek dengan topik yang ringan namun tetap menarik agar lebih mudah diselesaikan.",
+        "Fokus menyelesaikan tugas cerita pendek tepat waktu dengan mencari ide dari berbagai sumber yang ada."
+      ],
+      "correctIndex": 2,
+      "explanation": "Mengatur tema dan mencari bahan sambil mengelola waktu membuat Rini dapat menyelesaikan target penulisan tanpa mengorbankan kewajiban utama sebagai guru.",
+      "sourcePages": {
+        "questions": [
+          361,
+          367
+        ],
+        "explanations": [
+          368,
+          373
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-02-002",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 2,
+      "level": "Sumber 2024",
+      "topic": "Profesionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang editor di sebuah penerbitan buku. Seorang penulis terkenal mengajukan naskah buku yang memiliki potensi untuk menjadi bestseller, tetapi di dalamnya terdapat konten yang bisa dianggap ofensif oleh kelompok tertentu. Pilihlah sikap yang paling tepat ... (TKP CPNS 2023)",
+      "options": [
+        "Menerbitkan buku tersebut tanpa melakukan perubahan apa pun untuk mendapatkan keuntungan finansial.",
+        "Menerbitkan buku dengan memberikan peringatan kepada pembaca tentang konten yang mungkin mengganggu.",
+        "Menerbitkan buku dengan alasan bahwa setiap penulis memiliki hak untuk menyuarakan pandangan mereka.",
+        "Menolak menerbitkan buku tersebut secara langsung tanpa memberikan alasan atau penjelasan.",
+        "Berbicara dengan penulis dan menyusun rencana perubahan yang dapat menghilangkan konten ofensif tersebut."
+      ],
+      "correctIndex": 4,
+      "explanation": "Berdialog dengan penulis dan menyusun revisi yang menghilangkan konten ofensif menjaga tanggung jawab sosial penerbit sekaligus memberi ruang perbaikan.",
+      "sourcePages": {
+        "questions": [
+          361,
+          367
+        ],
+        "explanations": [
+          368,
+          373
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-02-004",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 4,
+      "level": "Sumber 2024",
+      "topic": "Profesionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang pekerja yang menghadapi tuntutan kerja yang tinggi dan merasa kelelahan. Anda juga merasa kurangnya dukungan dari rekan kerja atau atasan dalam menyelesaikan tugas-tugas tersebut. Apa tindakan terbaik yang dapat Anda ambil dalam situasi ini? (TKP CPNS 2023)",
+      "options": [
+        "Mengabaikan kelelahan dan terus bekerja tanpa mengungkapkan perasaan Anda kepada rekan kerja atau atasan.",
+        "Mencari dukungan dari rekan kerja lain di luar tim Anda untuk membantu menyelesaikan tugas-tugas yang menumpuk.",
+        "Mengajukan keluhan formal kepada manajemen tentang tuntutan kerja yang tidak proporsional dan kurangnya dukungan yang diberikan.",
+        "Mengambil inisiatif untuk mengatur ulang prioritas tugas dan mengomunikasikan dengan jelas kepada atasan mengenai beban kerja yang tidak bisa ditangani.",
+        "Mengundurkan diri dari pekerjaan karena merasa tidak mampu mengatasi tuntutan kerja dan kurangnya dukungan."
+      ],
+      "correctIndex": 3,
+      "explanation": "Mengatur ulang prioritas dan mengomunikasikan beban kerja kepada atasan merupakan pendekatan konstruktif yang membuka ruang penyesuaian dukungan.",
+      "sourcePages": {
+        "questions": [
+          361,
+          367
+        ],
+        "explanations": [
+          368,
+          373
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-02-005",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 5,
+      "level": "Sumber 2024",
+      "topic": "Profesionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Sebagai sosok yang kreatif dan inovatif, Siti terpilih sebagai ketua panitia festival budaya di kotanya. Setelah resmi menjabat, ia bertugas menyusun tim panitia baru dalam waktu dua minggu. Tindakan Siti adalah... (TKP CPNS 2023)",
+      "options": [
+        "Meminta arahan dari ketua panitia sebelumnya, kemudian mendiskusikan dengan anggota secara terbuka.",
+        "Menyusun tim panitia bersama dengan teman-teman dekatnya karena sudah terbiasa bekerja sama.",
+        "Membebaskan kepada siapa pun yang berminat menjadi panitia untuk bergabung pada periode festival kali ini.",
+        "Memberikan kesempatan secara terbuka, kemudian melalui aklamasi memilih panitia lainnya sesuai dengan kemampuan masing-masing.",
+        "Memberikan kesempatan yang sama bagi setiap anggota yang hendak mencalonkan diri, kemudian pemilihan dilakukan secara musyawarah mufakat."
+      ],
+      "correctIndex": 4,
+      "explanation": "Memberi kesempatan yang setara untuk mencalonkan diri dan memilih melalui musyawarah mufakat mengutamakan keadilan, transparansi, dan partisipasi.",
+      "sourcePages": {
+        "questions": [
+          361,
+          367
+        ],
+        "explanations": [
+          368,
+          373
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-02-015",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Profesionalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda mendapati bahwa ada seorang anggota tim yang terus menunda pekerjaan yang diberikan kepadanya, sehingga mempengaruhi kemajuan proyek secara keseluruhan. Opsi mana di bawah ini yang akan menjadi pilihan Anda sebagai tindakan yang tepat?",
+      "options": [
+        "Menyalahkan anggota tim tersebut secara terbuka di hadapan tim lainnya agar merasa malu dan mempercepat pekerjaannya.",
+        "Mengabaikan tindakan anggota tim tersebut dan mencoba menyelesaikan pekerjaannya sendiri agar proyek tetap berjalan lancar.",
+        "Mengadakan pertemuan pribadi dengan anggota tim tersebut untuk memahami alasan di balik penundaan dan mencari solusi bersama.",
+        "Memberi sanksi keras kepada anggota tim tersebut untuk memberikan peringatan kepada anggota tim lainnya.",
+        "Menggantikan anggota tim tersebut dengan seseorang yang lebih dapat diandalkan tanpa memberikan kesempatan perbaikan."
+      ],
+      "correctIndex": 2,
+      "explanation": "Pertemuan pribadi membantu memahami penyebab penundaan dan merumuskan solusi bersama; tindakan ini lebih konstruktif daripada mempermalukan, mengabaikan, atau langsung mengganti anggota.",
+      "sourcePages": {
+        "questions": [
+          361,
+          367
+        ],
+        "explanations": [
+          368,
+          373
+        ]
+      }
     }
   ]
 }

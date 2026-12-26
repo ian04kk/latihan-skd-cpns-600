@@ -37,7 +37,7 @@ on:
       - "alfaiz_reconstructed_items.json"
       - "docs/alfaiz_*_visual_spotcheck_manifest.csv"
       - "docs/alfaiz_550_master_review_matrix.csv"
-      - "docs/alfaiz_192_visual_spotcheck_manifest.csv"
+      - "docs/alfaiz_205_visual_spotcheck_manifest.csv"
       - "scripts/validate-challenge-mode.mjs"
       - "scripts/validate-academic-samples.mjs"
       - "scripts/validate-content-integrity.mjs"

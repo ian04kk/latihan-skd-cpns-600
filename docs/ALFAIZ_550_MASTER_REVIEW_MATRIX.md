@@ -6,10 +6,10 @@ This matrix resolves runtime record IDs to the **printed source question number*
 
 | Status | Unique source items |
 |---|---:|
-| Active and visually verified | **192** |
+| Active and visually verified | **205** |
 | Known-defect quarantine | **79** |
 | Pending OCR/source verification | **227** |
-| Reconstruction queue (TIU/TKP) | **52** |
+| Reconstruction queue (TIU/TKP) | **39** |
 | **Total** | **550** |
 
 The runtime still has **81 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (81 quarantine IDs / 225 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
@@ -23,7 +23,7 @@ The 58 independent reconstruction records are not 38 additional unique source qu
 | Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|
 | TIU | 275 | 32 | 53 | 172 | 18 |
-| TKP | 90 | 16 | 14 | 26 | 34 |
+| TKP | 90 | 29 | 14 | 26 | 21 |
 | TWK | 185 | 144 | 12 | 29 | 0 |
 
 ## By theme
@@ -82,3 +82,8 @@ Fourteen source items are now reconstructed and active: printed numbers 1, 3, 5,
 ## Visual reconstruction batch — TIU Tema 2 (PDF pages 160–166; explanations 167–175)
 
 Five queued items were transcribed from the question pages and compared with their worked explanations. Numbers 2, 11, and 14 were activated after the calculations and answer keys agreed. Numbers 5 and 28 remain quarantined: number 5's worked values make every printed option false, and number 28's displayed fraction includes a numerator 1 omitted by the explanation (which then reports equality). The two conflicts are preserved as source holds, not silently repaired.
+
+
+## Visual reconstruction batch — TKP Tema 1–2
+
+Thirteen items were transcribed from the scanned question pages and checked against their explanation-page answer and A–E score rubric. Tema 1: printed items 6, 7, 8, 11, 12, 13, 14, and 15. Tema 2: printed items 1, 2, 4, 5, and 15. Each has five distinct options, a key matching the source rubric's score 5, and page-range locators. Active TKP count is now 29; remaining reconstruction queue is 18 TIU and 21 TKP.

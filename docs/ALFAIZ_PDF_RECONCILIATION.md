@@ -352,3 +352,8 @@ The original PDF question pages 160–166 and explanation pages 167–175 were r
 ## Current reconciled status after TIU Tema 1 and Tema 2 visual review
 
 The two batches leave 192 active source questions, 79 unique source holds, 227 pending OCR/source-verification items, and 52 remaining reconstruction-queue items (18 TIU, 34 TKP). Runtime controls are 192 active, 81 held record IDs, 225 pending OCR archive records, and 58 reconstructed records (54 active and 4 held). The TIU Tema 2 batch activated printed items 2, 11, and 14 and quarantined items 5 and 28 due contradictory printed calculations/options.
+
+
+## 26 December 2026 — TKP Tema 1–2 source batch
+
+Thirteen items were reconstructed from question pages and checked against explanation pages and their A–E score tables. Activated: Tema 1 numbers 6, 7, 8, 11, 12, 13, 14, 15; Tema 2 numbers 1, 2, 4, 5, 15. Each has five distinct options, a keyed answer matching the source rubric, and page-range references. Updated unique-source totals: 205 active, 79 unique holds, 227 pending OCR/source verification, and 39 reconstruction-queue items (18 TIU, 21 TKP). Runtime: 440 extracted, 71 reconstructed (67 active, 4 held), 205 verified active, 81 quarantine IDs, 225 pending archive records.
