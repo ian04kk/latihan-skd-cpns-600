@@ -406,7 +406,7 @@ assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-008").optionScores,[4,5,2,3,1
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-03-010").optionScores,[5,4,2,1,4]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-006").optionScores,[4,2,5,3,1]);
 assert.deepEqual(active.find(q=>q.id==="ALF-TKP-04-010").optionScores,[3,2,4,1,5]);
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,50);
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,66);
 const twk05004=active.find(q=>q.id==="ALF-TWK-05-004");
 assert.ok(twk05004&&twk05004.correctIndex===3,"TWK 05-004 must be active with source key D.");
 assert.ok(twk05004.question.includes("Budi memiliki etos kerja")&&!twk05004.question.includes("Integritasi81"),"TWK 05-004 layout contamination was not removed.");
@@ -445,7 +445,7 @@ assert.ok(tiu10004A.includes("Bilqis"),"TIU 10-004 name correction missing.");
 assert.ok(tiu10004A!==tiu10004.sourceExtractedOptions[0],"TIU 10-004 original OCR option was not preserved separately.");
 
 const tkpRubricValues=active.filter(q=>q.section==="TKP").flatMap(q=>q.optionScores||[]);
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,50,"Each active TKP must have a source score table.");
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,66,"Each active TKP must have a source score table.");
 
 const tiu10018=active.find(q=>q.id==="ALF-TIU-10-018");
 assert.equal(tiu10018.correctIndex,3,"TIU 10-018 PDF-corrected answer key should be D.");

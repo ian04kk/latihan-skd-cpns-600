@@ -213,7 +213,7 @@ for (const q of activeAlfaiz) {
 check(activeAlfaiz.length === 296, "Exactly 296 Al Faiz records must be active in the source-practice mode.");
 check(sectionCounts.TWK === 144 && sectionCounts.TIU === 86 && sectionCounts.TKP === 66,
   "Al Faiz source-mode counts must be TWK 144, TIU 48, TKP 50; got " + JSON.stringify(sectionCounts) + ".");
-check(tkpRubricCount === 50, "All 50 verified TKP records must include PDF-derived option-score tables.");
+check(tkpRubricCount === 66, "All 66 verified TKP records must include PDF-derived option-score tables.");
 check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=109") && html.includes("ALFAIZ_ACTIVE_COUNT=296") &&
   html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=172") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=2") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=81") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&

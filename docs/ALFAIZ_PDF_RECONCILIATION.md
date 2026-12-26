@@ -387,3 +387,8 @@ Twenty Tema 8 items and seventeen Tema 9 archive items were visually checked aga
 ## Visual verification batch — 16 TKP archive items
 
 Verified and activated Tema 2 items 3, 6, 8, 11, 12, 13; Tema 3 items 12, 13; Tema 4 items 3, 4, 13; Tema 6 items 3, 5, 6, 7, 8. Each item was checked against the source score table and explanation; A–E score arrays and option rationale metadata are stored. Updated unique-source totals: **296 active, 79 holds, 173 pending OCR/source verification, 2 queue**. Runtime: **296 active, 81 quarantine IDs, 172 pending archive records, 109 reconstructed records**.
+
+
+## Reconciliation correction — TKP theme status counts
+
+Updated theme counts from the canonical CSV: Tema 1 active 12 / hold 2 / pending 1; Tema 2 active 11 / hold 2 / pending 2; Tema 3 active 10 / hold 3 / pending 2; Tema 4 active 12 / hold 3 / pending 0; Tema 5 active 9 / hold 2 / pending 4; Tema 6 active 12 / hold 2 / pending 1. Totals: 66 active, 14 held, 10 pending.
