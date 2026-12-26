@@ -108,7 +108,7 @@ await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
 assert.equal(active.length,192,"Runtime loader did not load exactly 192 verified questions.");
-assert.equal(sandbox.__getAlfaizQuestionBank().length,192,"Source-mode getter did not return 175 verified questions.");
+assert.equal(sandbox.__getAlfaizQuestionBank().length,192,"Source-mode getter did not return 192 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
 assert.equal(new Set(active.map(q=>q.id)).size,192,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
@@ -489,7 +489,7 @@ assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
 assert.match(status,/192 soal terverifikasi/);
-assert.match(status,/78 (?:record )?ditahan/);
+assert.match(status,/81 (?:record )?ditahan/);
 assert.match(status,/225 (?:record )?pending/);
 assert.match(status,/72 nomor antrean tersisa/);
 
