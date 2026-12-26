@@ -347,3 +347,8 @@ The uploaded 434-page PDF was visually inspected for TIU Tema 1 questions on PDF
 ## 26 December 2026 — TIU Tema 2 visual source batch
 
 The original PDF question pages 160–166 and explanation pages 167–175 were reviewed for the five outstanding reconstruction items. Printed numbers 2, 11, and 14 were activated. Printed number 5 is held because the explanation calculates X = −12 and Y = −2, making the printed answer E (1/7 X < Y) false and leaving no true option. Printed number 28 is held because the stem shows X = 1/(0.75 + 1/4 − 25%), whereas the explanation omits the numerator 1 and reports X = Y; with the displayed stem, X = 4/3 > 0.75. Updated source-level totals: 192 active, 79 unique holds, 227 pending OCR/source verification, and 52 remaining reconstruction items. Runtime counts: 81 held IDs, 225 pending archive records, 58 reconstructed records (54 active, 4 held).
+
+
+## Current reconciled status after TIU Tema 1 and Tema 2 visual review
+
+The two batches leave 192 active source questions, 79 unique source holds, 227 pending OCR/source-verification items, and 52 remaining reconstruction-queue items (18 TIU, 34 TKP). Runtime controls are 192 active, 81 held record IDs, 225 pending OCR archive records, and 58 reconstructed records (54 active and 4 held). The TIU Tema 2 batch activated printed items 2, 11, and 14 and quarantined items 5 and 28 due contradictory printed calculations/options.

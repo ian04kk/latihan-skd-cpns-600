@@ -16,7 +16,7 @@ The runtime still has **81 quarantined record IDs**. Two quarantined raw IDs (`A
 
 ## Runtime-to-source ID aliases
 
-The 38 independent reconstruction records are not 38 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
+The 58 independent reconstruction records are not 38 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
 
 ## By section
 
