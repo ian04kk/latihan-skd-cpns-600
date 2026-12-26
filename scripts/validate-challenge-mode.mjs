@@ -603,7 +603,7 @@ if(!html.includes("host.classList.toggle('hidden',!shown);")||!html.includes("ho
 if(!html.includes("version:4,session,answers:"))throw new Error('Penyimpanan progres belum memakai skema versi 4.');
 if(!html.includes("saved.version!==4")||!html.includes("saved.version===3&&saved.lastConfig?.mode!=='simulation'"))throw new Error('Pemulihan progres belum membedakan sesi CAT campuran lama dari sesi latihan yang masih kompatibel.');
 const archivedFigureCount=alfaizArchive.filter(q=>q.figureImageIndex!==undefined&&q.figureImageIndex!==null).length;
-if(archivedFigureCount!==38)throw new Error('Arsip visual sumber harus mencakup tepat 38 butir bergambar.');
+if(archivedFigureCount!==39)throw new Error('Arsip visual sumber harus mencakup tepat 39 butir bergambar.');
 const activeSourceStemMap=new Map();
 for(const q of alfaizItems){
   if(q.section==='TKP'||q.figureImageIndex!==undefined&&q.figureImageIndex!==null)continue;
