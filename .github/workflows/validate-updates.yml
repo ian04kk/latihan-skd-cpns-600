@@ -9,6 +9,9 @@ on:
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
+      - "scripts/validate-alfaiz-source-matrix.mjs"
+      - "docs/alfaiz_550_master_review_matrix.csv"
+      - "docs/ALFAIZ_550_MASTER_REVIEW_MATRIX.md"
       - "scripts/validate-alfaiz-runtime.mjs"
       - "scripts/validate-challenge-mode.mjs"
       - "scripts/validate-academic-samples.mjs"
@@ -27,6 +30,9 @@ on:
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
+      - "scripts/validate-alfaiz-source-matrix.mjs"
+      - "docs/alfaiz_550_master_review_matrix.csv"
+      - "docs/ALFAIZ_550_MASTER_REVIEW_MATRIX.md"
       - "scripts/validate-alfaiz-runtime.mjs"
       - "alfaiz_reconstructed_items.json"
       - "docs/alfaiz_*_visual_spotcheck_manifest.csv"
@@ -65,6 +71,8 @@ jobs:
         run: node scripts/validate-academic-samples.mjs
       - name: Validate Al Faiz question bank and figural atlas
         run: node scripts/validate-alfaiz-bank.mjs
+      - name: Validate 550 unique Al Faiz source items and reconstruction mapping
+        run: node scripts/validate-alfaiz-source-matrix.mjs
       - name: Smoke-test actual Al Faiz source loader and option/key mapping
         run: node scripts/validate-alfaiz-runtime.mjs
       - name: Validate complete inventory and challenge-mode capacity
