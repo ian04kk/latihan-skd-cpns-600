@@ -76,7 +76,7 @@ for(const q of alfaizItems){
     if(q.section!=='TKP'||q.optionScores.length!==5||q.optionScores.some(value=>!Number.isInteger(value)||value<1||value>5)||q.optionScores[q.correctIndex]!==5)throw new Error(q.id+': rubrik skor TKP sumber tidak valid.');
   }else if(q.section==='TKP')throw new Error(q.id+': tabel skor TKP dari PDF belum dimasukkan.');
 }
-if(alfaizCounts.TWK!==144||alfaizCounts.TIU!==32||alfaizCounts.TKP!==50||tkpRubricCount!==32)throw new Error('Distribusi mode Al Faiz atau rubrik TKP salah: '+JSON.stringify({alfaizCounts,tkpRubricCount}));
+if(alfaizCounts.TWK!==144||alfaizCounts.TIU!==48||alfaizCounts.TKP!==50||tkpRubricCount!==50)throw new Error('Distribusi mode Al Faiz atau rubrik TKP salah: '+JSON.stringify({alfaizCounts,tkpRubricCount}));
 if([...ALFAIZ_QUARANTINED_IDS,...ALFAIZ_VERIFIED_IDS].some(id=>!alfaizArchive.some(q=>q.id===id)))throw new Error('ID Al Faiz terverifikasi/karantina tidak ditemukan pada arsip.');
 if(!html.includes('function getAlfaizQuestionBank')||!html.includes('value="alfaiz"')||!html.slice(html.indexOf('function getActiveQuestionBank'),html.indexOf('function getAlfaizQuestionBank')).includes('const sources=[BANK,ENRICHMENT_BANK,TWK_ENRICHMENT_BANK,ONLINE_UPDATE_BANK]')||!html.includes('q.sourceVerified===true'))throw new Error('Mode Al Faiz harus berdiri terpisah dari Advance/CAT dan memfilter verified saja.');
 

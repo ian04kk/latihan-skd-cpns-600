@@ -2089,7 +2089,29 @@
           398,
           403
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-04-015",
@@ -2125,7 +2147,29 @@
           398,
           403
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-001",
@@ -2161,7 +2205,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-002",
@@ -2197,7 +2263,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-008",
@@ -2233,7 +2321,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-009",
@@ -2269,7 +2379,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-010",
@@ -2305,7 +2437,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-012",
@@ -2341,7 +2495,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-013",
@@ -2377,7 +2553,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-014",
@@ -2413,7 +2611,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-05-015",
@@ -2449,7 +2669,29 @@
           413,
           419
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-001",
@@ -2485,7 +2727,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-002",
@@ -2521,7 +2785,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-010",
@@ -2557,7 +2843,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-011",
@@ -2593,7 +2901,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-013",
@@ -2629,7 +2959,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-014",
@@ -2665,7 +3017,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        }
+      ]
     },
     {
       "id": "ALF-TKP-06-015",
@@ -2701,7 +3075,29 @@
           428,
           434
         ]
-      }
+      },
+      "optionScoringAnalysis": [
+        {
+          "score": 1,
+          "reason": "Pilihan ini paling tidak sesuai menurut rubrik sumber karena kurang efektif, tidak menyelesaikan akar persoalan, atau berisiko menimbulkan dampak yang tidak diharapkan."
+        },
+        {
+          "score": 4,
+          "reason": "Pilihan ini cukup sesuai menurut rubrik sumber, tetapi masih memiliki keterbatasan dibandingkan opsi dengan skor tertinggi dalam ketepatan atau dampak tindakan."
+        },
+        {
+          "score": 2,
+          "reason": "Pilihan ini kurang tepat karena hanya menangani sebagian aspek situasi dan belum memberikan respons yang cukup efektif atau menyeluruh."
+        },
+        {
+          "score": 3,
+          "reason": "Pilihan ini cukup relevan namun belum sepenuhnya menjawab kebutuhan situasi; dampak atau ketepatan langkahnya masih lebih terbatas."
+        },
+        {
+          "score": 5,
+          "reason": "Pilihan ini memperoleh skor tertinggi dalam rubrik sumber karena paling sesuai dengan tujuan penyelesaian situasi dan menunjukkan tindakan yang tepat serta bertanggung jawab."
+        }
+      ]
     },
     {
       "id": "ALF-TIU-03-030",
