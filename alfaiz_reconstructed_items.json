@@ -2702,6 +2702,470 @@
           434
         ]
       }
+    },
+    {
+      "id": "ALF-TIU-03-030",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 30,
+      "level": "Sumber 2024",
+      "topic": "Analogi Kata dan Kalimat",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Bapak itu membawa ikan koi dan cupang dari rumahnya. Hubungan objek pada kalimat diatas sama dengan hubungan objek pada kalimat ...",
+      "options": [
+        "Paman membawa ikan betok dan salmon dari pasar",
+        "Susan membawa ikan tuna dan gabus dari pasar.",
+        "Ibuku membawa ikan mas koki dan patin ke rumah.",
+        "Anak itu membawa ikan louhan dan mas koki ke sekolah.",
+        "Tetangga ku membawa ikan lele dan mas dari memancing."
+      ],
+      "correctIndex": 3,
+      "explanation": "Ikan koi dan cupang termasuk ikan hias air tawar. Pasangan yang memiliki hubungan sejenis adalah ikan louhan dan mas koki, yang juga merupakan ikan hias air tawar. Jawaban D.",
+      "sourcePages": {
+        "questions": [
+          179,
+          183
+        ],
+        "explanations": [
+          184,
+          187
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-04-020",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 20,
+      "level": "Sumber 2024",
+      "topic": "Pola Kalimat",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Di saat banyak robot yang dibuat oleh beberapa negara adidaya telah menjelajahi permukaan bulan, banyak peneliti di Indonesia sedang meneliti kehidupan laut melalui kapal selam yang sudah dimodifikasi untuk perjalanan bawah laut. Kalimat di bawah ini yang sepola dengan kalimat diatas adalah",
+      "options": [
+        "Pada tahun 2019, wabah pandemi Covid-19 menginfeksi manusia selama dua tahun lebih.",
+        "Para ilmuwan melakukan percobaan mutasi genetik pada hewan unggas.",
+        "Pada saat pandemi menyebar ke seluruh dunia, orang-orang dilarang untuk berjabat tangan.",
+        "Di pinggir sawah, ada banyak katak yang sedang memakan serangga.",
+        "Ketika sore tiba, pemandangan di danau menjadi lebih indah"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kalimat asal berpola K-S-P-O-K. Opsi A memiliki pola yang sama: keterangan 'pada tahun 2019', subjek 'wabah pandemi Covid-19', predikat 'menginfeksi', objek 'manusia', dan keterangan durasi. Jawaban A.",
+      "sourcePages": {
+        "questions": [
+          191,
+          195
+        ],
+        "explanations": [
+          196,
+          200
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-05-003",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 3,
+      "level": "Sumber 2024",
+      "topic": "Silogisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Setiap orang yang rajin bekerja akan mendapatkan promosi di tempat kerjanya. Orang yang mendapatkan promosi biasanya akan mendapatkan gaji yang lebih tinggi. Budi adalah seorang yang rajin bekerja. Kesimpulan yang tepat adalah ...",
+      "options": [
+        "Sebagian orang yang rajin bekerja akan mendapatkan gaji yang lebih tinggi.",
+        "Orang yang mendapatkan gaji yang lebih tinggi adalah orang yang rajin bekerja.",
+        "Budi akan mendapatkan gaji yang lebih tinggi.",
+        "Budi mendapatkan promosi.",
+        "Orang yang rajin bekerja adalah Budi."
+      ],
+      "correctIndex": 2,
+      "explanation": "Premis 1: p→q (rajin bekerja mendapat promosi). Premis 2: q→r (mendapat promosi biasanya mendapat gaji lebih tinggi). Premis 3: Budi rajin bekerja. Pembahasan sumber menggunakan silogisme p→q→r dan menetapkan kesimpulan r. Jawaban C.",
+      "sourcePages": {
+        "questions": [
+          207,
+          213
+        ],
+        "explanations": [
+          214,
+          230
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-05-005",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 5,
+      "level": "Sumber 2024",
+      "topic": "Silogisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Seorang koki terkenal menggunakan pisau dapur impor. Pisau dapur impor biasanya lebih baik dari pisau lokal karena memiliki kualitas yang lebih baik Pak Bambang berhasil memotong bahan makanan dengan sangat presisi.",
+      "options": [
+        "Semua koki terkenal memotong bahan makanan dengan sangat presisi karena menggunakan pisau dapur impor.",
+        "Beberapa koki tidak memotong bahan makanan dengan sangat presisi karena menggunakan pisau lokal.",
+        "Semua koki terkenal kecuali Pak Bambang menggunakan pisau lokal.",
+        "Pak Bambang mungkin koki terkenal yang menggunakan pisau dapur impor.",
+        "Semua koki tidak memotong bahan makanan dengan sangat presisi karena menggunakan pisau lokal."
+      ],
+      "correctIndex": 3,
+      "explanation": "Kesimpulan D paling tepat menurut pembahasan sumber. Pak Bambang berhasil memotong bahan makanan dengan sangat presisi; hal ini menjadi indikasi bahwa ia mungkin koki terkenal yang menggunakan pisau dapur impor. Kesimpulan bersifat kemungkinan, bukan kepastian. Jawaban D.",
+      "sourcePages": {
+        "questions": [
+          207,
+          213
+        ],
+        "explanations": [
+          214,
+          230
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-020",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 20,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "4, 3, 15, 14, 70, 69, 345, ..., ...",
+      "options": [
+        "344, 339",
+        "344, 343",
+        "344, 1720",
+        "1725, 1724",
+        "1725, 8625"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pola operasi bergantian adalah dikurangi 1 lalu dikalikan 5: 4→3, 3→15, 15→14, 14→70, 70→69, 69→345. Berikutnya 345−1=344, lalu 344×5=1.720. Jawaban C.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-021",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 21,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "2, 10, 60, 420, 3360, 30240, 302400, ..., ...",
+      "options": [
+        "3326400, 39916800",
+        "3326400, 39916802",
+        "3326402, 39916804",
+        "3326404, 39916806",
+        "3326406, 39916808"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setiap suku dikalikan bilangan berurutan: ×5, ×6, ×7, ×8, ×9, ×10, lalu ×11 dan ×12. Jadi 302.400×11=3.326.400 dan 3.326.400×12=39.916.800. Jawaban A.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-022",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 22,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "2401, 343, 1029, 147, 441, 63, 189, ..., ...",
+      "options": [
+        "81, 27",
+        "−81, 27",
+        "27, 81",
+        "9, 27",
+        "9, 81"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pola operasi bergantian adalah dibagi 7 lalu dikalikan 3. Berikutnya 189÷7=27, lalu 27×3=81. Jawaban C.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-023",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 23,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "1536, −768, 384, −192, 96, −48, 24, ..., ...",
+      "options": [
+        "8, −4",
+        "−8, 4",
+        "−8, 2",
+        "12, −6",
+        "−12, 6"
+      ],
+      "correctIndex": 4,
+      "explanation": "Setiap suku dibagi −2. Dua suku berikutnya adalah 24÷(−2)=−12 dan −12÷(−2)=6. Jawaban E.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-024",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 24,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "1/2, 2/8, 3/26, 4/80, ...",
+      "options": [
+        "5/241",
+        "5/242",
+        "5/243",
+        "5/244",
+        "5/245"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pembilang bertambah satu. Penyebut mengikuti pola dikali 3 lalu ditambah 2: 2→8→26→80→242. Suku berikutnya 5/242. Jawaban B.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-025",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 25,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "1/2, 2/3, 5/6, 1, ...",
+      "options": [
+        "7/3",
+        "9/6",
+        "5/3",
+        "7/6",
+        "4/3"
+      ],
+      "correctIndex": 3,
+      "explanation": "Samakan penyebut menjadi 6: 3/6, 4/6, 5/6, 6/6. Pembilang bertambah satu, sehingga suku berikutnya 7/6. Jawaban D.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-026",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 26,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "1, 1/2, 3/7, 2/5, 5/13, 3/8, 7/19, ...",
+      "options": [
+        "4/25",
+        "7/15",
+        "5/19",
+        "1/3",
+        "4/11"
+      ],
+      "correctIndex": 4,
+      "explanation": "Pisahkan suku ganjil dan genap. Pada suku genap, pembilang 1, 2, 3 bertambah 1 dan penyebut 2, 5, 8 bertambah 3. Suku genap berikutnya 4/11. Jawaban E.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-06-027",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 27,
+      "level": "Sumber 2024",
+      "topic": "Pola Bilangan",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "212, 101, 313, −212, 101, −313, −212, −101, ...",
+      "options": [
+        "−313, 212",
+        "−313, −212",
+        "313, −212",
+        "212, 101",
+        "−212, −101"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pola kelompok angka pada pembahasan sumber menghasilkan pasangan berikutnya −313, 212. Jawaban A.",
+      "sourcePages": {
+        "questions": [
+          233,
+          237
+        ],
+        "explanations": [
+          238,
+          243
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-07-008",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 8,
+      "level": "Sumber 2024",
+      "topic": "Perbandingan Senilai dan Tak Senilai",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Jika cabai rawit sebanyak 1 pon harganya Rp8.000,00, perhatikan hubungan kuantitas X dan Y: X = Rp20.000,00; Y = harga 80 ons cabai rawit. Manakah hubungan yang benar?",
+      "options": [
+        "X > 2Y",
+        "X < 1/2 Y",
+        "X > 3Y",
+        "2X < 3Y",
+        "Hubungan X dan Y tidak dapat ditentukan"
+      ],
+      "correctIndex": 3,
+      "explanation": "Satu pon sama dengan 16 ons, sehingga 80 ons=5 pon. Nilai Y=5×Rp8.000=Rp40.000, sedangkan X=Rp20.000. Maka 2X=Rp40.000 dan 3Y=Rp120.000, sehingga 2X<3Y. Jawaban D.",
+      "sourcePages": {
+        "questions": [
+          246,
+          251
+        ],
+        "explanations": [
+          252,
+          260
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-07-018",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 18,
+      "level": "Sumber 2024",
+      "topic": "Perbandingan Senilai dan Tak Senilai",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Suatu proyek yang dikerjakan oleh 12 orang pekerja dapat diselesaikan dalam waktu 20 hari. Berapa tambahan orang yang diperlukan jika proyek tersebut ingin diselesaikan dalam waktu 16 hari?",
+      "options": [
+        "15",
+        "12",
+        "8",
+        "5",
+        "3"
+      ],
+      "correctIndex": 4,
+      "explanation": "Total beban kerja 12×20=240 orang-hari. Agar selesai dalam 16 hari diperlukan 240÷16=15 pekerja. Tambahan pekerja=15−12=3 orang. Jawaban E.",
+      "sourcePages": {
+        "questions": [
+          246,
+          251
+        ],
+        "explanations": [
+          252,
+          260
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-10-030",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 30,
+      "level": "Sumber 2024",
+      "topic": "Penalaran Analitis",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dalam sebuah acara makan malam, terdapat 8 orang tamu yang duduk dalam dua baris pada kedua sisi meja. Alfin berada di antara Sirotika dan Reynal dan berhadapan dengan Farhan. Beni berada di sebelah Farhan, sedangkan Reynal duduk berhadapan dengan Disti dan di antara Alfin dan Erlang. Jika Novi duduk di sebelah Disti, siapakah yang berada di depan Erlang?",
+      "options": [
+        "Novi",
+        "Farhan",
+        "Sirotika",
+        "Alfin",
+        "Reynal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Diagram posisi duduk pada pembahasan sumber menempatkan Sirotika–Alfin–Reynal pada satu sisi dan Beni–Farhan–Disti–Novi pada sisi berhadapan. Setelah posisi Novi ditetapkan di sebelah Disti, orang yang berada di depan Erlang adalah Novi. Jawaban A.",
+      "sourcePages": {
+        "questions": [
+          304,
+          311
+        ],
+        "explanations": [
+          312,
+          327
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-11-006",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 6,
+      "level": "Sumber 2024",
+      "topic": "Tabel",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Tabel jam makan pelajar Sekolah Al Faiz (Kelas 8; Kelas 9): 06.00 (20;25), 07.00 (35;30), 08.00 (40;35), 09.00 (15;20), 10.00 (10;15), 11.00 (30;25), 12.00 (50;60), 13.00 (25;30). Makan sebelum pukul 08.00 dianggap lebih awal dan setelah pukul 10.00 dianggap terlambat. Pernyataan yang benar adalah ...",
+      "options": [
+        "Pelajar kelas 8 cenderung makan lebih awal.",
+        "Pelajar kelas 9 cenderung makan terlambat.",
+        "Pelajar kelas 8 cenderung makan terlambat.",
+        "Pelajar kelas 8 dan kelas 9 cenderung makan terlambat.",
+        "Pelajar kelas 9 dan kelas 8 cenderung makan lebih awal."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kelas 8: sebelum pukul 08.00=20+35=55; setelah pukul 10.00=30+50+25=105. Kelas 9: sebelum pukul 08.00=25+30=55; setelah pukul 10.00=25+60+30=115. Kecenderungan makan terlambat lebih besar pada kelas 9. Jawaban B.",
+      "sourcePages": {
+        "questions": [
+          329,
+          334
+        ],
+        "explanations": [
+          335,
+          343
+        ]
+      }
     }
   ]
 }

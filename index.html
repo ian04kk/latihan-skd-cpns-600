@@ -4014,10 +4014,10 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=226;
+const ALFAIZ_ACTIVE_COUNT=241;
 const ALFAIZ_PENDING_VERIFICATION_COUNT=225;
-const ALFAIZ_REVIEW_QUEUE_COUNT=18;
-const ALFAIZ_RECONSTRUCTED_COUNT=92;
+const ALFAIZ_REVIEW_QUEUE_COUNT=3;
+const ALFAIZ_RECONSTRUCTED_COUNT=107;
 const ALFAIZ_KNOWN_DEFECT_COUNT=81;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
@@ -7575,6 +7575,214 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       3,
       5
     ]
+  },
+  "ALF-TIU-03-030": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      179,
+      183
+    ],
+    "sourceExplanationPages": [
+      184,
+      187
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-04-020": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      191,
+      195
+    ],
+    "sourceExplanationPages": [
+      196,
+      200
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-05-003": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      207,
+      213
+    ],
+    "sourceExplanationPages": [
+      214,
+      230
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-05-005": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      207,
+      213
+    ],
+    "sourceExplanationPages": [
+      214,
+      230
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-020": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-021": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-022": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-023": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-024": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-025": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-026": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-06-027": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      233,
+      237
+    ],
+    "sourceExplanationPages": [
+      238,
+      243
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-07-008": {
+    "correctIndex": 3,
+    "sourceQuestionPages": [
+      246,
+      251
+    ],
+    "sourceExplanationPages": [
+      252,
+      260
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-07-018": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      246,
+      251
+    ],
+    "sourceExplanationPages": [
+      252,
+      260
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-10-030": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      304,
+      311
+    ],
+    "sourceExplanationPages": [
+      312,
+      327
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-11-006": {
+    "correctIndex": 1,
+    "sourceQuestionPages": [
+      329,
+      334
+    ],
+    "sourceExplanationPages": [
+      335,
+      343
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
   }
 });
 
@@ -7765,8 +7973,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:38,TIU:20,TKP:34},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:144,TIU:32,TKP:50},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:38,TIU:35,TKP:34},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:144,TIU:47,TKP:50},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
