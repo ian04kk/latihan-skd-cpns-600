@@ -199,8 +199,9 @@ for (const q of activeAlfaiz) {
       q.id + ": invalid source-reconstructed explanation override.");
   }
   const stem = String(resolvedQuestion).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/\s+/gu, " ").trim();
-  check(!activeStems.has(stem), q.id + ": duplicate active source stem.");
-  activeStems.add(stem);
+  const stemIdentity = q.figureImageIndex === undefined ? stem : `${stem}::figure-${q.figureImageIndex}`;
+  check(!activeStems.has(stemIdentity), q.id + ": duplicate active source stem.");
+  activeStems.add(stemIdentity);
   if (evidence.optionScores) {
     tkpRubricCount++;
     check(q.section === "TKP" && Array.isArray(evidence.optionScores) && evidence.optionScores.length === 5 &&
