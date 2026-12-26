@@ -2054,6 +2054,654 @@
           388
         ]
       }
+    },
+    {
+      "id": "ALF-TKP-04-014",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 14,
+      "level": "Sumber 2024",
+      "topic": "Teknologi Informasi dan Komunikasi",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Sebuah perusahaan teknologi sedang mengembangkan aplikasi baru yang akan mengumpulkan dan menyimpan data sensitif pelanggan. Mereka menyadari pentingnya menjaga keamanan data dan privasi pelanggan, namun juga ingin memastikan aplikasi tersebut berfungsi dengan baik dan memberikan pengalaman pengguna yang optimal. Dalam situasi ini, sikap apa yang sebaiknya diambil oleh perusahaan teknologi?",
+      "options": [
+        "Melakukan audit keamanan terkait aplikasi dan memastikan bahwa protokol keamanan yang tepat telah diterapkan untuk melindungi data pelanggan",
+        "Melibatkan tim ahli keamanan dalam setiap tahap pengembangan aplikasi untuk memastikan bahwa aspek keamanan diintegrasikan dengan baik.",
+        "Memberikan pengguna opsiopsi untuk mengontrol pengaturan privasi mereka dalam aplikasi dan memberikan informasi yang jelas tentang penggunaan data mereka.",
+        "Melakukan pengujian penetrasi untuk mengidentifikasi celah keamanan dalam aplikasi dan memperbaikinya sebelum peluncuran.",
+        "Mengikuti standar dan regulasi keamanan data yang berlaku serta menjalin kemitraan dengan perusahaan keamanan data terpercaya untuk mendapatkan penilaian independen terhadap keamanan aplikasi mereka."
+      ],
+      "correctIndex": 4,
+      "explanation": "Opsi E memperoleh nilai tertinggi pada tabel penilaian sumber. Perusahaan perlu mematuhi standar dan regulasi keamanan data serta melibatkan penilaian independen dari perusahaan keamanan tepercaya. Langkah ini memberi verifikasi eksternal terhadap perlindungan data dan privasi pelanggan, bukan hanya mengandalkan pemeriksaan internal.",
+      "optionScores": [
+        3,
+        4,
+        2,
+        1,
+        5
+      ],
+      "sourcePages": {
+        "questions": [
+          390,
+          397
+        ],
+        "explanations": [
+          398,
+          403
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-04-015",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Teknologi Informasi dan Komunikasi",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Di sebuah lembaga keuangan, Fajar adalah seorang administrator jaringan yang bertanggung jawab atas keamanan sistem dan data. Dalam situasi ini, pilihan tindakan yang mana yang sebaiknya diambil oleh Fajar?",
+      "options": [
+        "Memperbarui perangkat lunak dan sistem operasi secara teratur untuk mengatasi kerentanan keamanan yang baru ditemukan.",
+        "Menerapkan otentikasi ganda untuk akses ke sistem dan data sensitif.",
+        "Melakukan pengujian penetrasi dan simulasi serangan untuk menguji kekuatan sistem keamanan perusahaan.",
+        "Melakukan pemantauan jaringan secara aktif untuk mendeteksi ancaman keamanan yang mungkin terjadi.",
+        "Melakukan penyuluhan dan pelatihan kepada karyawan tentang praktik keamanan teknologi informasi yang baik dan bahaya phishing."
+      ],
+      "correctIndex": 1,
+      "explanation": "Opsi B memperoleh nilai tertinggi pada tabel penilaian sumber. Autentikasi ganda menambah lapisan verifikasi identitas sebelum pengguna mengakses sistem dan data sensitif. Karena itu, tindakan ini paling langsung memperkuat pengendalian akses jaringan dan data.",
+      "optionScores": [
+        4,
+        5,
+        2,
+        3,
+        1
+      ],
+      "sourcePages": {
+        "questions": [
+          390,
+          397
+        ],
+        "explanations": [
+          398,
+          403
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-001",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 1,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dian adalah mahasiswa yang berasal dari daerah pedalaman yang sekarang kuliah di universitas ternama di ibu kota. Ia bergabung dalam kelompok studi yang anggotanya berasal dari berbagai latar belakang. Dian seringkali kesulitan memahami tugas-tugas kelompoknya sehingga kinerjanya kurang optimal. Apa yang seharusnya dilakukan Andi sebagai ketua kelompok studi? (TKP CPNS 2023)",
+      "options": [
+        "Mengumpulkan informasi tentang budaya Dian agar dapat memahami latar belakangnya dan membantu Dian beradaptasi dengan lingkungan baru.",
+        "Mendorong Dian untuk berkinerja sebaik mungkin seperti anggota kelompok lainnya demi mencapai tujuan kelompok studi.",
+        "Melakukan diskusi dengan anggota kelompok yang lain untuk mencari cara membantu Dian agar lebih mudah memahami tugas-tugas kelompoknya..",
+        "Bertanya kepada teman yang lebih mengenal Dian mengenai latar belakang dan kebiasaannya di daerah asalnya.",
+        "Meminta Dian menceritakan pengalaman dan budayanya untuk menemukan cara yang tepat dalam menyampaikan tugas-tugas kelompok."
+      ],
+      "correctIndex": 2,
+      "explanation": "C mencerminkan sikap yang paling menghargai keberagaman dan berfokus pada solusi kolektif. Dengan melakukan diskusi kelompok, Andi sebagai ketua menunjukkan bahwa keberhasilan kelompok adalah tanggung jawab bersama. Ini menciptakan budaya kolaboratif di mana setiap anggota merasa didukung dan dihargai. Melibatkan seluruh anggota kelompok dalam mencari solusi memperlihatkan bahwa setiap pendapat dan perspektif dihargai. Ini membantu membangun lingkungan yang inklusif dan mendukung keberagaman. Ini menunjukkan kepemimpinan yang inklusif dan bertujuan untuk menciptakan lingkungan belajar yang mendukung dan menghargai semua anggota, terlepas dari latar belakang mereka.",
+      "optionScores": [
+        4,
+        1,
+        5,
+        3,
+        2
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-002",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 2,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Di sebuah klub olahraga di kampus, terdapat dominasi anggota tim yang berasal dari satu jurusan tertentu. Salah satu anggota tim memiliki sikap kurang kooperatif dan sering menimbulkan ketegangan di antara anggota tim. Anggota tim tersebut juga berasal dari jurusan yang sama. Bagaimana sikap Anda sebagai anggota tim? (TKP CPNS 2023)",
+      "options": [
+        "Memahami bahwa sikap kurang kooperatif seorang anggota tim adalah masalah pribadi yang tidak terkait dengan faktor jurusan.",
+        "Mengingatkan anggota tim lainnya untuk tetap bersikap objektif dan menghargai setiap individu tanpa memandang asal jurusan.",
+        "Menyadari bahwa sikap kurang kooperatif hanya dimiliki oleh sebagian kecil anggota tim dari jurusan tersebut, tidak mencerminkan semua individu dari jurusan tersebut.",
+        "Mengurangi interaksi lebih lanjut dengan semua anggota tim yang berasal dari jurusan tersebut karena diasumsikan sikap kurang kooperatif itu berasal dari budaya jurusan.",
+        "Mencari informasi mengenai keunikan dan nilai positif dari budaya jurusan tersebut, serta memahami alasan di balik dominasi anggota tim dari jurusan tersebut di klub olahraga kampus."
+      ],
+      "correctIndex": 1,
+      "explanation": "B adalah jawaban yang paling mencerminkan pendekatan yang seimbang dan adil dalam mengelola dinamika tim. Dengan mengingatkan anggota tim untuk bersikap objektif, Anda membantu mencegah prasangka dan stereotip yang bisa muncul akibat dominasi satu jurusan dalam tim. Ini memastikan bahwa setiap anggota dinilai berdasarkan kontribusi dan perilaku mereka, bukan latar belakang akademis mereka. Dengan menekankan objektivitas dan penghargaan terhadap individu, Anda membantu mengarahkan perhatian tim pada solusi untuk perilaku kurang kooperatif, daripada memperburuk ketegangan dengan mempermasalahkan asal jurusan. Lingkungan yang adil dan inklusif meningkatkan kerjasama antar anggota tim, yang penting untuk mencapai tujuan bersama dalam klub olahr:",
+      "optionScores": [
+        3,
+        5,
+        2,
+        1,
+        4
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-008",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 8,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang penjual buku bekas di sebuah pasar loak. Anda ingin menjual buku-buku Anda dengan harga yang menguntungkan dan sesuai dengan nilai buku tersebut. Anda mengetahui bahwa ada banyak pembeli yang berminat dengan buku-buku Anda, tetapi mereka juga sering menawar dengan harga yang sangat rendah. Apa yang akan Anda lakukan untuk menegosiasi dan membujuk pembeli agar mau membeli buku-buku Anda dengan harga yang Anda inginkan?",
+      "options": [
+        "Anda akan menampilkan dan mengatur buku-buku Anda dengan rapi dan menarik. Anda juga akan memberikan label harga yang jelas dan wajar untuk setiap buku. Anda akan menolak tawaran yang terlalu rendah dan memberikan alasan yang logis dan rasional untuk harga yang Anda minta.",
+        "Anda akan memberikan informasi dan penjelasan yang lengkap dan menarik tentang buku-buku Anda. Anda juga akan menunjukkan bukti atau testimoni yang mendukung kualitas dan keunikan buku-buku Anda. Anda akan menawarkan diskon atau bonus yang sesuai dan terbatas untuk harga yang Anda minta.",
+        "Anda akan mengenal dan memahami kebutuhan dan minat pembeli terhadap buku-buku Anda. Anda juga akan menyesuaikan gaya dan bahasa Anda dengan karakteristik dan preferensi pembeli. Anda akan memberikan pilihan atau alternatif yang fleksibel dan menguntungkan untuk harga yang Anda minta",
+        "Anda akan bersikap ramah dan sopan terhadap pembeli yang tertarik dengan buku-buku Anda. Anda juga akan menunjukkan sikap terbuka dan menghargai terhadap pendapat atau saran pembeli. Anda akan mencari dan menemukan kesepakatan atau solusi yang saling menguntungkan dan memuaskan untuk harga yang Anda minta",
+        "Anda akan membangun dan menjaga hubungan baik dengan pembeli yang loyal dan potensial terhadap buku-buku Anda. Anda juga akan memberikan perhatian dan penghargaan yang spesial kepada pembeli tersebut. Anda akan mengajak dan menggalang pembeli untuk merekomendasikan atau mempromosikan buku-buku Anda dengan harga yang Anda minta."
+      ],
+      "correctIndex": 3,
+      "explanation": "D ini adalah yang paling baik karena menunjukkan cara y etis dan efektif untuk menegosiasi dan membujuk pembeli agar mau membeli buku-buku Anda dengan harga yang Anda inginkan. Sebagai seorang penjual buku bekas di sebuah pasar loak, Anda harus dapat bersikap ramah dan sopan terhadap pembeli yang tertarik dengan buku- buku Anda, karena hal ini dapat memberikan kesan yang baik dan menyenangkan kepada pembeli. serta mencerminkan citra dan kredibilitas Anda sebagai penjual. Selain itu, Anda juga harus menunjukkan sikap terbuka dan menghargai terhadap pendapat atau saran pembeli, karena hal ini dapat membantu Anda untuk mendengarkan dan memahami kebutuhan dan harapan pembeli, serta menunjukkan rasa hormat dan empati Anda kepada mereka. Selanjutnya, Anda juga harus mencari dan menemukan kesepakatan atau solusi yang saling menguntungkan dan memuaskan untuk harga yang Anda minta, karena hal ini dapat membantu Anda untuk memberikan nilai dan kepuasan kepada pembeli, serta mencapai tujuan dan keuntungan Anda sebagai penjual.",
+      "optionScores": [
+        2,
+        4,
+        3,
+        5,
+        1
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-009",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 9,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Rina adalah seorang mahasiswi yang sedang melakukan pertukaran pelajar di Jepang. Ia tinggal di asrama bersama dengan mahasiswa-mahasiswa dari berbagai negara. Ia ingin beradaptasi dengan lingkungan dan budaya baru, serta menjalin hubungan baik dengan teman-temannya. la juga ingin mempelajari bahasa, sejarah, dan tradisi Jepang, serta menghormati nilai- nilai dan norma-norma yang berlaku di sana. Tindakan apa yang harus dilakukan Rina untuk mengimplementasikan sosial budaya dengan baik?",
+      "options": [
+        "Mengikuti kegiatan-kegiatan yang diselenggarakan oleh asrama, universitas, atau komunitas, seperti orientasi, seminar, festival, atau kunjungan, untuk menambah pengetahuan dan pengalaman tentang Jepang.",
+        "Berkomunikasi dan berinteraksi dengan teman-teman dari berbagai negara, baik secara langsung maupun online, untuk memperluas jaringan dan persahabatan, serta memperkaya wawasan dan sudut pandang.",
+        "Mematuhi aturan-aturan yang berlaku di asrama, universitas, atau masyarakat, seperti jam malam, kode etik, tata tertib, atau etiket, untuk menunjukkan sikap sopan, disiplin, dan bertanggung jawab.",
+        "Menghargai dan menghormati perbedaan-perbedaan yang ada di antara teman-teman dari berbagai negara, seperti agama, ras, etnis, atau budaya, untuk menunjukkan sikap toleran, terbuka, dan inklusif.",
+        "Belajar dan berlatih bahasa Jepang secara aktif, baik secara formal maupun informal, seperti mengikuti kelas, membaca buku, menonton film, atau berbicara dengan orang lokal, untuk menunjukkan sikap antusias, berani, dan menghormati."
+      ],
+      "correctIndex": 4,
+      "explanation": "E ini adalah yang paling baik karena menunjukkan cara yang paling penting dan praktis untuk mengimplementasikan sosial budaya dengan baik. Sebagai seorang mahasiswi yang sedang melakukan pertukaran pelajar di Jepang, Rina harus dapat belajar dan berlatih bahasa Jepang secara aktif, baik secara formal maupun informal, karena hal ini dapat membantu Rina untuk memahami dan berkomunikasi dengan lingkungan dan budaya baru, serta menjalin hubungan baik dengan teman-temannya Selain itu, Rina juga harus menunjukkan sikap antusias, berani, dan menghormati dalam belajar dan berlatih bahasa Jepang. karena hal ini dapat membantu Rina untuk meningkatkan kemampuan dan kepercayaan dirinya dalam berbahasa Jepang, serta menghargai dan menghormati nilai- nilai dan norma-norma yang berlaku di sana",
+      "optionScores": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-010",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 10,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang mahasiswa yang tinggal di sebuah asrama yang berlokasi di kota besar. Anda berasal dari daerah yang memiliki budaya dan suku yang berbeda dengan sebagian besar penghuni asrama. Anda ingin mengenal lebih dekat budaya dan suku yang ada di sekitar Anda, serta memperkaya pengetahuan dan pengalaman Anda. Apa yang akan Anda lakukan untuk meningkatkan pengetahuan Anda tentang keanekaragaman budaya dan suku melalui kegiatan sosial dan komunitas?",
+      "options": [
+        "Mengikuti kegiatan-kegiatan yang diselenggarakan oleh organisasi- organisasi kemahasiswaan, seperti seminar, workshop, festival, atau lomba, yang berkaitan dengan tema-tema budaya dan suku.",
+        "Mengajak teman-teman dari asrama atau kampus untuk berkunjung ke tempat-tempat yang memiliki nilai sejarah, budaya, atau religius. seperti museum, candi, gereja, atau masjid, dan belajar tentang latar belakang dan makna tempat-tempat tersebut.",
+        "Membuat atau bergabung dengan kelompok belajar atau diskusi yang membahas topik-topik yang berhubungan dengan budaya dan suku, seperti bahasa, sastra, seni, adat, atau politik, dan berbagi pandangan dan pengetahuan dengan anggota kelompok lainnya",
+        "Mengikuti program pertukaran pelajar atau magang yang memberikan kesempatan untuk tinggal dan belajar di daerah atau negara yang memiliki budaya dan suku yang berbeda dengan asal Anda, dan beradaptasi dengan lingkungan baru tersebut.",
+        "Mengadakan acara-acara yang menampilkan kekayaan budaya dan suku asal Anda, seperti pameran, pertunjukan, atau makan bersama, dan mengundang teman-teman dari asrama atau kampus untuk berpartisipasi dan menikmati acara-acara tersebut."
+      ],
+      "correctIndex": 3,
+      "explanation": "D ini adalah yang terbaik karena menunjukkan sikap terbuka dan antusias dalam meningkatkan pengetahuan Anda tentang keanekaragaman budaya dan suku. Dengan mengikuti program pertukaran pelajar atau magang, Anda dapat memiliki pengalaman langsung untuk tinggal dan belajar di daerah atau negara yang memiliki budaya dan suku yang berbeda dengan asal Anda, serta beradaptasi dengan lingkungan baru tersebut Jawaban ini juga sesuai dengan konsep sosial budaya, yang merupakan salah satu aspek penting dalam memahami dan menghargai perbedaan antar manusia.",
+      "optionScores": [
+        2,
+        3,
+        4,
+        5,
+        1
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-012",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 12,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Dalam rangka meningkatkan kualitas sumber daya manusia, Nadia ditugaskan oleh atasan untuk mengikuti sebuah pendidikan dan pelatihan. Panitia penyelenggara mengatur kelompok kerja diantara para peserta. Nadia dikelompokkan dengan orang yang tidak ia kenal dan berbeda budaya dengannya. Sikap Nadia sebaiknya adalah ...",
+      "options": [
+        "Mengikuti training sesuai kelompok yang dibagikan oleh panitia meskipun berkelompok orang yang baru kenal dan berbeda budaya dengannya, justru hal tersebut menjadi momen terbaik untuk saling memahami orang yang berbeda budaya.",
+        "Mengikuti training namun meminta panitia untuk membagikan kelompok dengan yang sudah saling kenal sehingga komunikasi antar anggota kelompok bisa terjalin dengan baik sehingga pelaksanaan kegiatan pendidikan dan pelatihan berjalan dengan lancar.",
+        "Mengikuti kegiatan pendidikan dan pelatihan tersebut sekalipun satu kelompok dengan orang yang baru dan berbeda budaya. Kegiatan tersebut sangat bermanfaat bagi pengembangan kompetensi dalam berkarir, di sisi lain Nadia juga menikmati keberagaman bukan sebagai penghalang untuk meningkat kompetensi dalam karir.",
+        "Mengikuti kegiatan pendidikan dan pelatihan tersebut dengan sungguh- sungguh sekalipun berkelompok dengan orang baru yang berbeda budaya, karena merupakan tuntutan dalam karir untuk meningkatkan kompetensi sehingga mendukung saya sebagai pegawai profesional Selain itu kegiatan pelatihan tersebut berguna dalam evaluasi kinerja dan pangkat/golongan kerja.",
+        "Mengikuti kegiatan pendidikan dan pelatihan sebaik mungkin karena hal tersebut arahan dari atasan kantor. Kegiatan tersebut akan berguna memberikan pengetahuan dan wawasan baru sesuai bidang pekerjaan Tetap mengikutinya dengan sungguh-sungguh meskipun pemah mengikuti pelatihan yang sama."
+      ],
+      "correctIndex": 2,
+      "explanation": "Opsi C adalah pilihan dengan nilai tertinggi. Nadia tetap mengikuti kelompok yang telah dibentuk panitia dan memanfaatkan kesempatan bekerja dengan orang yang belum dikenal serta berbeda budaya. Sikap ini menunjukkan keterbukaan, toleransi, dan kemauan belajar dari keberagaman, bukan menghindarinya.",
+      "optionScores": [
+        2,
+        1,
+        5,
+        4,
+        3
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-013",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 13,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Kita hidup di negara yang memiliki ragam kepercayaan, budaya dan adat istiadat yang berbeda-beda. Di perusahaan anda sendiri terdiri dari orang- orang yang berbeda latar belakang. Banyak karyawan muslim yang mengeluhkan sulitnya beribadah karena ketersediaan tempat atau pada jam untuk beribadah mereka harus tetap bekerja, sikap anda...",
+      "options": [
+        "Akan memfasilitasi tempat untuk beribadah mereka di lingkungan perusahaan",
+        "Mendiskusikan hal ini dengan jajaran pimpinan dan pemilik perusahaan untuk dicari solusinya",
+        "Karena pemilik perusahaan seorang non muslim, maka itu sudah menjadi aturan yang harus dipatuhi karyawan",
+        "Memberikan kebijakan yang bersifat toleran kepada karyawan",
+        "Bersifat toleran dan menyediakan semua fasilitas ibadah karyawan."
+      ],
+      "correctIndex": 1,
+      "explanation": "Opsi B memperoleh nilai tertinggi. Persoalan ketersediaan tempat dan waktu ibadah perlu dibahas bersama jajaran pimpinan dan pemilik perusahaan agar solusi dapat disepakati dan diterapkan secara adil, dengan tetap menghormati keberagaman keyakinan karyawan.",
+      "optionScores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-014",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 14,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Di lingkungan kerja yang multikultural, konflik antarbudaya dapat terjadi karena perbedaan norma, nilai, atau praktik dalam berbagai budaya yang berinteraksi. Konflik semacam ini dapat mengganggu kolaborasi dan produktivitas tim. Dalam situasi ini, sikap apa yang sebaiknya diambil oleh individu dalam menghadapi konflik antarbudaya?",
+      "options": [
+        "Menghindari konflik dengan mengabaikan perbedaan budaya dan berfokus pada tugas-tugas kerja.",
+        "Menggunakan pendekatan yang menghargai keberagaman dan mencari pemahaman bersama untuk menyelesaikan konflik.",
+        "Menganggap perbedaan budaya sebagai hambatan dan mencari cara untuk meminimalkan interaksi dengan anggota tim yang berbeda budaya",
+        "Mencoba mengubah budaya atau nilai anggota tim lain agar sesuai dengan budaya yang lebih dominan dalam tim.",
+        "Mengabaikan perbedaan budaya dan meminta bantuan dari manajemen untuk menyelesaikan konflik antarbudaya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Opsi B adalah pilihan dengan nilai tertinggi. Menghargai keberagaman dan mencari pemahaman bersama membantu menyelesaikan konflik antarbudaya tanpa meniadakan perbedaan atau memaksakan nilai kelompok dominan. Pendekatan ini menjaga kolaborasi dan produktivitas tim.",
+      "optionScores": [
+        3,
+        5,
+        2,
+        1,
+        4
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-05-015",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Sosial Budaya",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Teman anda baru saja kehilangan ayah kandungannya. Saat anda berkunjung ke rumahnya, ia bercerita bahwa saat ini tengah kesulitan mengurus akta kematian dan kartu keluarga vang baru karena di masa pandemik ini, Disdukcapil menerapkan sistem baru yang harus diurus sendiri secara online menggunakan aplikasi tertentu. Anda mengetahui cara untuk mengurusnya karena sudah pernah mengurus dokumen yang sama untuk kerabat anda yang wafat. Sikap anda adalah...",
+      "options": [
+        "Membantunya dengan harapan nantinya akan diberi imbalan",
+        "Bersimpati pada tetangga yang kesulitan mengurus dokumen tersebut.",
+        "Menguruskan dokumen yang dibutuhkan, sehingga tetangga anda hanya terima jadi.",
+        "Membantunya karena tetan: pada keluarga anda. tersebut sudah banyak berbuat baik",
+        "Menawarkan untuk membantu dengan menunjukkan langkah-langkah mengurus dokumen tersebut."
+      ],
+      "correctIndex": 4,
+      "explanation": "Opsi E memperoleh nilai tertinggi. Menawarkan bantuan dengan menunjukkan langkah-langkah pengurusan dokumen merupakan bentuk empati sekaligus pemberdayaan: teman memperoleh dukungan untuk menyelesaikan proses secara mandiri, bukan sekadar simpati atau bantuan yang mengharapkan imbalan.",
+      "optionScores": [
+        3,
+        4,
+        1,
+        2,
+        5
+      ],
+      "sourcePages": {
+        "questions": [
+          405,
+          412
+        ],
+        "explanations": [
+          413,
+          419
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-001",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 1,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Rani adalah warga baru di lingkungan Anda. Dia sering bertengkar dengan warga sekitar yang dianggapnya tidak sejalan dengan kepercayaannya Rani adalah teman baik Anda sejak kecil. Sebagai teman. apa yang akan Anda lakukan? (TKP CPNS 2023)",
+      "options": [
+        "Memilih untuk tidak campur tangan dalam perselisihan Rani dengan tetangganya untuk menghindari konflik pribadi.",
+        "Mengajak bicara secara pribadi dengan Rani untuk mencari solusi damai atas perselisihan yang terjadi.",
+        "Mendorong Rani untuk bersikap lebih terbuka dan toleran terhadap perbedaan pendapat dengan tetangga serta membantu menyelesaikan konflik dengan cara yang baik dan dai ID.",
+        "Mencoba mendekati tetangga-tetangga yang bertengkar dengan Rani untuk mendapatkan pemahaman yang lebih baik tentang masalah yang terjadi",
+        "Membicarakan masalah tersebut dengan keluarga dan teman-teman dekat untuk mencari saran dan pendapat mereka."
+      ],
+      "correctIndex": 2,
+      "explanation": "Opsi C memperoleh nilai tertinggi pada tabel sumber. Mengajak Rani lebih terbuka dan toleran serta membantu menyelesaikan perselisihan secara damai menangani akar masalah tanpa memperkeruh konflik. Sikap ini mendukung kerukunan di lingkungan tempat tinggal.",
+      "optionScores": [
+        1,
+        2,
+        5,
+        3,
+        4
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-002",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 2,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah anggota komunitas yang memiliki keinginan kuat untuk menjaga kerukunan dan kedamaian di tengah perbedaan. Tindakan terbaik yang dapat Anda ambil adalah ... (TKP CPNS 2023)",
+      "options": [
+        "Mengecam dan mengekspose individu atau kelompok yang berbeda pendapat sebagai ancaman bagi kerukunan masyarakat.",
+        "Mengabaikan perbedaan dan memilih untuk tidak terlibat dalam upaya menjaga kerukunan di lingkungan sekitar.",
+        "Mengadakan pertemuan dialog antarwarga dengan tujuan untuk saling mendengarkan dan memahami pandangan yang berbeda.",
+        "Membentuk kelompok kecil yang eksklusif dengan anggota yang memiliki pandangan yang serupa untuk menghindari konflik.",
+        "Memilih untuk berdiam diri dan tidak berpartisipasi dalam upaya menjaga kerukunan di masyarakat."
+      ],
+      "correctIndex": 2,
+      "explanation": "C, yaitu mengadakan pertemuan dialog antarwarga dengan tujuan untuk saling mendengarkan dan memahami pandangan yang berbeda, mencerminkan pentingnya menciptakan lingkungan yang toleran dan rukun. Melalui pertemuan dialog, anggota komunitas dapat saling mendengarkan dan memahami pandangan yang berbeda. Ini menciptakan suasana yang menghargai perbedaan pendapat dan memberikan ruang bagi setiap orang untuk menyampaikan pikiran dan pendapatnya.Dengan mengadakan pertemuan dialog, anggota komunitas diundang untuk berpartisipasi aktif dalam menjaga kerukunan dan kedamaian. Ini menunjukkan bahwa setiap individu memiliki peran penting dalam membangun komunitas yang harmonis.Ini merupakan langkah penting dalam membangun masyarakat yang inklusif dan harmonis.",
+      "optionScores": [
+        4,
+        2,
+        5,
+        3,
+        1
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-010",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 10,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang aktivis yang peduli dengan isu-isu sosial dan kemanusiaan. Anda ingin mengedukasi dan mengajak masyarakat untuk bersikap anti-radikalisme, yaitu menolak segala bentuk pemikiran atau tindakan yang intoleran, diskriminatif, atau kekerasan terhadap kelompok atau individu yang berbeda dengan mereka. Anda merencanakan untuk mengadakan seminar atau diskusi dengan topik anti-radikalisme dan membuka forum tanya jawab untuk mengumpulkan informasi tentang pengetahuan masyarakat terhadap tema tersebut. Apa yang akan Anda lakukan untuk mengadakan seminar atau diskusi tersebut dengan sukses?",
+      "options": [
+        "Menentukan tujuan, sasaran, dan manfaat seminar atau diskusi tersebut, serta menyiapkan materi, metode, dan media yang sesuai dengan topik dan audiens yang dituju.",
+        "Mengundang narasumber yang kompeten, kredibel, dan berpengalaman dalam bidang anti-radikalisme, serta mempersiapkan tpertanyaan-pertanyaan yang relevan, menarik, dan provokatif untuk memancing diskusi.",
+        "Menyebarkan informasi tentang seminar atau diskusi tersebut melalui berbagai saluran, seperti media sosial, poster, atau brosur, serta mengajak masyarakat yang berminat untuk mendaftar atau hadir.",
+        "Menyediakan fasilitas dan perlengkapan yang memadai dan memenuhi standar kesehatan dan keamanan untuk seminar atau diskusi tersebut, seperti tempat, kursi, proyektor, mikrofon, atau masker.",
+        "Menyusun evaluasi dan laporan tentang seminar atau diskusi tersebut, dengan mengumpulkan data dan informasi tentang jumlah, profil, dan pengetahuan peserta, serta memberikan saran atau rekomendasi untuk tindak lanjut."
+      ],
+      "correctIndex": 1,
+      "explanation": "B ini adalah yang terbaik karena menunjukkan sikap kritis, kompeten, dan dialogis dalam mengadakan seminar atau diskusi dengan topik anti radikalisme. Dengan mengundang narasumber yang kompeten. kredibel, dan berpengalaman dalam bidang anti radikalisme, serta mempersiapkan pertanyaan-pertanyaan yang relevan, menarik, dan provokatif untuk memancing diskusi, Anda dapat memberikan informasi, wawasan, dan inspirasi yang berkualitas dan bermutu kepada peserta, serta mendorong partisipasi, interaksi, dan pertukaran gagasan yang dinamis dan konstruktif. Jawaban ini juga sesuai dengan salah satu aspek penting dalam mengedukasi dan mengajak masyarakat untuk bersikap anti radikalisme, yaitu dialog dan diskusi, yang merupakan salah satu metode yang efektif untuk menumbuhkan pemahaman, toleransi, dan kerjasama antar kelompok yang berbeda.",
+      "optionScores": [
+        4,
+        5,
+        3,
+        2,
+        1
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-011",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 11,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Andi adalah seorang mahasiswa jurusan ilmu politik. Dia tertarik untuk mempelajari fenomena-fenomena politik di dalam dan luar negeri. Dia ingin mengetahui lebih dalam tentang faktor-faktor penyebab, bentuk- bentuk, dan dampak-dampak dari radikalisme terhadap stabilitas sosial, politik, ekonomi, dan keamanan nasional. Langkah apa yang paling tepat untuk Andi lakukan?",
+      "options": [
+        "Membaca buku-buku, jurnal-jurnal, atau artikel-artikel yang membahas tentang radikalisme dari berbagai perspektif dan sumber.",
+        "Mengikuti seminar-seminar, workshop-workshop, atau webinar- webinar yang menghadirkan narasumber-narasumber ahli atau berpengalaman di bidang radikalisme.",
+        "Melakukan observasi atau wawancara dengan orang-orang yang terlibat atau terdampak oleh radikalisme, baik sebagai pelaku, korban, atau saksi.",
+        "Menganalisis data-data atau fakta-fakta yang berkaitan dengan radikalisme dengan menggunakan metode-metode ilmiah dan kritis.",
+        "Membuat karya tulis atau laporan yang menyajikan hasil-hasil penelitian atau pemikirannya tentang radikalisme secara sistematis dan objektif."
+      ],
+      "correctIndex": 4,
+      "explanation": "E ini paling tepat karena menunjukkan sikap yang ilmiah, kritis, dan produktif dalam mempelajari fenomena-fenomena politik. Membuat karya tulis atau laporan yang menyajikan hasil-hasil penelitian atau pemikirannya tentang radikalisme secara sistematis dan objektif dapat membantu Andi menunjukkan kompetensi, prestasi, dan kontribusinya dalam bidang ilmu politik, serta membagikan pengetahuan, wawasan, dan solusi yang bermanfaat bagi masyarakat",
+      "optionScores": [
+        2,
+        3,
+        1,
+        4,
+        5
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-013",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 13,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah pegawai dan juga seorang konten kreator yang sangat aktif di sosial media bahkan mempunyai follower berjumlah ratusan ribu. Anda rutin mengunggah postingan tentang pendidikan dan follower Anda selalu antusias setiap saat Anda mengunggah postingan. Mengetahui Anda memiliki follower yang banyak, pimpinan Anda menginstruksikan Anda untuk rutin membuat postingan anti radikalisme dan pengamalan ideologi Pancasila sebagai upaya untuk menyebarkan pesan pencegahan masuknya paham radikalisme di kantor Anda maupun kepada masyarakat secara luas Anda telah menerima instruksi tersebut, namun di sisi lain Anda belum pernah sekalipun membuat postingan yang diinstruksikan oleh pimpinan Sikap Anda..",
+      "options": [
+        "Menolak dengan halus instruksi pimpinan karena takut kehilangan follower yang sudah berjumlah ratusan ribu, sebab konten yang dibuat berbeda dengan yang diinginkan follower.",
+        "Menerima instruksi pimpinan dengan menyampaikan bahwa tidak bisa dengan cepat memposting konten anti radikalisme karena butuh waktu untuk mempelajari konten tersebut.",
+        "Melaksanakan instruksi pimpinan dengan menyampaikan syarat bahwa akan membuat akun sosial media baru khusus untuk konten anti radikalisme.",
+        "Menerima Instruksi pimpinan sembari mengajukan proposal untuk permintaan tambahan kuota internet.",
+        "Melaksanakan instruksi pimpinan dengan s a mungkin belajar untuk membuat postingan anti radikalisme dan berusaha mengintegrasikannya dengan postingan pendidikan."
+      ],
+      "correctIndex": 4,
+      "explanation": "Opsi E memperoleh nilai tertinggi. Pegawai tetap perlu melaksanakan instruksi pimpinan dengan mempelajari materi anti-radikalisme dan mengintegrasikannya secara tepat ke konten pendidikan yang telah dibuat. Ini menunjukkan tanggung jawab, kemauan belajar, dan pemanfaatan jangkauan media sosial untuk tujuan edukatif.",
+      "optionScores": [
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-014",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 14,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Sebuah lembaga pendidikan tinggi mendapati bahwa beberapa mahasiswa terlibat dalam aktivitas yang mencurigakan dan terindikasi memiliki sikap radikal. Rektor universitas ingin mengambil langkah yang tepat untuk menghadapi situasi ini dan melibatkan instansi terkait dalam memerangi radikalisme. Dalam situasi ini, pilihan tindakan yang mana yang sebaiknya diambil oleh Rektor?",
+      "options": [
+        "Mengadakan pertemuan dengan pimpinan fakultas dan dosen untuk membahas tindakan yang perlu diambil dalam menghadapi mahasiswa terindikasi radikal.",
+        "Menggandeng lembaga penelitian untuk melakukan studi mendalam tentang penyebab radikalisme di kalangan mahasiswa.",
+        "Menjalin kerja sama dengan kepolisian untuk mengadakan lokakarya tentang pencegahan radikalisme bagi mahasiswa.",
+        "Membentuk tim khusus yang terdiri dari perwakilan lembaga pendidikan, kepolisian, dan intelijen untuk berbagi informasi dan strategi pencegahan radikalisme.",
+        "Mengadakan seminar nasional yang melibatkan ahli-ahli dalam bidang penanganan radikalisme untuk meningkatkan kesadaran di kalangan perguruan tinggi."
+      ],
+      "correctIndex": 3,
+      "explanation": "Opsi D memperoleh nilai tertinggi. Pembentukan tim lintas lembaga yang melibatkan unsur pendidikan, kepolisian, dan intelijen memungkinkan pertukaran informasi serta koordinasi strategi pencegahan. Respons perlu terkoordinasi dan tetap mengedepankan penanganan yang proporsional.",
+      "optionScores": [
+        2,
+        1,
+        4,
+        5,
+        3
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-06-015",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Anti Radikalisme",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda merupakan seorang manajer pada sebuah perusahaan. Sudah beberapa bulan ini ada salah satu karyawan yang tidak dapat bekerja dengan baik, bahkan cenderung menghambat aktivitas di perusahaan, banyak pekerjaan yang tertunda karena harus menunggu dia menyelesaikan pekerjaannya. Perusahaan pun telah memberikan kesempatan beberapa kali untuk perbaikan dan memberikan pelatihan, namun setelah diamati tidak ada perubahan sama sekali. Akhir-akhir ini, karyawan tersebut terlihat sedang serius membaca sebuah buku tebal yang ternyata setelah ditelusuri, buku tersebut berisi tentang aksi radikalisme. Anda sebagai manajer mulai curiga dengan isi buku tersebut karena ditakutkan akan menimbulkan hal- hal yang tidak diinginkan. Menanggapi masalah tersebut, sikap yang anda lakukan adalah...",
+      "options": [
+        "Memberi kesempatan sampai karyawan tersebut bisa berubah lebih baik dalam bekerja dan menyarankan karyawan itu untuk tidak membaca buku itu karena dikhawatirkan terjerumus ke dalam hal yang negatif.",
+        "Memberhentikan karyawan yang bermasalah tersebut karena tidak bekerja dengan baik kemudian mengambil buku tersebut dan dilaporkan ke pihak berwenang.",
+        "Memberikan kesempatan karena setiap karyawan berhak atas hal tersebut dan meminta menyerahkan buku tersebut kepada saya karena dikhawatirkan dapat menimbulkan hal-hal yang tidak diinginkan.",
+        "Meminta buku yang dia baca tersebut dan terp penggantinya agar kinerja perusahaan kembali membaik.",
+        "Memberhentikannya dan memastikan semua keputusan terdokumentasi kemudian melaporkan ke pihak berwenang terkait kepemilikan buku tersebut."
+      ],
+      "correctIndex": 4,
+      "explanation": "Opsi E memperoleh nilai tertinggi. Setelah kesempatan perbaikan dan pelatihan tidak menghasilkan perubahan, keputusan pemberhentian perlu didokumentasikan dan indikasi kepemilikan buku terkait dilaporkan kepada pihak berwenang. Langkah ini mengikuti uraian pembahasan sumber dan menjaga akuntabilitas keputusan.",
+      "optionScores": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "sourcePages": {
+        "questions": [
+          421,
+          427
+        ],
+        "explanations": [
+          428,
+          434
+        ]
+      }
     }
   ]
 }

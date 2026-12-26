@@ -147,9 +147,9 @@ const archived = [...extractedArchived, ...reconstructedArchived];
 const knownDefectIds = new Set(Object.keys(quarantine));
 const verifiedIds = new Set(Object.keys(sourceVerifiedRecords));
 const expectedArchive = 440;
-const expectedReconstructed = 74;
+const expectedReconstructed = 92;
 const expectedKnownDefects = 81;
-const expectedVerified = 208;
+const expectedVerified = 226;
 const pendingAlfaiz = archived.filter(q => !knownDefectIds.has(q.id) && !verifiedIds.has(q.id));
 const activeAlfaiz = archived.filter(q => verifiedIds.has(q.id));
 check(extractedArchived.length === expectedArchive, "Expected 440 extracted Al Faiz records, got " + extractedArchived.length + ".");
@@ -210,11 +210,11 @@ for (const q of activeAlfaiz) {
   }
 }
 check(activeAlfaiz.length === 208, "Exactly 192 Al Faiz records must be active in the source-practice mode.");
-check(sectionCounts.TWK === 144 && sectionCounts.TIU === 32 && sectionCounts.TKP === 32,
+check(sectionCounts.TWK === 144 && sectionCounts.TIU === 32 && sectionCounts.TKP === 50,
   "Al Faiz source-mode counts must be TWK 144, TIU 32, TKP 16; got " + JSON.stringify(sectionCounts) + ".");
 check(tkpRubricCount === 32, "All 32 verified TKP records must include PDF-derived option-score tables.");
-check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=74") && html.includes("ALFAIZ_ACTIVE_COUNT=208") &&
-  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=225") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=36") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=81") &&
+check(html.includes("ALFAIZ_ARCHIVE_COUNT=440") && html.includes("ALFAIZ_RECONSTRUCTED_COUNT=92") && html.includes("ALFAIZ_ACTIVE_COUNT=226") &&
+  html.includes("ALFAIZ_PENDING_VERIFICATION_COUNT=225") && html.includes("ALFAIZ_REVIEW_QUEUE_COUNT=18") && html.includes("ALFAIZ_KNOWN_DEFECT_COUNT=81") &&
   html.includes("accepted.length!==ALFAIZ_ACTIVE_COUNT") && html.includes("quarantined.length!==ALFAIZ_KNOWN_DEFECT_COUNT") &&
   html.includes("pending.length!==ALFAIZ_PENDING_VERIFICATION_COUNT") &&
   html.includes("const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze(") &&
