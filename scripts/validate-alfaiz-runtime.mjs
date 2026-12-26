@@ -113,7 +113,7 @@ assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lack
 assert.equal(new Set(active.map(q=>q.id)).size,242,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:144,TIU:32,TKP:50},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:144,TIU:48,TKP:50},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);
@@ -488,10 +488,10 @@ assert.ok(tiu10003.sourceExtractedQuestion.includes("Daya"),"TIU 10-003 original
 assert.ok(tiu10003.explanation.includes("Andrew mengumpulkan di urutan keempat")&&tiu10003.explanation.includes("Kunci C"),"TIU 10-003 page 314-315 explanation correction missing.");
 
 const status=statusNodes.get("alfaizFeedStatus").textContent;
-assert.match(status,/208 soal terverifikasi/);
+assert.match(status,/242 soal terverifikasi/);
 assert.match(status,/81 (?:record )?ditahan/);
 assert.match(status,/225 (?:record )?pending/);
-assert.match(status,/36 nomor antrean tersisa/);
+assert.match(status,/3 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
