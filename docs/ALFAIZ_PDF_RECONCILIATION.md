@@ -372,3 +372,8 @@ PDF question pages and explanation/rubric pages were checked directly. Activated
 ## Visual reconstruction batch — 16 TIU items
 
 Sixteen items were transcribed and reconciled against the PDF. Activated: Tema 3 item 30 (D), Tema 4 item 20 (A), Tema 5 items 3 and 5 (C, D), Tema 6 items 20–27 (C, A, C, E, B, D, E, A), Tema 7 items 8 and 18 (D, E), Tema 10 item 30 (A), and Tema 11 item 6 (B). The worked calculations were checked, including alternating arithmetic sequences, fraction sequences, proportional comparison, project labour-days, seating arrangement, and meal-time table totals. Remaining reconstruction queue: three source rows — two figural items needing validated image crops and one back-matter greeting that is not a valid question. Unique-source totals: **242 active, 79 holds, 226 pending OCR/source verification, 3 queue**. Runtime: **242 active, 81 quarantine IDs, 225 pending archive records, 108 reconstructed records**.
+
+
+## Visual reconstruction batch — TIU Tema 9 item 20
+
+Item 20 was verified against PDF question page 288 and explanation page 299. The figure sequence rotates 90 degrees counter-clockwise; answer C. The matching existing atlas tile 39 was linked to the active record. Updated unique-source totals: **243 active, 79 holds, 226 pending OCR/source verification, 2 queue**. Runtime: **243 active, 81 quarantine IDs, 225 pending archive records, 109 reconstructed records**.

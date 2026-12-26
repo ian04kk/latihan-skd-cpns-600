@@ -3562,6 +3562,34 @@
           343
         ]
       }
+    },
+    {
+      "id": "ALF-TIU-09-020",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 20,
+      "level": "Sumber 2024",
+      "topic": "Figural — Serial Gambar",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Perhatikan gambar dan pilih gambar berikutnya yang sesuai dengan pola rotasi.",
+      "options": [
+        "Pilihan A",
+        "Pilihan B",
+        "Pilihan C",
+        "Pilihan D",
+        "Pilihan E"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dari gambar 1, 2, dan 3, elemen diputar berlawanan arah jarum jam sebesar 90°. Bentuk pada opsi C melanjutkan rotasi tersebut. Jawaban C.",
+      "figureImageIndex": 39,
+      "sourcePages": {
+        "questions": [
+          288
+        ],
+        "explanations": [
+          299
+        ]
+      }
     }
   ]
 }
