@@ -1,0 +1,2 @@
+id,section,printed_number,question_pdf_pages,explanation_pdf_pages,correct_letter,correct_index,options_complete,explanation_matches,runtime_file,queue_before,queue_after,notes
+ALF-TWK-03-005,TWK,5,49,58,C,2,TRUE,TRUE,alfaiz_reconstructed_items.json,109,108,Reconstructed from original queue after visual confirmation of complete stem and five options on PDF page 49 and answer C plus explanation on page 58; not present in the 440 OCR archive.

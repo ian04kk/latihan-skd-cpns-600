@@ -1,0 +1,2 @@
+id,section,printed_number,question_pdf_pages,explanation_pdf_pages,correct_letter,correct_index,options_complete,explanation_matches,runtime_file,queue_before,queue_after,notes
+ALF-TWK-02-003,TWK,3,33-34,41-42,E,4,TRUE,TRUE,alfaiz_reconstructed_items.json,110,109,Reconstructed from original queue after visual transcription of five options and explanation; not present among 440 OCR archive records. Loader inserts after printed question 2 and before printed question 6.

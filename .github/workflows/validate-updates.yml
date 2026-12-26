@@ -9,11 +9,16 @@ on:
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
+      - "scripts/validate-alfaiz-source-matrix.mjs"
+      - "docs/alfaiz_550_master_review_matrix.csv"
+      - "docs/ALFAIZ_550_MASTER_REVIEW_MATRIX.md"
+      - "scripts/validate-alfaiz-runtime.mjs"
       - "scripts/validate-challenge-mode.mjs"
       - "scripts/validate-academic-samples.mjs"
       - "scripts/validate-content-integrity.mjs"
       - "cspell.json"
       - "alfaiz_bank.json.gz"
+      - "alfaiz_reconstructed_items.json"
       - "alfaiz_figural_atlas.webp"
       - "scripts/generate-questions.mjs"
       - ".github/workflows/generate-questions.yml"
@@ -25,6 +30,14 @@ on:
       - "scripts/validate-updates.mjs"
       - "scripts/check-html.mjs"
       - "scripts/validate-alfaiz-bank.mjs"
+      - "scripts/validate-alfaiz-source-matrix.mjs"
+      - "docs/alfaiz_550_master_review_matrix.csv"
+      - "docs/ALFAIZ_550_MASTER_REVIEW_MATRIX.md"
+      - "scripts/validate-alfaiz-runtime.mjs"
+      - "alfaiz_reconstructed_items.json"
+      - "docs/alfaiz_*_visual_spotcheck_manifest.csv"
+      - "docs/alfaiz_550_master_review_matrix.csv"
+      - "docs/alfaiz_208_visual_spotcheck_manifest.csv"
       - "scripts/validate-challenge-mode.mjs"
       - "scripts/validate-academic-samples.mjs"
       - "scripts/validate-content-integrity.mjs"
@@ -43,11 +56,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Install Indonesian spell-check dictionaries
@@ -60,6 +73,10 @@ jobs:
         run: node scripts/validate-academic-samples.mjs
       - name: Validate Al Faiz question bank and figural atlas
         run: node scripts/validate-alfaiz-bank.mjs
+      - name: Validate 550 unique Al Faiz source items and reconstruction mapping
+        run: node scripts/validate-alfaiz-source-matrix.mjs
+      - name: Smoke-test actual Al Faiz source loader and option/key mapping
+        run: node scripts/validate-alfaiz-runtime.mjs
       - name: Validate complete inventory and challenge-mode capacity
         run: node scripts/validate-challenge-mode.mjs
       - name: Check spelling of all active question text
