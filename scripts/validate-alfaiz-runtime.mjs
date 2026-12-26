@@ -113,7 +113,7 @@ assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lack
 assert.equal(new Set(active.map(q=>q.id)).size,192,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
-assert.deepEqual(sectionCounts,{TWK:144,TIU:15,TKP:16},"Runtime source-mode section counts are incorrect.");
+assert.deepEqual(sectionCounts,{TWK:144,TIU:32,TKP:16},"Runtime source-mode section counts are incorrect.");
 
 const sourceQuestions=archiveQuestions.slice();
 const sourceQuestionNumber=item=>Number(verifiedManifest[item.id]?.sourceQuestionNumber??item.num);

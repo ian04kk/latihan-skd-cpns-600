@@ -7085,8 +7085,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:38,TIU:0,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:144,TIU:15,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:38,TIU:20,TKP:0},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:144,TIU:32,TKP:16},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));
