@@ -377,3 +377,8 @@ Sixteen items were transcribed and reconciled against the PDF. Activated: Tema 3
 ## Visual reconstruction batch — TIU Tema 9 item 20
 
 Item 20 was verified against PDF question page 288 and explanation page 299. The figure sequence rotates 90 degrees counter-clockwise; answer C. The matching existing atlas tile 39 was linked to the active record. Updated unique-source totals: **243 active, 79 holds, 226 pending OCR/source verification, 2 queue**. Runtime: **243 active, 81 quarantine IDs, 225 pending archive records, 109 reconstructed records**.
+
+
+## Visual verification batch — TIU Figural Themes 8–9
+
+Twenty Tema 8 items and seventeen Tema 9 archive items were visually checked against the scanned PDF. Theme 9 item 17 remains pending because the printed explanation says both B and C satisfy the pattern; item 9 remains queued because its image crop is not present in the validated atlas. Updated unique-source totals: **280 active, 79 holds, 189 pending OCR/source verification, 2 queue**. Runtime: **280 active, 81 quarantine IDs, 188 pending archive records, 109 reconstructed records**.

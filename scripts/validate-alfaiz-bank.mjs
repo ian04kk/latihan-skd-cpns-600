@@ -25,7 +25,7 @@ const reconstructedQuestions = Array.isArray(reconstructedPayload.questions) ? r
 const questions = [...extractedQuestions, ...reconstructedQuestions];
 const archiveExpected = { TWK: 147, TIU: 237, TKP: 56 };
 const reconstructedExpected = { TWK: 38, TIU: 37, TKP: 34 };
-const activeExpected = { TWK: 144, TIU: 49, TKP: 50 };
+const activeExpected = { TWK: 144, TIU: 86, TKP: 50 };
 const archiveCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const reconstructedCounts = { TWK: 0, TIU: 0, TKP: 0 };
 const activeCounts = { TWK: 0, TIU: 0, TKP: 0 };
@@ -126,7 +126,7 @@ check([...sourceVerifiedIds].every(sourceId => sourceManifestRecords.has(sourceI
   "Every active source-verified ID must exist in the current visual-verification manifest.");
 check([...sourceManifestRecords.keys()].every(sourceId => sourceVerifiedIds.has(sourceId)),
   "The visual-verification manifest contains an ID that is not active in the source allowlist.");
-if (sourceVerifiedIds.size !== 243) throw new Error("Expected 243 source-verified Al Faiz records.");
+if (sourceVerifiedIds.size !== 280) throw new Error("Expected 280 source-verified Al Faiz records.");
 if (Object.keys(sourceReviewHolds).length !== 2) throw new Error("Expected two explicit academic/source review holds.");
 if ([...sourceVerifiedIds].some(id => Object.hasOwn(sourceReviewHolds, id))) throw new Error("A held Al Faiz ID must not also be source-verified.");
 if ([...sourceVerifiedIds].some(id => knownDefectIds.has(id))) throw new Error("Source-verified IDs overlap the known-defect quarantine.");
@@ -205,12 +205,12 @@ check(questions.filter(q => quarantinedIds.has(q.id)).length === 81,
   "All 83 quarantined IDs must exist in the Al Faiz source archive.");
 check([...quarantinedIds].every(id => ids.has(id)),
   "Every quarantined ID must resolve to a source record.");
-check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 243,
-  "All 243 verified IDs must resolve to source archive or reconstruction records.");
+check(questions.filter(q => sourceVerifiedIds.has(q.id)).length === 280,
+  "All 280 verified IDs must resolve to source archive or reconstruction records.");
 check([...sourceVerifiedIds].every(id => ids.has(id)),
   "Every source-verified ID must resolve to a source record.");
-check(extractedQuestions.length - quarantinedIds.size - (sourceVerifiedIds.size - reconstructedQuestions.length) === 225 && pendingCount === 225,
-  "Exactly 225 extracted records must remain pending source verification.");
+check(extractedQuestions.length - quarantinedIds.size - (sourceVerifiedIds.size - reconstructedQuestions.length) === 188 && pendingCount === 188,
+  "Exactly 188 extracted records must remain pending source verification.");
 check(figureCount === 39, `Expected 39 questions linked to the source figural atlas; received ${figureCount}.`);
 
 for (const [sourceId, evidence] of Object.entries(sourceVerifiedRecords)) {
@@ -266,10 +266,10 @@ for (const token of [
   "ALF-TWK-01-008",
   "ALF-TIU-11-007",
   "ALFAIZ_ARCHIVE_COUNT=440",
-  "ALFAIZ_ACTIVE_COUNT=243",
+  "ALFAIZ_ACTIVE_COUNT=280",
   "ALFAIZ_RECONSTRUCTED_COUNT=109",
   "alfaiz_reconstructed_items.json",
-  "ALFAIZ_PENDING_VERIFICATION_COUNT=225",
+  "ALFAIZ_PENDING_VERIFICATION_COUNT=188",
   "ALFAIZ_SOURCE_VERIFIED_RECORDS",
   "const ALFAIZ_SOURCE_REVIEW_HOLDS=Object.freeze(",
   "sourceVerified:true",

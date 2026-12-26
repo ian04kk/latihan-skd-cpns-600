@@ -6,9 +6,9 @@ This matrix resolves runtime record IDs to the **printed source question number*
 
 | Status | Unique source items |
 |---|---:|
-| Active and visually verified | **243** |
+| Active and visually verified | **280** |
 | Known-defect quarantine | **79** |
-| Pending OCR/source verification | **226** |
+| Pending OCR/source verification | **189** |
 | Reconstruction queue (TIU only) | **2** |
 | **Total** | **550** |
 
@@ -22,7 +22,7 @@ The 109 independent reconstruction records are not 38 additional unique source q
 
 | Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|
-| TIU | 275 | 49 | 53 | 171 | 2 |
+| TIU | 275 | 86 | 53 | 134 | 2 |
 | TKP | 90 | 50 | 14 | 26 | 0 |
 | TWK | 185 | 144 | 12 | 29 | 0 |
 
@@ -37,7 +37,7 @@ The 109 independent reconstruction records are not 38 additional unique source q
 | TIU | 5 | 30 | 3 | 4 | 23 | 0 |
 | TIU | 6 | 27 | 8 | 14 | 6 | 0 |
 | TIU | 7 | 25 | 7 | 5 | 13 | 0 |
-| TIU | 8 | 20 | 0 | 0 | 20 | 0 |
+| TIU | 8 | 20 | 20 | 0 | 0 | 0 |
 | TIU | 9 | 20 | 0 | 0 | 18 | 2 |
 | TIU | 10 | 30 | 10 | 2 | 18 | 0 |
 | TIU | 11 | 15 | 1 | 2 | 11 | 1 |
@@ -101,9 +101,14 @@ The original PDF question and explanation pages were inspected for the final 18 
 
 ## Visual reconstruction batch — TIU Themes 3–7, 10–11
 
-Sixteen items were reconstructed from the scanned question pages and checked against the worked explanations: Tema 3 item 30; Tema 4 item 20; Tema 5 items 3 and 5; Tema 6 items 20–27; Tema 7 items 8 and 18; Tema 10 item 30; Tema 11 item 6. The numeric sequences and comparison calculations were independently recomputed against the printed workings. Active TIU count is 49. Two items remain in the queue: Tema 9 item 9 requires a validated figure crop, while Tema 11 item 15 is a motivational closing note rather than a question. Tema 9 item 20 was verified against the source and linked to atlas tile 39.
+Sixteen items were reconstructed from the scanned question pages and checked against the worked explanations: Tema 3 item 30; Tema 4 item 20; Tema 5 items 3 and 5; Tema 6 items 20–27; Tema 7 items 8 and 18; Tema 10 item 30; Tema 11 item 6. The numeric sequences and comparison calculations were independently recomputed against the printed workings. Active TIU count is 86. Two items remain in the queue: Tema 9 item 9 requires a validated figure crop, while Tema 11 item 15 is a motivational closing note rather than a question. Tema 9 item 20 was verified against the source and linked to atlas tile 39. All 20 Tema 8 figures and 17 Tema 9 archive figures were also visually reconciled.
 
 
 ## Visual reconstruction batch — TIU Tema 9 item 20
 
 Printed question 20 on PDF page 288 and its explanation on page 299 were checked. The source shows a 90-degree counter-clockwise rotation; option C is the answer. The matching illustration is already present in figural atlas tile 39, now linked to the reconstructed record. Active TIU count is 49; remaining queue: TIU 9-009 and TIU 11-015.
+
+
+## Visual verification batch — TIU Figural Themes 8–9
+
+Twenty Tema 8 items were checked against PDF explanations 270–279 and the corresponding source figure atlas tiles. Seventeen Tema 9 archive items (1–8, 10–16, 18–19) were checked against explanations 289–299; the printed key was applied where OCR keys conflicted. Tema 9 item 17 remains pending because the source explanation accepts both B and C. Item 9 remains in reconstruction queue because its atlas crop is absent. Active TIU count is 86; total active 280.
