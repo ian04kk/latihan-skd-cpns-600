@@ -1897,11 +1897,115 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
     quick:end(quick)+'. Cara cek khusus: '+method+'. Data pembeda: '+fact+'.'
   };
 }
+function veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick){
+  const archetype=String(proofData?.twkArchetype||'');
+  const h=key=>Math.abs(veryHardHash(String(q.id)+'|twk-advanced-'+archetype+'|'+key));
+  const n=(key,min,max)=>min+(h(key)%(max-min+1));
+  const pick=(key,items)=>items[h(key)%items.length];
+  const idNumber=Number(String(q.id).match(/(\d+)$/)?.[1]||0);
+  let fact='';
+  if(archetype==='constitutional-threshold-calculation'){
+    const total=600+(n('mpr-total',0,3)*120);
+    const minProposal=Math.ceil(total/3);
+    const minAttendance=Math.ceil(total*2/3);
+    const minApproval=Math.floor(total/2)+1;
+    const support=minProposal+n('mpr-support-margin',2,17);
+    const attendance=minAttendance-1-n('mpr-attendance-gap',0,3);
+    const approval=minApproval+n('mpr-approval-margin',8,28);
+    stem='Dalam ilustrasi perubahan UUD, MPR memiliki '+total.toLocaleString('id-ID')+' anggota. Usul perubahan didukung '+support.toLocaleString('id-ID')+' anggota, sidang dihadiri '+attendance.toLocaleString('id-ID')+' anggota, dan '+approval.toLocaleString('id-ID')+' anggota menyatakan setuju. Tahap yang belum memenuhi ketentuan Pasal 37 adalah ...';
+    explanation='Pasal 37 mensyaratkan dukungan sekurang-kurangnya sepertiga anggota ('+minProposal.toLocaleString('id-ID')+'), kehadiran sekurang-kurangnya dua pertiga anggota ('+minAttendance.toLocaleString('id-ID')+'), serta persetujuan lebih dari setengah seluruh anggota ('+minApproval.toLocaleString('id-ID')+'). Dukungan '+support.toLocaleString('id-ID')+' memenuhi ambang dan persetujuan '+approval.toLocaleString('id-ID')+' juga memenuhi ambang, tetapi kehadiran '+attendance.toLocaleString('id-ID')+' belum mencapai syarat.';
+    quick='Hitung tiga ambang dari jumlah seluruh anggota, bukan dari jumlah yang hadir: sepertiga untuk usul, dua pertiga untuk kehadiran, dan lebih dari setengah untuk persetujuan.';
+    return {stem,explanation,quick};
+  }
+  switch(archetype){
+    case 'multi-statement-constitutional-authority':
+      fact='Lampiran telaah memuat '+n('authority-annex',3,11)+' dokumen dari tiga fungsi berbeda: pengujian undang-undang, pengujian peraturan pelaksana, dan pemeriksaan keuangan negara.';
+      break;
+    case 'constitutional-rights-proportionality':
+      fact='Matriks dampak mencatat larangan berlaku pada '+n('rights-districts',4,13)+' kecamatan selama '+n('rights-days',30,120)+' hari, meskipun insiden awal terjadi pada satu lokasi.';
+      break;
+    case 'legislative-process-analysis':
+      fact='Naskah rancangan memuat '+n('legislative-articles',7,24)+' pasal dan masih berada pada tahap pembahasan bersama sebelum persetujuan akhir.';
+      break;
+    case 'constitutional-institutional-boundary':
+      fact='Pemetaan materi muatan mencakup '+n('dpd-regions',4,14)+' provinsi dengan isu otonomi daerah, sumber daya alam, pajak, dan pendidikan.';
+      break;
+    case 'multi-statement-substantive-equality':
+      fact='Tabel alokasi membandingkan '+n('equality-groups',3,8)+' kelompok dengan hambatan akses dan tingkat kebutuhan yang tidak sama.';
+      break;
+    case 'nationalism-argument-critique':
+      fact='Notula forum mencatat '+n('critique-signatures',120,1800)+' dukungan warga dan '+n('critique-indicators',2,7)+' indikator pelaksanaan yang dapat diperiksa.';
+      break;
+    case 'multi-criteria-national-allocation':
+      fact='Matriks prioritas membandingkan '+n('allocation-regions',3,10)+' daerah menggunakan indikator kemiskinan, akses layanan, risiko, serta manfaat lintas wilayah.';
+      break;
+    case 'economic-national-resilience':
+      fact='Kajian pasokan mencatat ketergantungan impor sebesar '+n('import-share',18,68)+'% dan cadangan operasional selama '+n('import-stock-days',14,75)+' hari.';
+      break;
+    case 'inclusive-national-identity':
+      fact='Uji keterbacaan melibatkan '+n('identity-respondents',120,1200)+' pengguna dari '+n('identity-language-groups',2,6)+' kelompok bahasa.';
+      break;
+    case 'national-development-rights-balance':
+      fact='Peta dampak awal mencakup '+n('development-households',80,950)+' rumah tangga dan '+n('development-alternatives',2,5)+' alternatif trase.';
+      break;
+    case 'audit-trail-and-evidence':
+      fact='Rekonsiliasi mencakup '+n('audit-rows',1200,6800).toLocaleString('id-ID')+' baris dari '+n('audit-versions',2,7)+' versi data dengan selisih awal '+n('audit-gap',2,19)+'%.';
+      break;
+    case 'protected-reporting-analysis':
+      fact='Laporan masuk melalui '+pick('report-channel',['kanal pengaduan internal','mekanisme pelaporan independen','petugas penerima laporan resmi'])+' dan dilengkapi '+n('report-documents',2,7)+' dokumen pendukung.';
+      break;
+    case 'conflict-disclosure-sequence':
+      fact='Panel terdiri atas '+n('conflict-reviewers',3,9)+' penilai yang memeriksa '+n('conflict-proposals',12,48)+' proposal; hubungan diketahui sebelum pembobotan dilakukan.';
+      break;
+    case 'impartial-service-decision':
+      fact='Antrean hari itu berisi '+n('service-queue',24,160)+' permohonan, termasuk '+n('service-priority',2,13)+' permohonan yang masuk kategori prioritas resmi.';
+      break;
+    case 'cyber-incident-response':
+      fact='Log awal mencatat '+n('cyber-events',11,95)+' kejadian akses tidak lazim dari '+n('cyber-accounts',1,9)+' akun pada '+n('cyber-systems',2,8)+' layanan.';
+      break;
+    case 'strategic-supply-resilience':
+      fact='Penghitungan gudang menunjukkan persediaan tersisa '+n('supply-days',2,6)+' hari, sementara '+n('supply-alternatives',2,5)+' jalur distribusi alternatif sedang diuji.';
+      break;
+    case 'disaster-information-verification':
+      fact='Peta beredar melalui '+n('disaster-channels',2,9)+' kanal dengan selisih waktu unggah '+n('disaster-delay',4,110)+' menit dan tanpa metadata pembuat yang lengkap.';
+      break;
+    case 'civic-defense-role-boundary':
+      fact='Latihan melibatkan '+n('civic-volunteers',24,180)+' relawan dari '+n('civic-posts',2,10)+' pos lingkungan; pembagian tugas tetap harus mengikuti batas kewenangan.';
+      break;
+    case 'four-consensus-classification':
+      fact='Lembar pemetaan memisahkan empat ranah: dasar negara, konstitusi, bentuk negara, dan semboyan persatuan; fungsi setiap ranah tidak dapat dipertukarkan.';
+      break;
+    case 'majority-rights-limits':
+      fact='Forum dihadiri '+n('majority-attendees',80,520)+' warga dan menghasilkan '+n('majority-objections',2,18)+' keberatan tertulis dari kelompok terdampak.';
+      break;
+    case 'unity-and-decentralization':
+      fact='Evaluasi layanan membandingkan '+n('unity-districts',3,12)+' kabupaten dengan geografi serta kapasitas infrastruktur yang berbeda.';
+      break;
+    case 'legal-hierarchy-harmonization':
+      fact='Rancangan terdiri atas '+n('hierarchy-articles',5,19)+' pasal, dan satu ketentuan memuat pungutan tanpa delegasi yang jelas pada undang-undang.';
+      break;
+    case 'constitutional-criticism-evaluation':
+      fact='Petisi disertai '+n('petition-signatures',150,2200)+' tanda tangan dan '+n('petition-sources',2,8)+' sumber data publik yang dapat ditelusuri.';
+      break;
+  }
+  if(!fact)return {stem,explanation,quick};
+  const frames=[
+    'Catatan kasus menunjukkan: ',
+    'Dalam berkas penelaahan tercatat: ',
+    'Bahan evaluasi memuat informasi berikut: ',
+    'Tim pemeriksa memperoleh data berikut: '
+  ];
+  const frame=frames[h('frame')%frames.length];
+  return {stem:frame+fact+'. '+stem,explanation,quick};
+}
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
   const seed=veryHardHash(q.id);
   if(q.section==='TWK'&&proofData?.skipSubstantiveLayer!==true){
     const layered=veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,quick);
     stem=layered.stem;correct=layered.correct;wrong=layered.wrong;explanation=layered.explanation;quick=layered.quick;
+  }else if(q.section==='TWK'&&proofData?.skipSubstantiveLayer===true){
+    const varied=veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick);
+    stem=varied.stem;explanation=varied.explanation;quick=varied.quick;
   }
   stem=veryHardContextClause(q,kind,seed)+String(stem);
   if(kind==='TIU-ANALOGI')stem=stem.replace(/\s+:/g,':');
