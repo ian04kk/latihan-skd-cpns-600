@@ -90,10 +90,10 @@ try {
 }
 
 const expected = {
-  ACTIVE_VISUAL_VERIFIED: { TWK: 144, TIU: 32, TKP: 32 },
+  ACTIVE_VISUAL_VERIFIED: { TWK: 144, TIU: 48, TKP: 50 },
   KNOWN_DEFECT_QUARANTINE: { TWK: 12, TIU: 53, TKP: 14 },
-  PENDING_OCR_VERIFICATION: { TWK: 29, TIU: 172, TKP: 26 },
-  RECONSTRUCTION_QUEUE: { TWK: 0, TIU: 18, TKP: 18 }
+  PENDING_OCR_VERIFICATION: { TWK: 29, TIU: 171, TKP: 26 },
+  RECONSTRUCTION_QUEUE: { TWK: 0, TIU: 3, TKP: 0 }
 };
 const sections = ["TWK", "TIU", "TKP"];
 const sourceIds = new Set();
@@ -202,8 +202,8 @@ for (const question of reconstructed) {
   }
 }
 
-check(reconstructed.length === 74, "Expected 74 separately reconstructed source records; found " + reconstructed.length + ".");
-check(reconstructedActive === 70, "Expected 70 reconstructed active IDs; found " + reconstructedActive + ".");
+check(reconstructed.length === 108, "Expected 108 separately reconstructed source records; found " + reconstructed.length + ".");
+check(reconstructedActive === 104, "Expected 104 reconstructed active IDs; found " + reconstructedActive + ".");
 check(reconstructedHeld === 4, "Expected four reconstructed holds; found " + reconstructedHeld + ".");
 
 if (errors.length) {

@@ -8,7 +8,7 @@ This matrix resolves runtime record IDs to the **printed source question number*
 |---|---:|
 | Active and visually verified | **242** |
 | Known-defect quarantine | **79** |
-| Pending OCR/source verification | **227** |
+| Pending OCR/source verification | **226** |
 | Reconstruction queue (TIU only) | **3** |
 | **Total** | **550** |
 
@@ -22,7 +22,7 @@ The 108 independent reconstruction records are not 38 additional unique source q
 
 | Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|
-| TIU | 275 | 48 | 53 | 172 | 3 |
+| TIU | 275 | 48 | 53 | 171 | 3 |
 | TKP | 90 | 50 | 14 | 26 | 0 |
 | TWK | 185 | 144 | 12 | 29 | 0 |
 
