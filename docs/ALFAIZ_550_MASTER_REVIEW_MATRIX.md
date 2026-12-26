@@ -12,11 +12,11 @@ This matrix resolves runtime record IDs to the **printed source question number*
 | Reconstruction queue (TIU only) | **2** |
 | **Total** | **550** |
 
-The runtime still has **81 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (81 quarantine IDs / 225 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
+The runtime still has **81 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (81 quarantine IDs / 188 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
 
 ## Runtime-to-source ID aliases
 
-The 109 independent reconstruction records are not 38 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
+The 109 independent reconstruction records are not 109 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
 
 ## By section
 
@@ -38,7 +38,7 @@ The 109 independent reconstruction records are not 38 additional unique source q
 | TIU | 6 | 27 | 8 | 14 | 6 | 0 |
 | TIU | 7 | 25 | 7 | 5 | 13 | 0 |
 | TIU | 8 | 20 | 20 | 0 | 0 | 0 |
-| TIU | 9 | 20 | 0 | 0 | 18 | 2 |
+| TIU | 9 | 20 | 18 | 0 | 1 | 1 |
 | TIU | 10 | 30 | 10 | 2 | 18 | 0 |
 | TIU | 11 | 15 | 1 | 2 | 11 | 1 |
 | TKP | 1 | 15 | 4 | 2 | 1 | 8 |
@@ -106,7 +106,7 @@ Sixteen items were reconstructed from the scanned question pages and checked aga
 
 ## Visual reconstruction batch — TIU Tema 9 item 20
 
-Printed question 20 on PDF page 288 and its explanation on page 299 were checked. The source shows a 90-degree counter-clockwise rotation; option C is the answer. The matching illustration is already present in figural atlas tile 39, now linked to the reconstructed record. Active TIU count is 49; remaining queue: TIU 9-009 and TIU 11-015.
+Printed question 20 on PDF page 288 and its explanation on page 299 were checked. The source shows a 90-degree counter-clockwise rotation; option C is the answer. The matching illustration is already present in figural atlas tile 39, now linked to the reconstructed record. Active TIU count after that batch was 49; subsequent figural review increased it to 86. Remaining queue: TIU 9-009 and TIU 11-015.
 
 
 ## Visual verification batch — TIU Figural Themes 8–9
