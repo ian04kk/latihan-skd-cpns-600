@@ -1915,7 +1915,8 @@ function veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick){
     stem='Dalam ilustrasi perubahan UUD, MPR memiliki '+total.toLocaleString('id-ID')+' anggota. Usul perubahan didukung '+support.toLocaleString('id-ID')+' anggota, sidang dihadiri '+attendance.toLocaleString('id-ID')+' anggota, dan '+approval.toLocaleString('id-ID')+' anggota menyatakan setuju. Tahap yang belum memenuhi ketentuan Pasal 37 adalah ...';
     explanation='Pasal 37 mensyaratkan dukungan sekurang-kurangnya sepertiga anggota ('+minProposal.toLocaleString('id-ID')+'), kehadiran sekurang-kurangnya dua pertiga anggota ('+minAttendance.toLocaleString('id-ID')+'), serta persetujuan lebih dari setengah seluruh anggota ('+minApproval.toLocaleString('id-ID')+'). Dukungan '+support.toLocaleString('id-ID')+' memenuhi ambang dan persetujuan '+approval.toLocaleString('id-ID')+' juga memenuhi ambang, tetapi kehadiran '+attendance.toLocaleString('id-ID')+' belum mencapai syarat.';
     quick='Hitung tiga ambang dari jumlah seluruh anggota, bukan dari jumlah yang hadir: sepertiga untuk usul, dua pertiga untuk kehadiran, dan lebih dari setengah untuk persetujuan.';
-    return {stem,explanation,quick};
+    const fact='Total anggota '+total.toLocaleString('id-ID')+'; ambang usul '+minProposal.toLocaleString('id-ID')+', ambang kehadiran '+minAttendance.toLocaleString('id-ID')+', dan ambang persetujuan '+minApproval.toLocaleString('id-ID')+'.';
+    return {stem,explanation,quick,fact};
   }
   switch(archetype){
     case 'multi-statement-constitutional-authority':
@@ -1973,7 +1974,7 @@ function veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick){
       fact='Latihan melibatkan '+n('civic-volunteers',24,180)+' relawan dari '+n('civic-posts',2,10)+' pos lingkungan; pembagian tugas tetap harus mengikuti batas kewenangan.';
       break;
     case 'four-consensus-classification':
-      fact='Lembar pemetaan memisahkan empat ranah: dasar negara, konstitusi, bentuk negara, dan semboyan persatuan; fungsi setiap ranah tidak dapat dipertukarkan.';
+      fact='Lembar pemetaan edisi '+n('consensus-edition',1,99)+' memisahkan empat ranah: dasar negara, konstitusi, bentuk negara, dan semboyan persatuan; fungsi setiap ranah tidak dapat dipertukarkan.';
       break;
     case 'majority-rights-limits':
       fact='Forum dihadiri '+n('majority-attendees',80,520)+' warga dan menghasilkan '+n('majority-objections',2,18)+' keberatan tertulis dari kelompok terdampak.';
@@ -1988,7 +1989,7 @@ function veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick){
       fact='Petisi disertai '+n('petition-signatures',150,2200)+' tanda tangan dan '+n('petition-sources',2,8)+' sumber data publik yang dapat ditelusuri.';
       break;
   }
-  if(!fact)return {stem,explanation,quick};
+  if(!fact)return {stem,explanation,quick,fact:''};
   const frames=[
     'Catatan kasus menunjukkan: ',
     'Dalam berkas penelaahan tercatat: ',
@@ -1996,7 +1997,7 @@ function veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick){
     'Tim pemeriksa memperoleh data berikut: '
   ];
   const frame=frames[h('frame')%frames.length];
-  return {stem:frame+fact+'. '+stem,explanation,quick};
+  return {stem:frame+fact.replace(/[.!?]+$/,'')+'. '+stem,explanation,quick,fact:fact.replace(/[.!?]+$/,'')};
 }
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
   const seed=veryHardHash(q.id);
@@ -2005,7 +2006,10 @@ function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scor
     stem=layered.stem;correct=layered.correct;wrong=layered.wrong;explanation=layered.explanation;quick=layered.quick;
   }else if(q.section==='TWK'&&proofData?.skipSubstantiveLayer===true){
     const varied=veryHardTwkAdvancedVariation(q,seed,proofData,stem,explanation,quick);
-    stem=varied.stem;explanation=varied.explanation;quick=varied.quick;
+    stem=varied.stem;
+    const fact=String(varied.fact||'konteks perkara yang dicantumkan pada stimulus').replace(/[.!?]+$/,'');
+    explanation=String(varied.explanation||explanation).replace(/[.!?]+$/,'')+'. Konteks kasus yang harus dibaca bersama dasar jawaban: '+fact+'.';
+    quick=String(varied.quick||quick).replace(/[.!?]+$/,'')+'. Periksa pula data pembeda kasus: '+fact+'.';
   }
   stem=veryHardContextClause(q,kind,seed)+String(stem);
   if(kind==='TIU-ANALOGI')stem=stem.replace(/\s+:/g,':');
