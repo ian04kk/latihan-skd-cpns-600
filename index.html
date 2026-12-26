@@ -4014,11 +4014,11 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=189;
+const ALFAIZ_ACTIVE_COUNT=192;
 const ALFAIZ_PENDING_VERIFICATION_COUNT=225;
-const ALFAIZ_REVIEW_QUEUE_COUNT=57;
-const ALFAIZ_RECONSTRUCTED_COUNT=53;
-const ALFAIZ_KNOWN_DEFECT_COUNT=79;
+const ALFAIZ_REVIEW_QUEUE_COUNT=52;
+const ALFAIZ_RECONSTRUCTED_COUNT=58;
+const ALFAIZ_KNOWN_DEFECT_COUNT=81;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
   "ALF-TWK-02-024":{
@@ -6861,6 +6861,39 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
     ],
     "visualVerified": true,
     "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-02-002": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      160
+    ],
+    "sourceExplanationPages": [
+      167
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-02-011": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      162
+    ],
+    "sourceExplanationPages": [
+      170
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
+  },
+  "ALF-TIU-02-014": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      163
+    ],
+    "sourceExplanationPages": [
+      171
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review"
   }
 });
 
@@ -7032,7 +7065,9 @@ const ALFAIZ_QUARANTINE=Object.freeze({
   "ALF-TIU-07-022": "Ditahan: satu atau lebih opsi perbandingan tercampur footer dan fragmen stem soal berikutnya.",
   "ALF-TWK-03-007": "Ditahan: record OCR menggabungkan sisa opsi/kalimat soal nomor 5 dengan stem soal nomor 6 dalam satu ID. Soal nomor 6 direkonstruksi terpisah sebagai ALF-TWK-03-006; record campuran ini tidak ditampilkan.",
   "ALF-TWK-05-026": "Ditahan: stem dan lima opsi soal cetak nomor 10 direkonstruksi dari PDF halaman 90; kunci tercetak D pada halaman pembahasan 98. Namun pembahasan nomor 10 justru menjelaskan pemimpin yang meminta umpan balik dan peningkatan gaya bicara, bukan sikap Soekarno saat Proklamasi. Ketidakcocokan soal–pembahasan belum terselesaikan, sehingga butir tidak ditampilkan.",
-  "ALF-TIU-01-013": "Ditahan: hasil hitung pembahasan pada halaman 153 adalah 1 1/12 (opsi C), tetapi baris kunci sumber menyatakan E (1 3/12). Konflik internal sumber belum terselesaikan."
+  "ALF-TIU-01-013": "Ditahan: hasil hitung pembahasan pada halaman 153 adalah 1 1/12 (opsi C), tetapi baris kunci sumber menyatakan E (1 3/12). Konflik internal sumber belum terselesaikan.",
+  "ALF-TIU-02-005": "Pembahasan sumber menghitung X = 3 − 15 = −12 dan Y = −2, sehingga 1/7 X = −12/7 ≈ −1,714, yang tidak lebih kecil daripada Y = −2. Opsi A, B, dan D juga tidak benar, sedangkan C tidak benar karena kedua nilai dapat ditentukan. Dengan demikian tidak ada opsi A–E yang benar meskipun kunci cetak menyatakan E. Butir ditahan karena konflik internal sumber.",
+  "ALF-TIU-02-028": "Pada halaman soal, ekspresi X tercetak sebagai pecahan dengan pembilang 1 dan penyebut 0,75 + 1/4 − 25%. Penyebutnya sama dengan 0,75, sehingga X = 1/0,75 = 4/3, sedangkan Y = 75% = 0,75. Maka X > Y (opsi A). Namun pembahasan sumber menghilangkan pembilang 1, menghitung penyebut sebagai X, lalu memberi kunci D (X = Y). Ada konflik stem–pembahasan–kunci; butir ditahan."
 });
 async function loadAlfaizBank(){
  const status=$('alfaizFeedStatus');

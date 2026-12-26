@@ -1455,6 +1455,141 @@
           156
         ]
       }
+    },
+    {
+      "id": "ALF-TIU-02-002",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 2,
+      "level": "Sumber 2024",
+      "topic": "Hubungan X dan Y",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Diketahui X = −3/2 + 11/2 + 8 × 4 dan Y = −9/2 + 3/2 + 3 × 8. Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan? (TIU CPNS 2023)",
+      "options": [
+        "2X = Y",
+        "3X = 4Y",
+        "Hubungan X dan Y tidak dapat ditentukan",
+        "3X < 2Y",
+        "2X > Y"
+      ],
+      "correctIndex": 4,
+      "explanation": "X = −3/2 + 11/2 + 8 × 4 = 4 + 32 = 36. Y = −9/2 + 3/2 + 3 × 8 = −3 + 24 = 21. Maka 2X = 72 dan Y = 21, sehingga 2X > Y. Jawaban: E.",
+      "sourcePages": {
+        "questions": [
+          160
+        ],
+        "explanations": [
+          167
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-02-005",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 5,
+      "level": "Sumber 2024",
+      "topic": "Hubungan X dan Y",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Diketahui X = −5/4 ÷ (−5/12) − 5 × 3 dan Y = −8/5 + 4/7 − 17/5 ÷ 7/2. Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan?",
+      "options": [
+        "2X = Y",
+        "3X = 2Y",
+        "Hubungan X dan Y tidak dapat ditentukan",
+        "X > Y",
+        "1/7 X < Y"
+      ],
+      "correctIndex": 4,
+      "explanation": "Pembahasan sumber menghitung X = 3 − 15 = −12 dan Y = −2, sehingga 1/7 X = −12/7 ≈ −1,714, yang tidak lebih kecil daripada Y = −2. Opsi A, B, dan D juga tidak benar, sedangkan C tidak benar karena kedua nilai dapat ditentukan. Dengan demikian tidak ada opsi A–E yang benar meskipun kunci cetak menyatakan E. Butir ditahan karena konflik internal sumber.",
+      "sourcePages": {
+        "questions": [
+          161
+        ],
+        "explanations": [
+          168
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-02-011",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 11,
+      "level": "Sumber 2024",
+      "topic": "Hubungan X dan Y",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Diketahui M = 24 1/5 − 16 × 3 2/4 − 5 dan N = 36,8% dari 100. Manakah hubungan yang benar antara kuantitas M dan N berdasarkan informasi yang diberikan?",
+      "options": [
+        "2M − 3N > 0",
+        "−3M − 2N < 0",
+        "Hubungan M dan N tidak dapat ditentukan",
+        "1/2 M > 2N",
+        "1/3 M < 1/2 N"
+      ],
+      "correctIndex": 4,
+      "explanation": "M = 24 1/5 − 16 × 3 2/4 − 5 = 24,2 − 56 − 5 = −36,8. N = 36,8% × 100 = 36,8. Maka 1/3 M = −12,266… dan 1/2 N = 18,4, sehingga 1/3 M < 1/2 N. Jawaban: E.",
+      "sourcePages": {
+        "questions": [
+          162
+        ],
+        "explanations": [
+          170
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-02-014",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 14,
+      "level": "Sumber 2024",
+      "topic": "Hubungan X dan Y",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Diketahui X = 19,95% dari 77 dan Y = 77% dari 19,95. Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan?",
+      "options": [
+        "X + 2Y = 0",
+        "Y > 2X",
+        "X − Y = 0",
+        "X/Y = 1/77",
+        "Y = X + 1/19,95"
+      ],
+      "correctIndex": 2,
+      "explanation": "X = 19,95/100 × 77 dan Y = 77/100 × 19,95. Karena perkalian bersifat komutatif, kedua nilai sama. Dengan demikian X − Y = 0. Jawaban: C.",
+      "sourcePages": {
+        "questions": [
+          163
+        ],
+        "explanations": [
+          171
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-02-028",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 28,
+      "level": "Sumber 2024",
+      "topic": "Hubungan X dan Y",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Diketahui X = 1/(0,75 + 1/4 − 25%) dan Y = 75%. Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan?",
+      "options": [
+        "X > Y",
+        "X < Y",
+        "Hubungan X dan Y tidak dapat ditentukan",
+        "X = Y",
+        "Semua salah"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pada halaman soal, ekspresi X tercetak sebagai pecahan dengan pembilang 1 dan penyebut 0,75 + 1/4 − 25%. Penyebutnya sama dengan 0,75, sehingga X = 1/0,75 = 4/3, sedangkan Y = 75% = 0,75. Maka X > Y (opsi A). Namun pembahasan sumber menghilangkan pembilang 1, menghitung penyebut sebagai X, lalu memberi kunci D (X = Y). Ada konflik stem–pembahasan–kunci; butir ditahan.",
+      "sourcePages": {
+        "questions": [
+          166
+        ],
+        "explanations": [
+          175
+        ]
+      }
     }
   ]
 }

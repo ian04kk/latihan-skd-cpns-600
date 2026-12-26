@@ -342,3 +342,8 @@ CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editori
 ## 26 December 2026 — TIU Tema 1 visual source batch
 
 The uploaded 434-page PDF was visually inspected for TIU Tema 1 questions on PDF pages 146–150 and explanations on pages 151–157. Fourteen items (printed numbers 1, 3, 5, 6, 7, 9, 10, 11, 12, 15, 16, 17, 20, and 24) were reconstructed and activated after checking stems, five options, printed keys and explanations. Number 9 explanation spans pages 152–153. Number 13 was moved from the reconstruction queue to quarantine because the worked solution yields 1 1/12 (option C), while the printed key says E (1 3/12). Updated unique source totals: 189 active, 77 held, 227 pending OCR/source verification, and 57 remaining reconstruction-queue items. Runtime counts: 79 held IDs, 225 pending archive records, 53 reconstructed records (51 active, 2 held).
+
+
+## 26 December 2026 — TIU Tema 2 visual source batch
+
+The original PDF question pages 160–166 and explanation pages 167–175 were reviewed for the five outstanding reconstruction items. Printed numbers 2, 11, and 14 were activated. Printed number 5 is held because the explanation calculates X = −12 and Y = −2, making the printed answer E (1/7 X < Y) false and leaving no true option. Printed number 28 is held because the stem shows X = 1/(0.75 + 1/4 − 25%), whereas the explanation omits the numerator 1 and reports X = Y; with the displayed stem, X = 4/3 > 0.75. Updated source-level totals: 192 active, 79 unique holds, 227 pending OCR/source verification, and 52 remaining reconstruction items. Runtime counts: 81 held IDs, 225 pending archive records, 58 reconstructed records (54 active, 4 held).

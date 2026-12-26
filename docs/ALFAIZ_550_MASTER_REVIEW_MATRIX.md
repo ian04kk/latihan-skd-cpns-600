@@ -6,13 +6,13 @@ This matrix resolves runtime record IDs to the **printed source question number*
 
 | Status | Unique source items |
 |---|---:|
-| Active and visually verified | **189** |
-| Known-defect quarantine | **77** |
+| Active and visually verified | **192** |
+| Known-defect quarantine | **79** |
 | Pending OCR/source verification | **227** |
-| Reconstruction queue (TIU/TKP) | **57** |
+| Reconstruction queue (TIU/TKP) | **52** |
 | **Total** | **550** |
 
-The runtime still has **79 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (79 quarantine IDs / 225 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
+The runtime still has **81 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (81 quarantine IDs / 225 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
 
 ## Runtime-to-source ID aliases
 
@@ -22,7 +22,7 @@ The 38 independent reconstruction records are not 38 additional unique source qu
 
 | Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|
-| TIU | 275 | 29 | 51 | 172 | 23 |
+| TIU | 275 | 32 | 53 | 172 | 18 |
 | TKP | 90 | 16 | 14 | 26 | 34 |
 | TWK | 185 | 144 | 12 | 29 | 0 |
 
@@ -31,7 +31,7 @@ The 38 independent reconstruction records are not 38 additional unique source qu
 | Section | Theme | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|---:|
 | TIU | 1 | 30 | 14 | 9 | 7 | 0 |
-| TIU | 2 | 28 | 0 | 6 | 17 | 5 |
+| TIU | 2 | 28 | 3 | 8 | 17 | 0 |
 | TIU | 3 | 30 | 0 | 7 | 22 | 1 |
 | TIU | 4 | 20 | 0 | 2 | 17 | 1 |
 | TIU | 5 | 30 | 1 | 4 | 23 | 2 |
@@ -77,3 +77,8 @@ The 38 independent reconstruction records are not 38 additional unique source qu
 ## Visual reconstruction batch — TIU Tema 1 (PDF pages 146–157)
 
 Fourteen source items are now reconstructed and active: printed numbers 1, 3, 5, 6, 7, 9, 10, 11, 12, 15, 16, 17, 20, and 24. Their five options, printed keys and worked explanations were checked against the scanned pages. Number 9's explanation locator spans PDF pages 152–153. Printed number 13 remains held because its worked result is 1 1/12 (option C), whereas the printed key says E (1 3/12). This source contradiction is preserved rather than silently corrected.
+
+
+## Visual reconstruction batch — TIU Tema 2 (PDF pages 160–166; explanations 167–175)
+
+Five queued items were transcribed from the question pages and compared with their worked explanations. Numbers 2, 11, and 14 were activated after the calculations and answer keys agreed. Numbers 5 and 28 remain quarantined: number 5's worked values make every printed option false, and number 28's displayed fraction includes a numerator 1 omitted by the explanation (which then reports equality). The two conflicts are preserved as source holds, not silently repaired.
