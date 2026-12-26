@@ -1899,7 +1899,7 @@ function veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,
 }
 function veryHardMake(q,stem,correct,wrong,explanation,quick,kind,reference,scoreOrder,proofData,scoreReasons){
   const seed=veryHardHash(q.id);
-  if(q.section==='TWK'){
+  if(q.section==='TWK'&&proofData?.skipSubstantiveLayer!==true){
     const layered=veryHardTwkSubstantiveLayer(q,kind,seed,stem,correct,wrong,explanation,quick);
     stem=layered.stem;correct=layered.correct;wrong=layered.wrong;explanation=layered.explanation;quick=layered.quick;
   }
@@ -2009,7 +2009,7 @@ function veryHardTwk(q,seed){
     ];
     const casePool=cases.concat(expandedCases);
     const x=casePool[veryHardHash(q.id+'|'+topic+'|case')%casePool.length];
-    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-UUD',seed)+x.stem,x.c,x.w,x.e,'Identifikasi dahulu jenis norma yang disengketakan atau fungsi konstitusional yang diminta. Cocokkan objek dan kewenangannya; jangan menyamakan fungsi legislasi, pengujian, audit, dan perubahan UUD.','TWK-UUD',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-kewenangan-konstitusional',twkArchetype:x.archetype||'constitutional-application'});
+    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-UUD',seed)+x.stem,x.c,x.w,x.e,'Identifikasi dahulu jenis norma yang disengketakan atau fungsi konstitusional yang diminta. Cocokkan objek dan kewenangannya; jangan menyamakan fungsi legislasi, pengujian, audit, dan perubahan UUD.','TWK-UUD',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-kewenangan-konstitusional',twkArchetype:x.archetype||'constitutional-application',skipSubstantiveLayer:Boolean(x.questionFormat)});
   }
   if(topic.includes('integritas')||topic.includes('gratifikasi')||topic.includes('konflik kepentingan')){
     const cases=[
@@ -2026,7 +2026,7 @@ function veryHardTwk(q,seed){
     ];
     const casePool=cases.concat(expandedCases);
     const x=casePool[veryHardHash(q.id+'|'+topic+'|case')%casePool.length];
-    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-INTEGRITAS',seed)+x.stem,x.c,x.w,x.e,'Pisahkan fakta, potensi konflik, kewenangan, dan jejak dokumentasi. Pilih tindakan yang mengungkap risiko sebelum keputusan, menjaga bukti, dan memakai kanal resmi.','TWK-INTEGRITAS',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-dilema-etis',twkArchetype:x.archetype||'ethical-decision-analysis'});
+    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-INTEGRITAS',seed)+x.stem,x.c,x.w,x.e,'Pisahkan fakta, potensi konflik, kewenangan, dan jejak dokumentasi. Pilih tindakan yang mengungkap risiko sebelum keputusan, menjaga bukti, dan memakai kanal resmi.','TWK-INTEGRITAS',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-dilema-etis',twkArchetype:x.archetype||'ethical-decision-analysis',skipSubstantiveLayer:Boolean(x.questionFormat)});
   }
   if(topic.includes('bela negara')||topic.includes('radikalisme')||topic.includes('keamanan siber')){
     const cases=[
@@ -2046,7 +2046,7 @@ function veryHardTwk(q,seed){
     ];
     const casePool=cases.concat(expandedCases);
     const x=casePool[veryHardHash(q.id+'|'+topic+'|case')%casePool.length];
-    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-BELA-NEGARA',seed)+x.stem,x.c,x.w,x.e,'Urutkan respons: lindungi warga/layanan, verifikasi informasi, gunakan kewenangan yang tepat, simpan bukti, lalu komunikasikan fakta yang sudah terkonfirmasi.','TWK-BELA-NEGARA',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-ketahanan-nasional',twkArchetype:x.archetype||'national-resilience-analysis'});
+    return veryHardMake(q,veryHardUniqueTwkFrame(q,'TWK-BELA-NEGARA',seed)+x.stem,x.c,x.w,x.e,'Urutkan respons: lindungi warga/layanan, verifikasi informasi, gunakan kewenangan yang tepat, simpan bukti, lalu komunikasikan fakta yang sudah terkonfirmasi.','TWK-BELA-NEGARA',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-ketahanan-nasional',twkArchetype:x.archetype||'national-resilience-analysis',skipSubstantiveLayer:Boolean(x.questionFormat)});
   }
   if(!topic.includes('empat konsensus')&&!topic.includes('pilar nkri')&&(topic.includes('pancasila')||topic.includes('nasionalisme')||topic.includes('nkri')||topic.includes('kebangsaan'))){
     const cases=[
@@ -2072,7 +2072,7 @@ function veryHardTwk(q,seed){
     ];
     const casePool=cases.concat(expandedCases);
     const x=casePool[ordinal%casePool.length];
-    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Identifikasi prinsip konstitusional yang harus dijaga, lalu bandingkan dampak kebijakan pada kelompok dengan kebutuhan berbeda. Hindari keseragaman nominal jika kondisi awal tidak setara.','TWK-PANCASILA-NASIONALISME','Pancasila, Bhinneka Tunggal Ika, persamaan warga negara, dan prinsip NKRI',undefined,{questionFormat:x.questionFormat||'analisis-prinsip-kebangsaan',twkArchetype:x.archetype||'policy-balancing'});
+    return veryHardMake(q,x.stem,x.c,x.w,x.e,'Identifikasi prinsip konstitusional yang harus dijaga, lalu bandingkan dampak kebijakan pada kelompok dengan kebutuhan berbeda. Hindari keseragaman nominal jika kondisi awal tidak setara.','TWK-PANCASILA-NASIONALISME','Pancasila, Bhinneka Tunggal Ika, persamaan warga negara, dan prinsip NKRI',undefined,{questionFormat:x.questionFormat||'analisis-prinsip-kebangsaan',twkArchetype:x.archetype||'policy-balancing',skipSubstantiveLayer:Boolean(x.questionFormat)});
   }
   if(topic.includes('gagasan utama')||topic.includes('inferensi')||topic.includes('fakta dan opini')||topic.includes('evaluasi argumen')||topic.includes('ringkasan')||topic.includes('bahasa indonesia')){
     const val=suffix=>veryHardHash(q.id+'|reading-'+suffix);
@@ -2344,7 +2344,7 @@ function veryHardTwk(q,seed){
     const casePool=cases.concat(expandedCases);
     const x=casePool[veryHardQuestionOrdinal(q,seed)%casePool.length];
     const framedStem=veryHardUniqueTwkFrame(q,'TWK-EMPAT-KONSENSUS',seed)+x.stem;
-    return veryHardMake(q,framedStem,x.c,x.w,x.e,'Uji keputusan dengan empat langkah: pastikan hak dan kewajiban konstitusional, periksa hierarki atau aturan yang relevan, nilai dampak pada kelompok berbeda, lalu pilih prosedur yang transparan dan dapat dipertanggungjawabkan.','TWK-EMPAT-KONSENSUS',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-empat-konsensus',twkArchetype:x.archetype||'consensus-analysis'});
+    return veryHardMake(q,framedStem,x.c,x.w,x.e,'Uji keputusan dengan empat langkah: pastikan hak dan kewajiban konstitusional, periksa hierarki atau aturan yang relevan, nilai dampak pada kelompok berbeda, lalu pilih prosedur yang transparan dan dapat dipertanggungjawabkan.','TWK-EMPAT-KONSENSUS',x.ref,undefined,{questionFormat:x.questionFormat||'analisis-empat-konsensus',twkArchetype:x.archetype||'consensus-analysis',skipSubstantiveLayer:Boolean(x.questionFormat)});
   }
   const cases=[
     {stem:'Pemerintah harus menetapkan kebijakan yang menjaga persatuan tanpa meniadakan perbedaan yang dilindungi hukum. Dalam pelaksanaannya, satu kelompok meminta perlakuan istimewa, sementara kelompok lain memiliki hambatan akses yang terukur. Pendekatan paling sesuai dengan nasionalisme inklusif adalah ...',c:'Menerapkan kriteria yang setara secara substantif, mengoreksi hambatan akses yang terbukti, dan membuka dasar keputusan bagi seluruh kelompok.',w:['Memberi prioritas permanen kepada kelompok mayoritas karena stabilitas sosial identik dengan keseragaman.','Menyeragamkan semua bentuk layanan walaupun kondisi geografis dan hambatan akses antarkelompok berbeda nyata.','Menyerahkan keputusan kepada kelompok yang paling kuat secara politik agar hasilnya lebih mudah diterima.','Menghindari pengakuan terhadap perbedaan budaya agar identitas nasional tidak memiliki banyak penafsiran.'],e:'Nasionalisme inklusif menjaga kesatuan politik tanpa menuntut penyeragaman. Keadilan substantif membolehkan penyesuaian berdasarkan hambatan yang relevan, dengan kriteria terbuka.',ref:'Pancasila, Bhinneka Tunggal Ika, dan prinsip persamaan warga negara'},
