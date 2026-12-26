@@ -491,7 +491,7 @@ const status=statusNodes.get("alfaizFeedStatus").textContent;
 assert.match(status,/192 soal terverifikasi/);
 assert.match(status,/81 (?:record )?ditahan/);
 assert.match(status,/225 (?:record )?pending/);
-assert.match(status,/72 nomor antrean tersisa/);
+assert.match(status,/52 nomor antrean tersisa/);
 
 const activeBankStart=html.indexOf("function getActiveQuestionBank");
 const activeBankEnd=html.indexOf("function getAlfaizQuestionBank",activeBankStart);
