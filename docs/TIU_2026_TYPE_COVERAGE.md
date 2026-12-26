@@ -10,13 +10,11 @@ Seluruh 667 butir berhasil dibuat oleh generator. Pemeriksaan terkini menunjukka
 
 ### TWK
 
-| Jenis pada daftar | Implementasi aktif | Status |
-|---|---:|---|
-| Nasionalisme | 92 keluaran bertag nasionalisme/Pancasila | Tersedia |
-| Integritas | 33 | Tersedia |
-| Bela Negara | 32 | Tersedia |
-| Empat Konsensus Negara | 4 bertag khusus; materi konsensus juga hadir dalam butir TWK lain | Tersedia, perlu perluasan jumlah |
-| Bahasa Indonesia | 21 bertag Bahasa, ditambah 22 keluaran kalimat efektif/gagasan utama | Tersedia |
+Taksonomi TWK kini menggunakan lima kompetensi kurikulum 2026: **Nasionalisme, Integritas, Bela Negara, Empat Konsensus Negara, dan Bahasa Indonesia**. Materi UUD/ketatanegaraan serta topik lama Pilar NKRI diarahkan ke Empat Konsensus Negara; tidak ada kompetensi terpisah bernama Pilar NKRI.
+
+Setiap keluaran TWK membawa metadata `competencyCode`, `sourceTopic`, `questionFormat`, dan `twkArchetype`. Variasi bentuk soal meliputi kombinasi pernyataan, evaluasi argumen/bukti, matriks prioritas kebijakan, dilema etika, urutan pengelolaan konflik, audit trail, pelaporan terlindungi, respons insiden siber/bencana, klasifikasi empat konsensus, hierarki norma, ambang perubahan UUD, pengujian proporsionalitas hak, penalaran bacaan, dan penyuntingan kalimat.
+
+Jumlah aktual dan sebaran arketipe dihitung otomatis oleh `scripts/validate-challenge-mode.mjs`, bukan ditulis sebagai angka statis dalam dokumen ini. Rincian spesifikasi serta gate editorial ada di [TWK 2026 Advance Diversity](TWK_2026_ADVANCE_DIVERSITY.md).
 
 ### TKP
 
