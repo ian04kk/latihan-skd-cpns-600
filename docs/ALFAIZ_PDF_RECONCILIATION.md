@@ -362,3 +362,8 @@ Thirteen items were reconstructed from question pages and checked against explan
 ## 26 December 2026 — TKP Tema 3 source batch
 
 Printed items 1, 3, and 15 were visually transcribed from question pages 375–382 and checked against explanation pages 383–388. Rubrics: q1 C with A–E scores 3,4,5,1,2; q3 E with scores 1,2,3,4,5; q15 A with scores 5,4,3,2,1. Updated unique-source totals: 208 active, 79 unique holds, 227 pending verification, and 36 reconstruction-queue items (18 TIU, 18 TKP). Runtime: 440 extracted, 74 reconstructed (70 active, 4 held), 208 verified active, 81 quarantine IDs, 225 pending archive records.
+
+
+## Visual reconstruction batch — final 18 TKP items
+
+PDF question pages and explanation/rubric pages were checked directly. Activated Tema 4 items 14–15 (keys E, B); Tema 5 items 1, 2, 8, 9, 10, 12, 13, 14, 15 (keys C, B, D, E, D, C, B, B, E); Tema 6 items 1, 2, 10, 11, 13, 14, 15 (keys C, C, B, E, E, D, E). Each record stores five options, the full A–E score rubric, an explanation, and PDF locators. Tema 6 items 14–15 use explanation locator through PDF page 434. Updated unique-source totals: **226 active, 79 holds, 227 pending OCR/source verification, 18 TIU reconstruction queue**. Runtime: **226 active, 81 quarantine IDs, 225 pending archive records, 92 reconstructed records**.
