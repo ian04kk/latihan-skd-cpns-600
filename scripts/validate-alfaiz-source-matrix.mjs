@@ -150,7 +150,7 @@ for (const row of rows) {
 check(sourceIds.size === 550, "Source ID uniqueness check did not resolve to 550 items.");
 check(activeRuntimeIds.size === 192, "Expected 192 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
 check(heldRuntimeIds.size === 81, "Expected 81 unique quarantined runtime IDs (including superseded aliases); found " + heldRuntimeIds.size + ".");
-check(Object.keys(sourceVerifiedRecords).length === 175, "Expected 175 source-verification allowlist records.");
+check(Object.keys(sourceVerifiedRecords).length === 192, "Expected 192 source-verification allowlist records.");
 for (const id of activeRuntimeIds) {
   check(Object.hasOwn(sourceVerifiedRecords, id), "Active matrix ID missing from source-verification allowlist: " + id);
 }
