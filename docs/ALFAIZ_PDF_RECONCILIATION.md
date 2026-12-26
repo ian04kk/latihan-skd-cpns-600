@@ -337,3 +337,8 @@ Ini tidak mengubah verifikasi 16 butir TKP yang telah aktif dan memiliki rubrik 
 ## Batas rilis
 
 CI menguji struktur dan fungsi runtime; CI tidak menggantikan verifikasi editorial seluruh 550 soal. **175 soal aktif bukan klaim bahwa seluruh PDF sudah selesai.** Pada tingkat soal sumber unik, 76 hold, 227 pending, dan 72 antrean belum boleh disajikan sebelum verifikasi sumber per butir dituntaskan. Angka 78 hold dan 225 pending tetap dipakai validator untuk hitungan record runtime, bukan partisi nomor sumber.
+
+
+## 26 December 2026 — TIU Tema 1 visual source batch
+
+The uploaded 434-page PDF was visually inspected for TIU Tema 1 questions on PDF pages 146–150 and explanations on pages 151–157. Fourteen items (printed numbers 1, 3, 5, 6, 7, 9, 10, 11, 12, 15, 16, 17, 20, and 24) were reconstructed and activated after checking stems, five options, printed keys and explanations. Number 9 explanation spans pages 152–153. Number 13 was moved from the reconstruction queue to quarantine because the worked solution yields 1 1/12 (option C), while the printed key says E (1 3/12). Updated unique source totals: 189 active, 77 held, 227 pending OCR/source verification, and 57 remaining reconstruction-queue items. Runtime counts: 79 held IDs, 225 pending archive records, 53 reconstructed records (51 active, 2 held).
