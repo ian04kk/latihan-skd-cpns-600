@@ -90,10 +90,10 @@ try {
 }
 
 const expected = {
-  ACTIVE_VISUAL_VERIFIED: { TWK: 144, TIU: 15, TKP: 16 },
-  KNOWN_DEFECT_QUARANTINE: { TWK: 12, TIU: 50, TKP: 14 },
+  ACTIVE_VISUAL_VERIFIED: { TWK: 144, TIU: 29, TKP: 16 },
+  KNOWN_DEFECT_QUARANTINE: { TWK: 12, TIU: 51, TKP: 14 },
   PENDING_OCR_VERIFICATION: { TWK: 29, TIU: 172, TKP: 26 },
-  RECONSTRUCTION_QUEUE: { TWK: 0, TIU: 38, TKP: 34 }
+  RECONSTRUCTION_QUEUE: { TWK: 0, TIU: 23, TKP: 34 }
 };
 const sections = ["TWK", "TIU", "TKP"];
 const sourceIds = new Set();
@@ -148,8 +148,8 @@ for (const row of rows) {
 }
 
 check(sourceIds.size === 550, "Source ID uniqueness check did not resolve to 550 items.");
-check(activeRuntimeIds.size === 175, "Expected 175 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
-check(heldRuntimeIds.size === 78, "Expected 78 unique quarantined runtime IDs (including superseded aliases); found " + heldRuntimeIds.size + ".");
+check(activeRuntimeIds.size === 189, "Expected 189 unique active runtime IDs; found " + activeRuntimeIds.size + ".");
+check(heldRuntimeIds.size === 79, "Expected 79 unique quarantined runtime IDs (including superseded aliases); found " + heldRuntimeIds.size + ".");
 check(Object.keys(sourceVerifiedRecords).length === 175, "Expected 175 source-verification allowlist records.");
 for (const id of activeRuntimeIds) {
   check(Object.hasOwn(sourceVerifiedRecords, id), "Active matrix ID missing from source-verification allowlist: " + id);
@@ -202,9 +202,9 @@ for (const question of reconstructed) {
   }
 }
 
-check(reconstructed.length === 38, "Expected 38 separately reconstructed source records; found " + reconstructed.length + ".");
-check(reconstructedActive === 37, "Expected 37 reconstructed active IDs; found " + reconstructedActive + ".");
-check(reconstructedHeld === 1, "Expected one reconstructed hold; found " + reconstructedHeld + ".");
+check(reconstructed.length === 53, "Expected 53 separately reconstructed source records; found " + reconstructed.length + ".");
+check(reconstructedActive === 51, "Expected 51 reconstructed active IDs; found " + reconstructedActive + ".");
+check(reconstructedHeld === 2, "Expected two reconstructed holds; found " + reconstructedHeld + ".");
 
 if (errors.length) {
   console.error("AL FAIZ SOURCE MATRIX VALIDATION FAILED");
@@ -213,7 +213,7 @@ if (errors.length) {
 }
 
 console.log("AL FAIZ SOURCE MATRIX VALIDATION PASSED");
-console.log("Unique source questions: 550; active: 175; unique holds: 76; pending OCR/source review: 227; reconstruction queue: 72.");
-console.log("Runtime control IDs: 78 quarantine aliases; source allowlist and matrix active IDs are in exact parity.");
-console.log("Reconstructed records: 38 mapped to unique printed questions (37 active, 1 held); all stems, five options, keys, explanations, and page locators are structurally valid.");
+console.log("Unique source questions: 550; active: 189; unique holds: 77; pending OCR/source review: 227; reconstruction queue: 57.");
+console.log("Runtime control IDs: 79 quarantine aliases; source allowlist and matrix active IDs are in exact parity.");
+console.log("Reconstructed records: 53 mapped to unique printed questions (51 active, 2 held); all stems, five options, keys, explanations, and page locators are structurally valid.");
 console.log("Section/status reconciliation: " + JSON.stringify(actual));

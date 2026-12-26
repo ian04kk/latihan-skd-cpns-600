@@ -1048,6 +1048,412 @@
           139
         ]
       }
+    },
+    {
+      "id": "ALF-TIU-01-001",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 1,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 2/6 × 12 − 1/5 ÷ 4 + 1/10 = … (TIU CPNS 2023)",
+      "options": [
+        "405",
+        "40,5",
+        "4,05",
+        "0,405",
+        "0,0405"
+      ],
+      "correctIndex": 2,
+      "explanation": "2/6 × 12 − 1/5 ÷ 4 + 1/10 = 4 − 1/5 × 1/4 + 1/10 = 4 − 1/20 + 2/20 = 4 + 1/20 = 4,05. Jawaban: C.",
+      "sourcePages": {
+        "questions": [
+          146
+        ],
+        "explanations": [
+          151
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-003",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 3,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 5,5 − (3/2 ÷ 5) + (−6/17) ÷ (2/34) = …",
+      "options": [
+        "0,8",
+        "−0,8",
+        "11,8",
+        "−11,8",
+        "−5,8"
+      ],
+      "correctIndex": 1,
+      "explanation": "5,5 − (3/2 ÷ 5) + (−6/17) ÷ (2/34) = 5,5 − 3/2 × 1/5 + (−6/17) × 34/2 = 5,5 − 3/10 − 6 = 5,5 − 0,3 − 6 = −0,8. Jawaban: B.",
+      "sourcePages": {
+        "questions": [
+          146
+        ],
+        "explanations": [
+          151
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-005",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 5,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari (1 + 7/8) ÷ (2 − 1/4) × (3/5 − 2) = … (TIU CPNS 2023)",
+      "options": [
+        "3/2",
+        "−3/2",
+        "2/3",
+        "−2/3",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "(1 + 7/8) ÷ (2 − 1/4) × (3/5 − 2) = (15/8) ÷ (7/4) × (−7/5) = (15/8) × (4/7) × (−7/5) = (3/8) × 4 × (−1) = −3/2. Jawaban: B.",
+      "sourcePages": {
+        "questions": [
+          146
+        ],
+        "explanations": [
+          151,
+          152
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-006",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 6,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari (−0,375 + 5/8) ÷ (3/4 − 0,25) × (−6 + 2/3) = …",
+      "options": [
+        "2 3/2",
+        "−2 3/2",
+        "2 2/3",
+        "−2 2/3",
+        "2"
+      ],
+      "correctIndex": 3,
+      "explanation": "(−0,375 + 5/8) ÷ (3/4 − 0,25) × (−6 + 2/3) = (−3/8 + 5/8) ÷ (3/4 − 1/4) × (−18/3 + 2/3) = (2/8) ÷ (2/4) × (−16/3) = (2/8) × (4/2) × (−16/3) = −8/3 = −2 2/3. Jawaban: D.",
+      "sourcePages": {
+        "questions": [
+          146
+        ],
+        "explanations": [
+          152
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-007",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 7,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari (−7/15 − 3) ÷ (−26 1/9 + 0,1111) × (−3/4 − 0,25) = …",
+      "options": [
+        "−2/15",
+        "2/15",
+        "−3/15",
+        "3/15",
+        "4/15"
+      ],
+      "correctIndex": 0,
+      "explanation": "(−7/15 − 3) ÷ (−26 1/9 + 0,1111) × (−3/4 − 0,25) = (−52/15) ÷ (−26) × (−1) = (−52/15) × (−1/26) × (−1) = −2/15. Jawaban: A.",
+      "sourcePages": {
+        "questions": [
+          146
+        ],
+        "explanations": [
+          152
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-009",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 9,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 6 + 0,75 − 2 1/2 adalah …",
+      "options": [
+        "13/4",
+        "14/4",
+        "15/4",
+        "16/4",
+        "17/4"
+      ],
+      "correctIndex": 4,
+      "explanation": "6 + 0,75 − 2 1/2 = 6 + 3/4 − 5/2 = (24 + 3 − 10)/4 = 17/4. Jawaban: E.",
+      "sourcePages": {
+        "questions": [
+          147
+        ],
+        "explanations": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-010",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 10,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 20 : 4 + 4/5 × 2 1/5 adalah … (TIU CPNS 2023)",
+      "options": [
+        "6,5",
+        "6,76",
+        "8,2",
+        "11,2",
+        "11,8"
+      ],
+      "correctIndex": 1,
+      "explanation": "20 : 4 + 4/5 × 2 1/5 = 20 : 4 + 4/5 × 11/5 = 5 + 44/25 = 125/25 + 44/25 = 169/25 = 6,76. Jawaban: B.",
+      "sourcePages": {
+        "questions": [
+          147
+        ],
+        "explanations": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-011",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 11,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 6 3/4 + 2 − 5 3/8 adalah …",
+      "options": [
+        "3 3/4",
+        "3 3/8",
+        "4 3/4",
+        "4 3/8",
+        "5 3/4"
+      ],
+      "correctIndex": 1,
+      "explanation": "6 3/4 + 2 − 5 3/8 = 27/4 + 2 − 43/8 = (54 + 16 − 43)/8 = 27/8 = 3 3/8. Jawaban: B.",
+      "sourcePages": {
+        "questions": [
+          147
+        ],
+        "explanations": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-012",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 12,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 2,7 : 3/4 + 3 3/5 × 2/3 adalah …",
+      "options": [
+        "4 1/5",
+        "5 1/15",
+        "6",
+        "6 11/5",
+        "8"
+      ],
+      "correctIndex": 2,
+      "explanation": "2,7 : 3/4 + 3 3/5 × 2/3 = 27/10 × 4/3 + 18/5 × 2/3 = 18/5 + 12/5 = 30/5 = 6. Jawaban: C.",
+      "sourcePages": {
+        "questions": [
+          147
+        ],
+        "explanations": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-013",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 13,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Hasil dari 3/4 + 2 − 5 × 1/3 = … (TIU CPNS 2023)",
+      "options": [
+        "2/3",
+        "1/3",
+        "1 1/12",
+        "1 2/12",
+        "1 3/12"
+      ],
+      "correctIndex": 4,
+      "explanation": "Perhitungan yang tertulis pada halaman pembahasan menghasilkan 3/4 + 2 − (5 × 1/3) = 9/12 + 24/12 − 20/12 = 13/12 = 1 1/12. Namun baris kunci pada sumber menyatakan “Jawaban: E”, sedangkan hasil tersebut sesuai dengan opsi C (1 1/12), bukan opsi E (1 3/12). Ada konflik internal pada sumber; butir ditahan dan tidak digunakan dalam penilaian.",
+      "sourcePages": {
+        "questions": [
+          147
+        ],
+        "explanations": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-015",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "(5/3) ÷ 0,25 ÷ (10/2) = …",
+      "options": [
+        "0,08",
+        "0,33",
+        "0,67",
+        "1,33",
+        "33,3"
+      ],
+      "correctIndex": 3,
+      "explanation": "(5/3) ÷ 0,25 ÷ (10/2) = (5/3) ÷ (1/4) ÷ 5 = (5/3) × 4 × (1/5) = 4/3 = 1,33. Jawaban: D.",
+      "sourcePages": {
+        "questions": [
+          148
+        ],
+        "explanations": [
+          154
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-016",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 16,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "3/2 dari (14/6 × 18/2) adalah …",
+      "options": [
+        "21,5",
+        "31,5",
+        "43,5",
+        "53,5",
+        "63,5"
+      ],
+      "correctIndex": 1,
+      "explanation": "3/2 dari (14/6 × 18/2) = 3/2 × 14/6 × 18/2 = 63/2 = 31,5. Jawaban: B.",
+      "sourcePages": {
+        "questions": [
+          148
+        ],
+        "explanations": [
+          154
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-017",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 17,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Nilai dari 0,008 × 25 = …",
+      "options": [
+        "0,02",
+        "0,2",
+        "2",
+        "20",
+        "200"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dengan trik Al Faiz: 8 × 25 = 200. Bilangan 0,008 memiliki tiga angka di belakang koma. Letakkan kembali tiga angka desimal: 0,200 = 0,2. Jawaban: B.",
+      "sourcePages": {
+        "questions": [
+          148
+        ],
+        "explanations": [
+          154
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-020",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 20,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Diketahui X = 0,23 × 0,21 dan Y = 0,012 : 3. Manakah hubungan yang benar antara kuantitas X dan Y berdasarkan informasi yang diberikan?",
+      "options": [
+        "X > Y",
+        "X < Y",
+        "Hubungan X dan Y tidak dapat ditentukan",
+        "X + Y = 0",
+        "X = Y"
+      ],
+      "correctIndex": 0,
+      "explanation": "X = 0,23 × 0,21 = 0,0483. Y = 0,012 : 3 = 0,004. Karena 0,0483 lebih besar daripada 0,004, maka X > Y. Jawaban: A.",
+      "sourcePages": {
+        "questions": [
+          148
+        ],
+        "explanations": [
+          155
+        ]
+      }
+    },
+    {
+      "id": "ALF-TIU-01-024",
+      "section": "TIU",
+      "sectionTitle": "Tes Intelegensia Umum",
+      "num": 24,
+      "level": "Sumber 2024",
+      "topic": "Pecahan dan Desimal",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "65432 × 65432 − 65431 × 65433 = …",
+      "options": [
+        "−1",
+        "−2",
+        "1",
+        "3",
+        "5"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gunakan pemfaktoran selisih kuadrat: 65432 × 65432 − 65431 × 65433 = 65432² − (65432 − 1)(65432 + 1) = 65432² − (65432² − 1) = 1. Jawaban: C.",
+      "sourcePages": {
+        "questions": [
+          149
+        ],
+        "explanations": [
+          156
+        ]
+      }
     }
   ]
 }
