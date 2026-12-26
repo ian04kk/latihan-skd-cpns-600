@@ -367,3 +367,8 @@ Printed items 1, 3, and 15 were visually transcribed from question pages 375–3
 ## Visual reconstruction batch — final 18 TKP items
 
 PDF question pages and explanation/rubric pages were checked directly. Activated Tema 4 items 14–15 (keys E, B); Tema 5 items 1, 2, 8, 9, 10, 12, 13, 14, 15 (keys C, B, D, E, D, C, B, B, E); Tema 6 items 1, 2, 10, 11, 13, 14, 15 (keys C, C, B, E, E, D, E). Each record stores five options, the full A–E score rubric, an explanation, and PDF locators. Tema 6 items 14–15 use explanation locator through PDF page 434. Updated unique-source totals: **226 active, 79 holds, 227 pending OCR/source verification, 18 TIU reconstruction queue**. Runtime: **226 active, 81 quarantine IDs, 225 pending archive records, 92 reconstructed records**.
+
+
+## Visual reconstruction batch — 16 TIU items
+
+Sixteen items were transcribed and reconciled against the PDF. Activated: Tema 3 item 30 (D), Tema 4 item 20 (A), Tema 5 items 3 and 5 (C, D), Tema 6 items 20–27 (C, A, C, E, B, D, E, A), Tema 7 items 8 and 18 (D, E), Tema 10 item 30 (A), and Tema 11 item 6 (B). The worked calculations were checked, including alternating arithmetic sequences, fraction sequences, proportional comparison, project labour-days, seating arrangement, and meal-time table totals. Remaining reconstruction queue: three source rows — two figural items needing validated image crops and one back-matter greeting that is not a valid question. Unique-source totals: **242 active, 79 holds, 227 pending OCR/source verification, 3 queue**. Runtime: **242 active, 81 quarantine IDs, 225 pending archive records, 108 reconstructed records**.

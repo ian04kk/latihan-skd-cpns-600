@@ -61,7 +61,7 @@ const getterSource=html.slice(getterStart,getterEnd);
 
 assert.equal(archiveQuestions.length,expectedArchive,"Extracted archive count mismatch.");
 assert.equal(reconstructedQuestions.length,expectedReconstructed,"Reconstructed PDF queue item count mismatch.");
-assert.equal(reconstructedQuestions.length,92,"Exactly ninety-two reconstructed records should be reconstructed after source review.");
+assert.equal(reconstructedQuestions.length,108,"Exactly one hundred eight reconstructed records should be reconstructed after source review.");
 assert.equal(Object.keys(quarantine).length,expectedDefects,"Quarantine manifest count mismatch.");
 assert.equal(Object.keys(verifiedManifest).length,expectedActive,"Verified allowlist count mismatch.");
 assert.equal(Object.keys(sourceReviewHolds).length,2,"Explicit source-review holds are missing.");
@@ -107,10 +107,10 @@ vm.runInNewContext(loaderSource+"\n"+getterSource+"\nthis.__loadAlfaizBank=loadA
 await sandbox.__loadAlfaizBank();
 
 const active=sandbox.ALFAIZ_BANK;
-assert.equal(active.length,226,"Runtime loader did not load exactly 226 verified questions.");
+assert.equal(active.length,242,"Runtime loader did not load exactly 242 verified questions.");
 assert.equal(sandbox.__getAlfaizQuestionBank().length,226,"Source-mode getter did not return 192 verified questions.");
 assert.ok(active.every(q=>q.sourceVerified===true),"An active source record lacks sourceVerified metadata.");
-assert.equal(new Set(active.map(q=>q.id)).size,226,"Runtime source bank contains duplicate IDs.");
+assert.equal(new Set(active.map(q=>q.id)).size,242,"Runtime source bank contains duplicate IDs.");
 const sectionCounts={TWK:0,TIU:0,TKP:0};
 for(const q of active)sectionCounts[q.section]++;
 assert.deepEqual(sectionCounts,{TWK:144,TIU:32,TKP:50},"Runtime source-mode section counts are incorrect.");

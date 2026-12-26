@@ -6,23 +6,23 @@ This matrix resolves runtime record IDs to the **printed source question number*
 
 | Status | Unique source items |
 |---|---:|
-| Active and visually verified | **226** |
+| Active and visually verified | **242** |
 | Known-defect quarantine | **79** |
 | Pending OCR/source verification | **227** |
-| Reconstruction queue (TIU only) | **18** |
+| Reconstruction queue (TIU only) | **3** |
 | **Total** | **550** |
 
 The runtime still has **81 quarantined record IDs**. Two quarantined raw IDs (`ALF-TWK-03-007` and `ALF-TWK-03-011`) point to print-number 7 and 11 items that have since been restored under corrected runtime IDs (`ALF-TWK-03-008` and `ALF-TWK-03-013`). Those are counted as active source items, not as additional unique held source questions. Therefore, runtime record counts (81 quarantine IDs / 225 pending archive records) must not be presented as a disjoint partition of the 550 unique source questions.
 
 ## Runtime-to-source ID aliases
 
-The 92 independent reconstruction records are not 38 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
+The 108 independent reconstruction records are not 38 additional unique source questions: some replace shifted/malformed OCR records. Every reconstructed record is mapped to a unique printed question number. The matrix contains its active or hold runtime ID.
 
 ## By section
 
 | Section | Total | Active | Quarantine | Pending OCR | Reconstruction |
 |---|---:|---:|---:|---:|---:|
-| TIU | 275 | 32 | 53 | 172 | 18 |
+| TIU | 275 | 48 | 53 | 172 | 3 |
 | TKP | 90 | 50 | 14 | 26 | 0 |
 | TWK | 185 | 144 | 12 | 29 | 0 |
 
@@ -32,15 +32,15 @@ The 92 independent reconstruction records are not 38 additional unique source qu
 |---|---:|---:|---:|---:|---:|---:|
 | TIU | 1 | 30 | 14 | 9 | 7 | 0 |
 | TIU | 2 | 28 | 3 | 8 | 17 | 0 |
-| TIU | 3 | 30 | 0 | 7 | 22 | 1 |
-| TIU | 4 | 20 | 0 | 2 | 17 | 1 |
-| TIU | 5 | 30 | 1 | 4 | 23 | 2 |
-| TIU | 6 | 27 | 0 | 14 | 6 | 7 |
-| TIU | 7 | 25 | 5 | 5 | 13 | 2 |
+| TIU | 3 | 30 | 1 | 7 | 22 | 0 |
+| TIU | 4 | 20 | 1 | 2 | 17 | 0 |
+| TIU | 5 | 30 | 3 | 4 | 23 | 0 |
+| TIU | 6 | 27 | 8 | 14 | 6 | 0 |
+| TIU | 7 | 25 | 7 | 5 | 13 | 0 |
 | TIU | 8 | 20 | 0 | 0 | 20 | 0 |
 | TIU | 9 | 20 | 0 | 0 | 18 | 2 |
-| TIU | 10 | 30 | 9 | 2 | 18 | 1 |
-| TIU | 11 | 15 | 0 | 2 | 11 | 2 |
+| TIU | 10 | 30 | 10 | 2 | 18 | 0 |
+| TIU | 11 | 15 | 1 | 2 | 11 | 1 |
 | TKP | 1 | 15 | 4 | 2 | 1 | 8 |
 | TKP | 2 | 15 | 0 | 2 | 8 | 5 |
 | TKP | 3 | 15 | 5 | 3 | 4 | 3 |
@@ -97,3 +97,8 @@ Eighteen queue items were transcribed and checked against the question pages and
 ## Visual reconstruction batch — TKP Tema 4–6
 
 The original PDF question and explanation pages were inspected for the final 18 TKP queue items. Tema 4: items 14–15; Tema 5: items 1, 2, 8, 9, 10, 12, 13, 14, and 15; Tema 6: items 1, 2, 10, 11, 13, 14, and 15. All have five distinct options, source-derived answer keys and complete A–E score arrays. The two final Tema 6 explanation locators include PDF page 434, which carries the score table and rationale for item 15. Active TKP count is 50; remaining reconstruction queue is 18 TIU.
+
+
+## Visual reconstruction batch — TIU Themes 3–7, 10–11
+
+Sixteen items were reconstructed from the scanned question pages and checked against the worked explanations: Tema 3 item 30; Tema 4 item 20; Tema 5 items 3 and 5; Tema 6 items 20–27; Tema 7 items 8 and 18; Tema 10 item 30; Tema 11 item 6. The numeric sequences and comparison calculations were independently recomputed against the printed workings. Active TIU count is 48. Three items remain in the queue: Tema 9 items 9 and 20 require validated figure crops, while Tema 11 item 15 is a motivational closing note rather than a question.
