@@ -445,7 +445,7 @@ assert.ok(tiu10004A.includes("Bilqis"),"TIU 10-004 name correction missing.");
 assert.ok(tiu10004A!==tiu10004.sourceExtractedOptions[0],"TIU 10-004 original OCR option was not preserved separately.");
 
 const tkpRubricValues=active.filter(q=>q.section==="TKP").flatMap(q=>q.optionScores||[]);
-assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,32,"Each active TKP must have a source score table.");
+assert.equal(active.filter(q=>q.section==="TKP"&&Array.isArray(q.optionScores)).length,50,"Each active TKP must have a source score table.");
 
 const tiu10018=active.find(q=>q.id==="ALF-TIU-10-018");
 assert.equal(tiu10018.correctIndex,3,"TIU 10-018 PDF-corrected answer key should be D.");
