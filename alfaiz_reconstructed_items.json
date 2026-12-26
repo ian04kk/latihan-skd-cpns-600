@@ -1967,6 +1967,93 @@
           373
         ]
       }
+    },
+    {
+      "id": "ALF-TKP-03-001",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 1,
+      "level": "Sumber 2024",
+      "topic": "Jejaring Kerja",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang mahasiswa yang sedang mengikuti diskusi kelompok di kelas. Topik yang sedang dibahas adalah proyek yang akan dilakukan bersama dalam kelompok tersebut. Salah satu anggota kelompok mengusulkan suatu ide yang menurut Anda tidak praktis dan kurang efektif. Ketika giliran Anda untuk memberikan pendapat, Anda menyampaikan kritik konstruktif terhadap ide tersebut. Namun, anggota kelompok yang mengusulkan ide tersebut merasa tersinggung dengan kritik Anda. Bagaimana Anda menyikapi situasi ini? (TKP CPNS 2023)",
+      "options": [
+        "Meminta maaf saat itu juga agar tidak terjadi masalah antara Anda dan rekan tersebut.",
+        "Menyampaikan permintaan maaf dengan tulus kepada anggota kelompok yang merasa tersinggung, namun tetap mempertahankan pendapat Anda.",
+        "Menyampaikan permintaan maaf di luar diskusi kelompok, menjelaskan bahwa kritik yang Anda berikan hanya bermaksud untuk memberikan kontribusi positif, bukan untuk menyakiti perasaannya.",
+        "Tidak merasa perlu untuk meminta maaf karena memberikan kritik konstruktif adalah hal yang biasa dilakukan dalam diskusi kelompok.",
+        "Memilih untuk menarik kembali pendapat Anda dan meminta kepada anggota kelompok untuk mengabaikan kritik Anda demi menjaga hubungan baik dalam kelompok."
+      ],
+      "correctIndex": 2,
+      "explanation": "Jawaban C. Meminta maaf di luar diskusi kelompok dan menjelaskan bahwa kritik dimaksudkan sebagai kontribusi positif menjaga hubungan kerja sekaligus mempertahankan substansi masukan. Rubrik sumber: A=3, B=4, C=5, D=1, E=2.",
+      "sourcePages": {
+        "questions": [
+          375,
+          382
+        ],
+        "explanations": [
+          383,
+          388
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-03-003",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 3,
+      "level": "Sumber 2024",
+      "topic": "Jejaring Kerja",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Anda adalah seorang kapten tim dalam sebuah turnamen olahraga. Tim Anda baru saja diberi tugas untuk bermain dalam pertandingan yang sangat penting. Namun, hanya Anda yang benar-benar memahami strategi permainan yang efektif untuk menghadapi lawan. Tugas ini melibatkan batas waktu yang ketat. Maka, sebagai kapten tim, Anda akan ... (TKP CPNS 2023)",
+      "options": [
+        "Mengambil tanggung jawab penuh dan mengatur strategi permainan sendiri agar tim dapat mencapai kemenangan tanpa kehilangan waktu.",
+        "Mengajak beberapa anggota tim yang memiliki pemahaman taktik yang baik untuk bersama-sama merencanakan strategi permainan yang dapat diterapkan dengan cepat dan efektif.",
+        "Mengambil tanggung jawab yang besar dengan semangat dan berencana untuk melatih anggota tim yang belum memahami strategi permainan agar dapat bermain dengan baik bersama-sama.",
+        "Menerima tugas dengan semangat dan bersedia membantu anggota tim yang membutuhkan panduan dalam menerapkan strategi permainan yang tepat untuk menghadapi lawan.",
+        "Menerima tugas dengan semangat dan berencana untuk mengajarkan strategi permainan kepada anggota tim yang belum familiar agar mereka dapat berkontribusi secara efektif dalam pertandingan."
+      ],
+      "correctIndex": 4,
+      "explanation": "Jawaban E. Mengajarkan strategi permainan kepada anggota yang belum familiar memastikan pemahaman tim lebih merata dan memungkinkan seluruh anggota berkontribusi secara efektif. Rubrik sumber: A=1, B=2, C=3, D=4, E=5.",
+      "sourcePages": {
+        "questions": [
+          375,
+          382
+        ],
+        "explanations": [
+          383,
+          388
+        ]
+      }
+    },
+    {
+      "id": "ALF-TKP-03-015",
+      "section": "TKP",
+      "sectionTitle": "Tes Karakteristik Pribadi",
+      "num": 15,
+      "level": "Sumber 2024",
+      "topic": "Jejaring Kerja",
+      "sourceRecordType": "reconstructed-from-pdf-queue",
+      "question": "Riza adalah dosen baru yang dituntut mengembangkan kompetensinya di bidang penelitian. Kampus tempatnya bekerja mengumumkan adanya tawaran hibah penelitian untuk perseorangan atau pun untuk tim. Apa yang sebaiknya dilakukan oleh Riza? (TKP CPNS 2023)",
+      "options": [
+        "Berkolaborasi dengan dosen-dosen lain, baik selama ini telah dikenal maupun yang belum dikenal dalam penyusunan proposal hibah penelitian.",
+        "Mengajukan diri untuk menawarkan kerja sama membuat proposal kepada dosen-dosen yang mau bekerja sama.",
+        "Tidak keberatan apabila ada dosen lain yang menawarinya menjadi anggota tim penelitian yang akan mengajukan proposal hibah penelitian.",
+        "Cenderung memilih untuk membuat proposal penelitian sendiri daripada harus repot berkenalan dan mengajak dosen lain yang belum banyak dikenalnya.",
+        "Mengajak dosen lain yang telah dikenalnya untuk bisa bekerja sama menjadi satu tim yang akan mengajukan proposal hibah penelitian."
+      ],
+      "correctIndex": 0,
+      "explanation": "Jawaban A. Berkolaborasi dengan dosen yang dikenal maupun belum dikenal memperluas jejaring, membuka peluang pertukaran kompetensi, dan memperkuat proposal penelitian. Rubrik sumber: A=5, B=4, C=3, D=2, E=1.",
+      "sourcePages": {
+        "questions": [
+          375,
+          382
+        ],
+        "explanations": [
+          383,
+          388
+        ]
+      }
     }
   ]
 }

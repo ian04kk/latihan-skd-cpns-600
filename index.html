@@ -4014,10 +4014,10 @@ let ONLINE_UPDATE_BANK = [];
 let ALFAIZ_BANK = [];
 const ALFAIZ_ATLAS_CONFIG = {columns:5,rows:8};
 const ALFAIZ_ARCHIVE_COUNT=440;
-const ALFAIZ_ACTIVE_COUNT=205;
+const ALFAIZ_ACTIVE_COUNT=208;
 const ALFAIZ_PENDING_VERIFICATION_COUNT=225;
-const ALFAIZ_REVIEW_QUEUE_COUNT=39;
-const ALFAIZ_RECONSTRUCTED_COUNT=71;
+const ALFAIZ_REVIEW_QUEUE_COUNT=36;
+const ALFAIZ_RECONSTRUCTED_COUNT=74;
 const ALFAIZ_KNOWN_DEFECT_COUNT=81;
 const ALFAIZ_DEFAULT_QUARANTINE_REASON='Seluruh sumber Al Faiz belum diverifikasi ulang terhadap PDF asli. Record dipertahankan sebagai arsip, bukan soal latihan aktif.';
 const ALFAIZ_EDITORIAL_OVERRIDES={
@@ -7155,6 +7155,66 @@ const ALFAIZ_SOURCE_VERIFIED_RECORDS=Object.freeze({
       4,
       3
     ]
+  },
+  "ALF-TKP-03-001": {
+    "correctIndex": 2,
+    "sourceQuestionPages": [
+      375,
+      382
+    ],
+    "sourceExplanationPages": [
+      383,
+      388
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "optionScores": [
+      3,
+      4,
+      5,
+      1,
+      2
+    ]
+  },
+  "ALF-TKP-03-003": {
+    "correctIndex": 4,
+    "sourceQuestionPages": [
+      375,
+      382
+    ],
+    "sourceExplanationPages": [
+      383,
+      388
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "optionScores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "ALF-TKP-03-015": {
+    "correctIndex": 0,
+    "sourceQuestionPages": [
+      375,
+      382
+    ],
+    "sourceExplanationPages": [
+      383,
+      388
+    ],
+    "visualVerified": true,
+    "verificationMethod": "visual-pdf-page-review",
+    "optionScores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
   }
 });
 
@@ -7345,8 +7405,8 @@ async function loadAlfaizBank(){
   const reconstructedPayload=await reconstructedResponse.json();
   if(!reconstructedPayload||!Array.isArray(reconstructedPayload.questions))throw new Error('Struktur database rekonstruksi tidak sesuai.');
   const expectedArchive={TWK:147,TIU:237,TKP:56},observedArchive={TWK:0,TIU:0,TKP:0};
-  const expectedReconstructed={TWK:38,TIU:20,TKP:13},observedReconstructed={TWK:0,TIU:0,TKP:0};
-  const expectedActive={TWK:144,TIU:32,TKP:29},activeCounts={TWK:0,TIU:0,TKP:0};
+  const expectedReconstructed={TWK:38,TIU:20,TKP:16},observedReconstructed={TWK:0,TIU:0,TKP:0};
+  const expectedActive={TWK:144,TIU:32,TKP:32},activeCounts={TWK:0,TIU:0,TKP:0};
   const ids=new Set(),accepted=[],quarantined=[],pending=[];
   const knownDefectIds=new Set(Object.keys(ALFAIZ_QUARANTINE));
   const verifiedIds=new Set(Object.keys(ALFAIZ_SOURCE_VERIFIED_RECORDS));

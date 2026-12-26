@@ -357,3 +357,8 @@ The two batches leave 192 active source questions, 79 unique source holds, 227 p
 ## 26 December 2026 — TKP Tema 1–2 source batch
 
 Thirteen items were reconstructed from question pages and checked against explanation pages and their A–E score tables. Activated: Tema 1 numbers 6, 7, 8, 11, 12, 13, 14, 15; Tema 2 numbers 1, 2, 4, 5, 15. Each has five distinct options, a keyed answer matching the source rubric, and page-range references. Updated unique-source totals: 205 active, 79 unique holds, 227 pending OCR/source verification, and 39 reconstruction-queue items (18 TIU, 21 TKP). Runtime: 440 extracted, 71 reconstructed (67 active, 4 held), 205 verified active, 81 quarantine IDs, 225 pending archive records.
+
+
+## 26 December 2026 — TKP Tema 3 source batch
+
+Printed items 1, 3, and 15 were visually transcribed from question pages 375–382 and checked against explanation pages 383–388. Rubrics: q1 C with A–E scores 3,4,5,1,2; q3 E with scores 1,2,3,4,5; q15 A with scores 5,4,3,2,1. Updated unique-source totals: 208 active, 79 unique holds, 227 pending verification, and 36 reconstruction-queue items (18 TIU, 18 TKP). Runtime: 440 extracted, 74 reconstructed (70 active, 4 held), 208 verified active, 81 quarantine IDs, 225 pending archive records.
