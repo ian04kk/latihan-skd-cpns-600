@@ -69,8 +69,9 @@ for(const q of alfaizItems){
   if(!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>4||!q.question?.trim()||!q.explanation?.trim())throw new Error(q.id+': stem, kunci, atau pembahasan kosong/tidak valid.');
   if(q.sourceVerified!==true||evidence.visualVerified!==true||evidence.verificationMethod!=='visual-pdf-page-review'||evidence.correctIndex!==q.correctIndex||!Array.isArray(q.sourceQuestionPages)||!Array.isArray(q.sourceExplanationPages))throw new Error(q.id+': bukti rekonsiliasi PDF tidak lengkap.');
   const stem=String(q.question).normalize('NFKC').toLocaleLowerCase('id-ID').replace(/\s+/gu,' ').trim();
-  if(activeSourceStems.has(stem))throw new Error(q.id+': duplikasi stem pada soal sumber yang aktif.');
-  activeSourceStems.add(stem);
+  const stemIdentity=q.figureImageIndex===undefined?stem:stem+'::figure-'+q.figureImageIndex;
+  if(activeSourceStems.has(stemIdentity))throw new Error(q.id+': duplikasi stem pada soal sumber yang aktif.');
+  activeSourceStems.add(stemIdentity);
   if(q.optionScores){
     tkpRubricCount++;
     if(q.section!=='TKP'||q.optionScores.length!==5||q.optionScores.some(value=>!Number.isInteger(value)||value<1||value>5)||q.optionScores[q.correctIndex]!==5)throw new Error(q.id+': rubrik skor TKP sumber tidak valid.');
